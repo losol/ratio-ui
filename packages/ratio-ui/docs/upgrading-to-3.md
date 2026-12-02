@@ -86,7 +86,7 @@ back to English, so pass only what you translate.
 | `CommandPalette` | `emptyMessage` (with `{query}`) | `labels.empty` (a function of the query) |
 | `Console` | `countLabel` | `labels.count` |
 | `FileDrawer` | `downloadLabel`, `closeLabel` | `labels.download`, `labels.close` |
-| `FileUpload` | `dropzoneLabel`, `buttonLabel` | `labels.dropHint`, `labels.browse` |
+| `FileUpload` | `dropzoneLabel`, `buttonLabel` | `labels.dropHint`, `labels.browse` (strings only: `dropzoneLabel` took a node, so a JSX label has to become text) |
 | `Lookup` | `emptyState`, `minCharsMessage` | `labels.empty`, `labels.minChars` |
 | `Menu` (theme item) | `lightLabel`, `darkLabel` | `labels.light`, `labels.dark` |
 | `Panel` | `dismissLabel` | `labels.dismiss` |
@@ -134,8 +134,12 @@ The `InputProps` and `InputFieldProps` types (exported from `forms`, behind
 `TextField`) carry an index signature, `[x: string]: any`, that lets any prop
 through unchecked. 3.0 removes it. Native input attributes, `data-*`
 attributes and the documented props stay valid; anything else is a type
-error, so typos surface. If one of your props stops compiling, it was never
-reaching the input as you meant it to.
+error, so typos surface. `TextField` passes undeclared props on to the
+`<input>` or `<textarea>`, so one that stops compiling may still be doing
+something: check each one. A misspelling or a prop meant for another
+component can go; an attribute the input needs has to be passed in a way the
+types accept (for example a `data-*` attribute) or reported, so it can be
+declared.
 
 ## What does not change
 

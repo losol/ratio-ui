@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Switch } from './Switch';
 
 const meta = {
@@ -159,9 +159,12 @@ export const DisabledAndReadOnly: Story = {
 /**
  * Guards the split between `SwitchField` (state, hidden input) and
  * `SwitchButton` (the `<label>` that renders): `className` and `testId` land
- * on the label, `id` and `name` on the input, a click toggles the state, and
- * `isDisabled` blocks it.
+ * on the label, `id` and `name` on the input, a click toggles the state and
+ * still calls `onClick`, and `isDisabled` blocks it.
  */
+// Module-scoped so play() can see it; reset at the start of each play.
+const routedClick = fn();
+
 export const PropRouting: Story = {
   args: { children: 'Routed' },
   render: function PropRoutingStory() {
@@ -169,6 +172,7 @@ export const PropRouting: Story = {
     return (
       <div className="flex flex-col gap-3">
         <Switch
+          onClick={routedClick}
           id="routed-switch"
           name="routed"
           testId="routed"
@@ -185,6 +189,7 @@ export const PropRouting: Story = {
     );
   },
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    routedClick.mockClear();
     const canvas = within(canvasElement);
     const label = canvas.getByTestId('routed');
     const input = canvas.getByRole('switch', { name: 'Routed' });
@@ -198,6 +203,7 @@ export const PropRouting: Story = {
     await userEvent.click(label);
     expect(input).toBeChecked();
     expect(label).toHaveAttribute('data-selected', 'true');
+    expect(routedClick).toHaveBeenCalledTimes(1);
 
     const locked = canvas.getByRole('switch', { name: 'Locked' });
     expect(locked).toBeDisabled();

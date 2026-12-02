@@ -58,6 +58,8 @@ const FIELD_KEYS = new Set<string>([
   'isDisabled', 'isReadOnly', 'autoFocus', 'excludeFromTabOrder', 'inputRef',
   'onFocus', 'onBlur', 'onFocusChange', 'onKeyDown', 'onKeyUp',
   'onPress', 'onPressStart', 'onPressEnd', 'onPressChange', 'onPressUp',
+  // React Aria's press handling calls `onClick`; `SwitchButton` would drop it.
+  'onClick',
   'id', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-details',
   'aria-controls', 'slot',
 ]);
