@@ -60,7 +60,7 @@ const OpenDrawerComponent: React.FC = () => {
           </p>
         </Drawer.Body>
         <Drawer.Footer>
-          <Button variant="primary" onClick={() => setIsOpen(false)}>
+          <Button variant="primary" onPress={() => setIsOpen(false)}>
             Got it
           </Button>
         </Drawer.Footer>
@@ -239,7 +239,7 @@ const BottomSheetComponent: React.FC = () => {
           </div>
         </Drawer.Body>
         <Drawer.Footer>
-          <Button variant="primary" className="w-full" onClick={() => setIsOpen(false)}>
+          <Button variant="primary" className="w-full" onPress={() => setIsOpen(false)}>
             Continue to payment
           </Button>
         </Drawer.Footer>

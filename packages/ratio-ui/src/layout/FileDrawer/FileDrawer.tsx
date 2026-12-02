@@ -92,11 +92,11 @@ export const FileDrawer = ({
       </Drawer.Body>
       <Drawer.Footer>
         {downloadFilename && iframeSrc && (
-          <Button onClick={handleDownload} variant="primary">
+          <Button onPress={handleDownload} variant="primary">
             {download}
           </Button>
         )}
-        <Button onClick={onClose} variant="secondary">
+        <Button onPress={onClose} variant="secondary">
           {close}
         </Button>
       </Drawer.Footer>

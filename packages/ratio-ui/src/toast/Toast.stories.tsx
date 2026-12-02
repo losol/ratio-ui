@@ -25,21 +25,21 @@ const TriggerAllStatuses = () => {
   const toast = useToast();
   return (
     <Stack gap="sm">
-      <Button variant="primary" onClick={() => toast.success('Saved successfully')}>
+      <Button variant="primary" onPress={() => toast.success('Saved successfully')}>
         Trigger success
       </Button>
-      <Button variant="primary" onClick={() => toast.error('Something went wrong')}>
+      <Button variant="primary" onPress={() => toast.error('Something went wrong')}>
         Trigger error
       </Button>
-      <Button variant="primary" onClick={() => toast.warning('Password expires soon')}>
+      <Button variant="primary" onPress={() => toast.warning('Password expires soon')}>
         Trigger warning
       </Button>
-      <Button variant="primary" onClick={() => toast.info('New version available')}>
+      <Button variant="primary" onPress={() => toast.info('New version available')}>
         Trigger info
       </Button>
       <Button
         variant="secondary"
-        onClick={() =>
+        onPress={() =>
           toast.success('File uploaded', {
             description: 'report-2026-04.pdf (3.2 MB)',
           })
@@ -67,7 +67,7 @@ export const WithDescription: Story = {
       return (
         <Button
           variant="primary"
-          onClick={() =>
+          onPress={() =>
             toast.info('Update available', {
               description: 'A new version is ready to install.',
             })
@@ -94,7 +94,7 @@ export const ProgrammaticDismissal: Story = {
         <Stack gap="sm">
           <Button
             variant="primary"
-            onClick={() => {
+            onPress={() => {
               const key = toast.info('Processing...', { expiresAfter: 60_000 });
               setTimeout(() => toast.remove(key), 2000);
             }}
@@ -124,7 +124,7 @@ const clearQueue = () => {
 const ClickDismissTrigger = () => {
   const toast = useToast();
   return (
-    <Button variant="primary" onClick={() => toast.success('Hello from test')}>
+    <Button variant="primary" onPress={() => toast.success('Hello from test')}>
       Show toast
     </Button>
   );
@@ -164,7 +164,7 @@ const ProgrammaticDismissTrigger = () => {
     <Stack gap="sm">
       <Button
         variant="primary"
-        onClick={() => {
+        onPress={() => {
           keyRef.current = toast.info('Dismiss me programmatically', {
             expiresAfter: 60_000,
           });
@@ -175,8 +175,8 @@ const ProgrammaticDismissTrigger = () => {
       </Button>
       <Button
         variant="secondary"
-        disabled={!shown}
-        onClick={() => {
+        isDisabled={!shown}
+        onPress={() => {
           if (keyRef.current) {
             toast.remove(keyRef.current);
             keyRef.current = null;

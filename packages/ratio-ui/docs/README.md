@@ -8,6 +8,7 @@ these docs cover package-level contracts and decisions.
 
 | Document | Purpose |
 | --- | --- |
+| [`upgrading-to-3.md`](upgrading-to-3.md) | Moving off the APIs 3.0 removes: every deprecated prop and component, its replacement, and the `data-color-scheme` switch. |
 | [`css-exports.md`](css-exports.md) | Explains the CSS entry points and when to use each one. |
 | [`authoring-themes.md`](authoring-themes.md) | Describes the custom theme contract and required tokens. |
 | [`bureau-theme-spec.md`](bureau-theme-spec.md) | Captures the Bureau theme direction and token choices. |

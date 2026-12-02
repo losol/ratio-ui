@@ -83,7 +83,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {onAddToCart && (
         <div className="border-t border-border-1 p-4">
           <Button
-            onClick={onAddToCart}
+            onPress={onAddToCart}
             variant="primary"
             block
           >

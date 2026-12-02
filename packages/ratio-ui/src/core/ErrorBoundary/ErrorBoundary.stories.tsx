@@ -44,7 +44,7 @@ export const StaticFallback: Story = {
   render: () => (
     <ErrorBoundary
       fallback={
-        <Panel variant="alert" status="error">
+        <Panel accent="flush" status="error">
           Couldn't load this widget. Reload the page to try again.
         </Panel>
       }
@@ -59,7 +59,7 @@ export const RenderFunctionFallback: Story = {
   render: () => (
     <ErrorBoundary
       fallback={({ error, reset }) => (
-        <Panel variant="alert" status="error">
+        <Panel accent="flush" status="error">
           <p className="font-bold mb-2">{error.message}</p>
           <button
             type="button"
