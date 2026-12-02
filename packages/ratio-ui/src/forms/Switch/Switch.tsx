@@ -6,7 +6,8 @@
 
 import React from 'react';
 import {
-  Switch as AriaSwitch,
+  SwitchButton,
+  SwitchField,
   type SwitchProps as AriaSwitchProps,
 } from 'react-aria-components';
 
@@ -48,8 +49,30 @@ const labelSize = {
   lg: 'text-base',
 } as const;
 
+// Props that drive the switch's state and its hidden input. They go to
+// `SwitchField`; everything else (style, hover events, DOM attributes) goes to
+// `SwitchButton`, the `<label>` that renders — the element RAC's deprecated
+// `Switch` rendered too, so the DOM and the class hooks stay the same.
+const FIELD_KEYS = new Set<string>([
+  'isSelected', 'defaultSelected', 'onChange', 'value', 'name', 'form',
+  'isDisabled', 'isReadOnly', 'autoFocus', 'excludeFromTabOrder', 'inputRef',
+  'onFocus', 'onBlur', 'onFocusChange', 'onKeyDown', 'onKeyUp',
+  'onPress', 'onPressStart', 'onPressEnd', 'onPressChange', 'onPressUp',
+  'id', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-details',
+  'aria-controls', 'slot',
+]);
+
+function splitProps(props: Record<string, unknown>) {
+  const field: Record<string, unknown> = {};
+  const button: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    (FIELD_KEYS.has(key) ? field : button)[key] = value;
+  }
+  return { field, button };
+}
+
 // The track reads as a container that fills when on: card-toned when off,
-// primary when on. `group-data-*` targets the state RAC puts on the label.
+// primary when on. `group-data-*` targets the state `SwitchButton` puts on the label.
 const TRACK = [
   'relative inline-flex shrink-0 items-center rounded-pill p-0.5',
   'border border-border-2 bg-card transition-colors',
@@ -110,28 +133,34 @@ export function Switch({
     </span>
   );
 
+  const { field, button } = splitProps(props);
+
+  // `contents` keeps the field's wrapper `<div>` out of layout, so `className`
+  // (e.g. `w-full justify-between`) still sizes the label as it did before.
   return (
-    <AriaSwitch
-      data-testid={testId}
-      {...props}
-      className={cn(
-        'group flex cursor-pointer items-center gap-3 outline-none',
-        'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
-        'data-[readonly]:cursor-default',
-        className,
-      )}
-    >
-      {labelPosition === 'start' ? (
-        <>
-          {label}
-          {track}
-        </>
-      ) : (
-        <>
-          {track}
-          {label}
-        </>
-      )}
-    </AriaSwitch>
+    <SwitchField {...field} className="contents">
+      <SwitchButton
+        data-testid={testId}
+        {...button}
+        className={cn(
+          'group flex cursor-pointer items-center gap-3 outline-none',
+          'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+          'data-[readonly]:cursor-default',
+          className,
+        )}
+      >
+        {labelPosition === 'start' ? (
+          <>
+            {label}
+            {track}
+          </>
+        ) : (
+          <>
+            {track}
+            {label}
+          </>
+        )}
+      </SwitchButton>
+    </SwitchField>
   );
 }

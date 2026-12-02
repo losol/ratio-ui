@@ -2,13 +2,13 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import type { ComponentProps, FC, FormEventHandler, ReactNode } from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 
 interface FormProps  {
   action?: ComponentProps<'form'>['action'];
   children: ReactNode;
-  onSubmit?: FormEventHandler<HTMLFormElement>;
+  onSubmit?: ComponentProps<'form'>['onSubmit'];
   /** Extra classes, merged on top of the defaults. */
   className?: string;
   /** Drop the default classes and style from scratch with `className`. */

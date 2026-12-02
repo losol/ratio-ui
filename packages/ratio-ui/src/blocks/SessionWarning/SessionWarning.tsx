@@ -83,11 +83,11 @@ export function SessionWarning({
         )}
 
         <div className="flex gap-3 pt-4">
-          <Button variant="primary" onClick={onLoginNow} loading={isLoading}>
+          <Button variant="primary" onPress={onLoginNow} loading={isLoading}>
             {messages.loginButton}
           </Button>
 
-          <Button variant="outline" onClick={onDismiss} disabled={isLoading}>
+          <Button variant="outline" onPress={onDismiss} isDisabled={isLoading}>
             {messages.dismissButton}
           </Button>
         </div>

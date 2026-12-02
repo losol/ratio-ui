@@ -481,7 +481,7 @@ function Generator() {
               variant={draft.format === format ? 'primary' : 'outline'}
               size="sm"
               aria-pressed={draft.format === format}
-              onClick={() => setDraft(current => ({ ...current, format }))}
+              onPress={() => setDraft(current => ({ ...current, format }))}
             >
               {format}
             </Button>
@@ -493,13 +493,13 @@ function Generator() {
           </div>
         )}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <Button variant="primary" onClick={downloadPng}>
+          <Button variant="primary" onPress={downloadPng}>
             Download PNG
           </Button>
-          <Button variant="outline" onClick={downloadJson}>
+          <Button variant="outline" onPress={downloadJson}>
             Download JSON
           </Button>
-          <Button variant="outline" onClick={() => fileInput.current?.click()}>
+          <Button variant="outline" onPress={() => fileInput.current?.click()}>
             Open JSON
           </Button>
           <input

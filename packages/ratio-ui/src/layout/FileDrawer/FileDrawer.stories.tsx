@@ -62,7 +62,7 @@ const InteractiveExample = () => {
 
   return (
     <div>
-      <Button onClick={() => setHtml(sampleHtml)}>Preview Certificate</Button>
+      <Button onPress={() => setHtml(sampleHtml)}>Preview Certificate</Button>
       <FileDrawer
         isOpen={!!html}
         onClose={() => setHtml(null)}

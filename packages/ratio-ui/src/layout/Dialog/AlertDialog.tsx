@@ -210,7 +210,7 @@ export const AlertDialog = ({
       </Dialog.Content>
       <Dialog.Footer>
         {cancelLabel && (
-          <Button ref={cancelRef} variant="secondary" onClick={handleCancel}>
+          <Button ref={cancelRef} variant="secondary" onPress={handleCancel}>
             {cancelLabel}
           </Button>
         )}
@@ -218,8 +218,8 @@ export const AlertDialog = ({
           <Button
             ref={secondaryRef}
             variant="secondary"
-            disabled={isSecondaryActionDisabled}
-            onClick={handleSecondary}
+            isDisabled={isSecondaryActionDisabled}
+            onPress={handleSecondary}
           >
             {secondaryActionLabel}
           </Button>
@@ -227,8 +227,8 @@ export const AlertDialog = ({
         <Button
           ref={primaryRef}
           variant={variantPrimaryStyle[variant]}
-          disabled={primaryDisabled}
-          onClick={handlePrimary}
+          isDisabled={primaryDisabled}
+          onPress={handlePrimary}
         >
           {primaryActionLabel}
         </Button>

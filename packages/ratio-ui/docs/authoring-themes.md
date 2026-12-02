@@ -55,11 +55,12 @@ ink, pin the attribute instead of syncing it to the OS:
 <html data-theme="ink" data-color-scheme="dark">
 ```
 
-> **Standard (built-in) theme:** it currently carries mode in the palette
-> attribute itself — `data-theme="light"` or `data-theme="dark"` — not on the
-> two axes. The themes you author use the two-axis model above; leave the
-> standard `light`/`dark` values as they are. (The standard theme is planned
-> to move onto `data-color-scheme` too in a future major.)
+> **Standard (built-in) theme:** it still accepts mode in the palette
+> attribute — `data-theme="light"` or `data-theme="dark"` — but that form is
+> on its way out. It already responds to `data-color-scheme="dark"` with no
+> `data-theme` set, and 3.0 drops the `data-theme="dark"` selector; use
+> `data-color-scheme` for the standard theme too
+> ([upgrading-to-3.md](upgrading-to-3.md#2-dark-mode-data-color-scheme)).
 
 ## Minimum viable theme
 

@@ -212,7 +212,7 @@ export const WithLanguageSelect: StoryFn<typeof CodeBlock> = () => {
           <div style={{ width: 170 }}>
             <Select
               aria-label="Language"
-              value={lang}
+              selectedKey={lang}
               onSelectionChange={(v) => setLang(v as Lang)}
               options={[
                 { value: 'javascript', label: 'JavaScript' },
