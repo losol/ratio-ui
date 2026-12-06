@@ -12,11 +12,21 @@
  *   @import '@eventuras/ratio-ui/ratio-ui.css';
  *   @import '@eventuras/ratio-ui-music/music.css';
  *
- * Each component adds its stylesheet here, below the tokens.
+ * Each component adds its stylesheet here, below the tokens, into the
+ * `components` cascade layer: below Tailwind's `utilities`, so a utility in a
+ * component's `className` overrides the defaults, and below the app's own
+ * unlayered CSS. The tokens stay unlayered, like ratio-ui's own component
+ * tokens, and are overridden the same way.
  */
 
+/* Tailwind's layer order, stated here too: the first statement of a layer
+   fixes its place, so with music.css first or alone `components` would
+   otherwise land below `base` (Tailwind's preflight). Repeating the order
+   that ratio-ui.css already sets changes nothing. */
+@layer theme, base, components, utilities;
+
 @import './tokens/music.css';
-@import './PianoKeyboard/PianoKeyboard.css';
-@import './Scope/Scope.css';
-@import './BeatIndicator/BeatIndicator.css';
-@import './Pad/Pad.css';
+@import './PianoKeyboard/PianoKeyboard.css' layer(components);
+@import './Scope/Scope.css' layer(components);
+@import './BeatIndicator/BeatIndicator.css' layer(components);
+@import './Pad/Pad.css' layer(components);

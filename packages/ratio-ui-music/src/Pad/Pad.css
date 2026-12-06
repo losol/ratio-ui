@@ -69,6 +69,15 @@
   pointer-events: none;
 }
 
+/* Present and quiet: the face drops to the page's surface and the border is
+   dashed. The text keeps its contrast, since a dimmed pad is still pressable.
+   Before the selected and held rules, so those still show on a dimmed pad. */
+.ratio-pad[data-dimmed] {
+  border-style: dashed;
+  background: var(--pad-dimmed-face);
+  color: var(--pad-dimmed-text);
+}
+
 /* The one chosen among several: a ring in --pad-selected-border, drawn inside
    the pad so it covers no neighbour. */
 .ratio-pad[data-selected] {
@@ -82,17 +91,9 @@
   transform: scale(0.95);
 }
 
-.ratio-pad[data-dimmed] {
-  opacity: 0.5;
-}
-
 .ratio-pad[data-disabled] {
   cursor: default;
   opacity: 0.6;
-}
-
-.ratio-pad[data-disabled][data-dimmed] {
-  opacity: 0.4;
 }
 
 /* The ring is the pad's own outline: no z-index, so it takes no neighbour's clicks. */

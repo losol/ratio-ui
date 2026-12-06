@@ -33,7 +33,7 @@ export interface PadProps {
   held?: boolean;
   /** The one chosen among several (the sampler's pad being shaped): `aria-pressed`. */
   selected?: boolean;
-  /** Present but quiet: no sound on it, or its sound is missing. Pressable, at half opacity. */
+  /** Present but quiet: no sound on it, or its sound is missing. Still pressable: a paler face and a dashed border, with text that keeps its contrast. */
   dimmed?: boolean;
   /** 'square' (a grid's pad, aspect 1) or 'wide' (a full-width tap target, ≥120 px, ≥140 px from sm). @default 'square' */
   shape?: 'square' | 'wide';

@@ -42,7 +42,16 @@ const GROUPS: { name: string; tokens: string[] }[] = [
   },
   {
     name: 'Pad',
-    tokens: ['--pad-face', '--pad-border', '--pad-text', '--pad-held', '--pad-held-text', '--pad-selected-border'],
+    tokens: [
+      '--pad-face',
+      '--pad-border',
+      '--pad-text',
+      '--pad-held',
+      '--pad-held-text',
+      '--pad-selected-border',
+      '--pad-dimmed-face',
+      '--pad-dimmed-text',
+    ],
   },
   { name: 'Scope', tokens: ['--scope-line', '--scope-grid', '--scope-face', '--scope-border'] },
   { name: 'Beat', tokens: ['--beat-accent', '--beat-count-in', '--beat-on', '--beat-off', '--beat-lit-text'] },

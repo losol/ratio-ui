@@ -27,6 +27,8 @@ The package ships plain, compiled CSS. It contains no Tailwind classes, so an ap
 
 `music.css` holds the tokens and, as they arrive, the styles of every component. `@eventuras/ratio-ui-music/tokens/music.css` is the tokens alone.
 
+The component styles are in the `components` cascade layer, so Tailwind utilities in a `className` (`<Scope className="h-48" />`) and the app's own unlayered CSS override them. The tokens are not in a layer, like Ratio UI's own.
+
 ### Tokens
 
 Each token falls back to a Ratio UI token, so the controls follow the page's theme. Each is declared on `:root`, `.surface-light` and `.surface-dark`, so it can be set per scope and an instrument panel restyles its controls without a component variant:
@@ -41,7 +43,7 @@ Each token falls back to a Ratio UI token, so the controls follow the page's the
 | Group | Tokens |
 | --- | --- |
 | Piano | `--piano-white`, `--piano-white-text`, `--piano-black`, `--piano-black-text`, `--piano-border`, `--piano-down`, `--piano-right`, `--piano-right-text`, `--piano-wrong`, `--piano-wrong-text`, `--piano-primary`, `--piano-accent`, `--piano-mark` |
-| Pad | `--pad-face`, `--pad-border`, `--pad-text`, `--pad-held`, `--pad-held-text`, `--pad-selected-border`, `--pad-radius` |
+| Pad | `--pad-face`, `--pad-border`, `--pad-text`, `--pad-held`, `--pad-held-text`, `--pad-selected-border`, `--pad-dimmed-face`, `--pad-dimmed-text`, `--pad-radius` |
 | Scope | `--scope-line`, `--scope-grid`, `--scope-face`, `--scope-border` |
 | Beat | `--beat-accent`, `--beat-count-in`, `--beat-on`, `--beat-off`, `--beat-lit-text` |
 
@@ -223,7 +225,7 @@ Each pointer is its own press, with its own `onDown` and `onUp`: two fingers are
 ### Looks
 
 - `shape="square"` (the default) is a grid's pad, with aspect ratio 1. `shape="wide"` is a full-width tap target, at least 120 px tall and 140 px from the `sm` breakpoint.
-- `held` shows the pad held for a press that does not come from its own pointers. `selected` is the one pad chosen among several, and sets `aria-pressed`: a pad whose `selected` is never given sets none. `dimmed` is a pad that is present and quiet, at half opacity, and still pressable.
+- `held` shows the pad held for a press that does not come from its own pointers. `selected` is the one pad chosen among several, and sets `aria-pressed`: a pad whose `selected` is never given sets none. `dimmed` is a pad that is present and quiet, and still pressable: its face drops to the page's surface and its border is dashed, while its text keeps its contrast.
 - `corner` is a small text in the corner: the pad's number or key. It is read ahead of the text.
 - A held pad shrinks to 95%. With `prefers-reduced-motion: reduce` only its colour changes.
 - The `--pad-*` tokens set the colours. The styles are in `music.css`.
