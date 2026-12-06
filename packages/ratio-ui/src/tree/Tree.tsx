@@ -7,7 +7,8 @@
 import type { ReactElement, ReactNode } from 'react';
 import {
   Button,
-  Checkbox,
+  CheckboxButton,
+  CheckboxField,
   Collection,
   type Key,
   type Selection,
@@ -174,22 +175,27 @@ export function Tree<T extends TreeNode>(props: TreeProps<T>): ReactElement {
               </Button>
             )}
             {withCheckbox && (
-              <Checkbox slot="selection" className="tree__checkbox">
-                {({ isSelected, isIndeterminate }) => (
-                  <span
-                    className="tree__checkbox-box"
-                    data-selected={isSelected || undefined}
-                    data-indeterminate={isIndeterminate || undefined}
-                    aria-hidden
-                  >
-                    {isIndeterminate ? (
-                      <Minus size={13} strokeWidth={3} />
-                    ) : isSelected ? (
-                      <Check size={13} strokeWidth={3} />
-                    ) : null}
-                  </span>
-                )}
-              </Checkbox>
+              // The row fills the selection slot of `CheckboxFieldContext`; the
+              // field's wrapper <div> is `display: contents`, so the button
+              // stays a flex item of the row.
+              <CheckboxField slot="selection" className="tree__checkbox-field">
+                <CheckboxButton className="tree__checkbox">
+                  {({ isSelected, isIndeterminate }) => (
+                    <span
+                      className="tree__checkbox-box"
+                      data-selected={isSelected || undefined}
+                      data-indeterminate={isIndeterminate || undefined}
+                      aria-hidden
+                    >
+                      {isIndeterminate ? (
+                        <Minus size={13} strokeWidth={3} />
+                      ) : isSelected ? (
+                        <Check size={13} strokeWidth={3} />
+                      ) : null}
+                    </span>
+                  )}
+                </CheckboxButton>
+              </CheckboxField>
             )}
             {hasChildItems ? (
               <Button

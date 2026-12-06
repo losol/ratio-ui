@@ -141,6 +141,10 @@
   cursor: default;
 }
 
+.tree__checkbox-field {
+  display: contents;
+}
+
 .tree__checkbox {
   display: inline-flex;
   align-items: center;
