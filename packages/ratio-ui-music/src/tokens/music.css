@@ -41,13 +41,13 @@
   --piano-mark: var(--accent);
 
   /* Pad: its face at rest, while held, and the ring of the selected pad. */
-  --pad-face: var(--card);
-  --pad-border: var(--border-2);
+  --pad-face: var(--card-hover);
+  --pad-border: var(--primary);
   --pad-text: var(--text);
   --pad-held: var(--primary);
   --pad-held-text: var(--text-on-primary);
-  --pad-selected-border: var(--primary);
-  --pad-radius: var(--radius-lg);
+  --pad-selected-border: var(--text);
+  --pad-radius: var(--radius, 0.75rem);
 
   /* Scope: the trace, the midline, and the screen they are drawn on. */
   --scope-line: var(--primary);

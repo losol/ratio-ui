@@ -49,6 +49,10 @@
       "types": "./dist/PlayToggle/index.d.ts",
       "import": "./dist/PlayToggle/index.js"
     },
+    "./Pad": {
+      "types": "./dist/Pad/index.d.ts",
+      "import": "./dist/Pad/index.js"
+    },
     "./music.css": "./dist/ratio-ui-music.css",
     "./tokens/music.css": "./src/tokens/music.css"
   },

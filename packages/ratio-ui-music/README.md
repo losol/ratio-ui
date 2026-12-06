@@ -5,8 +5,8 @@
 > exact version if you depend on it.
 
 Presentational music controls for [Ratio UI](https://github.com/losol/ratio-ui): piano keys, pads, a scope, a beat indicator. The controls draw and report presses. They make no sound: no Web Audio, no Web MIDI and no scheduler. State comes in through props and changes go out through callbacks.
-**What is here now:** `PianoKeyboard`, `Scope`, `BeatIndicator`, `PlayToggle`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. `Pad` is not in the package yet.
-**What is here now:** `PianoKeyboard`, `Scope`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. The other components (`Pad`, `BeatIndicator`, `PlayToggle`) are not in the package yet.
+
+**What is here now:** `PianoKeyboard`, `Pad`, `Scope`, `BeatIndicator`, `PlayToggle`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`.
 
 ## Installation
 
@@ -189,6 +189,54 @@ import { PlayToggle } from '@eventuras/ratio-ui-music/PlayToggle';
 - The primary style with ▶ and `Play` while stopped; the secondary style with ■ and `Stop` while playing. `labels` sets the words.
 - No `aria-pressed`: the words already say what a press does.
 - `onPress`, `isDisabled` and `size` are Button's own. The toggle has no motion.
+
+## `Pad`
+
+A big button that reports a press when it goes down and again when it lets go: a tap target, or one pad of a sampler. It keeps no state beyond which pointers hold it: the app says what is `held`, `selected` and `dimmed`.
+
+```tsx
+import { Pad } from '@eventuras/ratio-ui-music/Pad';
+
+<Pad
+  aria-label="1 Ferry horn"
+  corner="1"
+  selected={shaping === 1}
+  held={midiDown.has(36)}
+  onDown={() => sampler.start(1)}
+  onUp={() => sampler.stop(1)}
+>
+  Ferry horn
+</Pad>;
+```
+
+Needs `music.css`. The component is a client component.
+
+### Presses
+
+| Callback | When |
+| --- | --- |
+| `onDown(press)` | A pointer goes down on the pad (the primary button for a mouse), or Enter or Space does. `source` is `pointer:<id>` or `key:<code>`. |
+| `onUp(press)` | That pointer lets go or is cancelled, or the key comes up. Also when the window loses focus, the page is hidden, the pad unmounts or is disabled, so a press never hangs. |
+
+Each pointer is its own press, with its own `onDown` and `onUp`: two fingers are two presses, and the pad shows held until both are up. The pad captures the pointer, so a finger that slides off still ends its press on the pad. A key that repeats presses once. Assistive technology that activates the pad without a pointer or a key gets one `onDown` and one `onUp` with `source: 'key:Click'`.
+
+### Looks
+
+- `shape="square"` (the default) is a grid's pad, with aspect ratio 1. `shape="wide"` is a full-width tap target, at least 120 px tall and 140 px from the `sm` breakpoint.
+- `held` shows the pad held for a press that does not come from its own pointers. `selected` is the one pad chosen among several, and sets `aria-pressed`: a pad whose `selected` is never given sets none. `dimmed` is a pad that is present and quiet, at half opacity, and still pressable.
+- `corner` is a small text in the corner: the pad's number or key. It is read ahead of the text.
+- A held pad shrinks to 95%. With `prefers-reduced-motion: reduce` only its colour changes.
+- The `--pad-*` tokens set the colours. The styles are in `music.css`.
+
+### Keyboard and assistive technology
+
+- The pad is a `<button type="button">`. With focus, Enter and Space press it, and the default is prevented so that no click follows. `focusable={false}` takes it out of the Tab order (`tabindex="-1"`), for an app that listens to the keys on the window.
+- `isDisabled` sets `aria-disabled`, ignores presses and stays visible.
+- Name it with its text, or with `aria-label` when the text is not enough. The label must contain the visible text, corner first (WCAG 2.5.3): `1 Ferry horn`.
+
+### Markup to rely on
+
+`data-held` is on the root while the pad is held, by a pointer, a key or the `held` prop. `data-testid` is `testId`.
 
 ## `@eventuras/ratio-ui-music/core`
 
