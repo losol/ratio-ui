@@ -25,8 +25,10 @@ dates — belong to the app.
    | `ratio-hero__eyebrow` / `__title` / `__lead` | the parts — the eyebrow accent and the title's `em` colour are the usual occasion targets |
    | `ratio-hero__arcs` / `__flor` / `__watermark` / `__motif` | the occasion layers |
 
-   Because ratio-ui's utilities live in `@layer utilities`, a plain app rule
-   always wins — but only while the attribute is set:
+   Because ratio-ui's component styles live in `@layer components` and its
+   utilities in `@layer utilities`, a plain app rule always wins — but only
+   while the attribute is set
+   ([cascade layers](css-exports.md#cascade-layers)):
 
    ```css
    [data-occasion='mourning'] .ratio-navbar {

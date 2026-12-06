@@ -252,7 +252,7 @@ export function CodeBlock({
         <ActionButton
           aria-label={copyCode}
           data-copied={copied || undefined}
-          className="codeblock__copy enabled:active:scale-100"
+          className="codeblock__copy gap-[6px] text-[12px] leading-none enabled:active:scale-100"
           onClick={() => copy(code)}
         >
           {copied ? <Check {...ICON} /> : <Copy {...ICON} />}

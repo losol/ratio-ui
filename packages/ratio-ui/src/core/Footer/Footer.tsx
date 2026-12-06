@@ -173,7 +173,10 @@ const FooterPublisher: React.FC<FooterPublisherProps> = ({ publisher, className,
     <div className="ratio-footer__publisher-name">{publisher.name}</div>
     <p>{publisher.address}</p>
     <p>{publisher.phone}</p>
-    {publisher.email ? <ObfuscatedEmail email={publisher.email} className="block" /> : null}
+    {publisher.email ? (
+      // No `hover:underline`: the link's rule is its bottom border (Footer.css).
+      <ObfuscatedEmail email={publisher.email} className="block" linkClassName="" />
+    ) : null}
     {publisher.organizationNumber ? (
       <div className="ratio-footer__publisher-org">
         {(labels?.organizationNumber ?? defaultOrganizationNumber)(publisher.organizationNumber)}

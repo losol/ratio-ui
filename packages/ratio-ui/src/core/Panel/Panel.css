@@ -2,29 +2,37 @@
    SPDX-FileCopyrightText: 2026 Losol AS
    SPDX-License-Identifier: MPL-2.0 */
 
-/* Skeleton shimmer for `loading`. Stops for reduced-motion. */
-@keyframes panel-shimmer {
-  0% {
-    background-position: -240px 0;
-  }
-  100% {
-    background-position: 240px 0;
-  }
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-.panel-skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--border-1) 0%,
-    var(--border-2) 40%,
-    var(--border-1) 80%
-  );
-  background-size: 240px 100%;
-  animation: panel-shimmer 1.4s linear infinite;
-}
+@layer components {
+  /* Skeleton shimmer for `loading`. Stops for reduced-motion. */
+  @keyframes panel-shimmer {
+    0% {
+      background-position: -240px 0;
+    }
+    100% {
+      background-position: 240px 0;
+    }
+  }
 
-@media (prefers-reduced-motion: reduce) {
   .panel-skeleton {
-    animation: none;
+    background: linear-gradient(
+      90deg,
+      var(--border-1) 0%,
+      var(--border-2) 40%,
+      var(--border-1) 80%
+    );
+    background-size: 240px 100%;
+    animation: panel-shimmer 1.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel-skeleton {
+      animation: none;
+    }
   }
 }

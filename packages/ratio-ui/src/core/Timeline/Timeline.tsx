@@ -87,7 +87,13 @@ export interface TimelineItemProps {
 
 const Root: React.FC<TimelineProps> = ({ children, gutter = false, className, testId }) => (
   <ol
-    className={cn('relative m-0 list-none p-0', gutter && 'ratio-timeline--gutter', className)}
+    className={cn(
+      'relative m-0 list-none p-0',
+      // The gutter column: a utility, so it overrides `p-0` above (a rule in
+      // Timeline.css would lose to it). The caller's `pl-*` still wins.
+      gutter && 'ratio-timeline--gutter pl-(--timeline-gutter,3.5rem)',
+      className,
+    )}
     data-gutter={gutter || undefined}
     data-testid={testId}
   >

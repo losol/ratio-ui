@@ -83,6 +83,18 @@ export interface CardProps
   testId?: string;
 }
 
+// The accent stripe: a wider left border in the status colour. The colour is
+// repeated under `hover:` so `hoverEffect`'s border colour cannot repaint it:
+// the stripe is category information, hover is state. Listed after the
+// border and hover classes, which `cn` would otherwise let override it.
+const ACCENT_CLASSES: Record<Status, string> = {
+  neutral: 'border-l-4 border-l-border-2 hover:border-l-border-2',
+  info: 'border-l-4 border-l-info hover:border-l-info',
+  success: 'border-l-4 border-l-success hover:border-l-success',
+  warning: 'border-l-4 border-l-warning hover:border-l-warning',
+  error: 'border-l-4 border-l-error hover:border-l-error',
+};
+
 // Token-driven so themes can reskin card elevation (see tokens/card.css
 // + Card.css). Defaults mirror the previous Tailwind shadow-xs/sm/md.
 const SHADOW_CLASSES: Record<CardShadow, string> = {
@@ -130,8 +142,12 @@ const CardRoot: React.FC<CardProps> = ({
       ? 'hover:shadow-(--card-hover-shadow-tile)'
       : 'hover:shadow-(--card-hover-shadow)';
   const transitionClasses = hoverEffect ? 'transition-all duration-200 ease-out' : '';
+  // A featured card keeps its own frame and shadow on hover (Card.css): only
+  // the surface lifts.
   const hoverClasses = hoverEffect
-    ? `hover:bg-card-hover hover:border-(--primary) ${hoverShadow}`
+    ? featured
+      ? 'hover:bg-card-hover'
+      : `hover:bg-card-hover hover:border-(--primary) ${hoverShadow}`
     : '';
 
   // `transparent` takes precedence over `color` so the prop contract holds.
@@ -153,7 +169,11 @@ const CardRoot: React.FC<CardProps> = ({
     margin, marginX, marginY, marginTop, marginBottom,
     gap,
   });
-  const borderClasses = buildBorderClasses({ border, borderColor, radius });
+  // A featured card's frame comes from `.ratio-card--featured` (Card.css), in
+  // the `components` layer: a border utility here would paint over it.
+  const borderClasses = featured
+    ? buildBorderClasses({ radius })
+    : buildBorderClasses({ border, borderColor, radius });
 
   const combinedStyle = buildCoverImageStyle(backgroundImageUrl) || style;
 
@@ -213,10 +233,10 @@ const CardRoot: React.FC<CardProps> = ({
         bgClasses,
         borderClasses,
         SHADOW_CLASSES[effectiveShadow],
-        accent && 'border-l-4',
         featured && 'ratio-card--featured',
         transitionClasses,
         hoverClasses,
+        accent && ACCENT_CLASSES[accent],
         spacingClasses,
         className,
       )}

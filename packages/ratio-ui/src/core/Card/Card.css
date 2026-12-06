@@ -4,36 +4,33 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * Card chrome rules — consume the --card-shadow-* tokens (defaults in
- * tokens/card.css, overridden per theme e.g. themes/bureau.css) so a
- * theme can reskin card elevation without touching the component. The
- * `none` tier applies no class, so it never carries a shadow.
- *
- * `.ratio-card` is the stable hook for any future theme-scoped card
- * rules (parallel to `.ratio-button`).
- */
-/*
- * Accent stripe color — the width comes from a `border-l-4` utility, but the
- * color lives here so `hoverEffect`'s border utility cannot repaint it. The
- * stripe is category information; hover is state.
- */
-.ratio-card[data-accent='neutral'] { border-left-color: var(--border-2); }
-.ratio-card[data-accent='info'] { border-left-color: var(--info-solid); }
-.ratio-card[data-accent='success'] { border-left-color: var(--success-solid); }
-.ratio-card[data-accent='warning'] { border-left-color: var(--warning-solid); }
-.ratio-card[data-accent='error'] { border-left-color: var(--error-solid); }
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-.ratio-card.card-shadow-xs { box-shadow: var(--card-shadow-xs, 0 1px 2px 0 #0000000d); }
-.ratio-card.card-shadow-sm { box-shadow: var(--card-shadow-sm, 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a); }
-.ratio-card.card-shadow-md { box-shadow: var(--card-shadow-md, 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a); }
+@layer components {
+  /*
+   * Card chrome rules — consume the --card-shadow-* tokens (defaults in
+   * tokens/card.css, overridden per theme e.g. themes/bureau.css) so a
+   * theme can reskin card elevation without touching the component. The
+   * `none` tier applies no class, so it never carries a shadow.
+   *
+   * `.ratio-card` is the stable hook for any future theme-scoped card
+   * rules (parallel to `.ratio-button`).
+   */
+  .ratio-card.card-shadow-xs { box-shadow: var(--card-shadow-xs, 0 1px 2px 0 #0000000d); }
+  .ratio-card.card-shadow-sm { box-shadow: var(--card-shadow-sm, 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a); }
+  .ratio-card.card-shadow-md { box-shadow: var(--card-shadow-md, 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a); }
 
-/*
- * Featured (`featured`) — the card that should stand out. Its edge and
- * shadow come from the --card-featured-* tokens (tokens/card.css). After
- * the shadow tiers, so it replaces them.
- */
-.ratio-card.ratio-card--featured {
-  border: var(--card-featured-border-width) solid var(--card-featured-border-color);
-  box-shadow: var(--card-featured-shadow);
+  /*
+   * Featured (`featured`) — the card that should stand out. Its edge and
+   * shadow come from the --card-featured-* tokens (tokens/card.css). After
+   * the shadow tiers, so it replaces them.
+   */
+  .ratio-card.ratio-card--featured {
+    border: var(--card-featured-border-width) solid var(--card-featured-border-color);
+    box-shadow: var(--card-featured-shadow);
+  }
 }

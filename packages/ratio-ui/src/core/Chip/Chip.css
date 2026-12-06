@@ -4,23 +4,31 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * Chip — only the dot's pulse keyframe lives here. Everything else
- * (chip surface, layout, variants, dot base styling) is expressed via
- * Tailwind utilities in Chip.tsx.
- *
- * The pulse animates from opaque `currentColor` to fully transparent
- * while expanding the box-shadow spread. We avoid `color-mix(...,
- * currentColor, ...)` because some browsers don't resolve `currentColor`
- * reliably inside `color-mix()` — animating the shadow color itself
- * from `currentColor` to `transparent` is well-supported everywhere.
- *
- * Opt in with `<Chip.Dot pulse />`. Respects `prefers-reduced-motion`
- * via Tailwind's `motion-reduce:` variant on the consuming class.
- */
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-@keyframes chip-dot-pulse {
-  0%   { box-shadow: 0 0 0 0   currentColor; }
-  70%  { box-shadow: 0 0 0 5px transparent;  }
-  100% { box-shadow: 0 0 0 0   transparent;  }
+@layer components {
+  /*
+   * Chip — only the dot's pulse keyframe lives here. Everything else
+   * (chip surface, layout, variants, dot base styling) is expressed via
+   * Tailwind utilities in Chip.tsx.
+   *
+   * The pulse animates from opaque `currentColor` to fully transparent
+   * while expanding the box-shadow spread. We avoid `color-mix(...,
+   * currentColor, ...)` because some browsers don't resolve `currentColor`
+   * reliably inside `color-mix()` — animating the shadow color itself
+   * from `currentColor` to `transparent` is well-supported everywhere.
+   *
+   * Opt in with `<Chip.Dot pulse />`. Respects `prefers-reduced-motion`
+   * via Tailwind's `motion-reduce:` variant on the consuming class.
+   */
+
+  @keyframes chip-dot-pulse {
+    0%   { box-shadow: 0 0 0 0   currentColor; }
+    70%  { box-shadow: 0 0 0 5px transparent;  }
+    100% { box-shadow: 0 0 0 0   transparent;  }
+  }
 }
