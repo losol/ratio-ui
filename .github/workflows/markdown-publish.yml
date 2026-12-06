@@ -47,7 +47,7 @@ jobs:
         run: pnpm install --filter @eventuras/markdown... --frozen-lockfile --ignore-scripts
 
       - name: Build package
-        run: pnpm --filter @eventuras/markdown build
+        run: pnpm --filter @eventuras/markdown... build
 
       - name: Publish to npm
         run: pnpm --filter @eventuras/markdown publish --access public --provenance --no-git-checks
