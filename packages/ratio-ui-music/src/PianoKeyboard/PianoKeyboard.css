@@ -1,0 +1,183 @@
+/*
+ * @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+ * SPDX-FileCopyrightText: 2026 Losol AS
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/*
+ * PianoKeyboard — the box that scrolls, the strip of keys in it, and the
+ * keys. Colours come from the --piano-* tokens (tokens/music.css). The
+ * component sets --piano-whites (how many white keys) and the narrowest and
+ * widest a white key may be.
+ */
+.ratio-piano {
+  --piano-height: 11rem;
+  /* Room for the focus ring, which the scrolling box would cut off. */
+  --piano-room: 4px;
+
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--piano-room);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* A tap is a press at once: no double-tap zoom, no selection, no callout. */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ratio-piano[data-size='sm'] {
+  --piano-height: 6.5rem;
+}
+
+/* Playable: every white key between the two widths, and as wide as the box
+   allows in between. Narrower than the box, the keys sit in its middle. */
+.ratio-piano__keys {
+  position: relative;
+  box-sizing: border-box;
+  width: clamp(
+    calc(var(--piano-whites) * var(--piano-key-min)),
+    100%,
+    calc(var(--piano-whites) * var(--piano-key-max))
+  );
+  height: var(--piano-height);
+  margin-inline: auto;
+}
+
+/* Fit: the keys share the width there is. */
+.ratio-piano[data-layout='fit'] .ratio-piano__keys {
+  width: 100%;
+}
+
+.ratio-piano__key {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--piano-border);
+  border-radius: 0 0 0.375rem 0.375rem;
+  background: var(--piano-white);
+  color: var(--piano-white-text);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+/* White keys share the line between them. */
+.ratio-piano__key:not([data-black]) + .ratio-piano__key:not([data-black]),
+.ratio-piano__key[data-black] + .ratio-piano__key:not([data-black]) {
+  border-inline-start-width: 0;
+}
+
+.ratio-piano__key[data-black] {
+  z-index: 1;
+  height: 62%;
+  padding-bottom: 0.375rem;
+  background: var(--piano-black);
+  color: var(--piano-black-text);
+  font-size: 0.625rem;
+}
+
+.ratio-piano__key[data-marked] {
+  box-shadow: inset 0 0.25rem 0 var(--piano-mark);
+}
+
+.ratio-piano__key[data-lit='right'] {
+  background: var(--piano-right);
+  color: var(--piano-right-text);
+}
+
+.ratio-piano__key[data-lit='wrong'] {
+  background: var(--piano-wrong);
+  color: var(--piano-wrong-text);
+}
+
+.ratio-piano__key[data-lit='primary'] {
+  background: var(--piano-primary);
+  color: var(--text-on-primary);
+}
+
+.ratio-piano__key[data-lit='accent'] {
+  background: var(--piano-accent);
+  color: var(--text-on-accent);
+}
+
+/* A held key darkens and goes down. A lit key keeps its colour. */
+.ratio-piano__key[data-down] {
+  filter: brightness(0.85);
+}
+
+.ratio-piano__key[data-down]:not([data-lit]) {
+  background: var(--piano-down);
+  color: var(--piano-white-text);
+}
+
+.ratio-piano__key[data-down='moved'] {
+  transform: translateY(3px);
+}
+
+.ratio-piano__key:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.ratio-piano[data-disabled] .ratio-piano__key {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.ratio-piano__middle-c {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--piano-mark);
+}
+
+.ratio-piano__label {
+  pointer-events: none;
+}
+
+/* Stays in the corner of the box while the keys scroll under it. */
+.ratio-piano__hint {
+  position: sticky;
+  left: 0;
+  display: block;
+  width: fit-content;
+  margin-top: 0.375rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* Reduced motion: a held key darkens and stays where it is. */
+@media (prefers-reduced-motion: reduce) {
+  .ratio-piano__key {
+    transition: none;
+  }
+
+  .ratio-piano__key[data-down='moved'] {
+    transform: none;
+  }
+}

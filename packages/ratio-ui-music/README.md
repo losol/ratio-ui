@@ -6,7 +6,7 @@
 
 Presentational music controls for [Ratio UI](https://github.com/losol/ratio-ui): piano keys, pads, a scope, a beat indicator. The controls draw and report presses. They make no sound: no Web Audio, no Web MIDI and no scheduler. State comes in through props and changes go out through callbacks.
 
-**What is here now:** the shared maths in `@eventuras/ratio-ui-music/core`, and the colour tokens in `music.css`. The components (`PianoKeyboard`, `Pad`, `Scope`, `BeatIndicator`, `PlayToggle`) are not in the package yet.
+**What is here now:** `PianoKeyboard`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. The other components (`Pad`, `Scope`, `BeatIndicator`, `PlayToggle`) are not in the package yet.
 
 ## Installation
 
@@ -46,6 +46,69 @@ Each token falls back to a Ratio UI token, so the controls follow the page's the
 | Beat | `--beat-accent`, `--beat-count-in`, `--beat-on`, `--beat-off`, `--beat-lit-text` |
 
 The defaults are provisional until the component each group belongs to is added.
+
+## `PianoKeyboard`
+
+A piano keyboard that draws its keys and reports presses. It keeps no state beyond which pointer holds which key: the app says which keys are `down` and `lit`.
+
+```tsx
+import { PianoKeyboard } from '@eventuras/ratio-ui-music/PianoKeyboard';
+
+const [held, setHeld] = useState<number[]>([]);
+
+<PianoKeyboard
+  aria-label="Piano"
+  from={48}
+  to={72}
+  down={held}
+  glide
+  onDown={(midi) => {
+    synth.noteOn(midi);
+    setHeld((keys) => [...keys, midi]);
+  }}
+  onUp={(midi) => {
+    synth.noteOff(midi);
+    setHeld((keys) => keys.filter((key) => key !== midi));
+  }}
+/>;
+```
+
+Needs `music.css`. The component is a client component.
+
+### Presses
+
+| Callback | When |
+| --- | --- |
+| `onDown(midi, press)` | A pointer goes down on a key, or slides onto it with `glide`. |
+| `onUp(midi, press)` | That pointer lets go, leaves the key or is cancelled. Also when the window loses focus, the page is hidden or the keyboard unmounts, so a key never hangs. |
+| `onPress(midi, press)` | A key was pressed: at every `onDown`, and when the focused key is activated with Enter or Space. |
+
+`press` is a `MusicPress`. Its `at` is the event's own time, and a press is reported on pointer down, never on release. A game that scores taps listens to `onPress`. An instrument that holds notes listens to `onDown` and `onUp`; a key activated from the keyboard has no hold, so it reports `onPress` alone. Each pointer holds its own key, so several fingers play several keys. Only the primary mouse button presses.
+
+### Layout
+
+- `layout="playable"` (default): each white key is between `keyWidth.min` (44) and `keyWidth.max` (72) px wide. When the keys do not all fit, the keyboard scrolls sideways, shows `labels.scrollHint` and reports it through `onOverflowChange`.
+- `layout="fit"`: the keys share the width there is.
+- `size`: `md` (default) or `sm`, the height of the keys.
+- A scrolling keyboard opens with `focusRange` in the middle, and again when the range changes. `reveal` brings one key into view with a white key of room on each side, moving no further than it must.
+- A range that starts or ends on a black key also gets the white key outside it.
+
+`className` and `testId` go on the root, which is the box that scrolls. The box keeps 4 px of padding around the keys for the focus ring.
+
+### Looks
+
+- `down`: the keys held down. They darken and go 3 px down. With `still`, or for a player who asks for reduced motion, they only darken.
+- `lit`: keys to light, each `{ midi, tone }` with tone `right`, `wrong`, `primary` or `accent`.
+- `markMiddleC` puts a dot on middle C. `markedRange` marks a stretch of keys along their top edge.
+- `keyLabel(midi)` is what a key shows. `keyName(midi)` is its accessible name, by default English (`C4`, `F sharp 3`). Both are callbacks, so an app names notes its own way.
+
+### Keyboard and assistive technology
+
+The keyboard is a `role="group"` of buttons and one Tab stop. Left and Right move through the keys in pitch order, Home and End go to the ends, and Enter or Space presses the focused key. The focused key scrolls into view. Keys carry no `aria-pressed`: a held key is not a toggle.
+
+### Markup to rely on
+
+`data-midi`, `data-key-name`, `data-lit`, `data-down` (`moved` or `still`) and `data-black` on each key; `{testId}-scroll-hint` and `{testId}-middle-c`.
 
 ## `@eventuras/ratio-ui-music/core`
 

@@ -6,6 +6,6 @@ export default defineConfig({
   test: {
     name: 'ratio-ui-music',
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

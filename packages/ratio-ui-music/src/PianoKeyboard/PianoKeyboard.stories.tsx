@@ -1,0 +1,371 @@
+// @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+// SPDX-FileCopyrightText: 2026 Losol AS
+// SPDX-License-Identifier: MPL-2.0
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import axe from 'axe-core';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { isBlackKey, type MusicPress } from '../core';
+
+import { PianoKeyboard, type PianoKeyboardProps } from './PianoKeyboard';
+
+/**
+ * A piano keyboard that draws its keys and reports presses. It makes no
+ * sound. The stories hold the keys that are down in their own state, as an
+ * app would: the keyboard itself only remembers which pointer holds which key.
+ *
+ * The stories draw their frames with inline styles: this package ships plain
+ * CSS and no Tailwind classes.
+ */
+const meta = {
+  title: 'Music/PianoKeyboard',
+  component: PianoKeyboard,
+  parameters: { layout: 'padded' },
+  args: {
+    'aria-label': 'Piano',
+    from: 48,
+    to: 84,
+    onPress: fn(),
+    onDown: fn(),
+    onUp: fn(),
+    onOverflowChange: fn(),
+  },
+} satisfies Meta<typeof PianoKeyboard>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const LETTERS = ['C', '', 'D', '', 'E', 'F', '', 'G', '', 'A', '', 'B'];
+/** The letter of a white key, and the octave on each C. */
+const letter = (midi: number): ReactNode => {
+  const name = LETTERS[midi % 12];
+  if (!name) return null;
+  return name === 'C' ? `C${Math.floor(midi / 12) - 1}` : name;
+};
+
+/** A keyboard whose held keys the story keeps, as an app does. */
+function Held(props: Readonly<PianoKeyboardProps>) {
+  const [held, setHeld] = useState<{ midi: number; source: string }[]>([]);
+  return (
+    <PianoKeyboard
+      {...props}
+      down={[...(props.down ?? []), ...held.map((key) => key.midi)]}
+      onDown={(midi, press) => {
+        setHeld((keys) => [...keys, { midi, source: press.source }]);
+        props.onDown?.(midi, press);
+      }}
+      onUp={(midi, press) => {
+        setHeld((keys) => keys.filter((key) => !(key.midi === midi && key.source === press.source)));
+        props.onUp?.(midi, press);
+      }}
+    />
+  );
+}
+
+const panel: CSSProperties = {
+  padding: '1rem',
+  borderRadius: '0.75rem',
+  border: '1px solid var(--border-1)',
+  background: 'var(--surface)',
+  color: 'var(--text)',
+};
+
+/** The same keyboard on a light surface and in a `.surface-dark` scope. */
+function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+  return (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      <div className="surface-light" style={panel}>
+        {children('light')}
+      </div>
+      <div className="surface-dark" style={panel}>
+        {children('dark')}
+      </div>
+    </div>
+  );
+}
+
+const keyOf = (root: HTMLElement, midi: number) => {
+  const key = root.querySelector<HTMLButtonElement>(`[data-midi="${midi}"]`);
+  if (!key) throw new Error(`No key ${midi}`);
+  return key;
+};
+
+/** The last press a mocked callback was handed. */
+const lastPress = (mock: unknown): [number, MusicPress] => {
+  const call = (mock as { mock: { calls: [number, MusicPress][] } }).mock.calls.at(-1);
+  if (!call) throw new Error('The callback was not called');
+  return call;
+};
+
+/**
+ * Three octaves of playable keys: each white key between 44 and 72 px wide,
+ * scrolling sideways where they do not all fit. Press, hold and release: the
+ * story marks the keys that are down.
+ */
+export const Playable: Story = {
+  args: { testId: 'keys', keyLabel: letter, markMiddleC: true, focusRange: { from: 60, to: 72 } },
+  render: (args) => <Held {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const user = userEvent.setup();
+    const canvas = within(canvasElement);
+    const keys = canvas.getByTestId('keys');
+    const c4 = keyOf(keys, 60);
+
+    // A press is reported when the pointer goes down, with the event's time.
+    const before = performance.now();
+    await user.pointer({ keys: '[MouseLeft>]', target: c4 });
+    const [midi, press] = lastPress(args.onDown);
+    await expect(midi).toBe(60);
+    await expect(press.source).toMatch(/^pointer:\d+$/);
+    await expect(press.pointerType).toBe('mouse');
+    await expect(press.at).toBeGreaterThanOrEqual(before - 1);
+    await expect(press.at).toBeLessThanOrEqual(performance.now());
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(c4).toHaveAttribute('data-down', 'moved'));
+
+    // The release, and the click that follows it, press nothing more.
+    await user.pointer({ keys: '[/MouseLeft]', target: c4 });
+    await expect(lastPress(args.onUp)[0]).toBe(60);
+    await expect(lastPress(args.onUp)[1].source).toBe(press.source);
+    await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+
+    // The keyboard is one Tab stop; the arrows move through the keys.
+    c4.focus();
+    await user.keyboard('{ArrowRight}');
+    await expect(keyOf(keys, 61)).toHaveFocus();
+    await user.keyboard('{Enter}');
+    await expect(lastPress(args.onPress)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(keys.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    await expect(keys.querySelector('[aria-pressed]')).toBeNull();
+  },
+};
+
+/**
+ * The keys in a box narrower than they are. The keyboard opens with its
+ * `focusRange` in the middle, shows the scroll hint, and brings the key in
+ * `reveal` into view without scrolling further than it must.
+ */
+export const Scrolling: Story = {
+  args: { testId: 'keys', keyLabel: letter, markMiddleC: true, focusRange: { from: 60, to: 64 } },
+  render: function Render(args) {
+    const [reveal, setReveal] = useState<number | null>(null);
+    return (
+      <div style={{ width: 320, maxWidth: '100%' }}>
+        <Held {...args} reveal={reveal} lit={reveal === null ? [] : [{ midi: reveal, tone: 'primary' }]} />
+        <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+          {[48, 67, 84].map((midi) => (
+            <button key={midi} type="button" onClick={() => setReveal(midi)}>
+              Reveal {letter(midi) ?? midi}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  },
+  play: async ({ args, canvasElement }) => {
+    const user = userEvent.setup();
+    const canvas = within(canvasElement);
+    const keys = canvas.getByTestId('keys');
+    const inView = (midi: number) => {
+      const key = keyOf(keys, midi).getBoundingClientRect();
+      const box = keys.getBoundingClientRect();
+      return key.left >= box.left - 0.5 && key.right <= box.right + 0.5;
+    };
+
+    // 22 white keys of at least 44 px do not fit in 320 px.
+    await waitFor(() => expect(canvas.getByTestId('keys-scroll-hint')).toBeVisible());
+    await expect(args.onOverflowChange).toHaveBeenLastCalledWith(true);
+    await expect(keyOf(keys, 60).getBoundingClientRect().width).toBeCloseTo(44, 0);
+
+    // It opened with C4–E4 in the middle of the box.
+    const box = keys.getBoundingClientRect();
+    const middleOfRange = (keyOf(keys, 60).getBoundingClientRect().left + keyOf(keys, 64).getBoundingClientRect().right) / 2;
+    await expect(Math.abs(middleOfRange - (box.left + box.width / 2))).toBeLessThan(2);
+
+    // Revealing a far key scrolls it into view with a white key of room.
+    await expect(inView(84)).toBe(false);
+    await user.click(canvas.getByRole('button', { name: 'Reveal C6' }));
+    await waitFor(() => expect(inView(84)).toBe(true));
+    await expect(inView(83)).toBe(true);
+    await user.click(canvas.getByRole('button', { name: 'Reveal C3' }));
+    await waitFor(() => expect(inView(48)).toBe(true));
+    await expect(keys.scrollLeft).toBe(0);
+
+    // Tab from the button after the keys lands on the keyboard's one Tab
+    // stop. The focused key scrolls into view and shows the focus ring.
+    canvas.getByRole('button', { name: 'Reveal C3' }).focus();
+    await user.tab({ shift: true });
+    await expect(keys.contains(document.activeElement)).toBe(true);
+    await user.keyboard('{End}');
+    await expect(keyOf(keys, 84)).toHaveFocus();
+    await waitFor(() => expect(inView(84)).toBe(true));
+    const ring = getComputedStyle(keyOf(keys, 84));
+    await expect(ring.outlineWidth).toBe('3px');
+    await expect(ring.outlineOffset).toBe('1px');
+  },
+};
+
+/**
+ * Synth keys: two octaves that share the width there is (`layout="fit"`),
+ * small, with `glide`. Hold a key and slide: each key the pointer slides
+ * onto is pressed, and the one it left is let go.
+ */
+export const FitWithGlide: Story = {
+  args: { testId: 'keys', from: 48, to: 72, layout: 'fit', size: 'sm', glide: true },
+  render: (args) => (
+    <div style={{ maxWidth: 520 }}>
+      <Held {...args} />
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const user = userEvent.setup();
+    const canvas = within(canvasElement);
+    const keys = canvas.getByTestId('keys');
+
+    // All 25 keys fit: nothing to scroll, no hint.
+    await expect(keys.querySelectorAll('button')).toHaveLength(25);
+    await expect(keys.scrollWidth).toBeLessThanOrEqual(keys.clientWidth + 1);
+    await expect(canvas.queryByTestId('keys-scroll-hint')).toBeNull();
+    await expect(args.onOverflowChange).toHaveBeenLastCalledWith(false);
+
+    // Hold C3 and slide to D3, over C♯3.
+    await user.pointer([
+      { keys: '[MouseLeft>]', target: keyOf(keys, 48) },
+      { target: keyOf(keys, 50) },
+    ]);
+    await waitFor(() => expect(lastPress(args.onDown)[0]).toBe(50));
+    await waitFor(() => expect(keyOf(keys, 50)).toHaveAttribute('data-down', 'moved'));
+    await expect(keyOf(keys, 48)).not.toHaveAttribute('data-down');
+    await expect(lastPress(args.onUp)[0]).toBe(48);
+    await user.pointer({ keys: '[/MouseLeft]', target: keyOf(keys, 50) });
+    await waitFor(() => expect(keyOf(keys, 50)).not.toHaveAttribute('data-down'));
+    await expect(lastPress(args.onUp)[0]).toBe(50);
+  },
+};
+
+/**
+ * Lit keys in the four tones, a marked range, a held key, and middle C
+ * marked, on a light surface and in a `.surface-dark` scope. The piano keeps
+ * its white and black keys in both.
+ */
+export const LitKeys: Story = {
+  args: {
+    from: 55,
+    to: 79,
+    keyLabel: letter,
+    markMiddleC: true,
+    markedRange: { from: 60, to: 67 },
+    down: [69],
+    lit: [
+      { midi: 64, tone: 'right' },
+      { midi: 66, tone: 'wrong' },
+      { midi: 71, tone: 'primary' },
+      { midi: 74, tone: 'accent' },
+    ],
+  },
+  render: (args) => (
+    <OnBothSurfaces>{(surface) => <PianoKeyboard {...args} aria-label={`Piano on a ${surface} surface`} testId={`keys-${surface}`} />}</OnBothSurfaces>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const surface of ['light', 'dark']) {
+      const keys = canvas.getByTestId(`keys-${surface}`);
+      const colour = (midi: number) => getComputedStyle(keyOf(keys, midi)).backgroundColor;
+      // Each tone has its own colour, and none is the colour of a plain key.
+      const tones = [64, 66, 71, 74].map(colour);
+      await expect(new Set(tones).size).toBe(4);
+      await expect(tones).not.toContain(colour(62));
+      await expect(tones).not.toContain(colour(61));
+      await expect(canvas.getByTestId(`keys-${surface}-middle-c`)).toBeVisible();
+      // A held key has gone down 3 px.
+      await waitFor(() => expect(getComputedStyle(keyOf(keys, 69)).transform).toBe('matrix(1, 0, 0, 1, 0, 3)'));
+    }
+    // White keys are white and black keys black on both surfaces.
+    const white = (surface: string) => getComputedStyle(keyOf(canvas.getByTestId(`keys-${surface}`), 62)).backgroundColor;
+    await expect(white('dark')).toBe(white('light'));
+
+    const report = await axe.run(canvasElement);
+    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+  },
+};
+
+/**
+ * `still`: held keys darken without moving. The keyboard does the same on its
+ * own for a player who asks for reduced motion.
+ */
+export const Still: Story = {
+  args: { testId: 'keys', from: 60, to: 72, still: true, down: [60, 63, 67] },
+  play: async ({ canvasElement }) => {
+    const key = keyOf(within(canvasElement).getByTestId('keys'), 60);
+    await expect(key).toHaveAttribute('data-down', 'still');
+    await expect(getComputedStyle(key).transform).toBe('none');
+    await waitFor(() => expect(getComputedStyle(key).filter).toBe('brightness(0.85)'));
+  },
+};
+
+/** Keys named the Norwegian way: B is «H», and B flat is «B». Screen readers read `keyName`; the eye reads `keyLabel`. */
+export const NamedByTheApp: Story = {
+  args: {
+    testId: 'keys',
+    from: 60,
+    to: 72,
+    keyName: (midi) => `${['C', 'Ciss', 'D', 'Diss', 'E', 'F', 'Fiss', 'G', 'Giss', 'A', 'B', 'H'][midi % 12]} ${Math.floor(midi / 12) - 1}`,
+    keyLabel: (midi) => (isBlackKey(midi) ? null : ['C', '', 'D', '', 'E', 'F', '', 'G', '', 'A', '', 'H'][midi % 12]),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('button', { name: 'H 4' })).toHaveAttribute('data-midi', '71');
+    await expect(canvas.getByRole('button', { name: 'H 4' })).toHaveAttribute('data-key-name', 'H 4');
+  },
+};
+
+/** Disabled: the keys take no presses and no focus. */
+export const Disabled: Story = {
+  args: { testId: 'keys', from: 60, to: 72, isDisabled: true, keyLabel: letter },
+  play: async ({ args, canvasElement }) => {
+    const keys = within(canvasElement).getByTestId('keys');
+    await userEvent.pointer({ keys: '[MouseLeft]', target: keyOf(keys, 60) });
+    await expect(args.onDown).not.toHaveBeenCalled();
+    await expect(args.onPress).not.toHaveBeenCalled();
+  },
+};
+
+/**
+ * On a dark instrument panel. The panel is a `.surface-dark` scope that sets
+ * the piano tokens itself: darker keys, an accent for the held key and for
+ * the mark. No component variant is needed.
+ */
+export const OnADarkRack: Story = {
+  args: { testId: 'keys', from: 48, to: 72, layout: 'fit', size: 'sm', glide: true, markMiddleC: true, down: [52] },
+  render: (args) => (
+    <div
+      className="surface-dark"
+      style={
+        {
+          ...panel,
+          maxWidth: 560,
+          background: 'var(--color-primary-950)',
+          '--piano-white': 'var(--color-neutral-200)',
+          '--piano-black': 'var(--color-neutral-950)',
+          '--piano-border': 'var(--color-neutral-700)',
+          '--piano-down': 'var(--accent)',
+          '--piano-mark': 'var(--accent)',
+        } as CSSProperties
+      }
+    >
+      <Held {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const keys = within(canvasElement).getByTestId('keys');
+    const probe = document.createElement('div');
+    probe.style.background = 'var(--color-neutral-200)';
+    keys.append(probe);
+    const expected = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    await expect(getComputedStyle(keyOf(keys, 50)).backgroundColor).toBe(expected);
+  },
+};
