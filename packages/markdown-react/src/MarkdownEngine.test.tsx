@@ -158,4 +158,40 @@ describe('MarkdownEngine', () => {
     expect([...heads].map(h => h.style.textAlign)).toEqual(['left', 'center', 'right']);
     expect([...cells].map(c => c.style.textAlign)).toEqual(['left', 'center', 'right']);
   });
+
+  it('keeps rendered elements mounted when the engine renders again', () => {
+    // A stateful renderer, like a highlighter or a diagram: it must survive
+    // its parent rendering again with the same document.
+    // The effect runs on mount and when the code changes, which it doesn't.
+    const mounts: string[] = [];
+    const Fence = ({ code }: MarkdownCodeBlockProps) => {
+      React.useEffect(() => {
+        mounts.push(code);
+      }, [code]);
+      return <pre data-testid="fence">{code}</pre>;
+    };
+    const md = '# Title\n\n[link](/x)\n\n```js\nconst a = 1;\n```';
+    const { rerender } = render(engine({ markdown: md, codeBlock: Fence }));
+    const heading = screen.getByRole('heading', { level: 1 });
+
+    rerender(engine({ markdown: md, codeBlock: Fence }));
+    rerender(engine({ markdown: md, codeBlock: Fence, allowExternalLinks: true }));
+
+    expect(mounts).toEqual(['const a = 1;']);
+    expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
+  });
+
+  it('renders again with new settings without remounting', () => {
+    const md = '[go](https://example.com)';
+    const { container, rerender } = render(engine({ markdown: md }));
+    expect(container.querySelector('a')).toBeNull();
+    rerender(engine({ markdown: md, allowExternalLinks: true }));
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('https://example.com');
+
+    const Other = ({ code }: MarkdownCodeBlockProps) => <pre data-testid="other">{code}</pre>;
+    rerender(engine({ markdown: '```\nx\n```' }));
+    expect(screen.getByTestId('fence').textContent).toBe('x');
+    rerender(engine({ markdown: '```\nx\n```', codeBlock: Other }));
+    expect(screen.getByTestId('other').textContent).toBe('x');
+  });
 });
