@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import type { ReactNode } from 'react';
 import { File, Folder, FolderOpen } from '../icons';
 import { Tree, type TreeNode, type TreeNodeState } from './Tree';
@@ -181,6 +182,29 @@ export const MultiSelectCheckboxes: Story = {
       <Tree<Subject> {...shared} selectionMode="multiple" showCheckboxes />
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const formal = canvas.getByRole('row', { name: /Formal sciences/ });
+    const social = canvas.getByRole('row', { name: /Social sciences/ });
+    const formalBox = within(formal).getByRole('checkbox');
+
+    // The checkbox fills the row's selection slot: ticking it selects the
+    // row and nothing else, and the drawn box follows.
+    expect(formalBox).not.toBeChecked();
+    await userEvent.click(formalBox.closest('label')!);
+    expect(formalBox).toBeChecked();
+    expect(formal).toHaveAttribute('aria-selected', 'true');
+    expect(formal.querySelector('.tree__checkbox-box')).toHaveAttribute('data-selected', 'true');
+    expect(social).toHaveAttribute('aria-selected', 'false');
+
+    // Multiple selection: a second tick adds to it; ticking again removes.
+    await userEvent.click(within(social).getByRole('checkbox').closest('label')!);
+    expect(formal).toHaveAttribute('aria-selected', 'true');
+    expect(social).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(formalBox.closest('label')!);
+    expect(formalBox).not.toBeChecked();
+    expect(formal).toHaveAttribute('aria-selected', 'false');
+  },
 };
 
 /** Sortable: drag a row to reorder within a level, or drop onto a row to nest. */
