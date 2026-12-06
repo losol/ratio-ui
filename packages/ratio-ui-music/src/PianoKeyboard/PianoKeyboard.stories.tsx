@@ -204,9 +204,24 @@ export const Scrolling: Story = {
     await user.keyboard('{End}');
     await expect(keyOf(keys, 84)).toHaveFocus();
     await waitFor(() => expect(inView(84)).toBe(true));
-    const ring = getComputedStyle(keyOf(keys, 84));
+    // The ring is 3 px, 1 px off the key's edge, drawn by ::after.
+    const c6 = keyOf(keys, 84);
+    const ring = getComputedStyle(c6, '::after');
+    await expect(ring.outlineStyle).toBe('solid');
     await expect(ring.outlineWidth).toBe('3px');
-    await expect(ring.outlineOffset).toBe('1px');
+    await expect(parseFloat(ring.width)).toBeCloseTo(c6.getBoundingClientRect().width + 2, 0);
+    await expect(ring.pointerEvents).toBe('none');
+
+    // A focused white key stays below the black keys beside it: the half of
+    // A♯5 that lies over B5 is still A♯5's to press.
+    await user.keyboard('{ArrowLeft}');
+    const b5 = keyOf(keys, 83);
+    await expect(b5).toHaveFocus();
+    await expect(getComputedStyle(b5, '::after').outlineWidth).toBe('3px');
+    const overlap = b5.getBoundingClientRect();
+    await expect(document.elementFromPoint(overlap.left + 4, overlap.top + 20)).toBe(keyOf(keys, 82));
+    // This keyboard does not glide, so a finger still scrolls it sideways.
+    await expect(getComputedStyle(keys).touchAction).toBe('manipulation');
   },
 };
 
@@ -232,6 +247,12 @@ export const FitWithGlide: Story = {
     await expect(keys.scrollWidth).toBeLessThanOrEqual(keys.clientWidth + 1);
     await expect(canvas.queryByTestId('keys-scroll-hint')).toBeNull();
     await expect(args.onOverflowChange).toHaveBeenLastCalledWith(false);
+
+    // A finger on a keyboard that glides plays along the keys: the browser
+    // may scroll the page up and down with it, and nothing else.
+    await expect(keys).toHaveAttribute('data-glide', 'true');
+    await expect(getComputedStyle(keys).touchAction).toBe('pan-y');
+    await expect(getComputedStyle(keyOf(keys, 48)).touchAction).toBe('pan-y');
 
     // Hold C3 and slide to D3, over C♯3.
     await user.pointer([

@@ -28,6 +28,13 @@
   -webkit-touch-callout: none;
 }
 
+/* Glide: a finger that slides along the keys plays them. Left to the
+   browser, that slide would scroll the box and cancel the touch. */
+.ratio-piano[data-glide],
+.ratio-piano[data-glide] .ratio-piano__key {
+  touch-action: pan-y;
+}
+
 .ratio-piano[data-size='sm'] {
   --piano-height: 6.5rem;
 }
@@ -63,7 +70,6 @@
   height: 100%;
   margin: 0;
   padding: 0 0 0.5rem;
-  overflow: hidden;
   border: 1px solid var(--piano-border);
   border-radius: 0 0 0.375rem 0.375rem;
   background: var(--piano-white);
@@ -136,10 +142,36 @@
   transform: translateY(3px);
 }
 
+/*
+ * The focus ring: 3 px, 1 px off the key. It is drawn by ::after and not by
+ * the key's own outline, so that it can lie above the black keys while a
+ * white key stays below them. Raising the white key itself would cover half
+ * of each black key beside it and take their clicks.
+ */
 .ratio-piano__key:focus-visible {
+  outline: none;
+}
+
+.ratio-piano__key:focus-visible::after {
+  content: '';
+  position: absolute;
+  /* The key's border, and the 1 px between it and the ring. */
+  inset: -2px;
   z-index: 2;
+  border-radius: 0 0 0.5rem 0.5rem;
   outline: 3px solid var(--focus-ring);
-  outline-offset: 1px;
+  pointer-events: none;
+}
+
+/* A white key that shares its left line has no border there. */
+.ratio-piano__key:not([data-black]) + .ratio-piano__key:not([data-black]):focus-visible::after,
+.ratio-piano__key[data-black] + .ratio-piano__key:not([data-black]):focus-visible::after {
+  inset-inline-start: -1px;
+}
+
+/* A black key is above the white keys already; focused, above its fellows. */
+.ratio-piano__key[data-black]:focus-visible {
+  z-index: 2;
 }
 
 .ratio-piano[data-disabled] .ratio-piano__key {

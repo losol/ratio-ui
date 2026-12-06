@@ -90,6 +90,8 @@ Needs `music.css`. The component is a client component.
 
 Each pointer holds its own key, so several fingers play several keys. Only the primary mouse button presses.
 
+With `glide`, a pointer that is held and slides onto another key presses it and lets go of the one it left. A finger then plays along the keys instead of scrolling them sideways (`touch-action: pan-y`), so a keyboard that glides is best one that fits. A held key that leaves the keyboard because the range changed is let go.
+
 ### Layout
 
 - `layout="playable"` (default): each white key is between `keyWidth.min` (44) and `keyWidth.max` (72) px wide. When the keys do not all fit, the keyboard scrolls sideways, shows `labels.scrollHint` and reports it through `onOverflowChange`.

@@ -107,7 +107,13 @@ export interface PianoKeyboardProps {
   reveal?: number | null;
   /** A stretch of keys to mark: the keys in play, for one. */
   markedRange?: PianoKeyRange;
-  /** A pointer that is held and slides onto another key presses that key and lets go of the one it left. @default false */
+  /**
+   * A pointer that is held and slides onto another key presses that key and
+   * lets go of the one it left. A finger then plays along the keys instead of
+   * scrolling them sideways (`touch-action: pan-y`), so a keyboard that
+   * glides is best one that fits.
+   * @default false
+   */
   glide?: boolean;
   /** Held keys darken without moving. Reduced motion does the same on its own. @default false */
   still?: boolean;
@@ -324,6 +330,12 @@ export function PianoKeyboard({
   const lastPointer = useRef(new Map<number, { pointerId: number; pointerType: MusicPress['pointerType'] }>());
 
   const pressKey = (midi: number, event: PointerEvent) => {
+    const holding = held.current.get(event.pointerId);
+    // Already down on this key: a touch that glides enters the key before it
+    // goes down on it, and that is one press, not two.
+    if (holding?.midi === midi) return;
+    // One pointer holds one key: the one it held is let go first.
+    if (holding) releaseKey(holding.midi, event);
     const pointerType = pointerTypeOf(event);
     held.current.set(event.pointerId, { midi, pointerType });
     lastPointer.current.set(midi, { pointerId: event.pointerId, pointerType });
@@ -365,6 +377,17 @@ export function PianoKeyboard({
     };
   }, []);
 
+  // A key that leaves the keyboard while it is held (the range changed) gets
+  // no pointerup: it is let go here.
+  useEffect(() => {
+    const at = performance.now();
+    for (const [pointerId, key] of [...held.current]) {
+      if (keys.some((rendered) => rendered.midi === key.midi)) continue;
+      held.current.delete(pointerId);
+      callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
+    }
+  }, [keys]);
+
   const midiOf = (element: HTMLElement) => Number(element.dataset.midi);
 
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
@@ -384,12 +407,8 @@ export function PianoKeyboard({
 
   const handlePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
     if (!glide || isDisabled || (event.buttons & 1) === 0) return;
-    const midi = midiOf(event.currentTarget);
-    const key = held.current.get(event.pointerId);
-    if (key?.midi === midi) return;
-    // A key it did not leave by the book (a fast slide) is let go first.
-    if (key) releaseKey(key.midi, event);
-    pressKey(midi, event);
+    // A key it did not leave by the book (a fast slide) is let go in pressKey.
+    pressKey(midiOf(event.currentTarget), event);
   };
 
   const handlePointerEnd = (event: PointerEvent<HTMLButtonElement>) => {
@@ -472,6 +491,7 @@ export function PianoKeyboard({
       className={cn('ratio-piano', className)}
       data-layout={layout}
       data-size={size}
+      data-glide={glide ? 'true' : undefined}
       data-overflowing={overflowing ? 'true' : undefined}
       data-disabled={isDisabled ? 'true' : undefined}
       data-testid={testId}

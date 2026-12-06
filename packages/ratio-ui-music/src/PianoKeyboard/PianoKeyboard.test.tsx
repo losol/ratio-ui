@@ -573,6 +573,41 @@ describe('PianoKeyboard presses', () => {
     expect(on.onDown.mock.calls.map(([midi]) => midi)).toEqual([60, 64]);
   });
 
+  it('counts a touch that enters a key and then goes down on it as one press', () => {
+    // With touch, pointerenter comes before pointerdown, already with buttons 1.
+    const on = handlers();
+    renderKeys({ ...on, glide: true });
+    pointer('pointerOver', 60, { pointerId: 4, pointerType: 'touch' });
+    pointer('pointerDown', 60, { pointerId: 4, pointerType: 'touch' });
+    pointer('pointerUp', 60, { pointerId: 4, pointerType: 'touch', buttons: 0 });
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onUp).toHaveBeenCalledTimes(1);
+    expect(on.onUp.mock.lastCall?.[1].source).toBe('pointer:4');
+  });
+
+  it('marks a keyboard that glides, for the stylesheet', () => {
+    const { rerender } = renderKeys();
+    expect(box().dataset.glide).toBeUndefined();
+    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" glide />);
+    expect(box().dataset.glide).toBe('true');
+  });
+
+  it('lets go of a held key that leaves the keyboard when the range changes', () => {
+    const on = handlers();
+    const { rerender } = renderKeys({ ...on });
+    pointer('pointerDown', 50, { pointerId: 1, pointerType: 'touch' });
+    pointer('pointerDown', 64, { pointerId: 2, pointerType: 'touch' });
+    vi.spyOn(performance, 'now').mockReturnValue(777);
+    rerender(<PianoKeyboard aria-label="Piano" from={C4} to={C6} testId="keys" {...on} />);
+    // D3 is gone and is let go; E4 is still there and still held.
+    expect(on.onUp.mock.calls).toEqual([[50, { at: 777, source: 'pointer:1', pointerType: 'touch' }]]);
+    pointer('pointerUp', 64, { pointerId: 2, pointerType: 'touch', buttons: 0 });
+    expect(on.onUp.mock.calls.map(([midi]) => midi)).toEqual([50, 64]);
+    // Nothing is left to let go.
+    fireEvent.blur(window);
+    expect(on.onUp).toHaveBeenCalledTimes(2);
+  });
+
   it('does not glide for a pointer that is not held', () => {
     const on = handlers();
     renderKeys({ ...on, glide: true });
