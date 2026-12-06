@@ -6,7 +6,7 @@
 
 Presentational music controls for [Ratio UI](https://github.com/losol/ratio-ui): piano keys, pads, a scope, a beat indicator. The controls draw and report presses. They make no sound: no Web Audio, no Web MIDI and no scheduler. State comes in through props and changes go out through callbacks.
 
-**What is here now:** `PianoKeyboard`, `Pad`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. The other components (`Scope`, `BeatIndicator`, `PlayToggle`) are not in the package yet.
+**What is here now:** `PianoKeyboard`, `Pad`, `Scope`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. `BeatIndicator` and `PlayToggle` are not in the package yet.
 
 ## Installation
 
@@ -116,6 +116,43 @@ The keyboard is a `role="group"` of buttons and one Tab stop. Left and Right mov
 ### Markup to rely on
 
 `data-midi`, `data-key-name`, `data-lit`, `data-down` (`moved` or `still`) and `data-black` on each key; `{testId}-scroll-hint` and `{testId}-middle-c`.
+
+## `Scope`
+
+An oscilloscope: it draws the samples `read` hands it on a canvas, one frame per animation frame. It owns no audio and makes no sound.
+
+```tsx
+import { Scope } from '@eventuras/ratio-ui-music/Scope';
+
+// `analyser` is an AnalyserNode the app owns.
+<Scope
+  aria-label="Output waveform"
+  read={(into) => {
+    if (!analyser) return false;
+    analyser.getFloatTimeDomainData(into);
+    return true;
+  }}
+  gain={1 / 0.3}
+  className="h-32"
+/>;
+```
+
+Needs `music.css`. The component is a client component.
+
+| Prop | |
+| --- | --- |
+| `read(into)` | Fills `into` with the latest samples and returns true. Returns false when there is nothing yet: the scope draws a flat line. |
+| `bufferSize` | Length of `into`. Default 2048. |
+| `window` | Samples drawn across the width, after the trigger. Default 1024. |
+| `gain` | Multiplier before drawing. Default 1. The trace is clamped to ±1, at 90% of the half-height. |
+| `trigger` | `rising` (default) starts the trace at an upward zero crossing, searched in the first `bufferSize - window` samples with `scopeTrigger`, so a held note stands still. `free` starts at the first sample. |
+| `paused` | Stops calling `read` and keeps the last frame. |
+
+- The canvas is sized to its CSS box at the device's pixel ratio, with a `ResizeObserver` where there is one. Its height comes from `className`; the default is 8rem.
+- The colours (`--scope-line`, `--scope-grid`) are read from the computed style every 60 frames, so a theme change shows within a second, and a frame costs no style lookup.
+- The loop stops while the canvas is off screen (`IntersectionObserver`, where there is one) or the page is hidden, starts again when either ends, and stops on unmount.
+- The canvas is `role="img"` with your `aria-label` and is not focusable.
+- **Reduced motion:** the trace is live data, not decoration, so it keeps drawing when the player asks for reduced motion. An app that wants it still sets `paused`.
 
 ## `Pad`
 

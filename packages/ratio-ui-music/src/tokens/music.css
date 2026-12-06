@@ -51,9 +51,9 @@
 
   /* Scope: the trace, the midline, and the screen they are drawn on. */
   --scope-line: var(--primary);
-  --scope-grid: var(--border-2);
+  --scope-grid: var(--border-1);
   --scope-face: var(--card);
-  --scope-border: var(--border-2);
+  --scope-border: var(--border-1);
 
   /* Beat indicator: the first beat of the bar, a count-in beat, any other
      beat while it sounds, a beat at rest, and the number on a lit beat. */

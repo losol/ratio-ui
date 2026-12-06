@@ -37,6 +37,10 @@
       "types": "./dist/PianoKeyboard/index.d.ts",
       "import": "./dist/PianoKeyboard/index.js"
     },
+    "./Scope": {
+      "types": "./dist/Scope/index.d.ts",
+      "import": "./dist/Scope/index.js"
+    },
     "./Pad": {
       "types": "./dist/Pad/index.d.ts",
       "import": "./dist/Pad/index.js"
