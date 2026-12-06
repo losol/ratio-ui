@@ -117,6 +117,42 @@ The keyboard is a `role="group"` of buttons and one Tab stop. Left and Right mov
 
 `data-midi`, `data-key-name`, `data-lit`, `data-down` (`moved` or `still`) and `data-black` on each key; `{testId}-scroll-hint` and `{testId}-middle-c`.
 
+## `BeatIndicator`
+
+A dot and the numbers of a bar, with the beat now filled. It keeps no state: the app says which beat is heard.
+
+```tsx
+import { BeatIndicator } from '@eventuras/ratio-ui-music/BeatIndicator';
+
+<BeatIndicator beats={4} current={beat} onBeat={beatNow} />;
+```
+
+Needs `music.css`.
+
+- `beats`: how many numbers, 1 to `beats`. Use 3 in a waltz.
+- `current`: the beat heard now, 1-based. `null` while stopped: nothing is lit and nothing is said.
+- `onBeat`: true on the instant of a beat, not its subdivisions. The dot pulses: 1.25 times its size, or 1.5 on beat 1, over 100 ms. Set it for one render per beat.
+- `countIn`: the count-in before the line, in its own colour.
+- `still`: the dot does not scale; it changes colour, and the lit number carries the beat.
+
+The visuals are hidden from assistive technology. One visually hidden span says the beat (`labels.beat`, by default `Beat 2`). It is not a live region, so a screen reader does not announce every beat. Reduced motion stops the pulse on its own, and the dot still changes colour.
+
+Colours are the `--beat-*` tokens. `data-beat` on the root holds the beat now (absent while stopped), `data-count-in` marks the count-in, and `data-pulse="beat"` or `"accent"` is on the dot for a pulse.
+
+## `PlayToggle`
+
+A button that starts and stops the music, built on Ratio UI's `Button`. It needs Ratio UI's stylesheet and `@eventuras/ratio-ui` as a peer.
+
+```tsx
+import { PlayToggle } from '@eventuras/ratio-ui-music/PlayToggle';
+
+<PlayToggle playing={playing} onPress={() => setPlaying((on) => !on)} />;
+```
+
+- The primary style with ▶ and `Play` while stopped; the secondary style with ■ and `Stop` while playing. `labels` sets the words.
+- No `aria-pressed`: the words already say what a press does.
+- `onPress`, `isDisabled` and `size` are Button's own. The toggle has no motion.
+
 ## `@eventuras/ratio-ui-music/core`
 
 The maths the controls share, with no React and no DOM: it runs on a server, and a renderer other than the web can draw the same keys from it.

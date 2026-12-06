@@ -37,6 +37,14 @@
       "types": "./dist/PianoKeyboard/index.d.ts",
       "import": "./dist/PianoKeyboard/index.js"
     },
+    "./BeatIndicator": {
+      "types": "./dist/BeatIndicator/index.d.ts",
+      "import": "./dist/BeatIndicator/index.js"
+    },
+    "./PlayToggle": {
+      "types": "./dist/PlayToggle/index.d.ts",
+      "import": "./dist/PlayToggle/index.js"
+    },
     "./music.css": "./dist/ratio-ui-music.css",
     "./tokens/music.css": "./src/tokens/music.css"
   },
