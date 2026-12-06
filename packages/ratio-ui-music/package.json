@@ -37,6 +37,10 @@
       "types": "./dist/PianoKeyboard/index.d.ts",
       "import": "./dist/PianoKeyboard/index.js"
     },
+    "./Pad": {
+      "types": "./dist/Pad/index.d.ts",
+      "import": "./dist/Pad/index.js"
+    },
     "./music.css": "./dist/ratio-ui-music.css",
     "./tokens/music.css": "./src/tokens/music.css"
   },
