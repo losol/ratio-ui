@@ -5,7 +5,7 @@
 > exact version if you depend on it.
 
 Presentational music controls for [Ratio UI](https://github.com/losol/ratio-ui): piano keys, pads, a scope, a beat indicator. The controls draw and report presses. They make no sound: no Web Audio, no Web MIDI and no scheduler. State comes in through props and changes go out through callbacks.
-
+**What is here now:** `PianoKeyboard`, `Scope`, `BeatIndicator`, `PlayToggle`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. `Pad` is not in the package yet.
 **What is here now:** `PianoKeyboard`, `Scope`, the shared maths in `@eventuras/ratio-ui-music/core`, and the stylesheet `music.css`. The other components (`Pad`, `BeatIndicator`, `PlayToggle`) are not in the package yet.
 
 ## Installation
@@ -153,6 +153,42 @@ Needs `music.css`. The component is a client component.
 - The loop stops while the canvas is off screen (`IntersectionObserver`, where there is one) or the page is hidden, starts again when either ends, and stops on unmount.
 - The canvas is `role="img"` with your `aria-label` and is not focusable.
 - **Reduced motion:** the trace is live data, not decoration, so it keeps drawing when the player asks for reduced motion. An app that wants it still sets `paused`.
+
+## `BeatIndicator`
+
+A dot and the numbers of a bar, with the beat now filled. It keeps no state: the app says which beat is heard.
+
+```tsx
+import { BeatIndicator } from '@eventuras/ratio-ui-music/BeatIndicator';
+
+<BeatIndicator beats={4} current={beat} onBeat={beatNow} />;
+```
+
+Needs `music.css`.
+
+- `beats`: how many numbers, 1 to `beats`. Use 3 in a waltz.
+- `current`: the beat heard now, 1-based. `null` while stopped: nothing is lit and nothing is said.
+- `onBeat`: true on the instant of a beat, not its subdivisions. The dot pulses: 1.25 times its size, or 1.5 on beat 1, over 100 ms. Set it for one render per beat.
+- `countIn`: the count-in before the line, in its own colour.
+- `still`: the dot does not scale; it changes colour, and the lit number carries the beat.
+
+The visuals are hidden from assistive technology. One visually hidden span says the beat (`labels.beat`, by default `Beat 2`). It is not a live region, so a screen reader does not announce every beat. Reduced motion stops the pulse on its own, and the dot still changes colour.
+
+Colours are the `--beat-*` tokens. `data-beat` on the root holds the beat now (absent while stopped), `data-count-in` marks the count-in, and `data-pulse="beat"` or `"accent"` is on the dot for a pulse.
+
+## `PlayToggle`
+
+A button that starts and stops the music, built on Ratio UI's `Button`. It needs Ratio UI's stylesheet and `@eventuras/ratio-ui` as a peer.
+
+```tsx
+import { PlayToggle } from '@eventuras/ratio-ui-music/PlayToggle';
+
+<PlayToggle playing={playing} onPress={() => setPlaying((on) => !on)} />;
+```
+
+- The primary style with ▶ and `Play` while stopped; the secondary style with ■ and `Stop` while playing. `labels` sets the words.
+- No `aria-pressed`: the words already say what a press does.
+- `onPress`, `isDisabled` and `size` are Button's own. The toggle has no motion.
 
 ## `@eventuras/ratio-ui-music/core`
 

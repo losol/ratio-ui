@@ -7,3 +7,5 @@ import './music.css';
 export * from './core';
 export * from './PianoKeyboard';
 export * from './Scope';
+export * from './BeatIndicator';
+export * from './PlayToggle';
