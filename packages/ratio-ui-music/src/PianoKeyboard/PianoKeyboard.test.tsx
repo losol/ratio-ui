@@ -393,10 +393,9 @@ describe('PianoKeyboard keyboard', () => {
     expect(within(box()).getAllByRole('button').filter((button) => button.tabIndex === 0)).toEqual([key(72)]);
   });
 
-  it('presses the focused key on Enter or Space, through the click they make', () => {
+  it('without onDown, presses the focused key on Enter or Space, through the click they make', () => {
     const onPress = vi.fn<(midi: number, press: MusicPress) => void>();
-    const onDown = vi.fn();
-    renderKeys({ from: C4, to: 72, onPress, onDown });
+    renderKeys({ from: C4, to: 72, onPress });
     const at = performance.now() - 20;
 
     fireEvent.keyDown(key(64), { key: 'Enter', code: 'Enter' });
@@ -410,7 +409,6 @@ describe('PianoKeyboard keyboard', () => {
     expect(onPress.mock.lastCall?.[0]).toBe(65);
     expect(onPress.mock.lastCall?.[1].source).toBe('key:Space');
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onDown).not.toHaveBeenCalled();
   });
 
   it('stops a held Enter from pressing again and again', () => {
@@ -421,6 +419,233 @@ describe('PianoKeyboard keyboard', () => {
     const repeat = createEvent.keyDown(key(60), { key: 'Enter', code: 'Enter', repeat: true });
     fireEvent(key(60), repeat);
     expect(repeat.defaultPrevented).toBe(true);
+  });
+});
+
+// https://www.w3.org/WAI/ARIA/apg/patterns/button/ : Enter and Space press a
+// button. Here they hold the key for as long as they are held, as Pad does.
+describe('PianoKeyboard keys held with Enter and Space', () => {
+  const handlers = () => ({
+    onPress: vi.fn<(midi: number, press: MusicPress) => void>(),
+    onDown: vi.fn<(midi: number, press: MusicPress) => void>(),
+    onUp: vi.fn<(midi: number, press: MusicPress) => void>(),
+  });
+
+  type KeyInit = { key: 'Enter' | ' '; code?: string; repeat?: boolean; timeStamp?: number };
+  const ENTER = { key: 'Enter', code: 'Enter' } as const;
+  const SPACE = { key: ' ', code: 'Space' } as const;
+
+  /** Fire a keydown or keyup that carries its own time, and hand it back. */
+  function press(type: 'keyDown' | 'keyUp', midi: number, init: KeyInit) {
+    const { timeStamp, ...rest } = init;
+    const event = createEvent[type](key(midi), rest);
+    if (timeStamp !== undefined) Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+    fireEvent(key(midi), event);
+    return event;
+  }
+
+  it('reports one onDown when the key goes down and one onUp when it comes up, each with its own time', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    act(() => key(64).focus());
+    const down = performance.now() - 40;
+    const up = performance.now() - 5;
+
+    const keydown = press('keyDown', 64, { ...ENTER, timeStamp: down });
+    expect(on.onDown.mock.calls).toEqual([[64, { at: down, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(on.onUp).not.toHaveBeenCalled();
+    // No click follows, so the press is not reported twice.
+    expect(keydown.defaultPrevented).toBe(true);
+
+    const keyup = press('keyUp', 64, { ...ENTER, timeStamp: up });
+    expect(on.onUp.mock.calls).toEqual([[64, { at: up, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(keyup.defaultPrevented).toBe(true);
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onPress).not.toHaveBeenCalled();
+  });
+
+  it('holds with Space just as with Enter', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    act(() => key(62).focus());
+    press('keyDown', 62, SPACE);
+    press('keyUp', 62, SPACE);
+    expect(on.onDown.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[62, 'key:Space']]);
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[62, 'key:Space']]);
+    expect(on.onPress).not.toHaveBeenCalled();
+  });
+
+  it('names the key from `key` where the browser gives no `code`', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, { key: ' ' });
+    press('keyUp', 60, { key: ' ' });
+    expect(on.onDown.mock.lastCall?.[1].source).toBe('key:Space');
+    expect(on.onUp.mock.lastCall?.[1].source).toBe('key:Space');
+  });
+
+  it('ignores the repeats of a held key, and a second keydown with no keyup between', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, ENTER);
+    const repeat = press('keyDown', 60, { ...ENTER, repeat: true });
+    expect(repeat.defaultPrevented).toBe(true);
+    press('keyDown', 60, { ...ENTER, repeat: true });
+    press('keyDown', 60, ENTER);
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    press('keyUp', 60, ENTER);
+    // A keyup with nothing held is not another release.
+    press('keyUp', 60, ENTER);
+    expect(on.onUp).toHaveBeenCalledTimes(1);
+  });
+
+  it('makes no onPress, and no second onDown, from a click that slips through', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, ENTER);
+    fireEvent.click(key(60), { detail: 0 });
+    press('keyUp', 60, ENTER);
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onUp).toHaveBeenCalledTimes(1);
+    expect(on.onPress).not.toHaveBeenCalled();
+  });
+
+  it('holds the key down with Enter and Space as two presses, each with its own source', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, ENTER);
+    press('keyDown', 60, SPACE);
+    press('keyUp', 60, ENTER);
+    expect(key(60).dataset.down).toBe('moved');
+    press('keyUp', 60, SPACE);
+    expect(key(60).dataset.down).toBeUndefined();
+    expect(on.onDown.mock.calls.map(([, { source }]) => source)).toEqual(['key:Enter', 'key:Space']);
+    expect(on.onUp.mock.calls.map(([, { source }]) => source)).toEqual(['key:Enter', 'key:Space']);
+  });
+
+  it('shows the key down while it is held, as a pointer press the app marks `down` does', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 64, SPACE);
+    expect(key(64).dataset.down).toBe('moved');
+    expect(key(62).dataset.down).toBeUndefined();
+    press('keyUp', 64, SPACE);
+    expect(key(64).dataset.down).toBeUndefined();
+  });
+
+  it('shows a held key still when asked to', () => {
+    renderKeys({ from: C4, to: 72, still: true, onDown: vi.fn() });
+    press('keyDown', 64, SPACE);
+    expect(key(64).dataset.down).toBe('still');
+  });
+
+  it('lets go of the held key when the arrows move focus on, and not again on the keyup', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    act(() => key(60).focus());
+    press('keyDown', 60, SPACE);
+    vi.spyOn(performance, 'now').mockReturnValue(1234);
+    fireEvent.keyDown(key(60), { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(key(61));
+    expect(on.onUp.mock.calls).toEqual([[60, { at: 1234, source: 'key:Space', pointerType: 'keyboard' }]]);
+    expect(key(60).dataset.down).toBeUndefined();
+    // Space is still down, now on C sharp 4: it repeats and comes up there.
+    press('keyDown', 61, { ...SPACE, repeat: true });
+    press('keyUp', 61, SPACE);
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onUp).toHaveBeenCalledTimes(1);
+    expect(key(61).dataset.down).toBeUndefined();
+  });
+
+  it('lets go of the held key when focus leaves the keyboard', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    act(() => key(60).focus());
+    press('keyDown', 60, ENTER);
+    act(() => key(60).blur());
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[60, 'key:Enter']]);
+  });
+
+  it('lets go of the held key when the window loses focus or the page is hidden', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, ENTER);
+    vi.spyOn(performance, 'now').mockReturnValue(4321);
+    fireEvent.blur(window);
+    expect(on.onUp.mock.calls).toEqual([[60, { at: 4321, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(key(60).dataset.down).toBeUndefined();
+
+    press('keyDown', 62, SPACE);
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    fireEvent(document, new Event('visibilitychange'));
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [60, 'key:Enter'],
+      [62, 'key:Space'],
+    ]);
+    // …and only once.
+    press('keyUp', 62, SPACE);
+    expect(on.onUp).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets go of the held key when it unmounts', () => {
+    const on = handlers();
+    const { unmount } = renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, SPACE);
+    vi.spyOn(performance, 'now').mockReturnValue(99);
+    unmount();
+    expect(on.onUp.mock.calls).toEqual([[60, { at: 99, source: 'key:Space', pointerType: 'keyboard' }]]);
+  });
+
+  it('lets go of the held key when it leaves the keyboard because the range changed', () => {
+    const on = handlers();
+    const { rerender } = renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, SPACE);
+    rerender(<PianoKeyboard aria-label="Piano" from={62} to={72} testId="keys" {...on} />);
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[60, 'key:Space']]);
+  });
+
+  it('lets go of the held key when the keyboard is disabled, and takes no keys while disabled', () => {
+    const on = handlers();
+    const { rerender } = renderKeys({ from: C4, to: 72, ...on });
+    press('keyDown', 60, SPACE);
+    vi.spyOn(performance, 'now').mockReturnValue(55);
+    rerender(<PianoKeyboard aria-label="Piano" from={C4} to={72} testId="keys" {...on} isDisabled />);
+    expect(on.onUp.mock.calls).toEqual([[60, { at: 55, source: 'key:Space', pointerType: 'keyboard' }]]);
+    expect(key(60).dataset.down).toBeUndefined();
+
+    press('keyDown', 62, ENTER);
+    press('keyUp', 62, ENTER);
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onUp).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a click from assistive technology as a press and its release at once', () => {
+    const on = handlers();
+    renderKeys({ from: C4, to: 72, ...on });
+    const at = performance.now() - 8;
+    const click = createEvent.click(key(65), { detail: 0 });
+    Object.defineProperty(click, 'timeStamp', { value: at });
+    fireEvent(key(65), click);
+    const expected = { at, source: 'key:Click', pointerType: 'keyboard' };
+    expect(on.onDown.mock.calls).toEqual([[65, expected]]);
+    expect(on.onUp.mock.calls).toEqual([[65, expected]]);
+    expect(on.onPress).not.toHaveBeenCalled();
+    expect(key(65).dataset.down).toBeUndefined();
+  });
+
+  it('without onDown, still shows the key down and reports its release, and onPress comes from the click', () => {
+    const onPress = vi.fn<(midi: number, press: MusicPress) => void>();
+    const onUp = vi.fn<(midi: number, press: MusicPress) => void>();
+    renderKeys({ from: C4, to: 72, onPress, onUp });
+    const keydown = press('keyDown', 64, SPACE);
+    expect(keydown.defaultPrevented).toBe(false);
+    expect(key(64).dataset.down).toBe('moved');
+    const keyup = press('keyUp', 64, SPACE);
+    expect(keyup.defaultPrevented).toBe(false);
+    expect(onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[64, 'key:Space']]);
+    // The browser's click after the keyup is the press.
+    fireEvent.click(key(64), { detail: 0 });
+    expect(onPress.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[64, 'key:Space']]);
   });
 });
 

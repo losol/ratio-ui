@@ -49,7 +49,7 @@ The defaults are provisional until the component each group belongs to is added.
 
 ## `PianoKeyboard`
 
-A piano keyboard that draws its keys and reports presses. It keeps no state beyond which pointer holds which key: the app says which keys are `down` and `lit`.
+A piano keyboard that draws its keys and reports presses. It keeps no state beyond which pointer or key (Enter, Space) holds which key: the app says which keys are `down` and `lit`.
 
 ```tsx
 import { PianoKeyboard } from '@eventuras/ratio-ui-music/PianoKeyboard';
@@ -79,13 +79,13 @@ Needs `music.css`. The component is a client component.
 
 | Callback | When |
 | --- | --- |
-| `onDown(midi, press)` | A pointer goes down on a key, or slides onto it with `glide`. |
-| `onUp(midi, press)` | That pointer lets go, leaves the key or is cancelled. Also when the window loses focus, the page is hidden or the keyboard unmounts, so a key never hangs. |
-| `onPress(midi, press)` | A key is clicked, or the focused key is activated with Enter or Space. When `onDown` is given, only Enter, Space and assistive technology call it. |
+| `onDown(midi, press)` | A pointer goes down on a key, or slides onto it with `glide`. Enter or Space goes down on the focused key (`source` `key:Enter` or `key:Space`). Assistive technology activates a key (`key:Click`, with its `onUp` at once). |
+| `onUp(midi, press)` | That pointer lets go, leaves the key or is cancelled; that Enter or Space comes up, or focus leaves the key. Also when the window loses focus, the page is hidden, or the keyboard unmounts or is disabled, so a key never hangs. |
+| `onPress(midi, press)` | Only without `onDown`: a key is clicked, or the focused key is activated with Enter or Space. When `onDown` is given, every press goes to `onDown` and `onUp`, and `onPress` is not called. |
 
 `press` is a `MusicPress`, and its `at` is the event's own time.
 
-- **An instrument** listens to `onDown` and `onUp`: a note starts when the pointer goes down, not on release. It handles `onPress` as well for a key activated from the keyboard, which has no hold and reports `onPress` alone.
+- **An instrument** listens to `onDown` and `onUp`: a note starts when the pointer, or Enter or Space, goes down, not on release, and lasts as long as it is held. One press is one `onDown` and one `onUp`, never an `onPress` as well.
 - **A game that asks for a key** listens to `onPress` alone. A click comes on release, and the browser makes none when a touch turns into a scroll, so a finger that pans the keyboard answers nothing.
 
 Each pointer holds its own key, so several fingers play several keys. Only the primary mouse button presses.
@@ -104,14 +104,16 @@ With `glide`, a pointer that is held and slides onto another key presses it and 
 
 ### Looks
 
-- `down`: the keys held down. They darken and go 3 px down. With `still`, or for a player who asks for reduced motion, they only darken.
+- `down`: the keys held down. They darken and go 3 px down. With `still`, or for a player who asks for reduced motion, they only darken. A key that Enter or Space holds shows down on its own, as `data-down` like the keys in `down`. `--piano-down` colours a key the player is pressing now; a key the app lights takes the colour of its `lit` tone.
 - `lit`: keys to light, each `{ midi, tone }` with tone `right`, `wrong`, `primary` or `accent`.
 - `markMiddleC` puts a dot on middle C. `markedRange` marks a stretch of keys along their top edge.
 - `keyLabel(midi)` is what a key shows. `keyName(midi)` is its accessible name, by default English (`C4`, `F sharp 3`). Both are callbacks, so an app names notes its own way.
 
 ### Keyboard and assistive technology
 
-The keyboard is a `role="group"` of buttons and one Tab stop. Left and Right move through the keys in pitch order, Home and End go to the ends, and Enter or Space presses the focused key. The focused key scrolls into view. Keys carry no `aria-pressed`: a held key is not a toggle.
+The keyboard is a `role="group"` of buttons and one Tab stop. Left and Right move through the keys in pitch order, Home and End go to the ends, and the focused key scrolls into view. Keys carry no `aria-pressed`: a held key is not a toggle.
+
+Enter or Space holds the focused key for as long as it is held, as a pointer does: one `onDown` when it goes down and one `onUp` when it comes up, however long it repeats. Enter and Space held together are two presses. The held key is let go when focus leaves it (an arrow moves on, Tab leaves), and, like a pointer's, when the window loses focus, the page is hidden, or the keyboard unmounts or is disabled. With `onDown`, their click is prevented so the press is not reported twice; without it, the click reports the press to `onPress` as before.
 
 ### Markup to rely on
 

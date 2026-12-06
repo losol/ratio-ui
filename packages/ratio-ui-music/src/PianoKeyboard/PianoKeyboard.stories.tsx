@@ -136,12 +136,82 @@ export const Playable: Story = {
     c4.focus();
     await user.keyboard('{ArrowRight}');
     await expect(keyOf(keys, 61)).toHaveFocus();
+    // With `onDown`, Enter is a press like the pointer's: onDown and onUp,
+    // and no onPress.
     await user.keyboard('{Enter}');
-    await expect(lastPress(args.onPress)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
-    await expect(args.onPress).toHaveBeenCalledTimes(1);
-    await expect(args.onDown).toHaveBeenCalledTimes(1);
+    await expect(lastPress(args.onDown)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(lastPress(args.onUp)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(args.onDown).toHaveBeenCalledTimes(2);
+    await expect(args.onUp).toHaveBeenCalledTimes(2);
+    await expect(args.onPress).not.toHaveBeenCalled();
     await expect(keys.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
     await expect(keys.querySelector('[aria-pressed]')).toBeNull();
+  },
+};
+
+/**
+ * Enter and Space hold the focused key for as long as they are held: one
+ * `onDown` when the key goes down, one `onUp` when it comes up, however long
+ * it repeats. The keyboard shows the held key down itself, here with no
+ * `down` from the app. Focus that moves on (the arrows) lets go of it.
+ */
+export const HeldWithTheKeyboard: Story = {
+  args: { testId: 'keys', from: 60, to: 72, keyLabel: letter },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
+      <button type="button">Before the keys</button>
+      <PianoKeyboard {...args} />
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const user = userEvent.setup();
+    const canvas = within(canvasElement);
+    const keys = canvas.getByTestId('keys');
+    const c4 = keyOf(keys, 60);
+
+    // Tab lands on the keyboard's one Tab stop.
+    canvas.getByRole('button', { name: 'Before the keys' }).focus();
+    await user.tab();
+    await expect(c4).toHaveFocus();
+
+    // Hold Space: one onDown, with the event's time, and the key goes down.
+    const before = performance.now();
+    await user.keyboard('[Space>]');
+    await expect(args.onDown).toHaveBeenCalledTimes(1);
+    const [midi, press] = lastPress(args.onDown);
+    await expect(midi).toBe(60);
+    await expect(press).toEqual(expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }));
+    await expect(press.at).toBeGreaterThanOrEqual(before - 1);
+    await expect(press.at).toBeLessThanOrEqual(performance.now());
+    await waitFor(() => expect(c4).toHaveAttribute('data-down', 'moved'));
+    await waitFor(() => expect(getComputedStyle(c4).transform).toBe('matrix(1, 0, 0, 1, 0, 3)'));
+    await expect(args.onUp).not.toHaveBeenCalled();
+
+    // Let go: one onUp with the same source, and no click to onPress.
+    await user.keyboard('[/Space]');
+    await expect(args.onUp).toHaveBeenCalledTimes(1);
+    await expect(lastPress(args.onUp)).toEqual([60, expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' })]);
+    await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
+    await expect(args.onPress).not.toHaveBeenCalled();
+
+    // A key that repeats is still one press.
+    await user.keyboard('{Enter>4}');
+    await expect(args.onDown).toHaveBeenCalledTimes(2);
+    await expect(args.onUp).toHaveBeenCalledTimes(1);
+    // The arrows move on while Enter is held: the note it held ends.
+    await user.keyboard('{ArrowRight}');
+    await expect(keyOf(keys, 61)).toHaveFocus();
+    await expect(args.onUp).toHaveBeenCalledTimes(2);
+    await expect(lastPress(args.onUp)).toEqual([60, expect.objectContaining({ source: 'key:Enter' })]);
+    await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
+    await expect(keyOf(keys, 61)).not.toHaveAttribute('data-down');
+    await user.keyboard('{/Enter}');
+    await expect(args.onDown).toHaveBeenCalledTimes(2);
+    await expect(args.onUp).toHaveBeenCalledTimes(2);
+    await expect(args.onPress).not.toHaveBeenCalled();
+
+    const report = await axe.run(canvasElement);
+    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
   },
 };
 

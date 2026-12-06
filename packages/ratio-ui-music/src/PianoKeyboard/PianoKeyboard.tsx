@@ -121,13 +121,24 @@ export interface PianoKeyboardProps {
    * A key was clicked, or the focused key was activated with Enter or Space.
    * A click comes on release, and not at all when the touch turned into a
    * scroll of the keys, so a finger that pans the keyboard presses nothing.
-   * When `onDown` is given, the pointer is reported there, and only Enter,
-   * Space and assistive technology call `onPress`.
+   * Only without `onDown`: when `onDown` is given, every press (pointer,
+   * Enter, Space, assistive technology) goes to `onDown` and `onUp`, and
+   * `onPress` is not called.
    */
   onPress?: (midi: number, press: MusicPress) => void;
-  /** A pointer went down on a key, or slid onto it with `glide`. Every `onDown` is followed by an `onUp` with the same `source`. */
+  /**
+   * A pointer went down on a key or slid onto it with `glide`, Enter or Space
+   * went down on the focused key (`source` `key:Enter` or `key:Space`), or
+   * assistive technology activated it (`key:Click`, followed by its `onUp` at
+   * once). Every `onDown` is followed by an `onUp` with the same `source`.
+   */
   onDown?: (midi: number, press: MusicPress) => void;
-  /** The pointer that held a key let go of it, left it, or was cancelled. */
+  /**
+   * The pointer that held a key let go of it, left it, or was cancelled; the
+   * Enter or Space that held it came up, or focus left the key. Also when the
+   * window loses focus, the page is hidden, the keyboard unmounts or is
+   * disabled.
+   */
   onUp?: (midi: number, press: MusicPress) => void;
   /** Whether the keys do not all fit, so that the keyboard scrolls. Called on mount and whenever it changes. */
   onOverflowChange?: (overflowing: boolean) => void;
@@ -162,6 +173,12 @@ function pointerTypeOf(event: PointerEvent): MusicPress['pointerType'] {
   return event.pointerType === 'touch' || event.pointerType === 'pen' ? event.pointerType : 'mouse';
 }
 
+/** Enter and Space press the focused key. */
+const isActivationKey = (event: KeyboardEvent) => event.key === 'Enter' || event.key === ' ';
+
+/** The key's `code`, or its name where the browser gives none. */
+const activationCode = (event: KeyboardEvent) => event.code || (event.key === ' ' ? 'Space' : 'Enter');
+
 /** Whether the keys are wider than the box. One px of slack, for widths that round. */
 function isOverflowing(box: HTMLElement): boolean {
   return box.scrollWidth > box.clientWidth + 1;
@@ -184,17 +201,22 @@ function sharesOfBox(box: HTMLElement, strip: HTMLElement, start: number, end: n
 
 /**
  * A piano keyboard that draws its keys and reports presses. It makes no
- * sound and keeps no state of its own beyond which pointer holds which key:
- * the app says which keys are `down` and `lit`.
+ * sound and keeps no state of its own beyond which pointer, Enter or Space
+ * holds which key: the app says which keys are `down` and `lit`.
  *
  * Presses carry the event's own time (`MusicPress.at`), on
- * `performance.now()`'s clock. `onDown` reports a key when the pointer goes
- * down on it and `onUp` when it lets go: what an instrument plays from.
- * `onPress` reports a click: what a game that asks for a key listens to.
+ * `performance.now()`'s clock. `onDown` reports a key when the pointer, or
+ * Enter or Space on the focused key, goes down on it and `onUp` when it lets
+ * go: what an instrument plays from. `onPress` reports a click: what a game
+ * that asks for a key listens to, without `onDown`.
  *
  * The keyboard is one Tab stop. Left and Right move through the keys in pitch
- * order, Home and End go to the ends, and Enter or Space presses the focused
- * key.
+ * order, Home and End go to the ends, and Enter or Space holds the focused
+ * key down for as long as it is held: one `onDown`, one `onUp`, however long
+ * the key repeats. The key shows `data-down` meanwhile. A held key is let go
+ * when focus leaves it (the arrows move on), and, like a pointer's, when the
+ * window loses focus, the page is hidden, or the keyboard unmounts or is
+ * disabled.
  *
  * Needs `@eventuras/ratio-ui-music/music.css`.
  *
@@ -329,6 +351,27 @@ export function PianoKeyboard({
   /** The last pointer that went down on each key, for a click that does not say which pointer made it. */
   const lastPointer = useRef(new Map<number, { pointerId: number; pointerType: MusicPress['pointerType'] }>());
 
+  // --- Enter and Space: which key (`KeyboardEvent.code`) holds which key of
+  // the piano. A ref, because a second keydown can come before the next
+  // render; the state shows the held keys as `data-down`.
+  const keyboardHeld = useRef(new Map<string, number>());
+  const [keyboardDown, setKeyboardDown] = useState<ReadonlySet<number>>(() => new Set());
+  const syncKeyboardDown = useCallback(() => setKeyboardDown(new Set(keyboardHeld.current.values())), []);
+
+  /** Let go of the keys Enter and Space hold that `which` picks. No keyup will come for them here. */
+  const releaseKeyboard = useCallback(
+    (which: (midi: number) => boolean, at: number) => {
+      const ended = [...keyboardHeld.current].filter(([, midi]) => which(midi));
+      if (ended.length === 0) return;
+      for (const [code] of ended) keyboardHeld.current.delete(code);
+      syncKeyboardDown();
+      for (const [code, midi] of ended) {
+        callbacks.current.onUp?.(midi, { at, source: `key:${code}`, pointerType: 'keyboard' });
+      }
+    },
+    [syncKeyboardDown],
+  );
+
   const pressKey = (midi: number, event: PointerEvent) => {
     const holding = held.current.get(event.pointerId);
     // Already down on this key: a touch that glides enters the key before it
@@ -364,6 +407,7 @@ export function PianoKeyboard({
         keysHeld.delete(pointerId);
         callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
       }
+      releaseKeyboard(() => true, at);
     };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') releaseAll();
@@ -375,18 +419,26 @@ export function PianoKeyboard({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       releaseAll();
     };
-  }, []);
+  }, [releaseKeyboard]);
 
   // A key that leaves the keyboard while it is held (the range changed) gets
-  // no pointerup: it is let go here.
+  // no pointerup or keyup: it is let go here.
   useEffect(() => {
     const at = performance.now();
+    const gone = (midi: number) => !keys.some((rendered) => rendered.midi === midi);
     for (const [pointerId, key] of [...held.current]) {
-      if (keys.some((rendered) => rendered.midi === key.midi)) continue;
+      if (!gone(key.midi)) continue;
       held.current.delete(pointerId);
       callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
     }
-  }, [keys]);
+    releaseKeyboard(gone, at);
+  }, [keys, releaseKeyboard]);
+
+  // A keyboard that is disabled while Enter or Space holds a key gets no
+  // keyup for it.
+  useEffect(() => {
+    if (isDisabled) releaseKeyboard(() => true, performance.now());
+  }, [isDisabled, releaseKeyboard]);
 
   const midiOf = (element: HTMLElement) => Number(element.dataset.midi);
 
@@ -420,14 +472,24 @@ export function PianoKeyboard({
   const firstStop = keys.find((key) => key.midi === focusFrom)?.midi ?? keys[0]?.midi;
   const currentStop = keys.some((key) => key.midi === tabStop) ? tabStop : firstStop;
 
-  /** Which of Enter and Space is about to click the key. */
+  /** Without `onDown`: which of Enter and Space is about to click the key. */
   const activationKey = useRef<string | null>(null);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      // One press for each time the key goes down, not one for each repeat.
-      if (event.repeat) event.preventDefault();
-      else activationKey.current = event.code || (event.key === ' ' ? 'Space' : 'Enter');
+    if (isActivationKey(event)) {
+      // With `onDown`, the press is reported here and its click is prevented,
+      // so that it is not reported twice. Without it, the click reports it to
+      // `onPress`: once for each time the key goes down, not for each repeat.
+      if (onDown || event.repeat) event.preventDefault();
+      if (isDisabled || event.repeat) return;
+      const code = activationCode(event);
+      // A second keydown of a key that is down (no keyup came) is not another press.
+      if (keyboardHeld.current.has(code)) return;
+      if (!onDown) activationKey.current = code;
+      const midi = midiOf(event.currentTarget);
+      keyboardHeld.current.set(code, midi);
+      syncKeyboardDown();
+      onDown?.(midi, { at: pressTime(event.nativeEvent), source: `key:${code}`, pointerType: 'keyboard' });
       return;
     }
     const index = keys.findIndex((key) => key.midi === midiOf(event.currentTarget));
@@ -447,6 +509,24 @@ export function PianoKeyboard({
     boxRef.current?.querySelector<HTMLElement>(`[data-midi="${target.midi}"]`)?.focus();
   };
 
+  const handleKeyUp = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!isActivationKey(event)) return;
+    if (onDown) event.preventDefault();
+    const code = activationCode(event);
+    const midi = keyboardHeld.current.get(code);
+    if (midi === undefined) return;
+    keyboardHeld.current.delete(code);
+    syncKeyboardDown();
+    onUp?.(midi, { at: pressTime(event.nativeEvent), source: `key:${code}`, pointerType: 'keyboard' });
+  };
+
+  // Focus that leaves a key Enter or Space holds (the arrows move on, Tab
+  // leaves) lets go of it: its keyup will not come here.
+  const handleBlur = (event: FocusEvent<HTMLButtonElement>) => {
+    const midi = midiOf(event.currentTarget);
+    releaseKeyboard((held) => held === midi, performance.now());
+  };
+
   const handleFocus = (event: FocusEvent<HTMLButtonElement>) => {
     const midi = midiOf(event.currentTarget);
     setTabStop(midi);
@@ -457,8 +537,20 @@ export function PianoKeyboard({
     if (isDisabled) return;
     const midi = midiOf(event.currentTarget);
     const at = pressTime(event.nativeEvent);
-    // No pointer behind the click (`detail` 0): Enter, Space or assistive
-    // technology.
+    // No pointer behind the click (`detail` 0). With `onDown`, Enter and
+    // Space make none (their keydown and keyup are prevented and reported
+    // themselves), so this is assistive technology activating the key: a
+    // press and its release at once.
+    if (event.detail === 0 && onDown) {
+      event.preventDefault();
+      // Belt and braces: a key that Enter or Space holds is pressed already.
+      if ([...keyboardHeld.current.values()].includes(midi)) return;
+      const press = { at, source: 'key:Click', pointerType: 'keyboard' } as const;
+      onDown(midi, press);
+      onUp?.(midi, press);
+      return;
+    }
+    // Without `onDown`: Enter, Space or assistive technology.
     if (event.detail === 0) {
       const code = activationKey.current ?? 'Enter';
       activationKey.current = null;
@@ -520,7 +612,7 @@ export function PianoKeyboard({
               data-key-name={name}
               data-black={key.black ? 'true' : undefined}
               data-lit={litKeys.get(key.midi)}
-              data-down={downKeys.has(key.midi) ? (still ? 'still' : 'moved') : undefined}
+              data-down={downKeys.has(key.midi) || keyboardDown.has(key.midi) ? (still ? 'still' : 'moved') : undefined}
               data-marked={marked(key) ? 'true' : undefined}
               style={{
                 left: `${(key.x / whites) * 100}%`,
@@ -532,6 +624,8 @@ export function PianoKeyboard({
               onPointerCancel={handlePointerEnd}
               onPointerLeave={handlePointerEnd}
               onKeyDown={handleKeyDown}
+              onKeyUp={handleKeyUp}
+              onBlur={handleBlur}
               onFocus={handleFocus}
               onClick={handleClick}
             >

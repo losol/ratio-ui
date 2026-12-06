@@ -28,7 +28,8 @@
   --piano-black: var(--color-neutral-900);
   --piano-black-text: var(--color-neutral-100);
   --piano-border: var(--color-neutral-400);
-  /* A key that is held down. */
+  /* The key the player is pressing now (pointer or keyboard), as opposed to a
+     key the app lights (--piano-primary and the other `lit` tones). */
   --piano-down: var(--color-primary-300);
   /* Lit keys: a right and a wrong answer, and two tones for the app's own use. */
   --piano-right: var(--success-solid);
