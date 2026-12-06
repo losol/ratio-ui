@@ -1,6 +1,6 @@
 {
   "name": "@eventuras/ratio-ui-music",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Alpha — presentational music controls for Ratio UI: the shared maths now, keys, pads and a scope next",
   "license": "MPL-2.0",
   "homepage": "https://github.com/losol/ratio-ui/tree/main/packages/ratio-ui-music#readme",
