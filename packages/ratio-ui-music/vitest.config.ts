@@ -1,7 +1,8 @@
 import { defineConfig } from 'vitest/config';
 
-// `/core` is pure maths, so its tests run in plain node: no `window`, which is
-// also what proves the subpath is safe to import on a server.
+// Node by default: `/core` is pure maths, and running without a `window` is
+// what proves it, and a server render of a component, safe on a server. A
+// test that needs a DOM asks for it with `// @vitest-environment jsdom`.
 export default defineConfig({
   test: {
     name: 'ratio-ui-music',
