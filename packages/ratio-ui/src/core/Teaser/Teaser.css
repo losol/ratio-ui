@@ -4,232 +4,240 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * Teaser — one story as a link: picture, eyebrow, title and lead. Three
- * sizes: the card (default), the lead story (`--lg`) and the compact row
- * (`--row`). Everything is drawn from the semantic tokens, so it follows
- * the theme and the colour scheme.
- */
-.ratio-teaser {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  color: inherit;
-  text-decoration: none;
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-.ratio-teaser__frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  /* A theme-aware placeholder while the picture loads; see Panel.css. */
-  background: var(--border-1);
-  aspect-ratio: 3 / 2;
-}
+@layer components {
+  /*
+   * Teaser — one story as a link: picture, eyebrow, title and lead. Three
+   * sizes: the card (default), the lead story (`--lg`) and the compact row
+   * (`--row`). Everything is drawn from the semantic tokens, so it follows
+   * the theme and the colour scheme.
+   */
+  .ratio-teaser {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
 
-.ratio-teaser__frame picture {
-  display: contents;
-}
+  .ratio-teaser__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    /* A theme-aware placeholder while the picture loads; see Panel.css. */
+    background: var(--border-1);
+    aspect-ratio: 3 / 2;
+  }
 
-/* Fills the frame whatever the picture's own proportions. */
-.ratio-teaser__frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+  .ratio-teaser__frame picture {
+    display: contents;
+  }
 
-.ratio-teaser__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
+  /* Fills the frame whatever the picture's own proportions. */
+  .ratio-teaser__frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
-.ratio-teaser__eyebrow {
-  font-family: var(--eyebrow-font-family, var(--font-mono));
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  margin: 0;
-}
+  .ratio-teaser__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 
-.ratio-teaser__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.375rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  margin: 0;
-  text-wrap: balance;
-  transition: color 0.15s;
-}
+  .ratio-teaser__eyebrow {
+    font-family: var(--eyebrow-font-family, var(--font-mono));
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin: 0;
+  }
 
-.ratio-teaser__lead {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-  margin: 0;
-  text-wrap: pretty;
-}
+  .ratio-teaser__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0;
+    text-wrap: balance;
+    transition: color 0.15s;
+  }
 
-/* lg: the lead story */
-.ratio-teaser--lg {
-  gap: 1.25rem;
-}
+  .ratio-teaser__lead {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 0;
+    text-wrap: pretty;
+  }
 
-.ratio-teaser--lg .ratio-teaser__frame {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-xl, 1rem);
-}
+  /* lg: the lead story */
+  .ratio-teaser--lg {
+    gap: 1.25rem;
+  }
 
-.ratio-teaser--lg .ratio-teaser__eyebrow {
-  color: var(--primary);
-}
+  .ratio-teaser--lg .ratio-teaser__frame {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-xl, 1rem);
+  }
 
-.ratio-teaser--lg .ratio-teaser__title {
-  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.022em;
-}
+  .ratio-teaser--lg .ratio-teaser__eyebrow {
+    color: var(--primary);
+  }
 
-.ratio-teaser--lg .ratio-teaser__lead {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  max-width: 60ch;
-}
+  .ratio-teaser--lg .ratio-teaser__title {
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+  }
 
-/* row: text left, a small picture right, in a divided list */
-.ratio-teaser--row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.875rem;
-  align-items: start;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border-1);
-}
+  .ratio-teaser--lg .ratio-teaser__lead {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
 
-.ratio-teaser--row .ratio-teaser__frame {
-  order: 2;
-  width: 6rem;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-sm, 0.25rem);
-}
+  /* row: text left, a small picture right, in a divided list */
+  .ratio-teaser--row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.875rem;
+    align-items: start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-1);
+  }
 
-.ratio-teaser--row .ratio-teaser__title {
-  font-size: 1.125rem;
-  line-height: 1.22;
-}
+  .ratio-teaser--row .ratio-teaser__frame {
+    order: 2;
+    width: 6rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm, 0.25rem);
+  }
 
-/* feature: the one story on a raised card, title large, lead as a pull line */
-.ratio-teaser--feature {
-  flex-flow: row wrap;
-  gap: 0;
-  overflow: hidden;
-  background: var(--card);
-  border-radius: var(--radius-xl, 1rem);
-  box-shadow:
-    0 30px 60px -30px rgb(0 0 0 / 0.35),
-    var(--card-shadow-sm);
-}
+  .ratio-teaser--row .ratio-teaser__title {
+    font-size: 1.125rem;
+    line-height: 1.22;
+  }
 
-.ratio-teaser--feature .ratio-teaser__frame {
-  flex: 1 0 100%;
-  aspect-ratio: 21 / 9;
-  border-radius: 0;
-}
+  /* feature: the one story on a raised card, title large, lead as a pull line */
+  .ratio-teaser--feature {
+    flex-flow: row wrap;
+    gap: 0;
+    overflow: hidden;
+    background: var(--card);
+    border-radius: var(--radius-xl, 1rem);
+    box-shadow:
+      0 30px 60px -30px rgb(0 0 0 / 0.35),
+      var(--card-shadow-sm);
+  }
 
-.ratio-teaser--feature .ratio-teaser__body,
-.ratio-teaser--feature .ratio-teaser__aside {
-  box-sizing: border-box;
-  min-width: 0;
-  padding: clamp(1.5rem, 4.4vw, 4rem);
-}
+  .ratio-teaser--feature .ratio-teaser__frame {
+    flex: 1 0 100%;
+    aspect-ratio: 21 / 9;
+    border-radius: 0;
+  }
 
-.ratio-teaser--feature .ratio-teaser__body {
-  flex: 6 1 22rem;
-  gap: 1.25rem;
-}
-
-/* A rule between the columns: above the pull line when they stack. */
-.ratio-teaser--feature .ratio-teaser__aside {
-  flex: 5 1 20rem;
-  display: flex;
-  align-items: flex-end;
-  border-top: 1px solid var(--border-2);
-}
-
-@media (min-width: 56rem) {
+  .ratio-teaser--feature .ratio-teaser__body,
   .ratio-teaser--feature .ratio-teaser__aside {
-    border-top: 0;
-    border-left: 1px solid var(--border-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(1.5rem, 4.4vw, 4rem);
   }
-}
 
-.ratio-teaser--feature .ratio-teaser__title {
-  font-size: clamp(2.125rem, 4.8vw, 4.375rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
+  .ratio-teaser--feature .ratio-teaser__body {
+    flex: 6 1 22rem;
+    gap: 1.25rem;
+  }
 
-.ratio-teaser--feature .ratio-teaser__lead {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  color: var(--primary);
-  text-wrap: balance;
-}
+  /* A rule between the columns: above the pull line when they stack. */
+  .ratio-teaser--feature .ratio-teaser__aside {
+    flex: 5 1 20rem;
+    display: flex;
+    align-items: flex-end;
+    border-top: 1px solid var(--border-2);
+  }
 
-/* numbered: a line in an <ol>, behind a large italic numeral. The number is
-   the list item's own, so the teaser must sit in an <li>. */
-.ratio-teaser--numbered {
-  flex-direction: row;
-  align-items: baseline;
-  gap: clamp(1rem, 2.4vw, 2.25rem);
-  box-sizing: border-box;
-  height: 100%;
-  padding: clamp(1.25rem, 2.6vw, 2.25rem) 0 clamp(1.75rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--text);
-}
+  @media (min-width: 56rem) {
+    .ratio-teaser--feature .ratio-teaser__aside {
+      border-top: 0;
+      border-left: 1px solid var(--border-2);
+    }
+  }
 
-.ratio-teaser--numbered::before {
-  content: counter(list-item);
-  flex: none;
-  min-width: 1.1em;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(3rem, 5.4vw, 5rem);
-  line-height: 0.9;
-  /* Decorative at this size; the list carries the order. */
-  color: var(--color-accent-500);
-  transition: transform 0.2s ease;
-}
+  .ratio-teaser--feature .ratio-teaser__title {
+    font-size: clamp(2.125rem, 4.8vw, 4.375rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
 
-.ratio-teaser--numbered:hover::before {
-  transform: translateX(0.5rem);
-}
+  .ratio-teaser--feature .ratio-teaser__lead {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    text-wrap: balance;
+  }
 
-@media (prefers-reduced-motion: reduce) {
+  /* numbered: a line in an <ol>, behind a large italic numeral. The number is
+     the list item's own, so the teaser must sit in an <li>. */
+  .ratio-teaser--numbered {
+    flex-direction: row;
+    align-items: baseline;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    box-sizing: border-box;
+    height: 100%;
+    padding: clamp(1.25rem, 2.6vw, 2.25rem) 0 clamp(1.75rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--text);
+  }
+
   .ratio-teaser--numbered::before {
-    transition: none;
+    content: counter(list-item);
+    flex: none;
+    min-width: 1.1em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(3rem, 5.4vw, 5rem);
+    line-height: 0.9;
+    /* Decorative at this size; the list carries the order. */
+    color: var(--color-accent-500);
+    transition: transform 0.2s ease;
   }
-}
 
-.ratio-teaser--numbered .ratio-teaser__title {
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
+  .ratio-teaser--numbered:hover::before {
+    transform: translateX(0.5rem);
+  }
 
-/* Last, so it wins over the variants' title rules. */
-.ratio-teaser:hover .ratio-teaser__title {
-  color: var(--primary);
+  @media (prefers-reduced-motion: reduce) {
+    .ratio-teaser--numbered::before {
+      transition: none;
+    }
+  }
+
+  .ratio-teaser--numbered .ratio-teaser__title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  /* Last, so it wins over the variants' title rules. */
+  .ratio-teaser:hover .ratio-teaser__title {
+    color: var(--primary);
+  }
 }

@@ -4,14 +4,22 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/**
- * Link overlay utility
- * Creates a clickable overlay that covers the parent element
- * Useful for card components where the entire card should be clickable
- */
-.link-overlay::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  content: "";
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /**
+   * Link overlay utility
+   * Creates a clickable overlay that covers the parent element
+   * Useful for card components where the entire card should be clickable
+   */
+  .link-overlay::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+  }
 }

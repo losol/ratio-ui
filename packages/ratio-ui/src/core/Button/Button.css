@@ -4,27 +4,35 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * Button chrome rules — consume the --button-* tokens (defaults in
- * tokens/button.css, overridden per theme e.g. themes/bureau.css) so a
- * theme can reskin shape, shadow, and press feedback without touching
- * the component. Kept here (not in tokens/) because these are component
- * behavior, not theme knobs.
- */
-.ratio-button {
-  box-shadow: var(--button-shadow, none);
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-/* Single source of truth for the press feedback (the standard theme's
-   grow lives in --button-transform-active, so there's no Tailwind
-   active:scale utility competing with it). `:active` covers non-RAC
-   consumers of `.ratio-button` (Link, SplitButton); `[data-pressed]`
-   covers React Aria's Button, which drives press state via that
-   attribute rather than the native :active pseudo. */
-.ratio-button:active,
-.ratio-button[data-pressed] {
-  transform: var(--button-transform-active, scale(1.04));
-  /* Falls back to the resting shadow, so a theme that only sets
-     --button-shadow keeps it on press; bureau sets none to drop it. */
-  box-shadow: var(--button-shadow-active, var(--button-shadow, none));
+@layer components {
+  /*
+   * Button chrome rules — consume the --button-* tokens (defaults in
+   * tokens/button.css, overridden per theme e.g. themes/bureau.css) so a
+   * theme can reskin shape, shadow, and press feedback without touching
+   * the component. Kept here (not in tokens/) because these are component
+   * behavior, not theme knobs.
+   */
+  .ratio-button {
+    box-shadow: var(--button-shadow, none);
+  }
+
+  /* Single source of truth for the press feedback (the standard theme's
+     grow lives in --button-transform-active, so there's no Tailwind
+     active:scale utility competing with it). `:active` covers non-RAC
+     consumers of `.ratio-button` (Link, SplitButton); `[data-pressed]`
+     covers React Aria's Button, which drives press state via that
+     attribute rather than the native :active pseudo. */
+  .ratio-button:active,
+  .ratio-button[data-pressed] {
+    transform: var(--button-transform-active, scale(1.04));
+    /* Falls back to the resting shadow, so a theme that only sets
+       --button-shadow keeps it on press; bureau sets none to drop it. */
+    box-shadow: var(--button-shadow-active, var(--button-shadow, none));
+  }
 }

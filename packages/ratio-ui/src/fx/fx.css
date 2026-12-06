@@ -4,41 +4,49 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * The canvas every effect draws on: over the page, never in the way. Its
- * size is set in pixels from the same measure as its bitmap (100vh is the
- * large viewport on a phone, taller than what shows). Where the browser
- * has popovers it is one, in the top layer above a modal dialog; elsewhere
- * `--fx-z-index` lifts it. The popover's own box (border, padding, Canvas
- * background, centring margin) is taken away.
- */
-.ratio-fx-canvas {
-  position: fixed;
-  inset: 0 auto auto 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  overflow: visible;
-  pointer-events: none;
-  z-index: var(--fx-z-index, 9999);
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-.ratio-fx-canvas::backdrop {
-  display: none;
-}
+@layer components {
+  /*
+   * The canvas every effect draws on: over the page, never in the way. Its
+   * size is set in pixels from the same measure as its bitmap (100vh is the
+   * large viewport on a phone, taller than what shows). Where the browser
+   * has popovers it is one, in the top layer above a modal dialog; elsewhere
+   * `--fx-z-index` lifts it. The popover's own box (border, padding, Canvas
+   * background, centring margin) is taken away.
+   */
+  .ratio-fx-canvas {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    pointer-events: none;
+    z-index: var(--fx-z-index, 9999);
+  }
 
-/*
- * The still acknowledgement under reduced motion: a ring round the element
- * the effect was for, shown for a moment and taken away. Nothing moves.
- */
-[data-fx-ack] {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
+  .ratio-fx-canvas::backdrop {
+    display: none;
+  }
 
-@media (forced-colors: active) {
+  /*
+   * The still acknowledgement under reduced motion: a ring round the element
+   * the effect was for, shown for a moment and taken away. Nothing moves.
+   */
   [data-fx-ack] {
-    outline-color: Highlight;
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (forced-colors: active) {
+    [data-fx-ack] {
+      outline-color: Highlight;
+    }
   }
 }

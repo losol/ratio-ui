@@ -81,8 +81,15 @@ Title.displayName = 'Console.Title';
  * Renders as a {@link Chip}; the console theme overrides chip tokens so it
  * reads correctly in dark / retro modes.
  */
+// The tag-style size of the console's chips. Utilities, not Console.css:
+// they replace Chip's own size utilities through `cn`, where a rule in the
+// `components` layer would lose to them. `leading-none` is repeated because
+// `cn` drops Chip's along with its font size. Mono face, caps and tracking
+// are in Console.css (`.console-tag`, `.console-entry-level`).
+const CHIP_SIZE = 'px-[8px] py-[2px] text-[10px] leading-none font-bold';
+
 const Tag: React.FC<ConsoleTitleProps> = ({ children, className }) => (
-  <Chip className={cn('console-tag', className)}>
+  <Chip className={cn('console-tag', CHIP_SIZE, className)}>
     {children}
   </Chip>
 );
@@ -235,7 +242,7 @@ const Entry: React.FC<ConsoleEntryProps> = ({
       <div className="console-entry-time">{timestamp}</div>
       <Chip
         variant="outline"
-        className={cn('console-entry-level', `--${level}`)}
+        className={cn('console-entry-level', `--${level}`, CHIP_SIZE)}
       >
         {levelLabel ?? LEVEL_LABELS[level]}
       </Chip>

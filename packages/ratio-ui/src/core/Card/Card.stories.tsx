@@ -114,7 +114,27 @@ export const Accent: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    // The stripe takes the status colour, not the border colour of the other
+    // three sides.
+    const stripes = { Migration: '--warning-solid', 'Breaking change': '--error-solid', Housekeeping: '--border-2' };
+    for (const [title, token] of Object.entries(stripes)) {
+      const card = within(canvasElement).getByText(title).closest<HTMLElement>('.ratio-card')!;
+      await expect(getComputedStyle(card).borderLeftColor).toBe(resolveColor(card, `var(${token})`));
+      await expect(getComputedStyle(card).borderLeftColor).not.toBe(getComputedStyle(card).borderTopColor);
+    }
+  },
 };
+
+/** The computed colour of a CSS colour value, as resolved inside `scope`. */
+function resolveColor(scope: HTMLElement, value: string): string {
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  scope.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+}
 
 /**
  * `accent` + `hoverEffect` — the stripe holds its color while the other three
@@ -343,6 +363,38 @@ export const Featured: Story = {
     const canvas = within(canvasElement);
     const featured = canvas.getByText('The card that should stand out.').closest('.ratio-card')!;
     const token = getComputedStyle(featured).getPropertyValue('--card-featured-border-width').trim();
+    await expect(getComputedStyle(featured).borderTopWidth).toBe(token);
+  },
+};
+
+/**
+ * A utility in `className` overrides the card's defaults: Card.css sits in
+ * the `components` cascade layer, below Tailwind's `utilities`. Here
+ * `shadow-none` drops the default shadow and `border-dashed` changes the
+ * featured frame.
+ */
+export const ClassNameOverridesDefaults: Story = {
+  render: () => (
+    <div className="grid gap-5 md:grid-cols-2">
+      <Card className="shadow-none">
+        <p>No shadow.</p>
+      </Card>
+      <div data-testid="reference" className="hidden shadow-none" />
+      <Card featured className="border-dashed">
+        <p>A dashed featured frame.</p>
+      </Card>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const flat = canvas.getByText('No shadow.').closest('.ratio-card')!;
+    const reference = canvas.getByTestId('reference');
+    await expect(flat).toHaveClass('card-shadow-xs');
+    await expect(getComputedStyle(flat).boxShadow).toBe(getComputedStyle(reference).boxShadow);
+
+    const featured = canvas.getByText('A dashed featured frame.').closest('.ratio-card')!;
+    const token = getComputedStyle(featured).getPropertyValue('--card-featured-border-width').trim();
+    await expect(getComputedStyle(featured).borderTopStyle).toBe('dashed');
     await expect(getComputedStyle(featured).borderTopWidth).toBe(token);
   },
 };

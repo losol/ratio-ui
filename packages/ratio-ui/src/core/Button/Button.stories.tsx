@@ -238,3 +238,24 @@ export const DeprecatedPropsTest: StoryObj<typeof Button> = {
     await expect(legacyDisabledSpy).not.toHaveBeenCalled();
   },
 };
+
+/**
+ * A utility in `className` overrides the button's defaults: Button.css sits
+ * in the `components` cascade layer, below Tailwind's `utilities`. Here
+ * `shadow-md` replaces the resting `--button-shadow`.
+ */
+export const ClassNameOverridesDefaults: StoryObj<typeof Button> = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Button className="shadow-md">Raised</Button>
+      <div data-testid="reference" className="hidden shadow-md" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button', { name: 'Raised' });
+    const reference = canvas.getByTestId('reference');
+    await expect(getComputedStyle(reference).boxShadow).not.toBe('none');
+    await expect(getComputedStyle(button).boxShadow).toBe(getComputedStyle(reference).boxShadow);
+  },
+};

@@ -65,6 +65,50 @@ If you import ratio-ui after Tailwind, equal-specificity utilities like
 ratio-ui doesn't bundle (for example `xl:flex`, `lg:flex-row`,
 `sm:not-sr-only`).
 
+## Cascade layers
+
+Both stylesheets put their CSS in Tailwind's cascade layers, and state the
+order at the top: `@layer properties, theme, base, components, utilities;`.
+
+| Layer | What ratio-ui puts there |
+| --- | --- |
+| `base` | Tailwind's preflight, and in `ratio-ui.css` the page-level styles |
+| `components` | every component's stylesheet (`Button.css`, `Card.css`, `Tree.css`, …) |
+| `utilities` | the bundled Tailwind utilities |
+| none | the tokens: custom properties on `:root`, `[data-theme]`, `[data-color-scheme]` and `.surface-*` |
+
+A later layer beats an earlier one whatever the specificity, and CSS outside
+any layer beats them all. So, from weakest to strongest:
+
+1. `base`: preflight, your own `@layer base`
+2. `components`: ratio-ui's component defaults, and your own `@layer components`
+3. `utilities`: ratio-ui's bundled utilities and your app's Tailwind build
+4. your unlayered CSS
+
+That means a utility in a component's `className` overrides its default:
+
+```tsx
+<Card className="shadow-none">…</Card>      {/* no default shadow */}
+<Button className="shadow-md">Save</Button> {/* replaces --button-shadow */}
+```
+
+and a plain rule in your app's own CSS overrides both. Rules you put in
+`@layer components` compete with ratio-ui's by specificity and source order.
+The tokens stay unlayered, so a theme or a token set on a scope still wins
+over everything that reads it.
+
+The layer order is stated in the stylesheet itself, so it holds when
+ratio-ui's CSS is imported first, alone, or after your Tailwind entry, which
+states the same order. One rule is deliberately unlayered: the retro
+`Console`'s letter-spacing, which applies to every element inside the
+console, utilities included.
+
+Up to 2.41 the component stylesheets were unlayered. They beat every utility,
+so a `className` such as `shadow-none` on a `Card` had no effect, and they
+beat rules your app put in `@layer components`. Unlayered app CSS that relied
+on its source order to beat a component default still wins, now regardless
+of order.
+
 ## Which utility classes are in the bundle
 
 The bundled CSS is generated from ratio-ui's own sources, so it contains the

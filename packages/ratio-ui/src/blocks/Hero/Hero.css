@@ -4,135 +4,142 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-/*
- * The memorial hero (`Hero variant="memorial"`) — its effects come with the
- * variant, not as free tools: fine grain on the ink surface and a black band
- * across the top-left corner. The years are a `Hero.Watermark`.
- */
-.ratio-hero--memorial {
-  background-image: radial-gradient(rgb(255 255 255 / 0.18) 0.5px, transparent 0.6px);
-  background-size: 3px 3px;
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-.ratio-hero__flor {
-  position: absolute;
-  left: -2.5rem;
-  top: -1rem;
-  width: 10.625rem;
-  height: 1.625rem;
-  transform: rotate(-42deg);
-  background-color: #0d0d0d;
-  background-image: radial-gradient(rgb(255 255 255 / 0.18) 0.5px, transparent 0.6px);
-  background-size: 3px 3px;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
-  pointer-events: none;
-}
-
-/*
- * Watermark (`Hero.Watermark`) — display text as a background layer, in the
- * surface's own ink at 22% so it reads on light and dark heroes alike.
- */
-.ratio-hero__watermark {
-  position: absolute;
-  right: -0.875rem;
-  bottom: -0.3em;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(5rem, 14vw, 11rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklch, var(--text) 22%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Where text-stroke is unsupported, a faint fill instead of nothing. */
-@supports not (-webkit-text-stroke: 1px black) {
-  .ratio-hero__watermark {
-    color: color-mix(in oklch, var(--text) 10%, transparent);
+@layer components {
+  /*
+   * The memorial hero (`Hero variant="memorial"`) — its effects come with the
+   * variant, not as free tools: fine grain on the ink surface and a black band
+   * across the top-left corner. The years are a `Hero.Watermark`.
+   */
+  .ratio-hero--memorial {
+    background-image: radial-gradient(rgb(255 255 255 / 0.18) 0.5px, transparent 0.6px);
+    background-size: 3px 3px;
   }
-}
 
-/*
- * Surface (`Hero surface="primary|accent"`): a full-width field in a brand
- * colour, as a local token scope like the coloured footers. The fill and ink
- * come from the --hero-*-bg/fg tokens; the text tones, borders, --primary
- * and --accent are re-derived from them, so a title, a lead and buttons
- * inside stay legible without per-block styling.
- */
-.ratio-hero[data-surface='primary'] {
-  --hero-bg: var(--hero-primary-bg);
-  --hero-fg: var(--hero-primary-fg);
-  --accent: var(--hero-primary-accent);
-}
-.ratio-hero[data-surface='accent'] {
-  --hero-bg: var(--hero-accent-bg);
-  --hero-fg: var(--hero-accent-fg);
-  --accent: var(--hero-fg);
-  /* The disc would vanish in its own colour: the primary field's instead. */
-  --hero-disc: var(--hero-primary-bg);
-}
-.ratio-hero:is([data-surface='primary'], [data-surface='accent']) {
-  background: var(--hero-bg);
-  color: var(--hero-fg);
-  border-bottom-color: transparent;
-  --text: var(--hero-fg);
-  --text-muted: color-mix(in oklab, var(--hero-fg) 94%, var(--hero-bg));
-  --text-subtle: color-mix(in oklab, var(--hero-fg) 91%, var(--hero-bg));
-  --border-1: color-mix(in oklab, var(--hero-fg) 35%, var(--hero-bg));
-  --border-2: color-mix(in oklab, var(--hero-fg) 55%, var(--hero-bg));
-  --primary: var(--hero-fg);
-  --text-on-primary: var(--hero-bg);
-  --focus-ring: var(--hero-fg);
-}
+  .ratio-hero__flor {
+    position: absolute;
+    left: -2.5rem;
+    top: -1rem;
+    width: 10.625rem;
+    height: 1.625rem;
+    transform: rotate(-42deg);
+    background-color: #0d0d0d;
+    background-image: radial-gradient(rgb(255 255 255 / 0.18) 0.5px, transparent 0.6px);
+    background-size: 3px 3px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+  }
 
-/*
- * Disc (`Hero disc`): a filled circle cropped by the top-right corner, and
- * two fine rings stepping away from it in the surface's ink.
- */
-.ratio-hero__disc,
-.ratio-hero__ring {
-  position: absolute;
-  width: 40vw;
-  height: 40vw;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-.ratio-hero__disc {
-  top: -12vw;
-  right: -6vw;
-  background: var(--hero-disc);
-}
-.ratio-hero__ring {
-  border: 1px solid var(--text);
-}
-.ratio-hero__ring--near {
-  top: -2vw;
-  right: 12vw;
-  opacity: 0.35;
-}
-.ratio-hero__ring--far {
-  top: 8vw;
-  right: 30vw;
-  opacity: 0.16;
-}
+  /*
+   * Watermark (`Hero.Watermark`) — display text as a background layer, in the
+   * surface's own ink at 22% so it reads on light and dark heroes alike.
+   */
+  .ratio-hero__watermark {
+    position: absolute;
+    right: -0.875rem;
+    bottom: -0.3em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(5rem, 14vw, 11rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in oklch, var(--text) 22%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
 
-/*
- * Display title (`Hero.Title display`): very large and light, a name or a
- * short statement as the page's poster line. An <em> is the accent italic.
- */
-.ratio-hero__title--display {
-  font-weight: 300;
-  font-size: clamp(2.75rem, var(--hero-display-size, 11vw), 12.75rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
-  color: var(--text);
-  overflow-wrap: break-word;
-}
-.ratio-hero__title--display em {
-  font-style: italic;
-  color: var(--accent);
+  /* Where text-stroke is unsupported, a faint fill instead of nothing. */
+  @supports not (-webkit-text-stroke: 1px black) {
+    .ratio-hero__watermark {
+      color: color-mix(in oklch, var(--text) 10%, transparent);
+    }
+  }
+
+  /*
+   * Surface (`Hero surface="primary|accent"`): a full-width field in a brand
+   * colour, as a local token scope like the coloured footers. The fill and ink
+   * come from the --hero-*-bg/fg tokens; the text tones, borders, --primary
+   * and --accent are re-derived from them, so a title, a lead and buttons
+   * inside stay legible without per-block styling.
+   */
+  .ratio-hero[data-surface='primary'] {
+    --hero-bg: var(--hero-primary-bg);
+    --hero-fg: var(--hero-primary-fg);
+    --accent: var(--hero-primary-accent);
+  }
+  .ratio-hero[data-surface='accent'] {
+    --hero-bg: var(--hero-accent-bg);
+    --hero-fg: var(--hero-accent-fg);
+    --accent: var(--hero-fg);
+    /* The disc would vanish in its own colour: the primary field's instead. */
+    --hero-disc: var(--hero-primary-bg);
+  }
+  .ratio-hero:is([data-surface='primary'], [data-surface='accent']) {
+    background: var(--hero-bg);
+    color: var(--hero-fg);
+    --text: var(--hero-fg);
+    --text-muted: color-mix(in oklab, var(--hero-fg) 94%, var(--hero-bg));
+    --text-subtle: color-mix(in oklab, var(--hero-fg) 91%, var(--hero-bg));
+    --border-1: color-mix(in oklab, var(--hero-fg) 35%, var(--hero-bg));
+    --border-2: color-mix(in oklab, var(--hero-fg) 55%, var(--hero-bg));
+    --primary: var(--hero-fg);
+    --text-on-primary: var(--hero-bg);
+    --focus-ring: var(--hero-fg);
+  }
+
+  /*
+   * Disc (`Hero disc`): a filled circle cropped by the top-right corner, and
+   * two fine rings stepping away from it in the surface's ink.
+   */
+  .ratio-hero__disc,
+  .ratio-hero__ring {
+    position: absolute;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .ratio-hero__disc {
+    top: -12vw;
+    right: -6vw;
+    background: var(--hero-disc);
+  }
+  .ratio-hero__ring {
+    border: 1px solid var(--text);
+  }
+  .ratio-hero__ring--near {
+    top: -2vw;
+    right: 12vw;
+    opacity: 0.35;
+  }
+  .ratio-hero__ring--far {
+    top: 8vw;
+    right: 30vw;
+    opacity: 0.16;
+  }
+
+  /*
+   * Display title (`Hero.Title display`): very large and light, a name or a
+   * short statement as the page's poster line. An <em> is the accent italic.
+   */
+  .ratio-hero__title--display {
+    font-weight: 300;
+    font-size: clamp(2.75rem, var(--hero-display-size, 11vw), 12.75rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  .ratio-hero__title--display em {
+    font-style: italic;
+    color: var(--accent);
+  }
 }

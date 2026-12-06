@@ -181,6 +181,8 @@ const HeroRoot: React.FC<HeroProps> = ({
         'ratio-hero py-(--space-2xl) border-b border-border-1 relative overflow-hidden',
         (dark || memorial || fill === 'dark') && 'surface-dark',
         fill === 'dark' && 'bg-primary-950 border-primary-900',
+        // A coloured field runs to its edge: no rule under it.
+        (fill === 'primary' || fill === 'accent') && 'border-transparent',
         memorial && 'ratio-hero--memorial bg-primary-950 border-primary-900',
         className,
       )}

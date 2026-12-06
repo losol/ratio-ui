@@ -4,24 +4,32 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-[data-rac][role='alertdialog'][data-entering] {
-  animation: toast-slide-in 250ms ease-out;
-}
+/* The `components` cascade layer: below Tailwind's utilities, so a utility
+   in a component's className overrides these defaults. The order is stated
+   here too because the built bundle can put this file before Tailwind's own
+   CSS, and the first statement of a layer fixes its place. */
+@layer properties, theme, base, components, utilities;
 
-[data-rac][role='alertdialog'][data-exiting] {
-  animation: toast-slide-out 200ms ease-in forwards;
-}
-
-@keyframes toast-slide-in {
-  from {
-    translate: 100% 0;
-    opacity: 0;
+@layer components {
+  [data-rac][role='alertdialog'][data-entering] {
+    animation: toast-slide-in 250ms ease-out;
   }
-}
 
-@keyframes toast-slide-out {
-  to {
-    translate: 100% 0;
-    opacity: 0;
+  [data-rac][role='alertdialog'][data-exiting] {
+    animation: toast-slide-out 200ms ease-in forwards;
+  }
+
+  @keyframes toast-slide-in {
+    from {
+      translate: 100% 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes toast-slide-out {
+    to {
+      translate: 100% 0;
+      opacity: 0;
+    }
   }
 }
