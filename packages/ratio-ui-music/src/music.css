@@ -21,9 +21,11 @@
 
 /* Tailwind's layer order, stated here too: the first statement of a layer
    fixes its place, so with music.css first or alone `components` would
-   otherwise land below `base` (Tailwind's preflight). Repeating the order
-   that ratio-ui.css already sets changes nothing. */
-@layer theme, base, components, utilities;
+   otherwise land below `base` (Tailwind's preflight). `properties` comes
+   first because Tailwind declares it ahead of the others; left out here, it
+   would land above `utilities`. Repeating the order that ratio-ui.css already
+   sets changes nothing. */
+@layer properties, theme, base, components, utilities;
 
 @import './tokens/music.css';
 @import './PianoKeyboard/PianoKeyboard.css' layer(components);
