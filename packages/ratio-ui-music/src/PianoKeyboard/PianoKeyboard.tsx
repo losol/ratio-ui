@@ -112,8 +112,11 @@ export interface PianoKeyboardProps {
   /** Held keys darken without moving. Reduced motion does the same on its own. @default false */
   still?: boolean;
   /**
-   * A key was pressed: on pointer down, on a glide onto the key, and when
-   * the focused key is activated with Enter or Space.
+   * A key was clicked, or the focused key was activated with Enter or Space.
+   * A click comes on release, and not at all when the touch turned into a
+   * scroll of the keys, so a finger that pans the keyboard presses nothing.
+   * When `onDown` is given, the pointer is reported there, and only Enter,
+   * Space and assistive technology call `onPress`.
    */
   onPress?: (midi: number, press: MusicPress) => void;
   /** A pointer went down on a key, or slid onto it with `glide`. Every `onDown` is followed by an `onUp` with the same `source`. */
@@ -179,8 +182,9 @@ function sharesOfBox(box: HTMLElement, strip: HTMLElement, start: number, end: n
  * the app says which keys are `down` and `lit`.
  *
  * Presses carry the event's own time (`MusicPress.at`), on
- * `performance.now()`'s clock. A press is reported on pointer down, never on
- * release.
+ * `performance.now()`'s clock. `onDown` reports a key when the pointer goes
+ * down on it and `onUp` when it lets go: what an instrument plays from.
+ * `onPress` reports a click: what a game that asks for a key listens to.
  *
  * The keyboard is one Tab stop. Left and Right move through the keys in pitch
  * order, Home and End go to the ends, and Enter or Space presses the focused
@@ -316,13 +320,14 @@ export function PianoKeyboard({
 
   // --- Pointers: which pointer holds which key.
   const held = useRef(new Map<number, HeldKey>());
+  /** The last pointer that went down on each key, for a click that does not say which pointer made it. */
+  const lastPointer = useRef(new Map<number, { pointerId: number; pointerType: MusicPress['pointerType'] }>());
 
   const pressKey = (midi: number, event: PointerEvent) => {
     const pointerType = pointerTypeOf(event);
     held.current.set(event.pointerId, { midi, pointerType });
-    const press: MusicPress = { at: pressTime(event.nativeEvent), source: `pointer:${event.pointerId}`, pointerType };
-    onDown?.(midi, press);
-    onPress?.(midi, press);
+    lastPointer.current.set(midi, { pointerId: event.pointerId, pointerType });
+    onDown?.(midi, { at: pressTime(event.nativeEvent), source: `pointer:${event.pointerId}`, pointerType });
   };
 
   /** Let go of the key this pointer holds, if it is `midi`. */
@@ -430,17 +435,28 @@ export function PianoKeyboard({
   };
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    // A click that follows a pointer was reported when the pointer went
-    // down. What is left has no pointer behind it (`detail` 0): Enter, Space
-    // or assistive technology.
-    if (isDisabled || event.detail !== 0) return;
-    const code = activationKey.current ?? 'Enter';
-    activationKey.current = null;
-    onPress?.(midiOf(event.currentTarget), {
-      at: pressTime(event.nativeEvent),
-      source: `key:${code}`,
-      pointerType: 'keyboard',
-    });
+    if (isDisabled) return;
+    const midi = midiOf(event.currentTarget);
+    const at = pressTime(event.nativeEvent);
+    // No pointer behind the click (`detail` 0): Enter, Space or assistive
+    // technology.
+    if (event.detail === 0) {
+      const code = activationKey.current ?? 'Enter';
+      activationKey.current = null;
+      onPress?.(midi, { at, source: `key:${code}`, pointerType: 'keyboard' });
+      return;
+    }
+    // A pointer's click. With `onDown` the pointer was reported when it went
+    // down, and the click says nothing new.
+    if (onDown) return;
+    const native = event.nativeEvent as Partial<globalThis.PointerEvent>;
+    const last = lastPointer.current.get(midi);
+    const pointerId = typeof native.pointerId === 'number' && native.pointerId >= 0 ? native.pointerId : (last?.pointerId ?? 1);
+    const pointerType =
+      native.pointerType === 'mouse' || native.pointerType === 'pen' || native.pointerType === 'touch'
+        ? native.pointerType
+        : (last?.pointerType ?? 'mouse');
+    onPress?.(midi, { at, source: `pointer:${pointerId}`, pointerType });
   };
 
   const marked = (key: PianoKeyLayout) =>

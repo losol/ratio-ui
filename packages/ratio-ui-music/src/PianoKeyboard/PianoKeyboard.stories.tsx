@@ -122,15 +122,15 @@ export const Playable: Story = {
     await expect(press.pointerType).toBe('mouse');
     await expect(press.at).toBeGreaterThanOrEqual(before - 1);
     await expect(press.at).toBeLessThanOrEqual(performance.now());
-    await expect(args.onPress).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(c4).toHaveAttribute('data-down', 'moved'));
 
-    // The release, and the click that follows it, press nothing more.
+    // The pointer is onDown's: neither it nor the click that follows the
+    // release calls onPress.
     await user.pointer({ keys: '[/MouseLeft]', target: c4 });
     await expect(lastPress(args.onUp)[0]).toBe(60);
     await expect(lastPress(args.onUp)[1].source).toBe(press.source);
     await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
-    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    await expect(args.onPress).not.toHaveBeenCalled();
 
     // The keyboard is one Tab stop; the arrows move through the keys.
     c4.focus();
@@ -138,6 +138,8 @@ export const Playable: Story = {
     await expect(keyOf(keys, 61)).toHaveFocus();
     await user.keyboard('{Enter}');
     await expect(lastPress(args.onPress)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    await expect(args.onDown).toHaveBeenCalledTimes(1);
     await expect(keys.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
     await expect(keys.querySelector('[aria-pressed]')).toBeNull();
   },
@@ -243,6 +245,53 @@ export const FitWithGlide: Story = {
     await user.pointer({ keys: '[/MouseLeft]', target: keyOf(keys, 50) });
     await waitFor(() => expect(keyOf(keys, 50)).not.toHaveAttribute('data-down'));
     await expect(lastPress(args.onUp)[0]).toBe(50);
+    // A glide is onDown and onUp only.
+    await expect(args.onPress).not.toHaveBeenCalled();
+  },
+};
+
+/**
+ * A game that asks for a key listens to `onPress` alone, with no `onDown`.
+ * A click presses, on release. A touch that turns into a scroll of the keys
+ * makes no click, so panning the keyboard answers nothing.
+ */
+export const PressOnly: Story = {
+  args: { testId: 'keys', from: 60, to: 72, keyLabel: letter, onDown: undefined, onUp: undefined },
+  render: function Render(args) {
+    const [answer, setAnswer] = useState<number | null>(null);
+    return (
+      <PianoKeyboard
+        {...args}
+        lit={answer === null ? [] : [{ midi: answer, tone: answer === 64 ? 'right' : 'wrong' }]}
+        onPress={(midi, press) => {
+          setAnswer(midi);
+          args.onPress?.(midi, press);
+        }}
+      />
+    );
+  },
+  play: async ({ args, canvasElement }) => {
+    const user = userEvent.setup();
+    const keys = within(canvasElement).getByTestId('keys');
+
+    // Nothing when the pointer goes down; one press at the click.
+    const before = performance.now();
+    await user.pointer({ keys: '[MouseLeft>]', target: keyOf(keys, 64) });
+    await expect(args.onPress).not.toHaveBeenCalled();
+    await user.pointer({ keys: '[/MouseLeft]', target: keyOf(keys, 64) });
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    const [midi, press] = lastPress(args.onPress);
+    await expect(midi).toBe(64);
+    await expect(press.source).toMatch(/^pointer:\d+$/);
+    await expect(press.pointerType).toBe('mouse');
+    await expect(press.at).toBeGreaterThanOrEqual(before - 1);
+    await waitFor(() => expect(keyOf(keys, 64)).toHaveAttribute('data-lit', 'right'));
+
+    // Enter on the focused key presses it too.
+    keyOf(keys, 62).focus();
+    await user.keyboard('{Enter}');
+    await expect(lastPress(args.onPress)).toEqual([62, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(args.onPress).toHaveBeenCalledTimes(2);
   },
 };
 

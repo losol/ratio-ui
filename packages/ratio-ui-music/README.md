@@ -81,9 +81,14 @@ Needs `music.css`. The component is a client component.
 | --- | --- |
 | `onDown(midi, press)` | A pointer goes down on a key, or slides onto it with `glide`. |
 | `onUp(midi, press)` | That pointer lets go, leaves the key or is cancelled. Also when the window loses focus, the page is hidden or the keyboard unmounts, so a key never hangs. |
-| `onPress(midi, press)` | A key was pressed: at every `onDown`, and when the focused key is activated with Enter or Space. |
+| `onPress(midi, press)` | A key is clicked, or the focused key is activated with Enter or Space. When `onDown` is given, only Enter, Space and assistive technology call it. |
 
-`press` is a `MusicPress`. Its `at` is the event's own time, and a press is reported on pointer down, never on release. A game that scores taps listens to `onPress`. An instrument that holds notes listens to `onDown` and `onUp`; a key activated from the keyboard has no hold, so it reports `onPress` alone. Each pointer holds its own key, so several fingers play several keys. Only the primary mouse button presses.
+`press` is a `MusicPress`, and its `at` is the event's own time.
+
+- **An instrument** listens to `onDown` and `onUp`: a note starts when the pointer goes down, not on release. It handles `onPress` as well for a key activated from the keyboard, which has no hold and reports `onPress` alone.
+- **A game that asks for a key** listens to `onPress` alone. A click comes on release, and the browser makes none when a touch turns into a scroll, so a finger that pans the keyboard answers nothing.
+
+Each pointer holds its own key, so several fingers play several keys. Only the primary mouse button presses.
 
 ### Layout
 

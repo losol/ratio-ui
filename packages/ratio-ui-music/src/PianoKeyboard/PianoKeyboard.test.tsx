@@ -431,15 +431,59 @@ describe('PianoKeyboard presses', () => {
     onUp: vi.fn<(midi: number, press: MusicPress) => void>(),
   });
 
-  it('reports a press when the pointer goes down, with the time of the event', () => {
+  it('reports the key to onDown when the pointer goes down, with the time of the event, and not to onPress', () => {
     const on = handlers();
     renderKeys({ ...on });
     const at = performance.now() - 35;
     pointer('pointerDown', 60, { pointerId: 7, pointerType: 'touch', timeStamp: at });
-    const press = { at, source: 'pointer:7', pointerType: 'touch' };
-    expect(on.onDown.mock.calls).toEqual([[60, press]]);
-    expect(on.onPress.mock.calls).toEqual([[60, press]]);
+    expect(on.onDown.mock.calls).toEqual([[60, { at, source: 'pointer:7', pointerType: 'touch' }]]);
+    expect(on.onPress).not.toHaveBeenCalled();
     expect(on.onUp).not.toHaveBeenCalled();
+  });
+
+  it('with onDown, leaves the click of a pointer to onDown', () => {
+    const on = handlers();
+    renderKeys({ ...on });
+    pointer('pointerDown', 60);
+    pointer('pointerUp', 60, { buttons: 0 });
+    fireEvent.click(key(60), { detail: 1 });
+    expect(on.onDown).toHaveBeenCalledTimes(1);
+    expect(on.onPress).not.toHaveBeenCalled();
+  });
+
+  it('without onDown, reports the click of a pointer to onPress, once, with the pointer as its source', () => {
+    const onPress = vi.fn<(midi: number, press: MusicPress) => void>();
+    renderKeys({ onPress });
+    const at = performance.now() - 12;
+    pointer('pointerDown', 60, { pointerId: 5, pointerType: 'touch' });
+    expect(onPress).not.toHaveBeenCalled(); // nothing until the click
+    pointer('pointerUp', 60, { pointerId: 5, pointerType: 'touch', buttons: 0 });
+    const click = new PointerEvent('click', { bubbles: true, cancelable: true, detail: 1, pointerId: 5, pointerType: 'touch' });
+    Object.defineProperty(click, 'timeStamp', { value: at });
+    fireEvent(key(60), click);
+    expect(onPress.mock.calls).toEqual([[60, { at, source: 'pointer:5', pointerType: 'touch' }]]);
+  });
+
+  it('names the last pointer that went down on the key when the click does not say which it was', () => {
+    const onPress = vi.fn<(midi: number, press: MusicPress) => void>();
+    renderKeys({ onPress });
+    pointer('pointerDown', 60, { pointerId: 8, pointerType: 'pen' });
+    pointer('pointerUp', 60, { pointerId: 8, pointerType: 'pen', buttons: 0 });
+    fireEvent(key(60), new MouseEvent('click', { bubbles: true, detail: 1 }));
+    expect(onPress.mock.lastCall?.[1]).toMatchObject({ source: 'pointer:8', pointerType: 'pen' });
+    // A click with no pointer down before it at all.
+    fireEvent(key(62), new MouseEvent('click', { bubbles: true, detail: 1 }));
+    expect(onPress.mock.lastCall).toEqual([62, expect.objectContaining({ source: 'pointer:1', pointerType: 'mouse' })]);
+  });
+
+  it('presses nothing when a touch turns into a scroll of the keys', () => {
+    // The browser cancels the pointer when it takes the touch for a pan, and
+    // no click follows.
+    const onPress = vi.fn();
+    renderKeys({ onPress });
+    pointer('pointerDown', 60, { pointerId: 5, pointerType: 'touch' });
+    pointer('pointerCancel', 60, { pointerId: 5, pointerType: 'touch', buttons: 0 });
+    expect(onPress).not.toHaveBeenCalled();
   });
 
   it('reports the release with its own time and the same source', () => {
@@ -449,16 +493,6 @@ describe('PianoKeyboard presses', () => {
     pointer('pointerDown', 60, { pointerId: 7, pointerType: 'pen' });
     pointer('pointerUp', 60, { pointerId: 7, pointerType: 'pen', buttons: 0, timeStamp: at });
     expect(on.onUp.mock.calls).toEqual([[60, { at, source: 'pointer:7', pointerType: 'pen' }]]);
-  });
-
-  it('does not press again on the click that follows a pointer', () => {
-    const on = handlers();
-    renderKeys({ ...on });
-    pointer('pointerDown', 60);
-    pointer('pointerUp', 60, { buttons: 0 });
-    fireEvent.click(key(60), { detail: 1 });
-    expect(on.onPress).toHaveBeenCalledTimes(1);
-    expect(on.onDown).toHaveBeenCalledTimes(1);
   });
 
   it('takes the primary button only', () => {
@@ -525,7 +559,7 @@ describe('PianoKeyboard presses', () => {
     pointer('pointerOver', 62, { pointerId: 3 });
     pointer('pointerUp', 62, { pointerId: 3, buttons: 0 });
     expect(on.onDown.mock.calls.map(([midi]) => midi)).toEqual([60, 61, 62]);
-    expect(on.onPress.mock.calls.map(([midi]) => midi)).toEqual([60, 61, 62]);
+    expect(on.onPress).not.toHaveBeenCalled();
     expect(on.onUp.mock.calls.map(([midi]) => midi)).toEqual([60, 61, 62]);
     expect(on.onUp.mock.calls.every(([, press]) => press.source === 'pointer:3')).toBe(true);
   });
@@ -628,6 +662,7 @@ describe('PianoKeyboard presses', () => {
     pointer('pointerDown', 60);
     pointer('pointerOver', 62);
     fireEvent.click(key(60), { detail: 0 });
+    fireEvent.click(key(60), { detail: 1 });
     expect(on.onDown).not.toHaveBeenCalled();
     expect(on.onPress).not.toHaveBeenCalled();
   });
