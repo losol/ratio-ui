@@ -1,0 +1,24 @@
+/*
+ * @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+ * SPDX-FileCopyrightText: 2026 Losol AS
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/*
+ * Scope — a canvas on its own screen. The face and the border are CSS, so
+ * the canvas only draws the midline and the trace; their colours come from
+ * --scope-line and --scope-grid (tokens/music.css), read by the component.
+ * The default height is in `:where()` so any `className` sets another.
+ */
+.ratio-scope {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--scope-face);
+  border: 1px solid var(--scope-border);
+  border-radius: var(--radius-lg, 0.75rem);
+}
+
+:where(.ratio-scope) {
+  height: 8rem;
+}
