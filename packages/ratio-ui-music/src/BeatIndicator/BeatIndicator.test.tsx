@@ -70,6 +70,15 @@ describe('BeatIndicator pulse', () => {
     expect(dot()?.getAttribute('data-pulse')).toBe('accent');
   });
 
+  it('remounts the dot on each beat, so the pulse restarts when onBeat stays true', () => {
+    const { rerender } = renderBeat({ current: 2, onBeat: true });
+    const first = dot();
+    rerender(<BeatIndicator beats={4} current={3} onBeat testId="beat" />);
+    const second = dot();
+    expect(second).not.toBe(first);
+    expect(second?.getAttribute('data-pulse')).toBe('beat');
+  });
+
   it('does not pulse without onBeat', () => {
     renderBeat({ current: 1 });
     expect(dot()?.hasAttribute('data-pulse')).toBe(false);

@@ -90,7 +90,8 @@ export function BeatIndicator({
       data-beat={current ?? undefined}
       data-count-in={countIn ? 'true' : undefined}
     >
-      <span aria-hidden="true" className="ratio-beat__dot" data-pulse={pulse} />
+      {/* Keyed by beat: a new node on each beat restarts the pulse, even when `data-pulse` stays the same. */}
+      <span key={current ?? 'stopped'} aria-hidden="true" className="ratio-beat__dot" data-pulse={pulse} />
       <span aria-hidden="true" className="ratio-beat__numbers">
         {numbers.map((n) => (
           <span key={n} className="ratio-beat__number" data-lit={n === current ? 'true' : undefined}>
