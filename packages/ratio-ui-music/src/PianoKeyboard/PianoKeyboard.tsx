@@ -434,10 +434,22 @@ export function PianoKeyboard({
     releaseKeyboard(gone, at);
   }, [keys, releaseKeyboard]);
 
-  // A keyboard that is disabled while Enter or Space holds a key gets no
-  // keyup for it.
+  // A keyboard that is disabled while a pointer, Enter or Space holds a key
+  // gets no pointerup or keyup for it.
   useEffect(() => {
-    if (isDisabled) releaseKeyboard(() => true, performance.now());
+    if (!isDisabled) return;
+    const at = performance.now();
+    for (const [pointerId, key] of [...held.current]) {
+      held.current.delete(pointerId);
+      const element = boxRef.current?.querySelector<HTMLElement>(`[data-midi="${key.midi}"]`);
+      try {
+        if (element?.hasPointerCapture(pointerId)) element.releasePointerCapture(pointerId);
+      } catch {
+        // Not every DOM has pointer capture, and a pointer may be gone already.
+      }
+      callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
+    }
+    releaseKeyboard(() => true, at);
   }, [isDisabled, releaseKeyboard]);
 
   const midiOf = (element: HTMLElement) => Number(element.dataset.midi);

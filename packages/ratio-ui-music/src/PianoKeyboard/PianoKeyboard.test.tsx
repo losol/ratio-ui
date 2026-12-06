@@ -927,6 +927,32 @@ describe('PianoKeyboard presses', () => {
     expect(on.onPress).not.toHaveBeenCalled();
   });
 
+  it('lets go of every key the pointers hold when it is disabled, and gives up their capture', () => {
+    const on = handlers();
+    const { rerender } = renderKeys({ ...on });
+    pointer('pointerDown', 60, { pointerId: 1, pointerType: 'touch' });
+    pointer('pointerDown', 64, { pointerId: 2, pointerType: 'touch' });
+    const release = vi.fn();
+    Object.assign(key(60), { hasPointerCapture: () => true, releasePointerCapture: release });
+    Object.assign(key(64), {
+      hasPointerCapture: () => {
+        throw new Error('not implemented');
+      },
+    });
+    vi.spyOn(performance, 'now').mockReturnValue(808);
+    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" {...on} isDisabled />);
+    expect(on.onUp.mock.calls).toEqual([
+      [60, { at: 808, source: 'pointer:1', pointerType: 'touch' }],
+      [64, { at: 808, source: 'pointer:2', pointerType: 'touch' }],
+    ]);
+    expect(release).toHaveBeenCalledWith(1);
+    // …and only once.
+    pointer('pointerUp', 60, { pointerId: 1, pointerType: 'touch', buttons: 0 });
+    fireEvent.blur(window);
+    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" {...on} />);
+    expect(on.onUp).toHaveBeenCalledTimes(2);
+  });
+
   it('opens no context menu on a long press', () => {
     renderKeys();
     const event = createEvent.contextMenu(key(60));
