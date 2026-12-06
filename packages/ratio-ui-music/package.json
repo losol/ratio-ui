@@ -71,6 +71,14 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
+  "peerDependenciesMeta": {
+    "@eventuras/ratio-ui": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": ">=22"
   }

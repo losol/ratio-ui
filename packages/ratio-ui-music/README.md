@@ -51,6 +51,8 @@ The defaults are provisional until the component each group belongs to is added.
 
 The maths the controls share, with no React and no DOM: it runs on a server, and a renderer other than the web can draw the same keys from it.
 
+A React Native app can install the package for `/core` alone. `@eventuras/ratio-ui` and `react-dom` are optional peers, so it brings no web dependencies with it; the components need both, and a web app that uses them installs them anyway.
+
 ```ts
 import {
   centredScroll,
