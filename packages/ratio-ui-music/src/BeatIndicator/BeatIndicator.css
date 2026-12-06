@@ -1,0 +1,116 @@
+/*
+ * @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+ * SPDX-FileCopyrightText: 2026 Losol AS
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/*
+ * BeatIndicator: the dot and the numbers of the bar. Colours come from the
+ * --beat-* tokens (tokens/music.css). The dot's colour follows the beat now:
+ * stopped, a count-in beat, beat 1, and any other beat. Later rules win on
+ * the same specificity, so the count-in colour beats the rest.
+ */
+.ratio-beat {
+  --ratio-beat-colour: var(--beat-off);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.ratio-beat[data-beat] {
+  --ratio-beat-colour: var(--beat-on);
+}
+
+.ratio-beat[data-beat='1'] {
+  --ratio-beat-colour: var(--beat-accent);
+}
+
+.ratio-beat[data-count-in] {
+  --ratio-beat-colour: var(--beat-count-in);
+}
+
+.ratio-beat__dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--ratio-beat-colour);
+}
+
+/* A beat scales the dot, then lets it settle over 100 ms. Set by the
+   component only on a beat, and never while still. */
+.ratio-beat__dot[data-pulse='beat'] {
+  animation: ratio-beat-pulse 100ms ease-out;
+}
+
+.ratio-beat__dot[data-pulse='accent'] {
+  animation: ratio-beat-pulse-accent 100ms ease-out;
+}
+
+@keyframes ratio-beat-pulse {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ratio-beat-pulse-accent {
+  from {
+    transform: scale(1.5);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ratio-beat__numbers {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.ratio-beat__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.375rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The beat now: its number is filled in the colour of the dot. */
+.ratio-beat__number[data-lit] {
+  background: var(--ratio-beat-colour);
+  color: var(--beat-lit-text);
+  font-weight: 600;
+}
+
+/* Visually hidden, but read by a screen reader. */
+.ratio-beat__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Reduced motion: the dot changes colour and does not scale. */
+@media (prefers-reduced-motion: reduce) {
+  .ratio-beat__dot[data-pulse] {
+    animation: none;
+  }
+}

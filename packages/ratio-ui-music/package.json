@@ -41,6 +41,14 @@
       "types": "./dist/Scope/index.d.ts",
       "import": "./dist/Scope/index.js"
     },
+    "./BeatIndicator": {
+      "types": "./dist/BeatIndicator/index.d.ts",
+      "import": "./dist/BeatIndicator/index.js"
+    },
+    "./PlayToggle": {
+      "types": "./dist/PlayToggle/index.d.ts",
+      "import": "./dist/PlayToggle/index.js"
+    },
     "./Pad": {
       "types": "./dist/Pad/index.d.ts",
       "import": "./dist/Pad/index.js"
