@@ -12,6 +12,8 @@ import '../packages/ratio-ui/src/themes/bureau-fonts.css';
 import '../packages/ratio-ui/src/themes/ink.css';
 import '../packages/ratio-ui/src/themes/tabula.css';
 import '../packages/ratio-ui/src/themes/tabula-fonts.css';
+// ratio-ui-music's plain CSS: its tokens, and each component's styles.
+import '../packages/ratio-ui-music/src/music.css';
 
 const preview: Preview = {
   parameters: {
