@@ -8,7 +8,8 @@
  * Scope — a canvas on its own screen. The face and the border are CSS, so
  * the canvas only draws the midline and the trace; their colours come from
  * --scope-line and --scope-grid (tokens/music.css), read by the component.
- * The default height is in `:where()` so any `className` sets another.
+ * The default height is in `:where()`, and music.css puts this stylesheet in
+ * the `components` layer, so any `className` sets another.
  */
 .ratio-scope {
   display: block;

@@ -40,13 +40,17 @@
   /* The mark on middle C and on a marked range. */
   --piano-mark: var(--accent);
 
-  /* Pad: its face at rest, while held, and the ring of the selected pad. */
+  /* Pad: its face at rest, while held, the ring of the selected pad, and the
+     face and text of a dimmed pad. A dimmed pad is still pressable, so its
+     text keeps a 4.5:1 contrast on its face. */
   --pad-face: var(--card-hover);
   --pad-border: var(--primary);
   --pad-text: var(--text);
   --pad-held: var(--primary);
   --pad-held-text: var(--text-on-primary);
   --pad-selected-border: var(--text);
+  --pad-dimmed-face: var(--surface);
+  --pad-dimmed-text: var(--text-muted);
   --pad-radius: var(--radius, 0.75rem);
 
   /* Scope: the trace, the midline, and the screen they are drawn on. */

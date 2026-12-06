@@ -144,16 +144,66 @@ export const Grid: Story = {
       await expect(pad(2)).toHaveAttribute('aria-pressed', 'true');
       await expect(pad(1)).toHaveAttribute('aria-pressed', 'false');
       await expect(pad(3)).toHaveAttribute('data-held', 'true');
-      await expect(getComputedStyle(pad(8)).opacity).toBe('0.5');
+      await expect(getComputedStyle(pad(8)).borderTopStyle).toBe('dashed');
       // The selected pad has a border that the others lack.
       await expect(getComputedStyle(pad(2)).borderTopColor).not.toBe(getComputedStyle(pad(1)).borderTopColor);
       // The corner text is drawn and stays out of the accessible name.
       await expect(within(pad(1)).getByText('1')).toBeVisible();
       await expect(canvas.getAllByRole('button', { name: '4 Gull' })).toHaveLength(2);
     }
-    // A dimmed pad is half opacity on purpose, as an inactive control: axe
-    // measures its contrast all the same.
-    await noViolations(canvasElement, ['[data-dimmed]']);
+    await noViolations(canvasElement);
+  },
+};
+
+/**
+ * Dimmed pads are present and quiet, and still pressable: a paler face and a
+ * dashed border, with text that keeps its contrast. Held and selected still
+ * show on a dimmed pad.
+ */
+export const Dimmed: Story = {
+  render: (args) => (
+    <OnBothSurfaces>
+      {(surface) => (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.5rem', maxWidth: 480 }}>
+          <Pad {...args} aria-label="1 Horn" corner={1} testId={`pad-${surface}-plain`}>
+            Horn
+          </Pad>
+          <Pad {...args} aria-label="2 Bell" corner={2} dimmed testId={`pad-${surface}-dimmed`}>
+            Bell
+          </Pad>
+          <Pad {...args} aria-label="3 Wave" corner={3} dimmed held testId={`pad-${surface}-held`}>
+            Wave
+          </Pad>
+          <Pad {...args} aria-label="4 Gull" corner={4} dimmed selected testId={`pad-${surface}-selected`}>
+            Gull
+          </Pad>
+        </div>
+      )}
+    </OnBothSurfaces>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const surface of ['light', 'dark']) {
+      const style = (name: string) => getComputedStyle(canvas.getByTestId(`pad-${surface}-${name}`));
+      const dimmed = canvas.getByTestId(`pad-${surface}-dimmed`);
+      // No opacity: the pad and its text are drawn at full strength.
+      await expect(style('dimmed').opacity).toBe('1');
+      await expect(style('dimmed').borderTopStyle).toBe('dashed');
+      await expect(style('plain').borderTopStyle).toBe('solid');
+      await expect(style('dimmed').backgroundColor).not.toBe(style('plain').backgroundColor);
+      // Held and selected still show on a dimmed pad.
+      await expect(style('held').backgroundColor).not.toBe(style('dimmed').backgroundColor);
+      await expect(style('held').color).not.toBe(style('dimmed').color);
+      await expect(style('selected').borderTopColor).not.toBe(style('dimmed').borderTopColor);
+      await expect(style('selected').boxShadow).not.toBe('none');
+      // Still pressable.
+      send(dimmed, 'pointerdown', 41, 'mouse');
+      send(dimmed, 'pointerup', 41, 'mouse');
+    }
+    await expect(args.onDown).toHaveBeenCalledTimes(2);
+    await expect(args.onUp).toHaveBeenCalledTimes(2);
+    // Axe checks the dimmed pads' contrast too.
+    await noViolations(canvasElement);
   },
 };
 
@@ -213,6 +263,28 @@ export const NotFocusable: Story = {
     await expect(args.onDown).toHaveBeenCalledTimes(1);
     await expect(args.onUp).toHaveBeenCalledTimes(1);
     await noViolations(canvasElement);
+  },
+};
+
+/**
+ * Tailwind utilities restyle the pad: the package's styles sit in the
+ * `components` cascade layer, below `utilities`, so `p-8` and `rounded-none`
+ * win over the pad's own padding and radius. The held colour still shows.
+ */
+export const UtilityClass: Story = {
+  args: { testId: 'pad', shape: 'wide', className: 'p-8 rounded-none' },
+  render: (args) => <Held {...args} />,
+  play: async ({ canvasElement }) => {
+    const pad = within(canvasElement).getByTestId('pad');
+    const style = getComputedStyle(pad);
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    await expect(Number.parseFloat(style.paddingTop)).toBeCloseTo(2 * rem, 1);
+    await expect(style.borderTopLeftRadius).toBe('0px');
+    const rest = style.backgroundColor;
+    send(pad, 'pointerdown', 31, 'mouse');
+    await waitFor(() => expect(getComputedStyle(pad).backgroundColor).not.toBe(rest));
+    send(pad, 'pointerup', 31, 'mouse');
+    await waitFor(() => expect(pad).not.toHaveAttribute('data-held'));
   },
 };
 

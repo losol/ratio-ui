@@ -198,3 +198,18 @@ export const Tall: Story = {
     await expect(canvas.clientHeight).toBeGreaterThanOrEqual(224 - 2);
   },
 };
+
+/**
+ * A Tailwind utility sets the height: the package's styles sit in the
+ * `components` cascade layer, below `utilities`, so `h-48` wins over the
+ * default 8rem.
+ */
+export const UtilityClass: Story = {
+  args: { testId: 'scope', read: makeSine(), className: 'h-48' },
+  play: async ({ canvasElement }) => {
+    const canvas = canvasOf(canvasElement, 'scope');
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    await expect(canvas.getBoundingClientRect().height).toBeCloseTo(12 * rem, 1);
+    await waitFor(() => expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))));
+  },
+};
