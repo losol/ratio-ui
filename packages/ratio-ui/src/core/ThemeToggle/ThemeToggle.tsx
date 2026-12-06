@@ -73,7 +73,7 @@ export const ThemeToggle = ({
       <Button
         variant="text"
         size="sm"
-        onClick={handleToggle}
+        onPress={handleToggle}
         className={className}
         aria-label={explicitName ?? 'Toggle theme'}
         type="button"
@@ -87,7 +87,7 @@ export const ThemeToggle = ({
     <Button
       variant="text"
       size="sm"
-      onClick={handleToggle}
+      onPress={handleToggle}
       className={className}
       // Named by what pressing it does. One name only: a hidden text beside an
       // aria-label would never be read.

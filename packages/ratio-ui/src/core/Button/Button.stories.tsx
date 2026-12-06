@@ -173,13 +173,13 @@ export const ButtonTest: StoryObj<typeof Button> = {
 
     return (
       <div className="flex flex-col gap-2">
-        <Button variant="primary" onClick={enabledSpy}>
+        <Button variant="primary" onPress={enabledSpy}>
           Default
         </Button>
-        <Button variant="primary" disabled onClick={disabledSpy}>
+        <Button variant="primary" isDisabled onPress={disabledSpy}>
           Disabled
         </Button>
-        <Button variant="primary" loading onClick={loadingSpy}>
+        <Button variant="primary" loading onPress={loadingSpy}>
           Loading
         </Button>
       </div>
@@ -203,5 +203,38 @@ export const ButtonTest: StoryObj<typeof Button> = {
     // 3) Loading button does *not* call its spy
     await userEvent.click(btnLoading);
     await expect(loadingSpy).not.toHaveBeenCalled();
+  },
+};
+
+// The deprecated `onClick` / `disabled` props still work until 3.0. This test
+// keeps them covered; delete it together with the props.
+let legacyEnabledSpy: ReturnType<typeof fn>;
+let legacyDisabledSpy: ReturnType<typeof fn>;
+
+export const DeprecatedPropsTest: StoryObj<typeof Button> = {
+  name: 'Deprecated props (onClick, disabled)',
+  render: () => {
+    legacyEnabledSpy  = fn();
+    legacyDisabledSpy = fn();
+
+    return (
+      <div className="flex flex-col gap-2">
+        <Button variant="primary" onClick={legacyEnabledSpy}>
+          Legacy default
+        </Button>
+        <Button variant="primary" disabled onClick={legacyDisabledSpy}>
+          Legacy disabled
+        </Button>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Legacy default' }));
+    await expect(legacyEnabledSpy).toHaveBeenCalled();
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Legacy disabled' }));
+    await expect(legacyDisabledSpy).not.toHaveBeenCalled();
   },
 };

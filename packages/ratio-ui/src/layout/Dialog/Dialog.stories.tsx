@@ -20,7 +20,7 @@ const StatefulDialog = (args: Omit<DialogProps, 'isOpen' | 'onClose' | 'children
   const [open, setOpen] = useState(false);
   return (
     <div>
-      <Button onClick={() => setOpen(true)}>Open Dialog</Button>
+      <Button onPress={() => setOpen(true)}>Open Dialog</Button>
       <Dialog {...args} isOpen={open} onClose={() => setOpen(false)}>
         <Dialog.Heading>Interactive Dialog</Dialog.Heading>
         <Dialog.Content>
@@ -51,7 +51,7 @@ const FamilyHeaderDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Edit participant</Button>
+      <Button onPress={() => setOpen(true)}>Edit participant</Button>
       <Dialog isOpen={open} onClose={() => setOpen(false)}>
         <Dialog.Header>
           <Dialog.Eyebrow>Participant</Dialog.Eyebrow>
@@ -65,10 +65,10 @@ const FamilyHeaderDemo = () => {
           </p>
         </Dialog.Content>
         <Dialog.Footer>
-          <Button variant="secondary" onClick={() => setOpen(false)}>
+          <Button variant="secondary" onPress={() => setOpen(false)}>
             Cancel
           </Button>
-          <Button onClick={() => setOpen(false)}>Save changes</Button>
+          <Button onPress={() => setOpen(false)}>Save changes</Button>
         </Dialog.Footer>
       </Dialog>
     </>
@@ -90,17 +90,17 @@ const FooterDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open Dialog</Button>
+      <Button onPress={() => setOpen(true)}>Open Dialog</Button>
       <Dialog isOpen={open} onClose={() => setOpen(false)}>
         <Dialog.Heading>Save changes?</Dialog.Heading>
         <Dialog.Content>
           <p>Your edits will be applied to all participants.</p>
         </Dialog.Content>
         <Dialog.Footer>
-          <Button variant="secondary" onClick={() => setOpen(false)}>
+          <Button variant="secondary" onPress={() => setOpen(false)}>
             Cancel
           </Button>
-          <Button onClick={() => setOpen(false)}>Save</Button>
+          <Button onPress={() => setOpen(false)}>Save</Button>
         </Dialog.Footer>
       </Dialog>
     </>
@@ -122,7 +122,7 @@ export const Sizes: Story = {
       const [open, setOpen] = useState(false);
       return (
         <>
-          <Button onClick={() => setOpen(true)}>size=&quot;{size}&quot;</Button>
+          <Button onPress={() => setOpen(true)}>size=&quot;{size}&quot;</Button>
           <Dialog isOpen={open} onClose={() => setOpen(false)} size={size}>
             <Dialog.Heading>Dialog ({size})</Dialog.Heading>
             <Dialog.Content>
@@ -146,7 +146,7 @@ const LongContentDemo = (args: Omit<DialogProps, 'isOpen' | 'onClose' | 'childre
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open Dialog</Button>
+      <Button onPress={() => setOpen(true)}>Open Dialog</Button>
       <Dialog {...args} isOpen={open} onClose={() => setOpen(false)}>
         <Dialog.Heading>Dialog with Long Content</Dialog.Heading>
         <Dialog.Content>
@@ -169,7 +169,7 @@ const NonDismissableDemo = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open Dialog</Button>
+      <Button onPress={() => setOpen(true)}>Open Dialog</Button>
       <Dialog isOpen={open} onClose={() => setOpen(false)} isDismissable={false}>
         <Dialog.Heading>Action required</Dialog.Heading>
         <Dialog.Content>
@@ -180,7 +180,7 @@ const NonDismissableDemo = () => {
           </p>
         </Dialog.Content>
         <Dialog.Footer>
-          <Button onClick={() => setOpen(false)}>Continue</Button>
+          <Button onPress={() => setOpen(false)}>Continue</Button>
         </Dialog.Footer>
       </Dialog>
     </>

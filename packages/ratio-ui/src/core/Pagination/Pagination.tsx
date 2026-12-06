@@ -58,11 +58,11 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <nav aria-label={ariaLabel ?? navigation ?? 'Pagination'} className="flex items-center justify-center gap-3 py-5">
-      <Button aria-label={previous} onClick={onPreviousPageClick} disabled={currentPage <= 1}>
+      <Button aria-label={previous} onPress={onPreviousPageClick} isDisabled={currentPage <= 1}>
         <ChevronsLeft />
       </Button>
       <Text>{status(currentPage, totalPages)}</Text>
-      <Button aria-label={next} onClick={onNextPageClick} disabled={currentPage >= totalPages}>
+      <Button aria-label={next} onPress={onNextPageClick} isDisabled={currentPage >= totalPages}>
         <ChevronsRight />
       </Button>
     </nav>

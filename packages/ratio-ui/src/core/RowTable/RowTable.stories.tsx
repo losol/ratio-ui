@@ -160,7 +160,7 @@ export const WithRowAction: Story = {
         header: 'Actions',
         width: 'auto',
         render: (e) => (
-          <Button size="sm" variant="secondary" className="ratio-row-table__action" onClick={() => alert(e.title)}>
+          <Button size="sm" variant="secondary" className="ratio-row-table__action" onPress={() => alert(e.title)}>
             Duplicate
           </Button>
         ),
