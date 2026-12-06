@@ -7,7 +7,7 @@ import {
   type MarkdownRenderOptions,
 } from '@eventuras/markdown-react';
 import { ratioRenderers } from './renderers';
-import { createCalloutComponents, type CalloutLabels } from './calloutComponents';
+import { CalloutLabelsContext, LabelledCallout, type CalloutLabels } from './calloutComponents';
 
 /** Built-in text of `MarkdownContent`. Each entry falls back to English. */
 export interface MarkdownContentLabels {
@@ -26,6 +26,8 @@ export type MarkdownContentProps = MarkdownRenderOptions & {
   /** Built-in text. Each entry falls back to English. */
   labels?: MarkdownContentLabels;
 };
+
+const noLabels: CalloutLabels = {};
 
 /**
  * Markdown rendered with Ratio UI components: `@eventuras/markdown-react`'s
@@ -54,22 +56,25 @@ export const MarkdownContent = ({
   }
 
   return (
-    <MarkdownEngine
-      renderers={ratioRenderers}
-      // Consumers who wired callouts up themselves may pass the plugin too;
-      // running it once is enough.
-      remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter(p => p !== remarkCallout)]}
-      sanitizeSchemaExtension={
-        sanitizeSchemaExtension
-          ? mergeSanitizeSchemas(calloutSanitizeSchema, sanitizeSchemaExtension)
-          : calloutSanitizeSchema
-      }
-      // The caller's overrides win, including their own `callout`.
-      customComponents={
-        { ...createCalloutComponents(labels?.callouts), ...customComponents } as MarkdownComponents
-      }
-      {...props}
-    />
+    <CalloutLabelsContext.Provider value={labels?.callouts ?? noLabels}>
+      <MarkdownEngine
+        renderers={ratioRenderers}
+        // Consumers who wired callouts up themselves may pass the plugin too;
+        // running it once is enough.
+        remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter(p => p !== remarkCallout)]}
+        sanitizeSchemaExtension={
+          sanitizeSchemaExtension
+            ? mergeSanitizeSchemas(calloutSanitizeSchema, sanitizeSchemaExtension)
+            : calloutSanitizeSchema
+        }
+        // The caller's overrides win, including their own `callout`. The
+        // default is one component whatever the labels, which come through
+        // context: a callout component made per render would remount
+        // everything inside the callouts each time.
+        customComponents={{ callout: LabelledCallout, ...customComponents } as MarkdownComponents}
+        {...props}
+      />
+    </CalloutLabelsContext.Provider>
   );
 };
 

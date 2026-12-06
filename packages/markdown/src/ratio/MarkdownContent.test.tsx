@@ -269,6 +269,30 @@ describe('MarkdownContent', () => {
       expect(container.textContent).not.toContain('Tip Øv');
     });
 
+    it('keeps what a callout holds mounted when it renders again', () => {
+      // The effect runs on mount and when the code changes, which it doesn't.
+      const mounts: string[] = [];
+      const Fence = ({ code }: MarkdownCodeBlockProps) => {
+        React.useEffect(() => {
+          mounts.push(code);
+        }, [code]);
+        return <pre data-testid="fence">{code}</pre>;
+      };
+      const md = '> [!TIP]\n> ```js\n> const a = 1;\n> ```';
+      const { container, rerender } = render(
+        <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Tips' } }} />
+      );
+      rerender(
+        <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Tips' } }} />
+      );
+      rerender(
+        <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Råd' } }} />
+      );
+
+      expect(container.textContent).toContain('Råd');
+      expect(mounts).toEqual(['const a = 1;']);
+    });
+
     it('keeps alerts as plain blockquotes with callouts={false}', () => {
       const { container } = render(
         <MarkdownContent markdown={'> [!NOTE]\n> Plain.'} callouts={false} />
