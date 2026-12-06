@@ -1,0 +1,18 @@
+/*
+ * @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+ * SPDX-FileCopyrightText: 2026 Losol AS
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/*
+ * The stylesheet of @eventuras/ratio-ui-music, exported as `./music.css`.
+ * Plain CSS: no Tailwind, so an app imports it as it is. It reads ratio-ui's
+ * tokens, so ratio-ui's own stylesheet comes first:
+ *
+ *   @import '@eventuras/ratio-ui/ratio-ui.css';
+ *   @import '@eventuras/ratio-ui-music/music.css';
+ *
+ * Each component adds its stylesheet here, below the tokens.
+ */
+
+@import './tokens/music.css';

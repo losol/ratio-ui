@@ -21,6 +21,7 @@ export default defineConfig({
       './packages/ratio-ui-core',
       './packages/ratio-ui',
       './packages/ratio-ui-sandbox',
+      './packages/ratio-ui-music',
 
       // Layout regressions need actual mobile viewports, independent of the
       // Storybook manager/preview iframe size.

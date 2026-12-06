@@ -1,0 +1,85 @@
+{
+  "name": "@eventuras/ratio-ui-music",
+  "version": "0.0.0",
+  "description": "Alpha — presentational music controls for Ratio UI: the shared maths now, keys, pads and a scope next",
+  "license": "MPL-2.0",
+  "homepage": "https://github.com/losol/ratio-ui/tree/main/packages/ratio-ui-music#readme",
+  "bugs": {
+    "url": "https://github.com/losol/ratio-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/losol/ratio-ui.git",
+    "directory": "packages/ratio-ui-music"
+  },
+  "keywords": [
+    "ratio-ui",
+    "music",
+    "piano",
+    "oscilloscope",
+    "alpha"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./music.css": "./dist/ratio-ui-music.css",
+    "./tokens/music.css": "./src/tokens/music.css"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/tokens/music.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/check-core-imports.mjs && node scripts/check-exports.mjs",
+    "check:core-imports": "node scripts/check-core-imports.mjs",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eventuras/eslint-config": "^1.0.6",
+    "@eventuras/ratio-ui": "workspace:^",
+    "@eventuras/typescript-config": "^1.1.1",
+    "@eventuras/vite-config": "^0.5.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vitest": "4.1.11"
+  },
+  "peerDependencies": {
+    "@eventuras/ratio-ui": "^2.41.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@eventuras/ratio-ui": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,65 @@
+/*
+ * @eventuras/ratio-ui-music · presentational music controls for ratio-ui
+ * SPDX-FileCopyrightText: 2026 Losol AS
+ * SPDX-License-Identifier: MPL-2.0
+ */
+
+/*
+ * Music tokens — the colours of the music controls. Each one falls back to a
+ * ratio-ui token, so the controls follow the page's theme, and each can be
+ * set per scope, so an instrument panel restyles its controls without a
+ * component variant:
+ *
+ *   .rack { --scope-line: var(--accent); --pad-held: var(--accent); }
+ *
+ * The defaults are provisional while the package is alpha: each is settled
+ * in the change that adds the component it belongs to.
+ */
+
+/* Also on the surface scopes: an alias like `var(--card)` resolves where
+   it's declared, so `:root` alone would ignore `.surface-dark`. */
+:root,
+.surface-light,
+.surface-dark {
+  /* Piano keys. A piano reads as one by its white and black keys, so these
+     stay light and dark in every colour scheme. */
+  --piano-white: var(--color-neutral-50);
+  --piano-white-text: var(--color-neutral-700);
+  --piano-black: var(--color-neutral-900);
+  --piano-black-text: var(--color-neutral-100);
+  --piano-border: var(--color-neutral-400);
+  /* A key that is held down. */
+  --piano-down: var(--color-primary-300);
+  /* Lit keys: a right and a wrong answer, and two tones for the app's own use. */
+  --piano-right: var(--success-solid);
+  --piano-right-text: var(--success-on-solid);
+  --piano-wrong: var(--error-solid);
+  --piano-wrong-text: var(--error-on-solid);
+  --piano-primary: var(--primary);
+  --piano-accent: var(--accent);
+  /* The mark on middle C and on a marked range. */
+  --piano-mark: var(--accent);
+
+  /* Pad: its face at rest, while held, and the ring of the selected pad. */
+  --pad-face: var(--card);
+  --pad-border: var(--border-2);
+  --pad-text: var(--text);
+  --pad-held: var(--primary);
+  --pad-held-text: var(--text-on-primary);
+  --pad-selected-border: var(--primary);
+  --pad-radius: var(--radius-lg);
+
+  /* Scope: the trace, the midline, and the screen they are drawn on. */
+  --scope-line: var(--primary);
+  --scope-grid: var(--border-2);
+  --scope-face: var(--card);
+  --scope-border: var(--border-2);
+
+  /* Beat indicator: the first beat of the bar, a count-in beat, any other
+     beat while it sounds, a beat at rest, and the number on a lit beat. */
+  --beat-accent: var(--accent);
+  --beat-count-in: var(--text-muted);
+  --beat-on: var(--primary);
+  --beat-off: var(--border-2);
+  --beat-lit-text: var(--text-on-primary);
+}
