@@ -1,6 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react-vite';
 import { RadioGroup, RadioGroupProps } from './RadioGroup';
 import { useState } from 'react';
+import { expect, within } from 'storybook/test';
 
 const meta: Meta<typeof RadioGroup> = {
   component: RadioGroup,
@@ -79,6 +80,16 @@ export const WithDescriptions: RadioGroupStory = () => {
   );
 };
 
+// Each radio is named by its label alone; the description and price describe it.
+WithDescriptions.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await expect(canvas.getByRole('radiogroup', { name: 'Choose a Plan' })).toBeInTheDocument();
+  const pro = canvas.getByRole('radio', { name: 'Pro Plan' });
+  await expect(pro).toHaveAccessibleDescription(
+    'For professionals who need advanced features 299 kr/month',
+  );
+};
+
 export const WithDisabledOption: RadioGroupStory = () => {
   const [value, setValue] = useState('available1');
 
@@ -133,6 +144,15 @@ export const WithError: RadioGroupStory = () => {
       ]}
     />
   );
+};
+
+// The group carries the error: invalid, and described by the message.
+WithError.play = async ({ canvasElement }) => {
+  const group = within(canvasElement).getByRole('radiogroup', {
+    name: 'Select an Option (Required)',
+  });
+  await expect(group).toHaveAttribute('aria-invalid', 'true');
+  await expect(group).toHaveAccessibleDescription('Please select an option');
 };
 
 export const PaymentMethod: RadioGroupStory = () => {

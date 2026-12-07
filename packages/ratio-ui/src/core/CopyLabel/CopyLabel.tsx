@@ -41,7 +41,7 @@ export interface CopyLabelLabels {
 
 // Token-driven focus ring, matching ActionButton / ToggleButtonGroup.
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)';
+  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)';
 
 /**
  * A label-value pair with one-tap copy-to-clipboard functionality.

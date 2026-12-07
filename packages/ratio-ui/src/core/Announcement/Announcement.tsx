@@ -267,7 +267,7 @@ const AnnouncementLink: React.FC<AnnouncementLinkProps> = ({
     className={cn(
       'rounded-xs font-semibold text-inherit underline decoration-current/50 underline-offset-[3px]',
       'transition-opacity hover:opacity-80',
-      'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+      'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
       className,
     )}
     {...rest}
@@ -296,7 +296,7 @@ const AnnouncementAction: React.FC<AnnouncementLinkProps> = ({
       buttonSizes.sm,
       buttonStyles.outline,
       'font-semibold text-inherit border-current/50 hover:border-current hover:bg-current/10',
-      'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+      'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
       className,
     )}
     {...rest}

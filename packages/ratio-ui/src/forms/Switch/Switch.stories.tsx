@@ -116,6 +116,12 @@ export const SettingsRows: Story = {
       ))}
     </div>
   ),
+  // The label names the switch; the description describes it, and is not
+  // folded into the name.
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const weekly = within(canvasElement).getByRole('switch', { name: 'Weekly summary' });
+    expect(weekly).toHaveAccessibleDescription('A digest of what was catalogued, every Monday');
+  },
 };
 
 /** The three sizes, on the same scale as `Button`. */

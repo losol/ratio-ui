@@ -51,7 +51,7 @@ const styles = {
   menuItem: cn(
     'cursor-pointer group relative flex w-full items-center gap-[11px] rounded-lg px-[11px] py-[9px]',
     '[font-size:var(--menu-font-size,14px)] [font-weight:var(--menu-font-weight,400)] text-(--text) transition-colors hover:bg-card-hover',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
     'data-[current]:text-(--primary) data-[current]:bg-[color-mix(in_oklch,var(--accent)_12%,transparent)]',
     'data-[current]:before:content-[""] data-[current]:before:absolute data-[current]:before:left-[3px]',
     'data-[current]:before:top-2 data-[current]:before:bottom-2 data-[current]:before:w-[3px]',
@@ -81,7 +81,7 @@ const styles = {
     // Native :active, not data-pressed: React Aria keeps data-pressed on the
     // trigger while its menu is open, which would hold the press transform.
     'active:[transform:var(--menu-trigger-transform-active)]',
-    'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-(--focus-ring)',
+    'focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-(--focus-ring)',
     'aria-expanded:border-(--menu-trigger-open-border) aria-expanded:bg-(--menu-trigger-open-bg) aria-expanded:text-(--menu-trigger-open-fg)',
     'aria-expanded:shadow-(--menu-trigger-open-shadow) aria-expanded:[transform:var(--menu-trigger-open-transform)]',
   ),

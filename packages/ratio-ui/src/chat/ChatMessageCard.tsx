@@ -122,7 +122,7 @@ export const ChatMessageCard: React.FC<ChatMessageCardProps> = ({
           href={roomHref}
           className={cn(
             'self-start rounded-xs text-sm font-medium text-(--primary) no-underline underline-offset-2',
-            'hover:underline focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+            'hover:underline focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
           )}
         >
           {l.seeInRoom} <span aria-hidden>→</span>

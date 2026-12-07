@@ -16,6 +16,10 @@ export interface PageOverlayProps {
   className?: string;
   /** Child components to display inside the overlay */
   children: React.ReactNode;
+  /** Accessible name of the overlay, when no element in it names it. */
+  'aria-label'?: string;
+  /** Id of the element that names the overlay, usually its heading. */
+  'aria-labelledby'?: string;
 }
 
 const statusOverlayClasses: Record<Status, string> = {
@@ -29,7 +33,7 @@ const statusOverlayClasses: Record<Status, string> = {
 /**
  * Generic fullscreen page overlay component.
  *
- * Use this for critical content that should block the UI, such as:
+ * Use this for critical content that should cover the UI, such as:
  * - Fatal errors (status="error")
  * - Loading states
  * - Important messages
@@ -37,7 +41,7 @@ const statusOverlayClasses: Record<Status, string> = {
  *
  * @example
  * ```tsx
- * <PageOverlay status="error">
+ * <PageOverlay status="error" aria-label="Fatal error">
  *   <ErrorBlock type="server-error" status="error">
  *     <ErrorBlock.Title>Fatal Error</ErrorBlock.Title>
  *     <ErrorBlock.Description>The application encountered a critical error.</ErrorBlock.Description>
@@ -50,7 +54,12 @@ export function PageOverlay({
   fullScreen = true,
   className,
   children,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: Readonly<PageOverlayProps>) {
+  // A dialog, but not a modal one: the overlay neither moves focus in nor
+  // keeps it there, so it must not tell assistive technology that the page
+  // behind it is inert (`aria-modal`). Name it with `aria-labelledby`.
   return (
     <div
       className={cn(
@@ -60,7 +69,8 @@ export function PageOverlay({
         className,
       )}
       role="dialog"
-      aria-modal="true"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
       aria-live="assertive"
     >
       <div className="w-full max-w-2xl bg-card rounded-lg shadow-(--panel-shadow) p-6 sm:p-8">

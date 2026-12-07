@@ -58,18 +58,37 @@ export function RadioGroup<T extends string = string>({
   className = '',
   disabled = false,
 }: Readonly<RadioGroupProps<T>>) {
+  // Ids tie the group to its label and error, and each radio to its own
+  // description and price, so they are read as descriptions, not names.
+  // They derive from `name`, which is unique per group (an id reference list
+  // splits on whitespace, so it is collapsed).
+  const baseId = `radiogroup-${name.replace(/\s+/g, '-')}`;
+  const labelId = `${baseId}-label`;
+  const errorId = `${baseId}-error`;
+
   return (
-    <div className={className}>
+    <div
+      className={className}
+      role="radiogroup"
+      aria-labelledby={label ? labelId : undefined}
+      aria-describedby={error ? errorId : undefined}
+      aria-invalid={error ? true : undefined}
+    >
       {label && (
-        <label className={`${labelClassName} [--label-gap:0.75rem]`}>
+        <label id={labelId} className={`${labelClassName} [--label-gap:0.75rem]`}>
           {label}
         </label>
       )}
 
       <div className="space-y-3">
-        {options.map((option) => {
+        {options.map((option, index) => {
           const isSelected = value === option.value;
           const isDisabled = disabled || option.disabled;
+          const optionId = `${baseId}-option-${index}`;
+          const describedBy = [
+            option.description && `${optionId}-description`,
+            option.price && `${optionId}-price`,
+          ].filter(Boolean).join(' ');
 
           return (
             <label
@@ -92,10 +111,13 @@ export function RadioGroup<T extends string = string>({
                   checked={isSelected}
                   onChange={(e) => !isDisabled && onChange(e.target.value as T)}
                   disabled={isDisabled}
+                  aria-labelledby={`${optionId}-label`}
+                  aria-describedby={describedBy || undefined}
                   className="mt-0.5 h-4 w-4 text-(--primary) focus:ring-2 focus:ring-(--focus-ring)"
                 />
                 <div className="flex-1">
                   <span
+                    id={`${optionId}-label`}
                     className={`block text-sm font-medium ${
                       isSelected ? 'text-(--text-on-primary)' : 'text-(--text)'
                     }`}
@@ -104,6 +126,7 @@ export function RadioGroup<T extends string = string>({
                   </span>
                   {option.description && (
                     <span
+                      id={`${optionId}-description`}
                       className={`block text-xs mt-1 ${
                         isSelected
                           ? 'text-(--text-on-primary) opacity-80'
@@ -118,6 +141,7 @@ export function RadioGroup<T extends string = string>({
 
               {option.price && (
                 <span
+                  id={`${optionId}-price`}
                   className={`text-sm font-semibold ml-3 ${
                     isSelected ? 'text-(--text-on-primary)' : 'text-(--text)'
                   }`}
@@ -131,7 +155,7 @@ export function RadioGroup<T extends string = string>({
       </div>
 
       {error && (
-        <p className="mt-2 text-sm text-error-text">{error}</p>
+        <p id={errorId} className="mt-2 text-sm text-error-text">{error}</p>
       )}
     </div>
   );

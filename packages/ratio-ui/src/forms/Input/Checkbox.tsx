@@ -34,6 +34,8 @@ interface SubComponentProps {
   /** Drop the default classes and style from scratch with `className`. */
   unstyled?: boolean;
   htmlFor?: string;
+  /** Element id. `Checkbox` sets it on a direct `Checkbox.Description` child to describe the input. */
+  id?: string;
 }
 
 export interface CheckboxProps
@@ -59,9 +61,9 @@ export const CheckBoxLabel: FC<SubComponentProps> = ({ children, className, unst
   );
 };
 
-export const CheckBoxDescription: FC<SubComponentProps> = ({ children, className, unstyled = false }) => {
+export const CheckBoxDescription: FC<SubComponentProps> = ({ children, className, unstyled = false, id }) => {
   const descriptionClassName = cn(!unstyled && checkboxStyles.description, className);
-  return <p className={descriptionClassName}>{children}</p>;
+  return <p id={id} className={descriptionClassName}>{children}</p>;
 };
 
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
@@ -74,19 +76,29 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) 
     disabled,
     defaultChecked,
     testId,
+    'aria-describedby': ariaDescribedBy,
     ...rest
   } = props;
 
   const checkboxClassName = cn(!unstyled && checkboxStyles.checkbox, className);
   const containerClass = cn(!unstyled && checkboxStyles.container, containerClassName);
 
-  // Add the htmlFor attribute to the label
+  // Tie the label to the input with htmlFor, and the description with
+  // aria-describedby, so it is read after the name.
+  const descriptionIds: string[] = [];
   const enhancedChildren = React.Children.map(children, child => {
     if (React.isValidElement<SubComponentProps>(child) && child.type === CheckBoxLabel) {
       return React.cloneElement(child, { htmlFor: id } as SubComponentProps);
     }
+    if (React.isValidElement<SubComponentProps>(child) && child.type === CheckBoxDescription) {
+      const descriptionId =
+        child.props.id ?? `${id}-description${descriptionIds.length ? `-${descriptionIds.length}` : ''}`;
+      descriptionIds.push(descriptionId);
+      return React.cloneElement(child, { id: descriptionId } as SubComponentProps);
+    }
     return child;
   });
+  const describedBy = [ariaDescribedBy, ...descriptionIds].filter(Boolean).join(' ') || undefined;
 
   return (
     <div key={id} className={containerClass}>
@@ -98,6 +110,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) 
         disabled={disabled}
         defaultChecked={defaultChecked}
         data-testid={testId}
+        aria-describedby={describedBy}
         {...rest}
       />
       {enhancedChildren}

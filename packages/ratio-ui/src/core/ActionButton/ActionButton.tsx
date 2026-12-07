@@ -156,7 +156,7 @@ export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(fun
         'transition-colors duration-150 ease-out',
         'enabled:hover:bg-(--action-button-bg-hover) enabled:hover:text-(--action-button-fg-hover)',
         'enabled:active:scale-95 data-pressed:scale-95',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
         'disabled:opacity-40 disabled:cursor-not-allowed',
         // Sizes — height fixed; horizontal padding auto-strips when the
         // button only contains a single svg (icon-only stays square).

@@ -281,7 +281,7 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
         'flex min-h-0 flex-1 flex-col gap-px overflow-y-auto px-(--chat-log-px) py-3',
         'text-[0.875rem] leading-normal text-(--text)',
         layout === 'cards' && 'gap-0 text-base',
-        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none focus-visible:ring-inset',
+        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden focus-visible:ring-inset',
         className,
       )}
     >
@@ -392,7 +392,7 @@ const MessageTime: React.FC<MessageTimeProps> = ({
       className={cn(
         className,
         'rounded-xs no-underline hover:text-(--text-muted) hover:underline',
-        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
       )}
     >
       {time}

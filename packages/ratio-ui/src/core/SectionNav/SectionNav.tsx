@@ -146,7 +146,7 @@ export function SectionNav({
                 className={cn(
                   'inline-flex items-center font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] no-underline',
                   rowHeight,
-                  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+                  'transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
                   current ? 'text-(--text)' : 'text-(--text-subtle) hover:text-(--text)',
                 )}
               >
