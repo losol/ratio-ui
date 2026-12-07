@@ -7,12 +7,24 @@ maintained in [origo](https://github.com/losol/origo).
 
 ## Packages
 
-| Package                       | Path                                                   | Description                                                                         |
-| ----------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `@eventuras/ratio-ui`         | [`packages/ratio-ui`](packages/ratio-ui)               | Core React components, layout primitives, forms, design tokens, CSS, and Storybook. |
-| `@eventuras/ratio-ui-next`    | [`packages/ratio-ui-next`](packages/ratio-ui-next)     | Next.js wrappers for Ratio UI `Image` and `Link`.                                   |
-| `@eventuras/ratio-ui-core`    | [`packages/ratio-ui-core`](packages/ratio-ui-core)     | The design system as data: theme values and the token vocabulary. No React, no CSS. |
-| `@eventuras/ratio-ui-native`  | [`packages/ratio-ui-native`](packages/ratio-ui-native) | Ratio UI for React Native and Expo: Text, Button and Card from the core theme data. |
+| Package | On npm | Description |
+| --- | --- | --- |
+| [`@eventuras/ratio-ui`](packages/ratio-ui) | yes | Core React components, layout primitives, forms, design tokens, CSS, and Storybook. |
+| [`@eventuras/ratio-ui-core`](packages/ratio-ui-core) | yes | The design system as data: theme values and the token vocabulary. No React, no CSS. |
+| [`@eventuras/ratio-ui-next`](packages/ratio-ui-next) | yes | Next.js wrappers for Ratio UI `Image` and `Link`. |
+| [`@eventuras/ratio-ui-native`](packages/ratio-ui-native) | yes | Ratio UI for React Native and Expo, drawn from the core theme data. |
+| [`@eventuras/ratio-ui-codeeditor`](packages/ratio-ui-codeeditor) | yes (alpha) | A CodeMirror 6 code editor dressed in Ratio UI. |
+| [`@eventuras/ratio-ui-shiki`](packages/ratio-ui-shiki) | yes (alpha) | Shiki syntax highlighting for Ratio UI's `CodeBlock`. |
+| [`@eventuras/ratio-ui-music`](packages/ratio-ui-music) | not yet | Presentational music controls: piano keyboard, pads, scope, beat indicator. |
+| [`@eventuras/ratio-ui-sandbox`](packages/ratio-ui-sandbox) | not yet | Interactive React examples in a frame on a separate sandbox origin. |
+| [`@eventuras/datatable`](packages/datatable) | yes | Data table on TanStack Table: sorting, filtering, pagination, expandable rows. |
+| [`@eventuras/markdown`](packages/markdown) | yes | Markdown rendered with Ratio UI components. |
+| [`@eventuras/markdown-core`](packages/markdown-core) | yes | Framework-agnostic markdown utilities and remark plugins. |
+| [`@eventuras/markdown-react`](packages/markdown-react) | yes | React markdown engine behind a renderer contract that design-system bindings fill. |
+
+"Not yet" means the package has no release on the npm registry: it has no
+`*-publish.yml` workflow, so a release tags it without publishing it (see
+[Changesets And Releases](#changesets-and-releases)).
 
 ## Requirements
 
@@ -37,7 +49,7 @@ pnpm lint           # lint all packages
 pnpm test           # run all tests (unit + Storybook play tests; needs Chromium)
 pnpm test:unit      # package unit tests only
 pnpm test:storybook # Storybook play tests in Chromium
-pnpm dev            # run package dev tasks configured for Turbo
+pnpm dev            # same as pnpm storybook
 ```
 
 The Storybook play tests need a Chromium binary: run
@@ -52,13 +64,17 @@ pnpm storybook      # start Storybook on http://127.0.0.1:6006
 pnpm storybook:mcp  # run the Storybook MCP server
 ```
 
-For focused package work, run commands through pnpm's filter support:
+For focused package work, run a package's own scripts through pnpm's filter
+support, and pick a Vitest project for its tests:
 
 ```bash
-pnpm --filter @eventuras/ratio-ui storybook
-pnpm --filter @eventuras/ratio-ui test
-pnpm --filter @eventuras/ratio-ui-next build
+pnpm --filter @eventuras/ratio-ui build
+pnpm --filter @eventuras/ratio-ui-next lint
+pnpm exec vitest run --project ratio-ui   # one package's unit tests
 ```
+
+Storybook and the Vitest workspace are configured at the repository root, so
+`@eventuras/ratio-ui` has no `storybook` or `test` script of its own.
 
 ## Repository Layout
 
@@ -90,7 +106,7 @@ single root barrel:
 
 ```tsx
 import { Button } from '@eventuras/ratio-ui/core/Button';
-import { TextField } from '@eventuras/ratio-ui/forms/Input';
+import { TextField } from '@eventuras/ratio-ui/forms';
 ```
 
 Most application entry points also need one of the CSS entry points from
