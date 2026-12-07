@@ -38,10 +38,12 @@ import {
 /**
  * Server-safe carrier for the compound statics — a plain function this module
  * owns, so `Object.assign` below never touches a client reference. It renders
- * the real (client) root and forwards everything untouched.
+ * the real (client) root with the children already sorted into `slots`.
  */
-function NavbarShell(props: Readonly<NavbarProps>): ReactElement {
-  return <NavbarRoot {...props} slots={sortChildren(props.children)} />;
+function NavbarShell({ children, ...rest }: Readonly<NavbarProps>): ReactElement {
+  // The root renders from `slots`; passing `children` as well would send a
+  // server caller's children to the client twice.
+  return <NavbarRoot {...rest} slots={sortChildren(children)} />;
 }
 
 /**
