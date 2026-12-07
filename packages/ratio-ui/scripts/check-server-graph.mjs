@@ -20,8 +20,9 @@
  *       re-exporting it, or carrying it as a compound static
  *       (`Object.assign(Shell, { Item: TabItem })`).
  *   (b) Client-only code in a module without the directive: React hooks,
- *       `createContext`, or an import of `react-aria-components` (whose files
- *       import `client-only`). Next.js fails the build or the prerender.
+ *       `createContext`, a class component, or an import of
+ *       `react-aria-components` (whose files import `client-only`). Next.js
+ *       fails the build or the prerender.
  *   (c) An event handler created in a module without the directive
  *       (`onChange={(e) => …}`). It cannot cross to the client, so the
  *       prerender fails with "Event handlers cannot be passed to Client
@@ -52,8 +53,14 @@ const DIST = resolve(process.argv[2] ?? resolve(pkgRoot, 'dist'));
 /** `'use client'` as the first statement, allowing the emitted banner above it. */
 const DIRECTIVE = /^(?:\s*\/\*[\s\S]*?\*\/\s*)?["']use client["']/;
 
-/** React APIs that only work in client components. `useId` is allowed on the server. */
+/**
+ * React APIs that only work in client components. `useId` is allowed on the
+ * server. `Component` and `PureComponent` are undefined there, so a class
+ * component fails with "Class extends value undefined".
+ */
 const CLIENT_ONLY_REACT = new Set([
+  'Component',
+  'PureComponent',
   'createContext',
   'useActionState',
   'useCallback',
@@ -213,7 +220,7 @@ function check(info) {
       /^(React|react|React\d*|import_react\d*)$/.test(node.object.name) &&
       CLIENT_ONLY_REACT.has(node.property.name)
     ) {
-      problems.push(`${where(node)}  calls ${node.object.name}.${node.property.name} without 'use client'`);
+      problems.push(`${where(node)}  uses ${node.object.name}.${node.property.name} without 'use client'`);
     }
     // jsx('input', { onChange: (e) => … }) — a handler created on the server
     // cannot be serialised, so the prerender fails.

@@ -7,6 +7,7 @@ import { cleanup } from '@testing-library/react';
 import { Button } from '../src/core/Button';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
+import { TextField } from '../src/forms/Input/TextField';
 import { Drawer } from '../src/layout/Drawer';
 import { Meter, ProgressBar, ProgressRing } from '../src/visuals/Progress';
 
@@ -38,6 +39,35 @@ describe('Progress components render their value on the server', () => {
     const html = renderToStaticMarkup(<Meter value={3} max={4} aria-label="Seats" />);
     expect(html).toContain('ratio-meter-fill');
     expect(html).toContain('width:75%');
+  });
+});
+
+describe('TextField from a Server Component', () => {
+  // A Server Component may not create a ref. TextField used to wrap the
+  // caller's ref in a callback and always set it, so a server page failed at
+  // prerender with "Refs cannot be used in Server Components".
+  const control = (el: React.ReactElement) =>
+    React.Children.toArray((el.props as { children: React.ReactNode }).children).find(
+      (c): c is React.ReactElement<{ ref?: unknown }> =>
+        React.isValidElement(c) && (c.type === 'input' || c.type === 'textarea'),
+    );
+
+  it('sets no ref on the control when the caller gives none', () => {
+    expect(control(TextField({ name: 'email', noWrapper: true }))?.props.ref).toBeUndefined();
+    expect(control(TextField({ name: 'bio', multiline: true, noWrapper: true }))?.props.ref).toBeUndefined();
+  });
+
+  it('still hands the caller\'s ref the element, as an object or a callback', () => {
+    const object = React.createRef<HTMLElement>();
+    let viaCallback: HTMLElement | null = null;
+    render(
+      <>
+        <TextField name="a" label="A" ref={object} />
+        <TextField name="b" label="B" multiline ref={(el) => { viaCallback = el; }} />
+      </>,
+    );
+    expect(object.current).toBe(screen.getByLabelText('A'));
+    expect(viaCallback).toBe(screen.getByLabelText('B'));
   });
 });
 
