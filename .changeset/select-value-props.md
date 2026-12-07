@@ -11,3 +11,5 @@ Nothing stops working. `selectedKey`, `defaultSelectedKey` and `onSelectionChang
 `PhoneInput`'s country picker uses React Aria's current `ComboBox` props too. Its own props do not change; the one difference is that picking the country that is already selected no longer calls `onChange` a second time with the same number.
 
 The 3.0 upgrade guide also names the chat components by their exports (`ChatLog`, `ChatUsers`, `ChatMessageCard`), names `Navbar.Toggle` (not `Navbar`) as the component with the deprecated `ariaLabel`, and `Menu.ThemeToggle` for `lightLabel` and `darkLabel`.
+
+`Select`'s list is now at least as wide as its trigger. The width class was written in Tailwind 3 syntax and produced no valid CSS, so the list shrank to its longest option (124px under a 280px trigger in the basic example).

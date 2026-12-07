@@ -79,6 +79,11 @@ export const Basic: Story = {
 
     await userEvent.click(trigger);
     const option = within(document.body).getByRole('option', { name: 'Ethics' });
+    // The list is at least as wide as the trigger it opens from.
+    const list = within(document.body).getByRole('listbox');
+    await expect(list.getBoundingClientRect().width).toBeGreaterThanOrEqual(
+      trigger.getBoundingClientRect().width - 2,
+    );
     await userEvent.click(option);
 
     await expect(trigger).toHaveTextContent('Ethics');
