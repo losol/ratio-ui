@@ -80,8 +80,8 @@ export const ARow: Story = {
         <Setting label="Scale" description="The notes the grid offers.">
           <Select
             className="w-40"
-            selectedKey={scale}
-            onSelectionChange={(v) => v && setScale(v)}
+            value={scale}
+            onChange={(v) => v && setScale(v)}
             options={[
               { value: 'pentatonic', label: 'Pentatonic' },
               { value: 'major', label: 'Major' },

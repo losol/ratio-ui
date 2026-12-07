@@ -101,6 +101,34 @@ export const FailingValidation: Story = {
   },
 };
 
+/** Picking a country from the list updates the code and the full number. */
+export const PickCountry: Story = {
+  render: (args) => {
+    const [value, setValue] = useState<string | null>(null);
+    return (
+      <DemoWrapper value={value}>
+        <PhoneInput {...args} onChange={({ fullNumber }) => setValue(fullNumber)} />
+      </DemoWrapper>
+    );
+  },
+  args: {
+    name: 'phone',
+    label: 'Phone Number',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const combo = canvas.getByRole('combobox', { name: 'Select country code' });
+    await expect(combo).toHaveValue('+47');
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Phone Number' }), '12345678');
+
+    await userEvent.clear(combo);
+    await userEvent.type(combo, 'Sweden');
+    await userEvent.click(await within(document.body).findByRole('option', { name: /Sweden/ }));
+
+    await expect(combo).toHaveValue('+46');
+    await expect(await canvas.findByText('+4612345678')).toBeInTheDocument();
+  },
+};
 
 /** `labels` translates the built-in names, placeholders and the length error. */
 export const Localized: Story = {
