@@ -7,7 +7,7 @@ import React from 'react';
 import type { SpacingProps } from '../../tokens/spacing';
 import { buildSpacingClasses } from '../../tokens/spacing';
 import { cn } from '../../utils/cn';
-import { buttonSizes, buttonStyles } from '../Button/Button';
+import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 import './Link.css';
 
 export interface LinkProps extends SpacingProps {

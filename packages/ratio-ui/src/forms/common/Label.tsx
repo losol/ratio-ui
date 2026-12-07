@@ -2,19 +2,12 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import { Label as AriaLabel } from 'react-aria-components';
 import type { ComponentProps } from 'react';
 import { cn } from '../../utils/cn';
-
-/**
- * Shared field-label classes, driven by the `--label-*` tokens in
- * tokens/form.css. Exported for form components that need a label-styled
- * element other than `<Label>` (e.g. a group caption).
- */
-export const labelClassName =
-  'block mb-(--label-gap) cursor-default ' +
-  'text-(length:--label-font-size) leading-(--label-line-height) ' +
-  'font-(--label-font-weight) text-(--label-color)';
+import { labelClassName } from './labelClassName';
 
 /**
  * Label component with ratio-ui default styling.

@@ -4,9 +4,9 @@
 
 // Directive-free on purpose — see the note in `core/Navbar/index.tsx`.
 
-import { forwardRef } from 'react';
+import { Children, forwardRef, isValidElement } from 'react';
 
-import { ButtonAvatar, ButtonLabel, ButtonRoot, type ButtonProps } from './Button';
+import { ButtonAvatar, ButtonLabel, ButtonRoot, type ButtonParts, type ButtonProps } from './Button';
 
 /**
  * Server-safe carrier for the compound statics. `forwardRef` rather than a
@@ -16,23 +16,31 @@ import { ButtonAvatar, ButtonLabel, ButtonRoot, type ButtonProps } from './Butto
  * reference.
  */
 const ButtonShell = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
-  return <ButtonRoot {...props} ref={ref} />;
+  // Find the parts here, not in the root: children a server component passes
+  // to a client component arrive there as lazy elements, whose `type` is not
+  // `ButtonAvatar`. Here both sides hold the same reference.
+  const childArray = Children.toArray(props.children);
+  const parts: ButtonParts = {
+    hasParts: childArray.some((c) => isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel)),
+    hasAvatar: childArray.some((c) => isValidElement(c) && c.type === ButtonAvatar),
+  };
+  return <ButtonRoot {...props} parts={parts} ref={ref} />;
 });
 ButtonShell.displayName = 'Button';
 
 /**
  * Button — `Button.Avatar` and `Button.Label` compose the trigger-pill layout.
  *
- * Both parts stay client components alongside the root, which detects them by
- * identity (`c.type === ButtonAvatar`); splitting them across the RSC boundary
- * would break that check silently.
+ * Both parts stay client components alongside the root. The shell above finds
+ * them among the children by identity (`c.type === ButtonAvatar`), not the
+ * client root, which would see a server caller's children as lazy elements.
  */
 export const Button = Object.assign(ButtonShell, {
   Avatar: ButtonAvatar,
   Label: ButtonLabel,
 });
 
-export { buttonStyles } from './Button';
+export { buttonStyles } from './buttonStyles';
 export { ButtonGroup } from './ButtonGroup';
 
 export type { ButtonProps, ButtonAvatarProps, ButtonLabelProps } from './Button';

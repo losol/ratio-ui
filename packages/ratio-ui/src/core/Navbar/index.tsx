@@ -16,7 +16,7 @@
 // references, React rejects the write outright with "Cannot assign to a client
 // module from a server module."
 
-import type { ReactElement } from 'react';
+import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 
 import {
   NavbarActions,
@@ -32,6 +32,7 @@ import {
   NavbarSpacer,
   NavbarToggle,
   type NavbarProps,
+  type NavbarSlots,
 } from './Navbar';
 
 /**
@@ -40,7 +41,29 @@ import {
  * the real (client) root and forwards everything untouched.
  */
 function NavbarShell(props: Readonly<NavbarProps>): ReactElement {
-  return <NavbarRoot {...props} />;
+  return <NavbarRoot {...props} slots={sortChildren(props.children)} />;
+}
+
+/**
+ * Finds `Navbar.Row` and `Navbar.Collapse` among the children (fragments
+ * unwrapped). This runs here, not in the client root: children a server
+ * component passes to a client component arrive there as lazy elements, whose
+ * `type` is not `NavbarRow`. Here both sides hold the same reference.
+ */
+function sortChildren(children: ReactNode): NavbarSlots {
+  const flatten = (nodes: ReactNode): ReactNode[] =>
+    Children.toArray(nodes).flatMap((c) =>
+      isValidElement(c) && c.type === Fragment
+        ? flatten((c.props as { children?: ReactNode }).children)
+        : [c],
+    );
+  const all = flatten(children);
+  const collapses = all.filter((c) => isValidElement(c) && c.type === NavbarCollapse);
+  return {
+    hasRows: all.some((c) => isValidElement(c) && c.type === NavbarRow),
+    collapses,
+    bar: collapses.length ? all.filter((c) => !collapses.includes(c)) : all,
+  };
 }
 NavbarShell.displayName = 'Navbar';
 
@@ -61,10 +84,9 @@ NavbarShell.displayName = 'Navbar';
  * ```
  *
  * Every part stays a client component, exactly as before. `Navbar.Row` and
- * `Navbar.Collapse` are detected by identity inside the root
- * (`c.type === NavbarRow`), which only holds while they live on the same side
- * of the RSC boundary as the root — so moving the presentational parts to
- * server modules would silently break row layout and collapse placement.
+ * `Navbar.Collapse` are found by identity in the shell above
+ * (`c.type === NavbarRow`), not in the client root, which would see a server
+ * caller's children as lazy elements.
  */
 export const Navbar = Object.assign(NavbarShell, {
   Row: NavbarRow,

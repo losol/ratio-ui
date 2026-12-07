@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { labelClassName } from '../common/Label';
+import { labelClassName } from '../common/labelClassName';
+import { RadioGroupInput } from './RadioGroup.client';
 
 export interface RadioOption<T extends string = string> {
   value: T;
@@ -85,12 +86,11 @@ export function RadioGroup<T extends string = string>({
               }`}
             >
               <div className="flex-1 flex items-start gap-3">
-                <input
-                  type="radio"
+                <RadioGroupInput
                   name={name}
                   value={option.value}
                   checked={isSelected}
-                  onChange={(e) => !isDisabled && onChange(e.target.value as T)}
+                  onChange={onChange as (value: string) => void}
                   disabled={isDisabled}
                   className="mt-0.5 h-4 w-4 text-(--primary) focus:ring-2 focus:ring-(--focus-ring)"
                 />

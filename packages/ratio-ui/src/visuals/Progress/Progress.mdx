@@ -91,4 +91,4 @@ Avoid hardcoding hex values unless the color is outside the design system (e.g. 
 
 ## Animation
 
-Both components animate from 0 to the actual value on mount via a shared `useProgressAnimation` hook. The hook uses `requestAnimationFrame` to flip a flag after first paint, which triggers the CSS transition.
+Both components animate from 0 to the actual value on mount with a CSS animation (`Progress.css`), and run later value changes through a CSS transition. No client code is involved, so they render from React Server Components, and the server-rendered markup already carries the real value.

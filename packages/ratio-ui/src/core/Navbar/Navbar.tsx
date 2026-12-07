@@ -360,8 +360,22 @@ export function NavbarRow({ children, variant, className }: Readonly<NavbarRowPr
   );
 }
 
+/**
+ * The children, sorted. `index.tsx` sorts them and passes the result in:
+ * children a server component passes to this client root arrive as lazy
+ * elements, so `c.type === NavbarRow` cannot be checked here.
+ */
+export interface NavbarSlots {
+  hasRows: boolean;
+  /** `Navbar.Collapse` panels, rendered below the bar row. */
+  collapses: ReactNode[];
+  /** Everything else, in order. */
+  bar: ReactNode[];
+}
+
 export const NavbarRoot = ({
   children,
+  slots,
   bgColor,
   sticky = false,
   overlay = false,
@@ -372,7 +386,7 @@ export const NavbarRoot = ({
   wash,
   className,
   ...rest
-}: Readonly<NavbarProps>) => {
+}: Readonly<NavbarProps & { slots?: NavbarSlots }>) => {
   const uid = useId();
   const [openPanel, setOpenPanel] = useState<string | null>(null);
   const disclosureApi: NavbarDisclosureApi = {
@@ -389,16 +403,19 @@ export const NavbarRoot = ({
         ? flattenChildren((c.props as { children?: ReactNode }).children)
         : [c],
     );
-  const childArray = flattenChildren(children);
+  const childArray = slots ? [] : flattenChildren(children);
   // With Navbar.Row children the rows own their layout — the inner wrapper
   // just stacks them full-bleed (width still follows container/fluid).
-  const hasRows = childArray.some((c) => isValidElement(c) && c.type === NavbarRow);
+  const hasRows = slots?.hasRows ?? childArray.some((c) => isValidElement(c) && c.type === NavbarRow);
   // Navbar.Collapse panels render BELOW the bar row; each pairs with a
   // Navbar.Toggle through the disclosure context (one open at a time).
-  const collapses = childArray.filter((c) => isValidElement(c) && c.type === NavbarCollapse);
-  const barChildren = collapses.length
-    ? childArray.filter((c) => !collapses.includes(c))
-    : childArray;
+  const collapses: ReactNode[] =
+    slots?.collapses ?? childArray.filter((c) => isValidElement(c) && c.type === NavbarCollapse);
+  const barChildren = slots
+    ? slots.bar
+    : collapses.length
+      ? childArray.filter((c) => !collapses.includes(c))
+      : childArray;
   // overlay takes precedence over sticky when both are passed. A static bar
   // is still positioned, so the wash layer anchors to it.
   const positionClass = overlay

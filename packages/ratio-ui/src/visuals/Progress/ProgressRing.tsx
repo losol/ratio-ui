@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import React from 'react';
-import { useProgressAnimation, resolveColor, type ProgressColor } from './useProgressAnimation';
+import { progressFraction, resolveColor, type ProgressColor } from './progress';
+import './Progress.css';
 
 type ProgressRingProps = {
   value: number;
@@ -28,7 +29,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   className = '',
   children,
 }) => {
-  const { pct, animated } = useProgressAnimation(value, max);
+  const pct = progressFraction(value, max);
   const resolvedColor = resolveColor(color);
   const r = (size - strokeWidth) / 2;
   const C = 2 * Math.PI * r;
@@ -66,10 +67,16 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           strokeWidth={strokeWidth}
           strokeLinecap={roundCaps ? 'round' : 'butt'}
           strokeDasharray={C}
-          strokeDashoffset={animated ? offset : C}
-          style={{
-            transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
-          }}
+          strokeDashoffset={offset}
+          // Sweeps in from empty on mount with a CSS animation (Progress.css),
+          // so this renders on the server with no client code.
+          className="ratio-progress-ring-fill"
+          style={
+            {
+              '--progress-circumference': C,
+              transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
+            } as React.CSSProperties
+          }
         />
       </svg>
       {children && (

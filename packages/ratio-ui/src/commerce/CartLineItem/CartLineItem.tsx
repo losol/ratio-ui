@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import React from 'react';
+import { CartLineItemQuantity, CartLineItemRemove } from './CartLineItem.client';
 
 export interface CartLineItemData {
   productId: string;
@@ -112,16 +113,13 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
 
         {showQuantityControls && QuantityField && onQuantityChange && (
           <div className="mt-2">
-            <QuantityField
+            <CartLineItemQuantity
+              QuantityField={QuantityField}
+              productId={item.productId}
+              onQuantityChange={onQuantityChange}
+              onRemove={onRemove}
               value={item.quantity}
               minValue={0}
-              onChange={(nextQuantity: number) => {
-                if (nextQuantity === 0 && onRemove) {
-                  onRemove(item.productId);
-                  return;
-                }
-                onQuantityChange(item.productId, nextQuantity);
-              }}
               decrementAriaLabel={decreaseQuantity}
               incrementAriaLabel={increaseQuantity}
               aria-label={quantity}
@@ -133,13 +131,9 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
 
       <div className="flex flex-col items-end justify-between">
         {showQuantityControls && onRemove && (
-          <button
-            type="button"
-            onClick={() => onRemove(item.productId)}
-            className="text-sm text-error-text hover:opacity-80"
-          >
+          <CartLineItemRemove productId={item.productId} onRemove={onRemove}>
             {remove}
-          </button>
+          </CartLineItemRemove>
         )}
         <div className="text-right">
           <p className="text-sm font-semibold text-(--text) whitespace-nowrap">

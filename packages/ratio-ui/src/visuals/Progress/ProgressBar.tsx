@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import React from 'react';
-import { useProgressAnimation, resolveColor, type ProgressColor } from './useProgressAnimation';
+import { progressFraction, resolveColor, type ProgressColor } from './progress';
+import './Progress.css';
 
 type ProgressBarProps = {
   value: number;
@@ -24,9 +25,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   showValue = true,
   className = '',
 }) => {
-  const { pct, animated } = useProgressAnimation(value, max);
+  const pct = progressFraction(value, max);
   const resolvedColor = resolveColor(color);
-  const widthPct = `${(animated ? pct : 0) * 100}%`;
+  const widthPct = `${pct * 100}%`;
 
   return (
     <div className={className}>
@@ -55,6 +56,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         }}
       >
         <div
+          // Grows from 0 on mount with a CSS animation (Progress.css), so
+          // this renders on the server with no client code.
+          className="ratio-progress-bar-fill"
           style={{
             width: widthPct,
             height: '100%',

@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import React, { ReactNode } from 'react';
 import {
   Button as AriaButton,
@@ -11,7 +13,7 @@ import {
   Popover,
 } from 'react-aria-components';
 import { ChevronDown, LoaderCircle } from '../../icons';
-import { buttonStyles, buttonSizes } from '../Button/Button';
+import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 
 export interface SplitButtonAction {
   id: string;
