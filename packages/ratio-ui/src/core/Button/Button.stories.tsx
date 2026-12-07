@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from '@storybook/react-vite';
 import { Home } from '../../icons';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '.';
 import type { ButtonProps } from './Button';
@@ -96,6 +96,21 @@ export const TextButton = Template.bind({});
 TextButton.args = {
   variant: 'text',
   children: 'Text',
+};
+// The text variant's hover is a translucent tint (`bg-primary-200/20`), not
+// the solid step: it sits on any surface, dark ones included.
+TextButton.play = async ({ canvasElement }) => {
+  const button = within(canvasElement).getByRole('button', { name: 'Text' });
+  // Set React Aria's hover state directly: a synthetic pointer hover is
+  // not reliable in the test browser, and the styling is what is under test.
+  button.setAttribute('data-hovered', 'true');
+  // Read the colour once the background transition has settled.
+  await waitFor(() => {
+    expect(button.getAnimations()).toHaveLength(0);
+    const background = getComputedStyle(button).backgroundColor;
+    const alpha = Number(background.match(/\/\s*([\d.]+)\)$/)?.[1] ?? 1);
+    expect(alpha).toBeCloseTo(0.2);
+  });
 };
 
 export const AllCombinations = () => {

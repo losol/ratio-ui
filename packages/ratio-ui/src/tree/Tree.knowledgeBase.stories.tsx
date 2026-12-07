@@ -328,7 +328,7 @@ function KnowledgeBase() {
                   color: 'var(--text)',
                   background: 'var(--card)',
                   border: '1px solid var(--border-1)',
-                  borderRadius: 'var(--radius-full)',
+                  borderRadius: 'var(--radius-pill)',
                   outline: 'none',
                 }}
               />
