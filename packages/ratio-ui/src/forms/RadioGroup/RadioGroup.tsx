@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+import { useId } from 'react';
 import { labelClassName } from '../common/Label';
 
 export interface RadioOption<T extends string = string> {
@@ -60,9 +61,7 @@ export function RadioGroup<T extends string = string>({
 }: Readonly<RadioGroupProps<T>>) {
   // Ids tie the group to its label and error, and each radio to its own
   // description and price, so they are read as descriptions, not names.
-  // They derive from `name`, which is unique per group (an id reference list
-  // splits on whitespace, so it is collapsed).
-  const baseId = `radiogroup-${name.replace(/\s+/g, '-')}`;
+  const baseId = useId();
   const labelId = `${baseId}-label`;
   const errorId = `${baseId}-error`;
 
