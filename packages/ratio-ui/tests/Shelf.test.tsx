@@ -1,4 +1,3 @@
-
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Shelf, useShelfSurface, type ShelfItem, type ShelfPoint, type ShelfVia } from '../src/shelf';

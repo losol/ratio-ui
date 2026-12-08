@@ -1,4 +1,3 @@
-
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NavList, type NavListProps, type NavListItem } from './NavList';
 
