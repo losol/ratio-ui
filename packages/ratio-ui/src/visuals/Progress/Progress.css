@@ -1,0 +1,46 @@
+/* ratio-ui · design system for knowledge sharing
+   SPDX-FileCopyrightText: 2026 Losol AS
+   SPDX-License-Identifier: MPL-2.0 */
+
+/* See core/Panel/Panel.css for why the layer order is restated. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* Fill-in on mount for ProgressBar, ProgressRing and Meter. Each keyframe
+     names only its start, so the animation ends on the value the component
+     set inline. `backwards`, not `both`: a filled animation would keep
+     overriding the property, and later value changes would jump instead of
+     running through the inline `transition`.
+     CSS-only, so the three render as server components and their markup
+     carries the real value before any script runs. */
+  @keyframes ratio-progress-width-in {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes ratio-progress-ring-in {
+    from {
+      stroke-dashoffset: var(--progress-circumference);
+    }
+  }
+
+  .ratio-progress-bar-fill {
+    animation: ratio-progress-width-in 1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  .ratio-progress-ring-fill {
+    animation: ratio-progress-ring-in 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  .ratio-meter-fill {
+    animation: ratio-progress-width-in 500ms ease-out backwards;
+  }
+
+  /* Meter already dropped its transition for reduced motion; keep that. */
+  @media (prefers-reduced-motion: reduce) {
+    .ratio-meter-fill {
+      animation: none;
+    }
+  }
+}

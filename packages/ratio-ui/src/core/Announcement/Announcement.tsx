@@ -5,7 +5,7 @@
 import React, { type ReactNode } from 'react';
 
 import { ActionButton } from '../ActionButton';
-import { buttonSizes, buttonStyles } from '../Button/Button';
+import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 import { X } from '../../icons';
 import type { Status } from '../../tokens/colors';
 import { cn } from '../../utils/cn';

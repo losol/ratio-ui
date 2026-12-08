@@ -2,8 +2,6 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { useEffect, useState } from 'react';
-
 const colorTokens: Record<string, string> = {
   primary: 'var(--color-primary-700)',
   success: 'var(--color-success-600)',
@@ -20,20 +18,7 @@ export function resolveColor(color: ProgressColor): string {
   return colorTokens[color] ?? color;
 }
 
-/**
- * Shared logic for animated progress components.
- * Returns the clamped percentage and a flag that flips to `true`
- * after first paint so CSS transitions can kick in.
- */
-export function useProgressAnimation(value: number, max: number) {
-  const [animated, setAnimated] = useState(false);
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAnimated(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  const pct = max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0;
-
-  return { pct, animated };
+/** `value / max`, clamped to 0–1; 0 when `max` is not positive. */
+export function progressFraction(value: number, max: number): number {
+  return max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0;
 }

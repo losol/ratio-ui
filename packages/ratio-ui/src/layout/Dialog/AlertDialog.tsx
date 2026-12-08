@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '../../core/Button';
 import { Input } from '../../forms/Input/Input';

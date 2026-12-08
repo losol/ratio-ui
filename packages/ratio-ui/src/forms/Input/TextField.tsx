@@ -120,18 +120,6 @@ export function TextField({
   const descriptionId = description ? `${id}-description` : undefined;
   const errorId = errors?.[name]?.message ? `${id}-error` : undefined;
 
-  const assignRef = (
-    element: HTMLInputElement | HTMLTextAreaElement | null
-  ) => {
-    if (typeof forwardedRef === 'function') {
-      forwardedRef(element);
-    } else if (forwardedRef && 'current' in forwardedRef) {
-      (forwardedRef as React.RefObject<
-        HTMLInputElement | HTMLTextAreaElement | null
-      >).current = element;
-    }
-  };
-
   const commonProps: CommonProps = {
     id,
     className: inputClassName,
@@ -146,14 +134,16 @@ export function TextField({
 
   const inputElement = multiline ? (
     <textarea
-      ref={assignRef as React.Ref<HTMLTextAreaElement>}
+      // Passed straight through, so no ref is set when the caller gives none:
+      // a Server Component may not create one.
+      ref={forwardedRef as React.Ref<HTMLTextAreaElement>}
       rows={rows ?? 3}
       cols={cols}
       {...commonProps}
     />
   ) : (
     <input
-      ref={assignRef as React.Ref<HTMLInputElement>}
+      ref={forwardedRef as React.Ref<HTMLInputElement>}
       type={type}
       {...commonProps}
     />

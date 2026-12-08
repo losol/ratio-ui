@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import { Input as AriaInput } from 'react-aria-components';
 import type { ComponentPropsWithRef } from 'react';
 import { mergeClassName } from '../../utils/mergeClassName';

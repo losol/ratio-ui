@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import React, { useId, type ReactNode } from 'react';
-import { labelClassName } from '../common/Label';
+import { labelClassName } from '../common/labelClassName';
 import { cn } from '../../utils/cn';
 
 export interface SettingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {

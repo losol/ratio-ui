@@ -9,46 +9,8 @@ import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react
 import { LoaderCircle } from '../../icons';
 import { cn } from '../../utils/cn';
 import { Avatar, type AvatarProps, type AvatarSize } from '../Avatar/Avatar';
+import { buttonSizes, buttonStyles } from './buttonStyles';
 import './Button.css';
-
-// Classes shared by every button variant. Includes the `.ratio-button`
-// theming hook so all consumers of `buttonStyles` (Button, Link,
-// SplitButton, …) get token-driven chrome — shadow + press feedback live
-// in --button-* tokens (see Button.css), so there's no active:scale
-// utility here that would compete with them.
-const ANIMATION_CLASSES = [
-  'ratio-button',
-  'transition-all',
-  'duration-200',
-  'ease-in-out',
-].join(' ');
-
-export const buttonStyles = {
-  primary: `border border-transparent font-medium bg-(--primary) hover:opacity-90 text-(--text-on-primary) rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  // Filled-light variants keep their own light card/primary-100 background, so
-  // their text must contrast *that* — not follow a `.surface-dark` override of
-  // `--text`. Using `--text-dark` + `dark:--text-light` stays theme-adaptive
-  // (dark text in light theme, light text in dark theme) while ignoring the
-  // surface override, so the label doesn't vanish on a dark surface.
-  secondary:
-    `border border-border-1 font-medium text-(--text-dark) dark:text-(--text-light) bg-card hover:bg-card-hover hover:border-border-2 ` +
-    `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  light: `font-medium bg-primary-100 text-(--text-dark) dark:text-(--text-light) hover:bg-primary-200 dark:bg-primary-800 dark:hover:bg-primary-700 ` +
-    `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  text: `font-medium bg-transparent hover:bg-primary-200/20 rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  outline:
-    `border border-border-2 font-medium hover:border-(--primary) hover:bg-card-hover ` +
-    `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  danger:
-    `border border-transparent font-medium bg-error hover:opacity-90 ` +
-    `text-error-on rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-};
-
-export const buttonSizes = {
-  sm: 'px-3 py-1 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-3 text-base',
-};
 
 type ButtonSize = keyof typeof buttonSizes;
 
@@ -162,7 +124,17 @@ ButtonLabel.displayName = 'Button.Label';
  *
  * Compound: `Button.Avatar` renders a flush leading avatar for trigger pills.
  */
-export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+/**
+ * Which compound parts the children hold. `index.tsx` works this out and
+ * passes it in: children a server component passes to this client root arrive
+ * as lazy elements, so `c.type === ButtonAvatar` cannot be checked here.
+ */
+export interface ButtonParts {
+  hasParts: boolean;
+  hasAvatar: boolean;
+}
+
+export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps & { parts?: ButtonParts }>(function Button(
   {
     variant = 'primary',
     size = 'md',
@@ -178,6 +150,7 @@ export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(function Bu
     onClick,
     onPress,
     testId,
+    parts,
     // remaining native button props (id, name, value, form, aria-*, data-*, …)
     ...rest
   },
@@ -207,12 +180,13 @@ export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(function Bu
   // can truncate. Without parts, wrap them in one span so interpolated text
   // like `Delete {n} items` keeps no inter-word gap.
   const childArray = React.Children.toArray(children);
-  const hasParts = childArray.some(
-    (c) => React.isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel),
-  );
-  const hasAvatar = childArray.some(
-    (c) => React.isValidElement(c) && c.type === ButtonAvatar,
-  );
+  const hasParts =
+    parts?.hasParts ??
+    childArray.some(
+      (c) => React.isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel),
+    );
+  const hasAvatar =
+    parts?.hasAvatar ?? childArray.some((c) => React.isValidElement(c) && c.type === ButtonAvatar);
 
   const classes = cn(
     // `.ratio-button` comes in via variantClass (see ANIMATION_CLASSES)

@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import { useEffect, useState } from 'react';
 
 export interface UseActiveSectionOptions {

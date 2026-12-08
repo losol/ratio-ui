@@ -2,12 +2,14 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+'use client';
+
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Button, DropZone, FileTrigger, Text } from 'react-aria-components';
 import type { DropItem } from 'react-aria-components';
 import { AlertCircle, Check, CloudUpload, File as FileIcon, LoaderCircle, X } from '../../icons';
 import { cn } from '../../utils/cn';
-import { labelClassName } from '../common/Label';
+import { labelClassName } from '../common/labelClassName';
 
 export type FileUploadStatus = 'pending' | 'uploading' | 'success' | 'error';
 

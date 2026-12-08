@@ -2,6 +2,10 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+// Client entry: it re-exports React Aria components, whose modules import
+// `client-only`, so the whole entry is a client boundary.
+'use client';
+
 export { AutoComplete } from './AutoComplete';
 export type { AutoCompleteProps } from './AutoComplete';
 

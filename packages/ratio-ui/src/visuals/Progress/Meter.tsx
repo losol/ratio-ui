@@ -2,11 +2,10 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-'use client';
-
 import React from 'react';
 import { cn } from '../../utils/cn';
-import { useProgressAnimation } from './useProgressAnimation';
+import { progressFraction } from './progress';
+import './Progress.css';
 
 export type MeterTone =
   | 'primary'
@@ -100,7 +99,7 @@ export const Meter: React.FC<MeterProps> = ({
   className,
   testId,
 }) => {
-  const { pct, animated } = useProgressAnimation(value, max);
+  const pct = progressFraction(value, max);
   const fraction = max > 0 ? value / max : 0;
   const current = meterTone(fraction, tone, thresholds);
 
@@ -120,10 +119,11 @@ export const Meter: React.FC<MeterProps> = ({
     >
       <div
         className={cn(
-          'h-full rounded-pill transition-[width] duration-500 ease-out motion-reduce:transition-none',
+          // `ratio-meter-fill` grows it from 0 on mount (Progress.css).
+          'ratio-meter-fill h-full rounded-pill transition-[width] duration-500 ease-out motion-reduce:transition-none',
           toneClasses[current],
         )}
-        style={{ width: `${(animated ? pct : 0) * 100}%` }}
+        style={{ width: `${pct * 100}%` }}
       />
     </div>
   );
