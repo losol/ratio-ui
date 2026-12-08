@@ -27,12 +27,12 @@ export default meta;
 type Story = StoryObj<typeof Text>;
 
 export const Default: Story = {
-  // TODO(a11y): fix color-contrast, heading-order, then drop this override.
+  // TODO(a11y): fix color-contrast, then drop this override.
   parameters: { a11y: { test: 'todo' } },
   render: () => (
     <>
       <Heading level={1}>Spaced repetition</Heading>
-      <Heading level={3}>Why it works</Heading>
+      <Heading level={2}>Why it works</Heading>
       <Text>
         Reviewing right before you forget beats cramming. The interval grows with each recall.
       </Text>
@@ -48,7 +48,7 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const [h1] = canvas.getAllByRole('heading', { level: 1, name: 'Spaced repetition' });
     await expect(h1).toBeInTheDocument();
-    await expect(canvas.getAllByRole('heading', { level: 3 })).toHaveLength(2);
+    await expect(canvas.getAllByRole('heading', { level: 2 })).toHaveLength(2);
     // The display face is Bureau's grotesk.
     await expect(getComputedStyle(h1!).fontFamily).toContain('Fira Sans');
   },
