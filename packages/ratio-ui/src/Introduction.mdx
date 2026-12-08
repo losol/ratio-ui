@@ -38,28 +38,35 @@ Ratio UI is a collection of accessible, reusable React components designed to cr
 - Extensive Storybook documentation with examples
 - Vite-powered for fast builds
 
-### 📦 **Built for Monorepo**
-Ratio UI is designed to work seamlessly in the Eventuras monorepo structure:
-- Used by `apps/web` (participant and organizer frontend)
-- Used by `apps/historia` (CMS frontend)
-- Available to all TypeScript applications in the workspace
+### 📦 **Published on npm**
+Ratio UI lives in its own repository, [losol/ratio-ui](https://github.com/losol/ratio-ui), and is published on npm as `@eventuras/ratio-ui`.
 
 ## Getting Started
 
 ### Installation
 
-In the Eventuras monorepo, Ratio UI is already available:
-
 ```bash
-# Import components in your app
-import { Button, Card, Heading } from '@eventuras/ratio-ui';
+pnpm add @eventuras/ratio-ui
+```
+
+Import the stylesheet once, then each component from its own subpath. The package root exports no components.
+
+```tsx
+import '@eventuras/ratio-ui/ratio-ui.css';
+
+import { Button } from '@eventuras/ratio-ui/core/Button';
+import { Card } from '@eventuras/ratio-ui/core/Card';
+import { Heading } from '@eventuras/ratio-ui/core/Heading';
 import { Link } from '@eventuras/ratio-ui-next'; // Next.js specific
 ```
 
 ### Basic Usage
 
 ```tsx
-import { Story, StoryHeader, StoryBody, Lead, Heading, Text } from '@eventuras/ratio-ui';
+import { Story, StoryHeader, StoryBody } from '@eventuras/ratio-ui/blocks/Story';
+import { Heading } from '@eventuras/ratio-ui/core/Heading';
+import { Lead } from '@eventuras/ratio-ui/core/Lead';
+import { Text } from '@eventuras/ratio-ui/core/Text';
 
 function Article() {
   return (
@@ -99,7 +106,7 @@ All components are fully typed with strict TypeScript. Props extend native HTML 
 
 ### **Component Structure**
 ```
-libs/ratio-ui/
+packages/ratio-ui/
 ├── src/
 │   ├── core/          # Basic UI components
 │   ├── blocks/        # Composite/content components
@@ -129,7 +136,7 @@ See [UI Component Guidelines](https://github.com/losol/eventuras/blob/main/.gith
 
 ## Resources
 
-- [GitHub Repository](https://github.com/losol/eventuras)
+- [GitHub Repository](https://github.com/losol/ratio-ui)
 - [Component Guidelines](https://github.com/losol/eventuras/blob/main/.github/instructions/ui-components.instructions.md)
 - [React Aria Components](https://react-spectrum.adobe.com/react-aria/)
 - [Tailwind CSS](https://tailwindcss.com/)

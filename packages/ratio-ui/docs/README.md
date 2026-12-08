@@ -15,12 +15,16 @@ these docs cover package-level contracts and decisions.
 | [`tabula-theme-spec.md`](tabula-theme-spec.md) | The Tabula theme: the printed sheet, its tokens and what Ratio learned for it. |
 | [`autocomplete-api-design.md`](autocomplete-api-design.md) | Records the Autocomplete API design notes. |
 | [`chat-prompt-api-design.md`](chat-prompt-api-design.md) | `Chat.Prompt`, small forms inside chat messages: what is built (confirm, choice) and what is proposed (fields, native). |
+| [`achievement-badge.md`](achievement-badge.md) | Celebrating a newly earned badge with `AchievementBadge`'s `celebrate` prop. |
+| [`fx.md`](fx.md) | Visual effects (beta): `play()`, `useFx()`, the weather and occasion presets, budgets and motion rules. |
+| [`occasions.md`](occasions.md) | Marking a day with `data-occasion`: the openings ratio-ui gives the chrome, and what belongs to the app. |
 
 ## Architecture Decisions
 
 | ADR | Purpose |
 | --- | --- |
 | [`adr/0001-spacing-borders-colors.md`](adr/0001-spacing-borders-colors.md) | Documents the spacing, border, and color token decision. |
+| [`adr/0002-token-utility-syntax.md`](adr/0002-token-utility-syntax.md) | One spelling per token utility: canonical (`bg-card`) or arbitrary (`text-(--text-muted)`), enforced by `check-token-syntax`. |
 | [`../../ratio-ui-core/docs/adr/0002-open-badges.md`](../../ratio-ui-core/docs/adr/0002-open-badges.md) | Open Badges 3.0 as the data behind `badges/`: the data in core, the drawing here, signing elsewhere. |
 
 ## Where To Document New Work

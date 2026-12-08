@@ -24,7 +24,7 @@ import '@eventuras/ratio-ui/ratio-ui.css';
 
 ## 2. Component-Only Styling (`components.css`)
 
-Import this to use ratio-ui components without global page takeover:
+Import this to use ratio-ui components without ratio-ui's page-level styles:
 
 ```typescript
 import '@eventuras/ratio-ui/components.css';
@@ -35,10 +35,24 @@ import '@eventuras/ratio-ui/components.css';
 - Component styles
 - Utility classes (the same guaranteed set as `ratio-ui.css`)
 
-**Excludes:**
-- Global `html`/`body` styling
-- Global typography (h1-h6, p)
+**Excludes** (these are only in `ratio-ui.css`):
+- ratio-ui's page-level base styles: the `body` and `main` rules, the type
+  scale and margins for h1–h6 and `p`
 - The flash guard and the `scroll-margin-top` on anchor targets
+
+**Still global in `components.css`:**
+- Tailwind's preflight, in `@layer base`: `box-sizing`, `margin: 0`,
+  `padding: 0` and `border: 0 solid` on every element, headings and lists
+  unstyled, and the rest of Tailwind's reset.
+- An unlayered `html { color: var(--text); background-color: var(--surface) }`
+  (from `tokens/theme.css`). Being unlayered, it beats any layered rule your
+  app sets on `html`.
+- A `blockquote` element rule (`Blockquote.css`, in `@layer components`), so a
+  plain `<blockquote>` in your app takes ratio-ui's blockquote style.
+- The toast slide animations on `[data-rac][role='alertdialog'][data-entering]`
+  and `[data-exiting]` (`Toast.css`, in `@layer components`). They match every
+  React Aria element with `role="alertdialog"` in the app, not only ratio-ui's
+  toasts.
 
 **Use when:**
 - Integrating ratio-ui into an existing app with its own design system
@@ -50,9 +64,10 @@ in `components.css`.
 
 ## Import order when your app runs Tailwind
 
-`ratio-ui.css` and `components.css` both include a bundled `@layer utilities`
-block. If your app also builds Tailwind, import ratio-ui **before** your app's
-Tailwind entry so your own responsive variants stay in control:
+`ratio-ui.css` and `components.css` are prebuilt: each contains its own
+`@layer theme` (the theme variables) and `@layer utilities` (the bundled
+utilities). Your app's Tailwind build emits the same two layers again, and
+within a layer the later rule wins. So each order has a cost today:
 
 ```css
 @import '@eventuras/ratio-ui/ratio-ui.css'; /* or components.css */
@@ -60,10 +75,36 @@ Tailwind entry so your own responsive variants stay in control:
 @import 'tailwindcss';
 ```
 
-If you import ratio-ui after Tailwind, equal-specificity utilities like
-`.hidden`, `.flex-col`, and `.sr-only` can override app-side variants that
-ratio-ui doesn't bundle (for example `xl:flex`, `lg:flex-row`,
-`sm:not-sr-only`).
+- **ratio-ui first, then Tailwind** (above): your responsive variants stay in
+  control. But Tailwind writes its default value for each of its theme
+  variables that ratio-ui's CSS uses, after ratio-ui's, and those win. In the standard theme that resets 16
+  values: `--font-sans`, `--font-serif` and `--font-mono` (the Source Sans and
+  Source Serif stacks fall back to Tailwind's system stacks), `--radius-lg`
+  (0.75rem → 0.5rem), `--radius-xl` (1rem → 0.75rem) and the eleven
+  `--color-neutral-*` steps. Every token built on them follows: the body and
+  display fonts, `--input-radius`, the neutral text colours. A named theme's
+  own values are set outside any layer and are not affected; what it takes
+  from the standard theme is.
+- **Tailwind first, then ratio-ui:** ratio-ui's theme values win, but its
+  bundled utilities come later in `@layer utilities`, so equal-specificity
+  utilities like `.hidden`, `.flex-col` and `.sr-only` override app-side
+  variants that ratio-ui doesn't bundle (for example `xl:flex`, `lg:flex-row`,
+  `sm:not-sr-only`).
+
+With ratio-ui first, you can put back the values you rely on in your own
+`@theme`, after the Tailwind import; your build then writes ratio-ui's values
+instead of Tailwind's defaults:
+
+```css
+@theme {
+  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  /* and the --color-neutral-* steps from tokens/theme.css, if you use them */
+}
+```
 
 ## Cascade layers
 
@@ -72,6 +113,7 @@ order at the top: `@layer properties, theme, base, components, utilities;`.
 
 | Layer | What ratio-ui puts there |
 | --- | --- |
+| `theme` | the `@theme` variables: colour scales, font stacks, radii, spacing, type sizes |
 | `base` | Tailwind's preflight, and in `ratio-ui.css` the page-level styles |
 | `components` | every component's stylesheet (`Button.css`, `Card.css`, `Tree.css`, …) |
 | `utilities` | the bundled Tailwind utilities |
@@ -99,9 +141,10 @@ over everything that reads it.
 
 The layer order is stated in the stylesheet itself, so it holds when
 ratio-ui's CSS is imported first, alone, or after your Tailwind entry, which
-states the same order. One rule is deliberately unlayered: the retro
-`Console`'s letter-spacing, which applies to every element inside the
-console, utilities included.
+states the same order. Besides the tokens, two rules are unlayered: the retro
+`Console`'s letter-spacing, deliberately, so it applies to every element
+inside the console, utilities included; and the `html` colour and background
+rule from `tokens/theme.css`.
 
 Up to 2.41 the component stylesheets were unlayered. They beat every utility,
 so a `className` such as `shadow-none` on a `Card` had no effect, and they
@@ -129,9 +172,30 @@ Anything else (`scroll-mt-*`, `w-*`, colours, other breakpoints, arbitrary
 values like `md:grid-cols-[2fr_1fr]`, pseudo-element variants like
 `after:absolute`) is present only if a component happens to use it — do not
 rely on it. Apps that need utilities beyond the table should run Tailwind
-themselves and scan their own sources; the tokens and `@theme` aliases are all
-in the bundle, so the app's utilities resolve to the same values. Whole scales
-are added here on request; individual classes are not.
+themselves and scan their own sources. Your build then generates Tailwind's own
+utilities (`p-4`, `xl:flex`, `bg-red-500`), but not ratio-ui's token
+utilities: the `@theme` aliases behind `bg-card` or `text-warning-on` and the
+`@utility` rules behind `p-md` or `gap-lg` exist only inside the prebuilt
+bundle, and the token CSS is not an export you can import into your build. A
+token utility works only if ratio-ui's bundle already contains it, and a
+variant of one (`md:bg-card`) usually does not. Use the token in an arbitrary
+value instead, `md:bg-(--card)` or `md:p-(--space-m)`; the custom properties
+are in the bundle. Whole scales are added here on request; individual classes
+are not.
+
+## Known limitations
+
+The CSS entry points behave like this today:
+
+- Your app's Tailwind build and ratio-ui's prebuilt CSS each carry a theme, so
+  one overrides the other depending on import order (see
+  [Import order](#import-order-when-your-app-runs-tailwind)).
+- Your app's Tailwind build cannot generate ratio-ui's token utilities
+  (`bg-card`, `p-md` …), only the arbitrary-value form (`bg-(--card)`).
+- `components.css` is not free of global CSS: it carries Tailwind's preflight,
+  an unlayered `html` colour rule, a `blockquote` rule and the toast animation
+  on every React Aria alert dialog (see
+  [Component-only styling](#2-component-only-styling-componentscss)).
 
 Before reaching for utilities at all, see whether a layout primitive does the
 job: `Stack` (a column or row with `gap`, `align`, `justify`, `wrap`,
