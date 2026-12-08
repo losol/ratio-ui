@@ -52,6 +52,13 @@ export interface CodeBlockLabels {
   showMoreLines?: (hiddenLines: number) => string;
   /** Line count shown on a collapsed block. @default (n) => `${n} lines` */
   lineCount?: (lines: number) => string;
+  /**
+   * Name of the collapse toggle when its row shows no text of its own (a
+   * `languageSelector` and no `filename`). @default 'Toggle code'
+   */
+  toggleCollapse?: string;
+  /** Name of the scrollable code area, which takes focus so the keyboard can scroll it. @default 'Code' */
+  code?: string;
   /** Annotation severity names. @default Error / Warning / Info / Success */
   severity?: Partial<Record<NonNullable<CodeAnnotation['severity']>, string>>;
 }
@@ -175,6 +182,8 @@ export function CodeBlock({
     download: downloadLabel = 'Download',
     showMoreLines = (n: number) => `Show ${n} more lines`,
     lineCount: lineCountLabel = (n: number) => `${n} lines`,
+    toggleCollapse = 'Toggle code',
+    code: codeLabel = 'Code',
   } = labels ?? {};
   const severityLabel = { ...SEVERITY_LABEL, ...labels?.severity };
   const [collapsed, setCollapsed] = useState(startCollapsed);
@@ -267,6 +276,8 @@ export function CodeBlock({
       {showCollapse && <ChevronDown {...ICON} className="codeblock__chevron" aria-hidden />}
       {!languageSelector && <span className="codeblock__badge">{language}</span>}
       {filename && <span className="codeblock__filename">{filename}</span>}
+      {/* With a selector and no filename the row has no text: name the toggle. */}
+      {languageSelector && !filename && <span className="sr-only">{toggleCollapse}</span>}
       {collapsed && <span className="codeblock__count">· {lineCountLabel(lineCount)}</span>}
     </>
   );
@@ -313,7 +324,14 @@ export function CodeBlock({
       )}
 
       {!collapsed && (
-        <div className="codeblock__body">
+        // The body scrolls; focus lets keyboard users scroll it.
+        <div
+          className="codeblock__body"
+          role="group"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable to scroll by keyboard.
+          tabIndex={0}
+          aria-label={codeLabel}
+        >
           <pre className="codeblock__pre">
             {lines.slice(0, visibleCount).map((line, i) => {
               const notes = annotationsByLine.get(i + 1);

@@ -42,6 +42,17 @@ export interface DualThemes {
 /** Default light/dark theme pair — the code surface follows the app's mode. */
 export const DEFAULT_THEMES: DualThemes = { light: 'github-light', dark: 'github-dark' };
 
+/**
+ * Token colours of the default themes that fall short of WCAG AA (4.5:1) on
+ * ratio-ui's code surface (`--code-body`), each moved in lightness only:
+ * github-dark's comment grey (3.8:1 on the dark body) and github-light's
+ * orange (3.5:1 on white). Keyed by theme name, so other themes are untouched.
+ */
+const COLOR_REPLACEMENTS: Record<string, Record<string, string>> = {
+  'github-dark': { '#6a737d': '#78818b' },
+  'github-light': { '#e36209': '#ca4b00' },
+};
+
 export interface RatioHighlighterOptions {
   /**
    * Languages to preload, as Shiki language *inputs* (dynamic imports) — e.g.
@@ -105,6 +116,7 @@ export function shikiToLines(
   const { tokens } = highlighter.codeToTokens(code, {
     lang: lang as BundledLanguage,
     theme: theme as BundledTheme,
+    colorReplacements: COLOR_REPLACEMENTS,
   });
 
   return tokens.map((line, i) => (
@@ -149,6 +161,7 @@ export function codeToDualTokens(
     lang: lang as BundledLanguage,
     themes: themes as unknown as Record<string, BundledTheme>,
     defaultColor: false,
+    colorReplacements: COLOR_REPLACEMENTS,
   });
 
   return tokens.map((line) =>

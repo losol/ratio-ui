@@ -47,8 +47,6 @@ export function nextReview(state: ReviewState, recalled: boolean): ReviewState {
 
 /** Tokens computed ahead of render, serialized, and rendered without Shiki. */
 export const Precomputed: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   loaders: [
     async () => {
       // Stand-in for a build script: tokenize, then round-trip through JSON —

@@ -158,6 +158,11 @@
     color: var(--code-text);
     tab-size: 2;
   }
+  /* Inset: the frame clips anything drawn outside the body. */
+  .codeblock__body:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
   .codeblock__pre {
     margin: 0;
     min-width: max-content; /* lines extend → horizontal scroll when not wrapping */

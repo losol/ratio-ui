@@ -56,16 +56,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 </event>`;
 
 export const TypeScript = Template.bind({});
-// TODO(a11y): fix color-contrast, then drop this override.
-TypeScript.parameters = { a11y: { test: 'todo' } };
 TypeScript.args = { code: ts, language: 'TypeScript', filename: 'create-event.ts' };
 
 export const Json = Template.bind({});
 Json.args = { code: json, language: 'JSON', filename: 'event.json' };
 
 export const Xml = Template.bind({});
-// TODO(a11y): fix color-contrast, then drop this override.
-Xml.parameters = { a11y: { test: 'todo' } };
 Xml.args = { code: xml, language: 'XML', filename: 'event.xml' };
 
 const reviewNotes: CodeAnnotation[] = [
@@ -101,8 +97,6 @@ const reviewNotes: CodeAnnotation[] = [
  * (and screenshot-able) at a glance.
  */
 export const Annotations = Template.bind({});
-// TODO(a11y): fix color-contrast, scrollable-region-focusable, then drop this override.
-Annotations.parameters = { a11y: { test: 'todo' } };
 Annotations.args = {
   code: json,
   language: 'JSON',
@@ -240,5 +234,3 @@ export const WithLanguageSelect: StoryFn<typeof CodeBlock> = () => {
     </div>
   );
 };
-// TODO(a11y): fix button-name, then drop this override.
-WithLanguageSelect.parameters = { a11y: { test: 'todo' } };
