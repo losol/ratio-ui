@@ -168,21 +168,21 @@ export const WithCaptionAndFoot: TableStory = () => {
 };
 
 export const WithCustomStyling: TableStory = () => (
-  <Table className="bg-gray-50">
+  <Table className="bg-card">
     <Table.Header>
-      <Table.Row className="bg-blue-100">
+      <Table.Row className="bg-(--primary)/10">
         <Table.HeadCell className="font-bold">Product</Table.HeadCell>
         <Table.HeadCell className="font-bold">Price</Table.HeadCell>
         <Table.HeadCell className="font-bold">Stock</Table.HeadCell>
       </Table.Row>
     </Table.Header>
     <Table.Body>
-      <Table.Row className="hover:bg-blue-50">
+      <Table.Row className="hover:bg-card-hover">
         <Table.Cell>Widget A</Table.Cell>
         <Table.Cell>$19.99</Table.Cell>
         <Table.Cell>In Stock</Table.Cell>
       </Table.Row>
-      <Table.Row className="hover:bg-blue-50">
+      <Table.Row className="hover:bg-card-hover">
         <Table.Cell>Widget B</Table.Cell>
         <Table.Cell>$29.99</Table.Cell>
         <Table.Cell>Out of Stock</Table.Cell>
@@ -190,8 +190,6 @@ export const WithCustomStyling: TableStory = () => (
     </Table.Body>
   </Table>
 );
-// TODO(a11y): fix color-contrast, then drop this override.
-WithCustomStyling.parameters = { a11y: { test: 'todo' } };
 
 // Issue #276: hidden date labels in unpositioned cells must stay inside
 // the table's scroll container, even when a Card is positioned outside it.
@@ -213,5 +211,3 @@ export const MobileAvailability: TableStory = () => (
     </Card>
   </div>
 );
-// TODO(a11y): fix scrollable-region-focusable, then drop this override.
-MobileAvailability.parameters = { a11y: { test: 'todo' } };

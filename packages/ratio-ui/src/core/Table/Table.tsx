@@ -49,7 +49,13 @@ export const Table: React.FC<TableProps> & {
   Caption: React.FC<TableCaptionProps>;
 } = ({ children, className = '', ...rest }) => {
   return (
-    <div className="relative overflow-x-auto">
+    // A wide table scrolls sideways here; the wrapper takes focus so keyboard
+    // users can scroll it too.
+    <div
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable to scroll by keyboard.
+      tabIndex={0}
+      className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-ring)"
+    >
       <table className={`min-w-full border-collapse ${className}`} {...rest}>
         {children}
       </table>
