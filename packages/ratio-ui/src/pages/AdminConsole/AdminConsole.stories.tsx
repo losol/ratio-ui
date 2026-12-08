@@ -141,8 +141,6 @@ const opsLog = (
  * developing admin surfaces — every part is an existing component.
  */
 export const AlexandriaArchive: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <div className="flex min-h-screen items-start">
       <aside className="sticky top-0 h-screen w-59 shrink-0 overflow-y-auto border-r border-border-1 px-3 py-5">

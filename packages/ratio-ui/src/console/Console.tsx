@@ -37,6 +37,14 @@ export interface ConsoleProps extends React.HTMLAttributes<HTMLElement> {
   testId?: string;
 }
 
+// The light and dark themes keep their scheme whatever the page's is, so the
+// shared tokens they read (status text, chips, LiveIndicator) resolve in the
+// console's scheme, not the page's.
+const SURFACE: Partial<Record<ConsoleTheme, string>> = {
+  light: 'surface-light',
+  dark: 'surface-dark',
+};
+
 const ConsoleRoot: React.FC<ConsoleProps> = ({
   theme = 'light',
   children,
@@ -44,7 +52,11 @@ const ConsoleRoot: React.FC<ConsoleProps> = ({
   testId,
   ...rest
 }) => (
-  <section data-testid={testId} {...rest} className={cn('console', `--theme-${theme}`, className)}>
+  <section
+    data-testid={testId}
+    {...rest}
+    className={cn('console', `--theme-${theme}`, SURFACE[theme], className)}
+  >
     {children}
   </section>
 );
