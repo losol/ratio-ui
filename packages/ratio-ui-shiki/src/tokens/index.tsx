@@ -9,7 +9,8 @@
  * build time) bundles about a kilobyte from here — no grammars, no engine.
  */
 
-import React, { Fragment } from 'react';
+import type React from 'react';
+import { Fragment } from 'react';
 
 /** Class set on every dual-theme token span; {@link DUAL_THEME_CSS} switches its color. */
 export const SHIKI_TOKEN_CLASS = 'ratio-shiki-token';

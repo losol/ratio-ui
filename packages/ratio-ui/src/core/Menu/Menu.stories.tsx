@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Selection } from 'react-aria-components';
-import { Meta, StoryFn } from '@storybook/react-vite';
-import Menu, { MenuProps } from './Menu';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import Menu, { type MenuProps } from './Menu';
 import { Avatar } from '../Avatar';
 import { fn } from 'storybook/test';
 import { AlertTriangle, BookOpen, Copy, Eye, LogOut, Mail, ScrollText } from '../../icons';

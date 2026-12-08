@@ -1,5 +1,5 @@
 'use client';
-import { RankingInfo, rankItem } from '@tanstack/match-sorter-utils';
+import { type RankingInfo, rankItem } from '@tanstack/match-sorter-utils';
 import { Pagination } from '@eventuras/ratio-ui/core/Pagination';
 import { Table } from '@eventuras/ratio-ui/core/Table';
 import {

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React from 'react';
+import type React from 'react';
 import type { SpacingProps } from '../../tokens/spacing';
 import { buildSpacingClasses, extractSpacingProps } from '../../tokens/spacing';
 import { cn } from '../../utils/cn';

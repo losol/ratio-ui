@@ -1,5 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
-import { ProductCard, ProductCardProps } from './ProductCard';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import { ProductCard, type ProductCardProps } from './ProductCard';
 import { fn } from 'storybook/test';
 
 const meta: Meta<typeof ProductCard> = {

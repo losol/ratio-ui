@@ -4,7 +4,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 import { ToggleButtonGroup } from '../core/ToggleButtonGroup';
 import type { ChatReaction } from '@eventuras/ratio-ui-core/chat';
 import { cn } from '../utils/cn';

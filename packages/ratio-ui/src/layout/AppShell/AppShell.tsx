@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { SkipLink } from '../../core/SkipLink';
 import { cn } from '../../utils/cn';
 import './AppShell.css';

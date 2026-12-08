@@ -1,5 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
-import { RadioGroup, RadioGroupProps } from './RadioGroup';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import { RadioGroup, type RadioGroupProps } from './RadioGroup';
 import { useState } from 'react';
 import { expect, within } from 'storybook/test';
 

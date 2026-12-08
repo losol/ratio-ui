@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { type ElementType, type ReactNode } from 'react';
+import type React from 'react';
+import type { ElementType, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import './Teaser.css';
 

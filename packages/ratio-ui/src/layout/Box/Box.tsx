@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { ReactNode, ElementType, CSSProperties } from 'react';
+import type React from 'react';
+import type { ReactNode, ElementType, CSSProperties } from 'react';
 import type { SpacingProps } from '../../tokens/spacing';
 import type { BorderProps } from '../../tokens/borders';
 import { buildSpacingClasses } from '../../tokens/spacing';

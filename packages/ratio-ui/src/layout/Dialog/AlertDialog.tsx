@@ -4,10 +4,10 @@
 
 'use client';
 
-import { ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '../../core/Button';
 import { Input } from '../../forms/Input/Input';
-import { Dialog, DialogProps, DialogSize } from './Dialog';
+import { Dialog, type DialogProps, type DialogSize } from './Dialog';
 
 export type AlertDialogVariant =
   | 'confirmation'

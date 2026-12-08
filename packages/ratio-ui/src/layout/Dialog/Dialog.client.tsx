@@ -8,7 +8,7 @@
 // its context. `Dialog.tsx` assembles the compound without the directive, so
 // `<Dialog.Heading>` and friends stay valid element types in server components.
 
-import { ReactNode, createContext, useContext, useMemo } from 'react';
+import { type ReactNode, createContext, useContext, useMemo } from 'react';
 import {
   Dialog as AriaDialog,
   Heading as AriaHeading,

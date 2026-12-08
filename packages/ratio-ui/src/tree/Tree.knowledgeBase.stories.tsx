@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type CSSProperties, useMemo, useState } from 'react';
 import type { Key, Selection } from 'react-aria-components';
 import { Badge } from '../core/Badge';

@@ -1,7 +1,7 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { AtSign, MessageCircle, Rss } from 'lucide-react';
 
-import { Footer, Publisher, type FooterSurface } from './Footer';
+import { Footer, type Publisher, type FooterSurface } from './Footer';
 import { Button } from '../Button';
 
 const meta: Meta<typeof Footer> = {

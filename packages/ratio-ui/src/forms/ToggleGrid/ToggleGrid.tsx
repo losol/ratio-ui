@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 import { cn } from '../../utils/cn';
 

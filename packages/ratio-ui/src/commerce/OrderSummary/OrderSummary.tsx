@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React from 'react';
+import type React from 'react';
 
 import { Heading } from '../../core/Heading';
 import type { CartLineItemData } from '../CartLineItem';

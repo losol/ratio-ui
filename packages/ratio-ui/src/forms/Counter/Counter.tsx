@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useId, useState } from 'react';
+import type React from 'react';
+import { useId, useState } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 
 import { Minus, Plus } from '../../icons';

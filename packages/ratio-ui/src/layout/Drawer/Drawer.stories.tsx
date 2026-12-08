@@ -1,5 +1,6 @@
-import { Meta } from '@storybook/react-vite';
-import React, { useState } from 'react';
+import type { Meta } from '@storybook/react-vite';
+import type React from 'react';
+import { useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 
 import { Button } from '../../core/Button';

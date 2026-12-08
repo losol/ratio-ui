@@ -1,6 +1,6 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { List, ListProps, ListItem } from './List';
+import { List, type ListProps, ListItem } from './List';
 
 const meta: Meta<typeof List> = {
   component: List,

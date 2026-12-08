@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ActionButton } from '../core/ActionButton';
 import { X } from '../icons';

@@ -4,7 +4,7 @@
 
 'use client';
 
-import React, { ReactElement } from 'react';
+import React, { type ReactElement } from 'react';
 import { Tab, TabList, TabPanel, Tabs as AriaTabs } from 'react-aria-components';
 import { cn } from '../../utils/cn';
 

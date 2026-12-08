@@ -4,7 +4,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 import { ToggleButtonGroup as AriaToggleButtonGroup, type Key } from 'react-aria-components';
 import { ToggleButton } from '../ToggleButton';
 import { cn } from '../../utils/cn';

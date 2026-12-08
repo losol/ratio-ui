@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { useId } from 'react';
+import type React from 'react';
+import { useId } from 'react';
 import { previewLabel, type ChatLinkPreview } from '@eventuras/ratio-ui-core/chat';
 import { cn } from '../utils/cn';
 

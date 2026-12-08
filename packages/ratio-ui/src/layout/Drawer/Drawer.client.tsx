@@ -9,7 +9,7 @@
 // directive, so `<Drawer.Body>` and friends stay valid element types in server
 // components.
 
-import React, { createContext, ReactNode, useContext, useMemo, useRef } from 'react';
+import React, { createContext, type ReactNode, useContext, useMemo, useRef } from 'react';
 import {
   Dialog as AriaDialog,
   Heading as AriaHeading,

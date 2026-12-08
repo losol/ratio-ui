@@ -1,8 +1,8 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { Download, Send, Trash2, Pencil } from '../../icons';
 import { expect, fn, within } from 'storybook/test';
 
-import { SplitButton, SplitButtonProps } from './SplitButton';
+import { SplitButton, type SplitButtonProps } from './SplitButton';
 
 const meta: Meta<typeof SplitButton> = {
   component: SplitButton,

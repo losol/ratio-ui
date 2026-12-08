@@ -4,8 +4,8 @@
 
 'use client';
 
-import React from 'react';
-import { ToggleButton as AriaToggleButton, ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
+import type React from 'react';
+import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
 import { cn } from '../../utils/cn';
 
 export type ToggleButtonSize = 'sm' | 'md' | 'lg';

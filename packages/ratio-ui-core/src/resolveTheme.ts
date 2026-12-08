@@ -4,17 +4,17 @@
 
 import { formatColor, parseColor, type Rgba } from './color';
 import { fontSize, space, type FluidSize, type FontSizeStep, type SpaceStep } from './scale';
-import {
-  type ColorKey,
-  type ColorSpec,
-  type Components,
-  type Font,
-  type Radius,
-  type Scale,
-  type ScaleStep,
-  type ShadowLayers,
-  type Theme,
-  type ThemeMode,
+import type {
+  ColorKey,
+  ColorSpec,
+  Components,
+  Font,
+  Radius,
+  Scale,
+  ScaleStep,
+  ShadowLayers,
+  Theme,
+  ThemeMode,
 } from './theme';
 
 /** One layer of a shadow, its colour an sRGB string and its spread filled in. */

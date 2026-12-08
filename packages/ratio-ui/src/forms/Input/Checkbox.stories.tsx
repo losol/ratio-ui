@@ -1,5 +1,5 @@
-import { Meta, StoryObj } from '@storybook/react-vite';
-import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type React from 'react';
 import { expect, within } from 'storybook/test';
 
 import { Checkbox, type CheckboxProps } from './Checkbox';
