@@ -79,10 +79,15 @@ const transformClasses: Record<TextTransform, string> = {
   uppercase: 'uppercase tracking-wider',
 };
 
+// `--secondary` and `--accent` are fills (the secondary is a surface tint
+// in every theme), so text reads their `-text` tokens, which every built-in
+// theme sets at WCAG AA on its surface and cards. A custom theme inherits
+// the standard theme's; where no stylesheet defines them at all, the muted
+// text stands in rather than an unreadable fill.
 const colorClasses: Record<TextColor, string> = {
   primary: 'text-(--primary)',
-  secondary: 'text-(--secondary)',
-  accent: 'text-(--accent)',
+  secondary: 'text-(--secondary-text,var(--text-muted))',
+  accent: 'text-(--accent-text,var(--text-muted))',
   error: 'text-error-text',
   success: 'text-success-text',
   warning: 'text-warning-text',

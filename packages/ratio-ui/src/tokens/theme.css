@@ -241,6 +241,13 @@
   --text-on-secondary: var(--color-neutral-900);
   --text-on-accent: var(--color-secondary-100);
 
+  /* Brand colours as text on the surface and on cards (`Text color=…`).
+     --secondary is a surface tint, so its text is the Linen darkened, hue
+     and chroma kept: 4.9:1 on the surface, 5.5:1 on cards, 5.7:1 on card
+     hover. The ochre --accent already carries text: 4.7:1 / 5.4:1 / 5.5:1. */
+  --secondary-text: oklch(0.51 0.012 88);
+  --accent-text: var(--color-accent-700);
+
   --alpha-1: 0.04;
   --alpha-2: 0.08;
   --alpha-3: 0.12;
@@ -349,6 +356,13 @@
   --text-on-primary: var(--color-primary-950);
   --text-on-secondary: var(--color-secondary-200);
   --text-on-accent: var(--color-accent-950);
+
+  /* Brand colours as text. --secondary is Linseed-900, a surface step, so
+     its text lifts it, hue and chroma kept: 6.8:1 on the surface, 5.7:1 on
+     cards, 4.9:1 on card hover. The ochre --accent carries text as it is:
+     13.4:1 / 11.2:1 / 9.7:1. */
+  --secondary-text: oklch(0.68 0.044 232);
+  --accent-text: var(--color-accent-300);
 
   --alpha-1: 0.06;
   --alpha-2: 0.1;

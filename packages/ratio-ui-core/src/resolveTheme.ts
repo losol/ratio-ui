@@ -71,7 +71,20 @@ const atSmallEnd = <K extends string>(sizes: Record<K, FluidSize>) =>
     ]),
   ) as Record<K, number>;
 
-function resolveRgba(spec: ColorSpec, mode: ThemeMode, seen: ColorKey[] = []): Rgba {
+/** A mode with every key set. */
+type FullMode = Required<ThemeMode>;
+
+/**
+ * Fills the optional colours as the web falls back when a theme leaves
+ * them out: the brand text colours read the muted text.
+ */
+const fill = (mode: ThemeMode): FullMode => ({
+  ...mode,
+  secondaryText: mode.secondaryText ?? mode.textMuted,
+  accentText: mode.accentText ?? mode.textMuted,
+});
+
+function resolveRgba(spec: ColorSpec, mode: FullMode, seen: ColorKey[] = []): Rgba {
   if (typeof spec === 'string') return parseColor(spec);
   if (seen.includes(spec.ref))
     throw new Error(`Colour reference loops: ${[...seen, spec.ref].join(' → ')}`);
@@ -79,7 +92,7 @@ function resolveRgba(spec: ColorSpec, mode: ThemeMode, seen: ColorKey[] = []): R
   return { ...base, a: base.a * spec.alpha };
 }
 
-function resolveMode(mode: ThemeMode): ResolvedMode {
+function resolveMode(mode: FullMode): ResolvedMode {
   const out: Partial<ResolvedMode> = {};
   for (const key of Object.keys(mode) as (keyof ThemeMode)[]) {
     out[key] = formatColor(resolveRgba(mode[key], mode));
@@ -87,7 +100,7 @@ function resolveMode(mode: ThemeMode): ResolvedMode {
   return out as ResolvedMode;
 }
 
-function resolveComponents(components: Components, mode: ThemeMode): ResolvedComponents {
+function resolveComponents(components: Components, mode: FullMode): ResolvedComponents {
   const layers = (shadow: ShadowLayers | null): ResolvedLayers =>
     shadow?.map(({ x, y, blur, spread = 0, color }) => ({
       x,
@@ -131,18 +144,20 @@ const resolveScale = (scale: Scale) =>
  * it draws in. The authored theme is untouched.
  */
 export function resolveTheme(theme: Theme): ResolvedTheme {
+  const light = fill(theme.light);
+  const dark = fill(theme.dark);
   return {
     name: theme.name,
-    light: resolveMode(theme.light),
-    dark: resolveMode(theme.dark),
+    light: resolveMode(light),
+    dark: resolveMode(dark),
     radius: { ...theme.radius },
     font: { ...theme.font },
     scale: { primary: resolveScale(theme.scale.primary), accent: resolveScale(theme.scale.accent) },
     fontSize: atSmallEnd(fontSize),
     space: atSmallEnd(space),
     components: {
-      light: resolveComponents(theme.components, theme.light),
-      dark: resolveComponents(theme.components, theme.dark),
+      light: resolveComponents(theme.components, light),
+      dark: resolveComponents(theme.components, dark),
     },
   };
 }

@@ -71,6 +71,13 @@
   --text-on-primary: #ffffff;
   --text-on-secondary: #1e2a2e;  /* derived: ink on ice */
 
+  /* Brand colours as text (derived). Ice is a tint, so its text is a
+     darkened slate petrol: 4.8:1 on the sand, 6.2:1 on the sheet, 6.0:1 on
+     paper. The inherited ochre falls short on the sand (4.3:1), so its text
+     is a step darker, hue kept: 4.8:1 / 6.2:1 / 6.1:1. */
+  --secondary-text: #536467;
+  --accent-text: #815909;
+
   /* Surfaces — the sand page, the white sheet, and the paper a field
      is printed on. */
   --surface: #e7e1d1;            /* sand */
@@ -197,6 +204,13 @@
 
   --text-on-primary: #101c1f;
   --text-on-secondary: #e9e4d6;  /* derived */
+
+  /* Brand colours as text (derived). The dark tint lifted, hue kept: 6.1:1
+     on the page, 5.5:1 on the sheet, 4.9:1 on its hover. The accent is the
+     standard dark ochre, said again so the light arm's darker one does not
+     cascade here: 12.1:1 / 10.9:1 / 9.7:1. */
+  --secondary-text: #7ba0a6;
+  --accent-text: oklch(0.88 0.105 88);
 
   --surface: #101c1f;
   --surface-glass: color-mix(in oklch, var(--surface) 88%, transparent);

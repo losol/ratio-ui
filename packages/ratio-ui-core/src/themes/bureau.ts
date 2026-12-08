@@ -76,6 +76,10 @@ export const bureau = defineTheme({
     textOnPrimary: '#f4efe2',
     textOnSecondary: '#20242c',
     textOnAccent: '#20242c',
+    // The muted paper and the ochre, darkened to read on the paper (4.8:1)
+    // and on cards (6.2:1).
+    secondaryText: '#66604f',
+    accentText: '#7c5a02',
 
     surface: '#e6e0d1', // paper
     surfaceGlass: mix('surface', 0.88, 'oklch'),
@@ -147,6 +151,9 @@ export const bureau = defineTheme({
     textOnPrimary: '#14140f',
     textOnSecondary: '#f0e7d2',
     textOnAccent: '#14140f',
+    // The card-toned secondary lifted (5.4:1 on cards); the gold as it is.
+    secondaryText: '#93978d',
+    accentText: '#ffc23d',
 
     surface: '#14140f',
     surfaceGlass: mix('surface', 0.88, 'oklch'),

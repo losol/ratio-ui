@@ -45,6 +45,13 @@
   --text-on-secondary: #111827;
   --text-on-accent:    #111827;
 
+  /* Brand colours as text (Text color="secondary" / "accent"): the hue of
+     --secondary and --accent, at WCAG AA (4.5:1) on --surface and --card.
+     Set them whenever you change those two; left out, the standard
+     theme's values apply. */
+  --secondary-text: #4b5563;
+  --accent-text:    #b45309;
+
   /* Text */
   --text:        #111827; /* body text */
   --text-muted:  #4b5563; /* secondary text */
@@ -102,6 +109,9 @@
 
   --primary:   #60a5fa;
   --accent:    #fbbf24;
+
+  --secondary-text: #9ca3af;
+  --accent-text:    #fbbf24;  /* a light accent carries text on dark as it is */
 
   --text:        #f3f4f6;
   --text-muted:  #9ca3af;

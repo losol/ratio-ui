@@ -81,6 +81,10 @@ export const tabula = defineTheme({
     textOnPrimary: '#ffffff',
     textOnSecondary: '#1e2a2e', // ink on ice
     textOnAccent: secondary100,
+    // Ice darkened to a slate petrol, and the ochre a step darker, both to
+    // read on the sand (4.8:1) and on the sheet (6.2:1).
+    secondaryText: '#536467',
+    accentText: '#815909',
 
     surface: '#e7e1d1', // sand
     surfaceGlass: mix('surface', 0.88, 'oklch'),
@@ -151,6 +155,9 @@ export const tabula = defineTheme({
     textOnPrimary: '#101c1f',
     textOnSecondary: '#e9e4d6',
     textOnAccent: accent[950],
+    // The dark tint lifted (5.5:1 on the sheet); the standard dark ochre.
+    secondaryText: '#7ba0a6',
+    accentText: accent[300],
 
     surface: '#101c1f',
     surfaceGlass: mix('surface', 0.88, 'oklch'),

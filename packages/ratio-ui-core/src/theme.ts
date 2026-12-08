@@ -47,6 +47,14 @@ export interface ThemeMode {
   textOnPrimary: ColorSpec;
   textOnSecondary: ColorSpec;
   textOnAccent: ColorSpec;
+  /**
+   * The secondary and accent colours as text on `surface` and `card`, at
+   * WCAG AA (`secondary` is a fill, often a surface tint). Optional: left
+   * out, `resolveTheme` gives `textMuted`, as the web's `Text` falls back to
+   * `--text-muted`.
+   */
+  secondaryText?: ColorSpec;
+  accentText?: ColorSpec;
   surface: ColorSpec;
   surfaceGlass: ColorSpec;
   card: ColorSpec;

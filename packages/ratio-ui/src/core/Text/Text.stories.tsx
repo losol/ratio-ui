@@ -102,9 +102,6 @@ export const Colors: TextStory = () => (
     <Text color="info">Info color</Text>
   </div>
 );
-// TODO(a11y): fix color-contrast, then drop this override. `color="secondary"`
-// maps to `--secondary`, a surface token in every theme, so it fails as text.
-Colors.parameters = { a11y: { test: 'todo' } };
 
 /* ── Combined examples ── */
 
