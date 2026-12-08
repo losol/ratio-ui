@@ -4,7 +4,7 @@
 
 'use client';
 
-import React, { useId } from 'react';
+import { useId } from 'react';
 import { useActiveSection } from '../../hooks/useActiveSection';
 
 export interface TocHeading {

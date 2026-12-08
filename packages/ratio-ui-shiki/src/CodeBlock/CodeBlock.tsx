@@ -4,7 +4,7 @@
 
 'use client';
 
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import {
   CodeBlock as CoreCodeBlock,
   type CodeBlockProps as CoreCodeBlockProps,
