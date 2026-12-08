@@ -76,8 +76,6 @@ export const HeadingScale: StoryObj = {
 
 /** A realistic article layout showing headings, lead, lists, and blockquote together. */
 export const ArticleLayout: StoryObj = {
-  // TODO(a11y): fix heading-order, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <article className="max-w-2xl mx-auto">
       <Heading as="h1">Kursbasert etterutdanning i nordnorsk allmennmedisin</Heading>
@@ -121,6 +119,9 @@ export const ArticleLayout: StoryObj = {
         <ListItem>Kroniske sykdommer og oppfølging</ListItem>
       </List>
 
+      <Heading as="h3">Fordypning</Heading>
+      <p>Utvalgte kurs gir rom for fordypning ut over grunnprogrammet.</p>
+
       <Heading as="h4">Spesialemner</Heading>
       <p>
         Enkelte kurs går i dybden på smalere fagfelt som barneortopedi, arbeids- og trygdemedisin
@@ -138,9 +139,7 @@ export const ArticleLayout: StoryObj = {
           «Kursene gir en unik mulighet til å oppdatere seg faglig og samtidig bygge nettverk med
           kolleger i regionen. Det er verdifullt å møte andre som jobber under lignende forhold.»
         </p>
-        <footer className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-          — Allmennlege, Troms
-        </footer>
+        <footer className="text-sm text-(--text-muted) mt-2">— Allmennlege, Troms</footer>
       </Blockquote>
 
       <Heading as="h2">Praktisk informasjon</Heading>
@@ -149,13 +148,13 @@ export const ArticleLayout: StoryObj = {
         i allmennmedisin. Deltakeravgift inkluderer kursmateriell og lunsj.
       </p>
 
-      <Heading as="h5">Påmelding</Heading>
+      <Heading as="h3">Påmelding</Heading>
       <p>
         Registrering skjer via Eventuras. Plassene er begrenset og tildeles etter
         først-til-mølla-prinsippet.
       </p>
 
-      <Heading as="h5">Avbestilling</Heading>
+      <Heading as="h3">Avbestilling</Heading>
       <p>
         Avbestilling kan gjøres kostnadsfritt inntil fire uker før kursstart. Ved senere
         avbestilling faktureres full deltakeravgift.

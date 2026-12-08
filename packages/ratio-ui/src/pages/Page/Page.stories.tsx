@@ -98,7 +98,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">
+              <Heading as="h3" marginBottom="xs">
                 Tokens
               </Heading>
               <p className="text-sm text-(--text-muted)">
@@ -107,7 +107,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
               </p>
             </Card>
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">
+              <Heading as="h3" marginBottom="xs">
                 Primitives
               </Heading>
               <p className="text-sm text-(--text-muted)">
@@ -116,7 +116,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
               </p>
             </Card>
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">
+              <Heading as="h3" marginBottom="xs">
                 Patterns
               </Heading>
               <p className="text-sm text-(--text-muted)">
@@ -171,10 +171,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  // TODO(a11y): fix heading-order, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
-};
+export const Default: Story = {};
 
 // ── A signed-in page, with one row pinned instead of two ─────────────────
 // The shape most detail pages take once someone is logged in — a site bar

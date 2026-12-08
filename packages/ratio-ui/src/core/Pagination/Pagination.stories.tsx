@@ -76,7 +76,7 @@ export const Interactive: PaginationStory = () => {
         <p>
           Current page: {currentPage} of {totalPages}
         </p>
-        <p className="text-sm text-gray-600">Click the buttons to navigate</p>
+        <p className="text-sm text-(--text-muted)">Click the buttons to navigate</p>
       </div>
       <Pagination
         currentPage={currentPage}
@@ -87,8 +87,6 @@ export const Interactive: PaginationStory = () => {
     </div>
   );
 };
-// TODO(a11y): fix color-contrast, then drop this override.
-Interactive.parameters = { a11y: { test: 'todo' } };
 
 export const FewPages: PaginationStory = () => {
   const [currentPage, setCurrentPage] = useState(1);

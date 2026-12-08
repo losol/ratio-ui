@@ -135,7 +135,7 @@ const SemanticScale = () => (
             <div
               className={`inline-block bg-primary-100 dark:bg-primary-900 rounded border border-primary-300 ${buildSpacingClasses({ padding: value })}`}
             >
-              <div className="h-6 w-20 rounded bg-primary-400 text-[10px] font-mono text-white flex items-center justify-center">
+              <div className="h-6 w-20 rounded bg-(--primary) text-[10px] font-mono text-(--text-on-primary) flex items-center justify-center">
                 content
               </div>
             </div>
@@ -146,8 +146,6 @@ const SemanticScale = () => (
 );
 
 export const SemanticSpacing: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Semantic Scale (Space type)',
   render: () => <SemanticScale />,
 };
