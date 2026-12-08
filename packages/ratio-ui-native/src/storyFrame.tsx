@@ -4,7 +4,7 @@
 
 // Story scaffolding only — not exported from the package.
 
-import type React from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { RatioProvider, useTheme, type ColorScheme } from './RatioProvider';
 import { Text } from './Text';

@@ -96,6 +96,15 @@
   },
   "overrides": [
     {
+      // Files outside every package tsconfig fall back to the root
+      // tsconfig.json, which compiles JSX with the classic transform
+      // ("jsx": "react"): the React value import that JSX needs is neither
+      // unused nor type-only. (ratio-ui-native's storyFrame.tsx is one too;
+      // its override is in that package's biome.jsonc.)
+      "includes": [".storybook/**", "tests/**"],
+      "javascript": { "jsxRuntime": "reactClassic" }
+    },
+    {
       // Stories, tests and the Storybook config: demo markup and test
       // scaffolding, not shipped code.
       "includes": ["**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx", "**/tests/**", ".storybook/**"],
