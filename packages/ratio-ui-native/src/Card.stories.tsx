@@ -30,8 +30,6 @@ export default meta;
 type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <Card>
       <View style={{ gap: 8 }}>
@@ -57,8 +55,6 @@ export const Default: Story = {
 
 /** Each elevation tier; Bureau gives all three the same hard shadow, and `none` is flat. */
 export const Elevation: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <View style={{ gap: 12 }}>
       {(['none', 'xs', 'sm', 'md'] as const).map((elevation) => (
@@ -75,8 +71,6 @@ export const Elevation: Story = {
  * Bureau a thick primary border with no shadow, as on the web.
  */
 export const Featured: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <View style={{ gap: 12 }}>
       <Card featured>
@@ -98,8 +92,6 @@ export const Featured: Story = {
 
 /** With `onPress` the whole card is one button, named by its content. */
 export const Pressable: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: { onPress: fn() },
   render: (args) => (
     <Card onPress={args.onPress}>

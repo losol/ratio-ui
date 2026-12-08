@@ -27,8 +27,6 @@ export default meta;
 type Story = StoryObj<typeof Text>;
 
 export const Default: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <>
       <Heading level={1}>Spaced repetition</Heading>
@@ -56,8 +54,6 @@ export const Default: Story = {
 
 /** Every step of the type scale, in points at the phone end of the web's fluid range. */
 export const Scale: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <>
       {(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'] as const).map((size) => (

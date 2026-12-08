@@ -60,9 +60,10 @@
   /* Text */
   --text: #20242c;
   /* Muted/subtle darkened for WCAG AA on the mid-tone paper: the previous
-     #837c6a / #a79d80 sat at ~3.2:1 and ~2.1:1 against the surface. */
+     #837c6a / #a79d80 sat at ~3.2:1 and ~2.1:1 against the surface. Subtle
+     is 4.54:1 there; #6b6450 fell just short at 4.47:1. */
   --text-muted: #5c5644;
-  --text-subtle: #6b6450;
+  --text-subtle: #6a634f;
   --text-light: #f4efe2;         /* derived: paper-light, mirrors text-on-primary */
   --text-dark: #20242c;          /* derived */
 

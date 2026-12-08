@@ -70,9 +70,9 @@ export const bureau = defineTheme({
     accent: '#f0b429', // ochre
 
     text: '#20242c',
-    // Darkened for WCAG AA on the mid-tone paper.
+    // Darkened for WCAG AA on the mid-tone paper: muted 5.6:1, subtle 4.5:1.
     textMuted: '#5c5644',
-    textSubtle: '#6b6450',
+    textSubtle: '#6a634f',
     textOnPrimary: '#f4efe2',
     textOnSecondary: '#20242c',
     textOnAccent: '#20242c',
