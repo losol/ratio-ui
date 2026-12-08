@@ -8,7 +8,7 @@
 import type { FC } from 'react';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ActionButton } from '@eventuras/ratio-ui/core/ActionButton';
 import { Badge } from '@eventuras/ratio-ui/core/Badge';
 import { EmptyState } from '@eventuras/ratio-ui/core/EmptyState';
@@ -196,6 +196,18 @@ export const SearchAndCounts: Story = {
     // The slot takes any node — Ratio UI's EmptyState is what it's for.
     // `role="status"` announces the message when it replaces the rows.
     emptyState: <EmptyState size="sm" role="status" title="No work matches the search." />,
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.queryByText('Serapeum annex')).toBeNull();
+
+    // Searching opens the matching rows; clearing the field folds them again.
+    const search = () => canvas.getByRole('searchbox', { name: 'Search table' });
+    await userEvent.type(search(), 'Almagest');
+    expect(await canvas.findByText('Serapeum annex')).toBeVisible();
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }));
+    await waitFor(() => expect(canvas.queryByText('Serapeum annex')).toBeNull());
   },
 };
 

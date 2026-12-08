@@ -189,11 +189,15 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   }, [props.columnFilters]);
 
   // A search matches text inside expanded content too, so open every row
-  // while filtering and collapse again when the field is cleared.
-  useEffect(() => {
-    if (isControlled) return;
-    setInternalExpanded(globalFilter ? true : {});
-  }, [globalFilter, isControlled]);
+  // while filtering and collapse again when the field is cleared. Done in the
+  // change handler rather than an effect, so the filtered rows render open
+  // straight away instead of collapsed for one frame.
+  const handleGlobalFilterChange: OnChangeFn<string> = (updater) => {
+    const next = typeof updater === 'function' ? updater(globalFilter) : updater;
+    if (next === globalFilter) return;
+    setGlobalFilter(next);
+    if (!isControlled) setInternalExpanded(next ? true : {});
+  };
 
   const handleExpandedChange = React.useCallback<OnChangeFn<ExpandedState>>(
     (updater) => {
@@ -218,7 +222,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
     columns,
     data: data,
     getRowId: props.getRowId,
-    onGlobalFilterChange: setGlobalFilter,
+    onGlobalFilterChange: handleGlobalFilterChange,
     onColumnFiltersChange: setColumnFilters,
     onExpandedChange: handleExpandedChange,
     getRowCanExpand: props.getRowCanExpand,
@@ -243,7 +247,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   const searchInput = props.enableGlobalSearch ? (
     <SearchField
       value={globalFilter ?? ''}
-      onChange={(value) => setGlobalFilter(value)}
+      onChange={handleGlobalFilterChange}
       placeholder="Search all columns..."
       aria-label="Search table"
     />
