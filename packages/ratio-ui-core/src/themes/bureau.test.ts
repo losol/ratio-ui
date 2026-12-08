@@ -87,7 +87,7 @@ describe('bureau matches ratio-ui/src/themes/bureau.css', () => {
   it('--button-*', () => {
     // `--button-radius` names `--radius`, Bureau's md step.
     expect(lightCss['button-radius']).toBe('var(--radius)');
-    expect(toCssValue(bureau.radius[button.radius])).toBe(lightCss['radius']);
+    expect(toCssValue(bureau.radius[button.radius])).toBe(lightCss.radius);
     expect(shadow('button-shadow')).toBe(toCssValue(button.shadow));
     expect(shadow('button-shadow-active')).toBe(toCssValue(button.pressedShadow));
     expect(lightCss['button-transform-active']).toBe(

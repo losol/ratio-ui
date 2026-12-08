@@ -80,7 +80,9 @@ function ColumnDemo({
 }) {
   const [items, setItems] = useState<SurfaceItem[]>(start);
   // Each item 48px tall with 8px between, from the zone's top-left padding.
-  items.forEach((item, i) => drawAt(item.id, { left: 112, top: 112 + i * 56, width: 376, height: 48 }));
+  items.forEach((item, i) => {
+    drawAt(item.id, { left: 112, top: 112 + i * 56, width: 376, height: 48 });
+  });
   return (
     <>
       <Tiles onAdd={(tile) => setItems((prev) => [...prev, { id: `${tile.id}-tap`, kind: tile.id }])} />
@@ -361,14 +363,14 @@ function GridDemo({
   cell?: number;
 }) {
   const [items, setItems] = useState(start);
-  items.forEach((item) =>
+  items.forEach((item) => {
     drawAt(item.id, {
       left: 100 + item.at.col * cell,
       top: 100 + item.at.row * cell,
       width: item.size.w * cell,
       height: item.size.h * cell,
-    }),
-  );
+    });
+  });
   return (
     <>
       <Tiles />

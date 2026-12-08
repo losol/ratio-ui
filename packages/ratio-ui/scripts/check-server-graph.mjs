@@ -124,7 +124,7 @@ function resolveSpecifier(from, spec) {
   if (!spec.startsWith('.')) return null;
   const t = resolve(dirname(from), spec);
   if (existsSync(t) && statSync(t).isFile()) return t;
-  if (existsSync(t + '.js')) return t + '.js';
+  if (existsSync(`${t}.js`)) return `${t}.js`;
   if (existsSync(resolve(t, 'index.js'))) return resolve(t, 'index.js');
   return null;
 }

@@ -260,7 +260,9 @@ export function PatchbayRoot({
     if (!root) return;
     const ro = new ResizeObserver(() => measure());
     ro.observe(root);
-    ports.forEach((p) => ro.observe(p.el));
+    ports.forEach((p) => {
+      ro.observe(p.el);
+    });
     const onEvent = () => measure();
     root.addEventListener('toggle', onEvent, true);
     root.addEventListener('transitionend', onEvent, true);

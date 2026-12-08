@@ -161,7 +161,13 @@ describe('Scope', () => {
   });
 
   it('clamps the trace to 90% of the half-height and applies the gain', () => {
-    mount({ read: (into) => (into.fill(0.5), true), gain: 10 });
+    mount({
+      read: (into) => {
+        into.fill(0.5);
+        return true;
+      },
+      gain: 10,
+    });
     frame();
     const ys = flat()?.points.map((point) => point.y);
     // Full scale up is 50 - 0.9 * 50 = 5.
@@ -185,7 +191,10 @@ describe('Scope', () => {
   });
 
   it('hands read a buffer of bufferSize samples', () => {
-    const read = vi.fn((into: Float32Array) => (into.fill(0), true));
+    const read = vi.fn((into: Float32Array) => {
+      into.fill(0);
+      return true;
+    });
     mount({ read, bufferSize: 512, window: 256 });
     frame();
     expect(read.mock.calls[0]?.[0]).toHaveLength(512);

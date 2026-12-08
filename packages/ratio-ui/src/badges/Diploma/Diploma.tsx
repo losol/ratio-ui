@@ -67,7 +67,7 @@ interface PartProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const part =
-  (name: string, block: string, defaultAs: React.ElementType) =>
+  (block: string, defaultAs: React.ElementType) =>
   ({ as: Component = defaultAs, className, children, ...rest }: PartProps) => (
     <Component className={cn(block, className)} {...rest}>
       {children}
@@ -75,17 +75,17 @@ const part =
   );
 
 /** Who issues it, above the title: the school, the course. */
-const Eyebrow = part('Diploma.Eyebrow', 'ratio-diploma__eyebrow', 'p');
+const Eyebrow = part('ratio-diploma__eyebrow', 'p');
 /** The big word: "Diploma", "Certificate of Completion". An `h1` by default. */
-const Title = part('Diploma.Title', 'ratio-diploma__title', 'h1');
+const Title = part('ratio-diploma__title', 'h1');
 /** The recipient's name. */
-const Recipient = part('Diploma.Recipient', 'ratio-diploma__recipient', 'p');
+const Recipient = part('ratio-diploma__recipient', 'p');
 /** A line of running text: "is awarded to", "for the learning goals reached in …". */
-const Text = part('Diploma.Text', 'ratio-diploma__text', 'p');
+const Text = part('ratio-diploma__text', 'p');
 /** Signatures, the date and place, side by side at the foot. */
-const Footer = part('Diploma.Footer', 'ratio-diploma__footer', 'footer');
+const Footer = part('ratio-diploma__footer', 'footer');
 /** The small print at the foot: date and place, a credential id. */
-const Meta = part('Diploma.Meta', 'ratio-diploma__meta', 'p');
+const Meta = part('ratio-diploma__meta', 'p');
 
 export interface DiplomaAchievementsProps extends React.HTMLAttributes<HTMLUListElement> {
   className?: string;

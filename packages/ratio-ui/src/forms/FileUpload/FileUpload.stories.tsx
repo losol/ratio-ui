@@ -28,7 +28,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 let idSeq = 0;
-const nextId = () => `file-${(idSeq += 1)}`;
+const nextId = () => {
+  idSeq += 1;
+  return `file-${idSeq}`;
+};
 
 /**
  * Controlled example that mimics how the consuming app drives the upload:
@@ -72,7 +75,9 @@ const UploadExample = (props: Partial<React.ComponentProps<typeof FileUpload>>) 
       status: 'uploading',
     }));
     setItems((prev) => [...prev, ...added]);
-    added.forEach((item) => fakeUpload(item.id));
+    added.forEach((item) => {
+      fakeUpload(item.id);
+    });
   };
 
   const handleRemove = (id: string) => {

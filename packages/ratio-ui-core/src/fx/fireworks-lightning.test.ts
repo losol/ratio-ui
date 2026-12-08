@@ -64,7 +64,9 @@ describe('fireworks', () => {
   it('launches its rockets one after another from the origin', () => {
     const rockets = fireworks.spawn(ground, { rockets: 4, interval: 0.3 }, fxRandom(1));
     expect(rockets).toHaveLength(4);
-    [0, -0.3, -0.6, -0.9].forEach((age, i) => expect(rockets[i]!.age).toBeCloseTo(age));
+    [0, -0.3, -0.6, -0.9].forEach((age, i) => {
+      expect(rockets[i]!.age).toBeCloseTo(age);
+    });
     for (const r of rockets) {
       expect(r.x).toBe(400);
       expect(r.y).toBe(600);
