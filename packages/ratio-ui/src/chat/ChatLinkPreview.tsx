@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
-import { useId } from 'react';
 import { previewLabel, type ChatLinkPreview } from '@eventuras/ratio-ui-core/chat';
 import { cn } from '../utils/cn';
 
@@ -20,24 +19,21 @@ type ChatLinkPreviewCardProps = {
 
 /**
  * The card under a message: site name, title, description and a square
- * thumbnail. The whole card is one link, named by the title.
+ * thumbnail. The whole card is one link, named by all of its text, so the
+ * name holds everything the card shows (WCAG 2.5.3 Label in Name).
  */
 export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
   preview,
   opensInNewTab,
   className,
 }) => {
-  const id = useId();
   const { url, title, description, image } = preview;
-  const nameId = `${id}-${title ? 'title' : 'description'}`;
-  const noteId = `${id}-note`;
 
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer ugc"
-      aria-labelledby={`${nameId} ${noteId}`}
       className={cn(
         'flex max-w-[30rem] gap-3 rounded-md border border-border-1 bg-(--chat-bubble-bg) p-2.5',
         // In a narrow log the text column is the row, so the card spans it.
@@ -64,22 +60,13 @@ export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
         <span className="truncate text-[11px] font-semibold tracking-[0.06em] uppercase text-(--text-subtle)">
           {previewLabel(preview)}
         </span>
-        {title && (
-          <span id={`${id}-title`} className="line-clamp-2 font-semibold leading-snug">
-            {title}
-          </span>
-        )}
+        {title && <span className="line-clamp-2 font-semibold leading-snug">{title}</span>}
         {description && (
-          <span
-            id={`${id}-description`}
-            className="line-clamp-2 text-[0.8125rem] leading-snug text-(--text-muted)"
-          >
+          <span className="line-clamp-2 text-[0.8125rem] leading-snug text-(--text-muted)">
             {description}
           </span>
         )}
-        <span id={noteId} className="sr-only">
-          {opensInNewTab}
-        </span>
+        <span className="sr-only">{opensInNewTab}</span>
       </span>
     </a>
   );
