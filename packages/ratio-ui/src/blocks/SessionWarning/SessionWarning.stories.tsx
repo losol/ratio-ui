@@ -1,6 +1,6 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { SessionWarning, type SessionWarningProps } from './SessionWarning';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 
 const defaultMessages = {
@@ -41,11 +41,12 @@ export const SessionExpired: SessionWarningStory = () => {
     />
   );
 };
-// The overlay is named by the warning's title.
+// The overlay is a modal dialog named by the warning's title, and it takes
+// focus so a screen reader announces it.
 SessionExpired.play = async ({ canvasElement }) => {
-  await expect(
-    within(canvasElement).getByRole('dialog', { name: defaultMessages.title }),
-  ).toBeInTheDocument();
+  const dialog = within(canvasElement).getByRole('dialog', { name: defaultMessages.title });
+  await expect(dialog).toHaveAttribute('aria-modal', 'true');
+  await waitFor(() => expect(dialog).toHaveFocus());
 };
 
 export const WithoutTip: SessionWarningStory = () => {
