@@ -101,6 +101,7 @@ export function AchievementBadgeArt({
   const mid = BADGE_BOX / 2;
 
   return (
+    // biome-ignore lint/a11y/noSvgWithoutTitle: with a `title` the badge is role="img" and renders <title>; without one it is aria-hidden
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox={`0 0 ${BADGE_BOX} ${BADGE_BOX}`}
@@ -143,6 +144,7 @@ export function AchievementBadgeArt({
         />
       )}
       {emblem ? (
+        // biome-ignore lint/a11y/noSvgWithoutTitle: nested inside the badge's own <svg>, which is labelled or hidden
         <svg
           x={mid - emblemSize / 2}
           y={glyphY - emblemSize / 2}

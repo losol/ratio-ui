@@ -9,6 +9,7 @@ export type ChartRow = Record<string, unknown>;
 export type StackSegment = readonly [y0: number, y1: number];
 
 /** A value read from a row; `undefined` when it is missing or not a finite number. */
+// biome-ignore lint/suspicious/noShadowRestrictedNames: public export of @eventuras/ratio-ui-core/charts; a module-level function, not a property of an object, so Object.prototype.valueOf is untouched
 export function valueOf(row: ChartRow, key: string): number | undefined {
   const value = row[key];
   return typeof value === 'number' && Number.isFinite(value) ? value : undefined;

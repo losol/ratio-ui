@@ -208,6 +208,7 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
   // own scroll box. Once per id: a row that arrives with later history still
   // gets its scroll, but messages posted after that leave the view alone.
   const scrolledTo = useRef<string | undefined>(undefined);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `messages` re-runs the scroll when the highlighted row arrives with later history (see above)
   useEffect(() => {
     const log = logRef.current;
     if (!log || !highlightedId || scrolledTo.current === highlightedId) return;
@@ -271,7 +272,7 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
       aria-label={ariaLabel}
       onPointerDown={onActivate ? onPointerDown : undefined}
       onPointerUp={onActivate ? onPointerUp : undefined}
-      // Scrollable, so it has to be reachable by keyboard.
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable, so it has to be reachable by keyboard
       tabIndex={0}
       data-testid={testId}
       className={cn(

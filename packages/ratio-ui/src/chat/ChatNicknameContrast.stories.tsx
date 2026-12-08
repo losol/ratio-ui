@@ -85,6 +85,7 @@ function Matrix({
           </section>
         ))}
       </div>
+      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: story-only output that the play function fills with the measured ratios; the label is a hint for whoever reads the story source */}
       <pre data-ratios aria-label="Measured nickname contrast" />
     </div>
   );

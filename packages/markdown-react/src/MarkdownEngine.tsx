@@ -22,6 +22,7 @@ import type { MarkdownCodeBlockProps, MarkdownRenderers } from './renderers';
  * underneath ever changes.
  */
 export type MarkdownComponents = Partial<Components> &
+  // biome-ignore lint/suspicious/noExplicitAny: public type; a component map takes components with any props, as react-markdown's own `Components` does
   Record<string, React.ComponentType<any>>;
 
 /**
@@ -197,6 +198,7 @@ const MarkdownParagraph: Override<'p'> = ({ node, color, children, ...props }) =
 };
 
 const headingOverride = (level: 1 | 2 | 3 | 4 | 5 | 6): Override<'h1'> => {
+  // biome-ignore lint/correctness/noComponentHookFactories: `headingOverride` runs once per level at module scope (see `components` below), not during a render
   const MarkdownHeading: Override<'h1'> = ({ node, children, ...props }) => {
     const { slots } = useEngine();
     return (
@@ -433,6 +435,7 @@ export const MarkdownEngine = ({
     [rehypeSanitize, sanitizeSchema],
   ];
 
+  // biome-ignore lint/suspicious/noExplicitAny: merges custom element names that react-markdown's `Components` type does not list
   const finalComponents: any = customComponents
     ? { ...components, ...customComponents }
     : components;

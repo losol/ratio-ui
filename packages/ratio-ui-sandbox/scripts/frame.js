@@ -44,6 +44,7 @@ const run = async ({ code, props }) => {
   if (typeof module.default !== 'function') {
     throw new Error('The sandbox code must have a default export that is a React component.');
   }
+  // biome-ignore lint/correctness/noComponentHookFactories: React is imported lazily in `run`, so the boundary class can only be defined here; `run` happens once per frame
   class Boundary extends React.Component {
     constructor(boundaryProps) {
       super(boundaryProps);

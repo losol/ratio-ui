@@ -44,6 +44,7 @@ export interface ShelfOver {
 export interface SurfaceEntry {
   el: HTMLElement;
   /** Return `false` to refuse the drop: it then counts as cancelled. */
+  // biome-ignore lint/suspicious/noConfusingVoidType: a handler may return nothing, or false to refuse (see Surface's `onDrop`)
   onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void;
   setOver: (over: ShelfOver | null) => void;
 }

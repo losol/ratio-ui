@@ -45,6 +45,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       className={`relative inline-flex items-center justify-center ${className}`.trim()}
       style={{ width: size, height: size }}
     >
+      {/* biome-ignore lint/a11y/noSvgWithoutTitle: inside the labelled role="meter", whose children are presentational */}
       <svg
         width={size}
         height={size}

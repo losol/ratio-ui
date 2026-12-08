@@ -333,6 +333,7 @@ RetroCursor.displayName = 'Console.RetroCursor';
 /* ── Built-in chevron (avoids an icon-pack dependency) ───── */
 
 const Chevron: React.FC = () => (
+  // biome-ignore lint/a11y/noSvgWithoutTitle: decorative; its only use sits in an aria-hidden span
   <svg
     width="12"
     height="12"

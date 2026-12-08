@@ -61,7 +61,7 @@ export interface InputProps extends InputHTMLAttributes<InputLikeElement> {
   /** Rendered as `data-testid`. */
   testId?: string;
   /** @deprecated Will be removed in the next major — declare real props instead. */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- intentional until v3
+  // biome-ignore lint/suspicious/noExplicitAny: intentional until v3, which removes this deprecated catch-all
   [x: string]: any;
 }
 

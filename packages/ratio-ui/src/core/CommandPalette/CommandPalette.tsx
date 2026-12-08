@@ -246,6 +246,7 @@ export function CommandPalette({
 
       {/* Dialog */}
       {isOpen && (
+        // biome-ignore lint/a11y/noStaticElementInteractions: backdrop: a click outside the dialog closes it; Escape is handled on the same element
         <div
           className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh] bg-scrim"
           onClick={(e) => {
@@ -288,9 +289,11 @@ export function CommandPalette({
               <ul
                 className="max-h-80 overflow-y-auto p-2"
                 id="command-palette-results"
+                // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: listbox driven by aria-activedescendant from the search input
                 role="listbox"
               >
                 {items.map((item, i) => (
+                  // biome-ignore lint/a11y/useFocusableInteractive lint/a11y/useKeyWithClickEvents: options of an aria-activedescendant listbox: focus and keys stay on the search input
                   <li
                     key={item.id}
                     id={`command-palette-option-${i}`}
@@ -301,6 +304,7 @@ export function CommandPalette({
                         : 'hover:bg-card-hover/50'
                     }`}
                     onClick={() => handleSelect(item)}
+                    // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: option of the aria-activedescendant listbox above
                     role="option"
                   >
                     <div className="text-sm font-medium text-(--text)">
@@ -315,6 +319,7 @@ export function CommandPalette({
                       item.descriptionHtml && (
                         <div
                           className="mt-1 line-clamp-2 text-xs text-(--text-subtle)"
+                          // biome-ignore lint/security/noDangerouslySetInnerHtml: deprecated `descriptionHtml` fallback, trusted, pre-sanitized HTML only (see the comment above)
                           dangerouslySetInnerHTML={{ __html: item.descriptionHtml }}
                         />
                       )

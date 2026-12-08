@@ -19,6 +19,7 @@ import {
   numberFormatter,
   stackSeries,
   valueExtent,
+  // biome-ignore lint/suspicious/noShadowRestrictedNames: the chart helper from ratio-ui-core (see charts/stack.ts)
   valueOf,
   type BandScale,
   type ChartNumberFormat,

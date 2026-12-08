@@ -14,7 +14,7 @@ export function normalizeMarkdown(input: string): string {
   let out = INVISIBLES.reduce((s, ch) => s.replaceAll(ch, ' '), input);
 
   // remove C0/C1 control characters except \n\r\t (preserve line breaks and tabs for markdown)
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: matching control characters is the point of this regex
   out = out.replaceAll(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/g, '');
 
   // Unescape backslash-escaped markdown characters

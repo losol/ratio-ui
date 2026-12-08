@@ -86,6 +86,7 @@ export function SectionNav({
   const navRef = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `top` and `size` move the stuck row, so it is measured again (see the note at the dependencies)
   useEffect(() => {
     const el = navRef.current;
     if (!el || !sticky) {

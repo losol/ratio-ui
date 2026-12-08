@@ -104,6 +104,7 @@ export interface SurfaceBaseProps<T extends SurfaceItem, P, B> {
    * A shelf tile is about to land at `place`. Return `false` to refuse it:
    * the drop then counts as cancelled and the shelf's `onAdd` does not fire.
    */
+  // biome-ignore lint/suspicious/noConfusingVoidType: public callback type: a handler may return nothing, or false to refuse
   onDrop?: (item: ShelfItem, place: P) => boolean | void;
   /**
    * Makes the thing a dropped tile becomes. `base` holds a fresh `id`, the
@@ -324,7 +325,6 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
   const hovering = over !== null;
   useLayoutEffect(() => {
     // Layout can only be read once committed; this is React's measure-then-render pattern.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOverGeo(hovering ? measure() : null);
   }, [hovering, measure]);
 

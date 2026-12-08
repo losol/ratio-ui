@@ -616,6 +616,7 @@ export const FollowNewMessages: Story = {
     const atBottom = useRef(true);
     const [messages, setMessages] = useState(volunteers);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: scrolls to the bottom when a message is posted
     useEffect(() => {
       const log = logRef.current;
       if (log && atBottom.current) log.scrollTop = log.scrollHeight;

@@ -75,6 +75,7 @@ export function RadioGroup<T extends string = string>({
       aria-invalid={error ? true : undefined}
     >
       {label && (
+        // biome-ignore lint/a11y/noLabelWithoutControl: needs a decision: this <label> names the radiogroup through aria-labelledby and labels no control; a <span>, or a fieldset and legend, would be the matching element
         <label id={labelId} className={`${labelClassName} [--label-gap:0.75rem]`}>
           {label}
         </label>
@@ -91,6 +92,7 @@ export function RadioGroup<T extends string = string>({
           ].filter(Boolean).join(' ');
 
           return (
+            // biome-ignore lint/a11y/noLabelWithoutControl: wraps RadioGroupInput, which renders the <input type="radio">
             <label
               key={option.value}
               // The box's frame and corner come from the --choice-* tokens
