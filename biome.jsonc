@@ -6,9 +6,30 @@
   "files": {
     "includes": ["**", "!pnpm-lock.yaml"]
   },
-  // Formatting and import sorting come in a separate PR, so this one does not
-  // reformat anything.
-  "formatter": { "enabled": false },
+  // The house style the code already mostly followed: two spaces, single
+  // quotes (double in JSX), semicolons, trailing commas, parentheses around
+  // arrow parameters. 100 columns is the width that moved the fewest lines.
+  "formatter": {
+    "enabled": true,
+    // Only JavaScript and TypeScript are formatted. JSON stays as the tools
+    // that write it leave it (changesets rewrites every package.json on
+    // release), CSS keeps its hand-aligned token tables, and Markdown and
+    // YAML are left alone.
+    "includes": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  // Import sorting stays off: it is a separate decision from formatting.
   "assist": { "enabled": false },
   "css": {
     // Parse Tailwind v4 at-rules (@theme, @apply, @custom-variant, @plugin).
@@ -131,7 +152,13 @@
     {
       // Stories, tests and the Storybook config: demo markup and test
       // scaffolding, not shipped code.
-      "includes": ["**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx", "**/tests/**", ".storybook/**"],
+      "includes": [
+        "**/*.stories.tsx",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/tests/**",
+        ".storybook/**"
+      ],
       "linter": {
         "rules": {
           "a11y": {

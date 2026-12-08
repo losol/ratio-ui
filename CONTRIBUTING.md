@@ -35,12 +35,14 @@ commands are documented in [`README.md`](README.md).
 - Keep business logic out of Ratio UI. Components should stay reusable across
   Eventuras products.
 
-## Linting
+## Linting And Formatting
 
 `pnpm lint` runs [Biome](https://biomejs.dev) over the whole repository and
-fails on any finding, warnings included. The rules live in the root
-`biome.jsonc`; packages with import boundaries add a nested `biome.jsonc`.
-`pnpm lint:fix` applies the safe fixes.
+fails on any finding, warnings included. It checks formatting too: JavaScript
+and TypeScript files must match what `pnpm format` writes. The rules and the
+format settings live in the root `biome.jsonc`; packages with import
+boundaries add a nested `biome.jsonc`. `pnpm lint:fix` formats and applies the
+safe fixes in one go.
 
 When a finding is intentional, suppress it on the line with
 `// biome-ignore lint/<group>/<rule>: <reason>`, and give a reason a reviewer can
