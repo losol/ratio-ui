@@ -19,7 +19,9 @@ const THUMB = 64;
 
 /**
  * The card under a message: site name, title, description and a square
- * thumbnail. One pressable target, named by the title.
+ * thumbnail. One pressable target, named by the text it shows — site,
+ * title and description — so the name a screen reader speaks, and a voice
+ * user says, matches what is on screen.
  */
 export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
   preview,
@@ -32,7 +34,6 @@ export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
   return (
     <Pressable
       role="link"
-      aria-label={title ?? description}
       onPress={() => onOpenLink(url)}
       style={({ pressed }) => ({
         flexDirection: 'row',

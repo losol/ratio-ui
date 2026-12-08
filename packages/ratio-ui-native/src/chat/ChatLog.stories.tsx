@@ -100,7 +100,7 @@ const toggle = (reactions: ChatLogMessage['reactions'] = [], emoji: string) => {
  * and tapping a reaction adds or takes back yours.
  */
 export const Channel: Story = {
-  // TODO(a11y): fix color-contrast, label-content-name-mismatch, then drop this override.
+  // TODO(a11y): fix color-contrast, then drop this override.
   parameters: { a11y: { test: 'todo' } },
   render: function ChannelStory(args) {
     const [messages, setMessages] = useState(volunteers);
@@ -127,7 +127,7 @@ export const Channel: Story = {
     const [link] = all.getAllByText('https://example.org/venue/map');
     await userEvent.click(link!);
     await expect(args.onOpenLink).toHaveBeenLastCalledWith('https://example.org/venue/map');
-    const [card] = all.getAllByRole('link', { name: 'Map of the conference centre' });
+    const [card] = all.getAllByRole('link', { name: /Map of the conference centre/ });
     await userEvent.click(card!);
     await expect(args.onOpenLink).toHaveBeenCalledTimes(2);
     // The sentence's full stop stays outside the link.
@@ -145,7 +145,7 @@ export const Channel: Story = {
 
 /** Without `onToggleReaction` the reactions are read-only. */
 export const ReadOnly: Story = {
-  // TODO(a11y): fix color-contrast, label-content-name-mismatch, then drop this override.
+  // TODO(a11y): fix color-contrast, then drop this override.
   parameters: { a11y: { test: 'todo' } },
   args: { messages: volunteers, me: 'tor' },
   play: async ({ canvasElement }) => {

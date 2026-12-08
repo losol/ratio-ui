@@ -235,12 +235,14 @@ export function ChartLegend({ interactive, style }: ChartLegendProps) {
     >
       {series.map((s) => {
         const on = !muted.has(s.key);
+        // Off, the swatch fades and the label is struck through; the label
+        // keeps its colour, so it still reads at AA contrast.
         const item = (
           // biome-ignore lint/correctness/useJsxKeyInIterable: the element is stored in `item` and returned inside a keyed parent below
-          <View
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 6, opacity: on ? 1 : 0.55 }}
-          >
-            <Swatch kind={s.kind} color={s.color} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ opacity: on ? 1 : 0.55 }}>
+              <Swatch kind={s.kind} color={s.color} />
+            </View>
             <Text
               size="sm"
               tone="muted"
