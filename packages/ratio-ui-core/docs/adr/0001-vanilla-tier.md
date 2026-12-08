@@ -42,7 +42,7 @@ must agree on and nothing that renders:
   that lands the hand-written CSS is the source and a test holds the data
   to it, value for value.
 - **The rule**: nothing in this package imports `react`, `react-native` or
-  any `@eventuras/ratio-ui*`. eslint and a build guard both enforce it.
+  any `@eventuras/ratio-ui*`. Lint (Biome's `noRestrictedImports`) and a build guard both enforce it.
 
 The name follows `markdown-core`. It collides with the `./core/*` subpath
 of `ratio-ui` — base components there, base tier here — and we live with

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // markdown-core is the framework-agnostic tier — see
 // ../markdown/docs/adr/0001-engine-renderer-split.md. React belongs in
-// @eventuras/markdown-react, design systems in binding packages. (eslint
-// carries the same rule, but repo lint is warn-only — this fails the build.)
+// @eventuras/markdown-react, design systems in binding packages. (Lint
+// carries the same rule in biome.jsonc; this checks it at build time too.)
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -15,7 +15,7 @@ const srcDir = join(pkgRoot, 'src');
 // Exact package or a subpath of it — `react-router` is not `react`.
 const EXACT = '(react|react-dom|react-markdown|@eventuras\\/markdown-react)';
 // Any design system in the family: ratio-ui, ratio-ui-shiki, ratio-ui-next —
-// a prefix match, matching the eslint rule's `@eventuras/ratio-ui-*`.
+// a prefix match, matching the lint rule's `@eventuras/ratio-ui-*`.
 const PREFIX = '@eventuras\\/ratio-ui';
 const BANNED = [
   new RegExp(`from\\s+['"]${EXACT}(['"/]|$)`),

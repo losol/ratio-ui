@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // `@eventuras/ratio-ui-music/core` is the part a renderer without React or a
 // DOM can use (ratio-ui-native, a server). Its files import nothing but each
-// other: no React, no ratio-ui, no component of this package. eslint carries
-// the same rule, but repo lint is warn-only — this fails the build.
+// other: no React, no ratio-ui, no component of this package. Lint carries
+// the same rule in biome.jsonc; this checks it at build time too.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';

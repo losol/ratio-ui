@@ -39,8 +39,9 @@ The contract is semantic slots rather than react-markdown's `Components` map
 so a second renderer set is a ~50-line mapping, not a reimplementation — and
 so the renderer underneath could change without touching adapters.
 
-An eslint guard (`no-restricted-imports` on `src/core/**`) enforces that the
-engine never imports ratio-ui.
+A lint guard (Biome's `noRestrictedImports`, in the engine packages'
+`biome.jsonc`) and a build check enforce that the engine never imports
+ratio-ui.
 
 ## Consequences
 
