@@ -63,13 +63,11 @@
     "build": "pnpm run clean && tsc --emitDeclarationOnly --outDir dist && vite build --emptyOutDir false && node scripts/check-imports.mjs",
     "check:imports": "node scripts/check-imports.mjs",
     "clean": "rm -rf dist",
-    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@eventuras/eslint-config": "^1.0.6",
     "@eventuras/typescript-config": "^1.1.1",
     "@eventuras/vite-config": "^0.5.0",
     "@types/node": "^24.19.4",

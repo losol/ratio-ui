@@ -2,8 +2,9 @@
 
 Ratio UI is a React component library and design system for knowledge sharing.
 It contains reusable UI components, design tokens, and Storybook documentation.
-Build and lint configs come from the shared `@eventuras/*` config packages
-maintained in [origo](https://github.com/losol/origo).
+Build configs come from the shared `@eventuras/*` config packages maintained in
+[origo](https://github.com/losol/origo). Linting uses [Biome](https://biomejs.dev),
+configured in the root `biome.jsonc`.
 
 ## Packages
 
@@ -45,7 +46,8 @@ newly published packages during installs.
 ```bash
 pnpm storybook      # run the Ratio UI Storybook on http://localhost:6006
 pnpm build          # build all packages with Turbo
-pnpm lint           # lint all packages
+pnpm lint           # lint the whole repo with Biome; fails on any finding
+pnpm lint:fix       # apply Biome's safe fixes
 pnpm test           # run all tests (unit + Storybook play tests; needs Chromium)
 pnpm test:unit      # package unit tests only
 pnpm test:storybook # Storybook play tests in Chromium
@@ -69,7 +71,7 @@ support, and pick a Vitest project for its tests:
 
 ```bash
 pnpm --filter @eventuras/ratio-ui build
-pnpm --filter @eventuras/ratio-ui-next lint
+pnpm lint packages/ratio-ui-next          # lint one package
 pnpm exec vitest run --project ratio-ui   # one package's unit tests
 ```
 

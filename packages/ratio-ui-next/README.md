@@ -52,7 +52,7 @@ From the repository root:
 
 ```bash
 pnpm --filter @eventuras/ratio-ui-next build
-pnpm --filter @eventuras/ratio-ui-next lint
+pnpm lint packages/ratio-ui-next
 ```
 
 The package build is handled by the shared `@eventuras/vite-config` library

@@ -44,11 +44,9 @@
   },
   "scripts": {
     "build": "tsc --noEmit && vite build && node scripts/build-runtime.mjs",
-    "build:runtime": "node scripts/build-runtime.mjs",
-    "lint": "eslint ."
+    "build:runtime": "node scripts/build-runtime.mjs"
   },
   "devDependencies": {
-    "@eventuras/eslint-config": "^1.0.6",
     "@eventuras/ratio-ui": "workspace:^",
     "@eventuras/typescript-config": "^1.1.1",
     "@eventuras/vite-config": "^0.5.0",
