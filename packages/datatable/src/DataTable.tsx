@@ -237,7 +237,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   });
   useEffect(() => {
     if (clientsidePagination) table.setPageSize(pageSize);
-  }, [clientsidePagination, pageSize]);
+  }, [clientsidePagination, pageSize, table.setPageSize]);
 
   const searchInput = props.enableGlobalSearch ? (
     <SearchField
