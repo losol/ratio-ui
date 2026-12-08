@@ -4,7 +4,7 @@
 
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   Button as AriaButton,
   Menu as AriaMenu,

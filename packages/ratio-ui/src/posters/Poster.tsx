@@ -6,7 +6,7 @@
 // no 'use client': the layout is arithmetic, so a poster renders on the
 // server as in the browser, and the same SVG is the file an app exports.
 
-import { type Ref } from 'react';
+import type { Ref } from 'react';
 import {
   layoutPoster,
   type PosterContent,
