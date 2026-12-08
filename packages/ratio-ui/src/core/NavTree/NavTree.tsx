@@ -443,7 +443,9 @@ function collectOpenKeys(groups: NavTreeGroup[], isOpen: Expansion['isOpen']): S
       walk(node.children, key, depth + 1);
     });
   };
-  groups.forEach((group, i) => walk(group.items, `g${i}`, 0));
+  groups.forEach((group, i) => {
+    walk(group.items, `g${i}`, 0);
+  });
   return open;
 }
 

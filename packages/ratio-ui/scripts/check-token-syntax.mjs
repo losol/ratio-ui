@@ -41,7 +41,7 @@ const PREFIXES = [
 // Boundaries: start/quote/whitespace/variant-colon/bracket before; nothing
 // word-like after, so `bg-card` never matches inside `bg-card-hover`.
 const BEFORE = String.raw`(^|['"\`\s:\[])`;
-const AFTER = String.raw`(?![a-zA-Z0-9-])`;
+const AFTER = '(?![a-zA-Z0-9-])';
 
 const files = [];
 for (const dir of scanDirs) {

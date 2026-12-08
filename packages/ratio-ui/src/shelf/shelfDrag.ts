@@ -102,5 +102,7 @@ export function subscribeShelfAdds(listener: (item: ShelfItem, via: ShelfVia) =>
 }
 
 export function notifyShelfAdd(item: ShelfItem, via: ShelfVia): void {
-  addListeners.forEach((listener) => listener(item, via));
+  addListeners.forEach((listener) => {
+    listener(item, via);
+  });
 }

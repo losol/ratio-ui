@@ -206,7 +206,10 @@ export const Python: Story = {
   render: function PythonStory() {
     const [value, setValue] = useState(PYTHON_SAMPLE);
     const [ran, setRan] = useState<string | null>(null);
-    const [run] = useState(() => keymap.of([{ key: 'Mod-Enter', run: (view) => (setRan(`${view.state.doc.lines} lines`), true) }]));
+    const [run] = useState(() => keymap.of([{ key: 'Mod-Enter', run: (view) => {
+      setRan(`${view.state.doc.lines} lines`);
+      return true;
+    } }]));
     return (
       <div className="flex flex-col gap-2">
         <CodeEditor

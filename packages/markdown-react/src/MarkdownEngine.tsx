@@ -223,7 +223,7 @@ const MarkdownListItem: Override<'li'> = ({ node, ...props }) => {
   return <slots.listItem {...props} />;
 };
 
-const MarkdownBlockquote: Override<'blockquote'> = ({ node, children, className, cite }) => {
+const MarkdownBlockquote: Override<'blockquote'> = ({ children, className, cite }) => {
   const { slots } = useEngine();
   return (
     <slots.blockquote className={className} cite={cite}>
@@ -279,7 +279,7 @@ const MarkdownPre: Override<'pre'> = ({ children }) => {
   );
 };
 
-const MarkdownDivider: Override<'hr'> = ({ node, className }) => {
+const MarkdownDivider: Override<'hr'> = ({ className }) => {
   const { slots } = useEngine();
   return <slots.divider className={className} />;
 };

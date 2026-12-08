@@ -272,7 +272,9 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
       .map((c) => toggleGridKey(row.id, c.id))
       .filter((k) => selected.has(k) || cellData[k] !== undefined);
     const next = { ...cellData };
-    covered.forEach((k) => delete next[k]);
+    covered.forEach((k) => {
+      delete next[k];
+    });
     // Only the length changes; the app's own fields on the cell stay.
     const { span: _span, ...rest } = (cellData[key] ?? {}) as T;
     const data = (clamped === 1 ? rest : { ...rest, span: clamped }) as T;
@@ -283,7 +285,9 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
     const coveredOn = covered.filter((k) => selected.has(k));
     if (coveredOn.length > 0) {
       const sel = new Set(selected);
-      coveredOn.forEach((k) => sel.delete(k));
+      coveredOn.forEach((k) => {
+        sel.delete(k);
+      });
       const lastCovered = coveredOn[coveredOn.length - 1]!;
       commitSelection(sel, { row: row.id, column: lastCovered.slice(row.id.length + 1), selected: false });
     }

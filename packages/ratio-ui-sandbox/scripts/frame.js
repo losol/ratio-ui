@@ -15,7 +15,7 @@ const root = document.documentElement;
 // origin. Nothing it posts is secret: a height, a status, an error message.
 const post = (message) => parent.postMessage({ source: FRAME, ...message }, '*');
 const fail = (error) =>
-  post({ type: 'error', message: String((error && error.message) || error || 'Unknown error') });
+  post({ type: 'error', message: String(error?.message || error || 'Unknown error') });
 
 addEventListener('error', (event) => fail(event.error || event.message));
 addEventListener('unhandledrejection', (event) => fail(event.reason));

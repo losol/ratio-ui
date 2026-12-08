@@ -157,9 +157,11 @@ export function ChartRoot({
   const [lo, hi] = domain ?? valueExtent(data, groups, lineKeys);
   const ticks = niceTicks(lo, hi, tickCount);
   const segments = new Map<string, StackSegment[]>();
-  groups.forEach((keys) =>
-    stackSeries(data, keys).forEach((segs, k) => segments.set(keys[k]!, segs)),
-  );
+  groups.forEach((keys) => {
+    stackSeries(data, keys).forEach((segs, k) => {
+      segments.set(keys[k]!, segs);
+    });
+  });
 
   const model: ChartModel = {
     theme,

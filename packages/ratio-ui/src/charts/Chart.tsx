@@ -94,7 +94,9 @@ const PARTS = new Set<unknown>();
 
 /** @internal Called once by ./index.tsx with every static of `Chart`. */
 export function registerChartParts(parts: readonly unknown[]): void {
-  parts.forEach((part) => PARTS.add(part));
+  parts.forEach((part) => {
+    PARTS.add(part);
+  });
 }
 
 /**
@@ -192,9 +194,11 @@ export function ChartRoot({
   const [lo, hi] = domain ?? valueExtent(data, groups, lineKeys);
   const ticks = niceTicks(lo, hi, tickCount);
   const segments = new Map<string, StackSegment[]>();
-  groups.forEach((keys) =>
-    stackSeries(data, keys).forEach((segs, k) => segments.set(keys[k]!, segs)),
-  );
+  groups.forEach((keys) => {
+    stackSeries(data, keys).forEach((segs, k) => {
+      segments.set(keys[k]!, segs);
+    });
+  });
 
   const model: ChartModel = {
     rows: data,
