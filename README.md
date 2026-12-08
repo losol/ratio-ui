@@ -46,8 +46,9 @@ newly published packages during installs.
 ```bash
 pnpm storybook      # run the Ratio UI Storybook on http://localhost:6006
 pnpm build          # build all packages with Turbo
-pnpm lint           # lint the whole repo with Biome; fails on any finding
-pnpm lint:fix       # apply Biome's safe fixes
+pnpm lint           # lint and check formatting with Biome; fails on any finding
+pnpm lint:fix       # format and apply Biome's safe fixes
+pnpm format         # format JavaScript and TypeScript files
 pnpm test           # run all tests (unit + Storybook play tests; needs Chromium)
 pnpm test:unit      # package unit tests only
 pnpm test:storybook # Storybook play tests in Chromium
