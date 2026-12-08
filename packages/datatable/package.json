@@ -27,11 +27,9 @@
   ],
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch",
-    "lint": "eslint ."
+    "dev": "vite build --watch"
   },
   "devDependencies": {
-    "@eventuras/eslint-config": "^1.0.6",
     "@eventuras/ratio-ui": "workspace:*",
     "@eventuras/typescript-config": "^1.1.1",
     "@eventuras/vite-config": "^0.5.0",

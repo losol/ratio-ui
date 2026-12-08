@@ -35,6 +35,17 @@ commands are documented in [`README.md`](README.md).
 - Keep business logic out of Ratio UI. Components should stay reusable across
   Eventuras products.
 
+## Linting
+
+`pnpm lint` runs [Biome](https://biomejs.dev) over the whole repository and
+fails on any finding, warnings included. The rules live in the root
+`biome.jsonc`; packages with import boundaries add a nested `biome.jsonc`.
+`pnpm lint:fix` applies the safe fixes.
+
+When a finding is intentional, suppress it on the line with
+`// biome-ignore lint/<group>/<rule>: <reason>`, and give a reason a reviewer can
+check.
+
 ## Styling And Themes
 
 CSS entry points and theme authoring are documented in
@@ -73,7 +84,7 @@ describe package changes that should be published.
 
 - [ ] The change has been discussed and agreed on before the pull request was opened.
 - [ ] The relevant Storybook stories cover the changed states.
-- [ ] `pnpm lint` passes, or the package-scoped lint command passes for a narrow change.
+- [ ] `pnpm lint` passes, or `pnpm lint <path>` passes for a narrow change.
 - [ ] `pnpm test` passes when behavior is affected.
 - [ ] `pnpm build` passes when exports, CSS entry points, package config, or type output changed.
 - [ ] A changeset is included when the change should be released.

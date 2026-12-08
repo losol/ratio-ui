@@ -47,14 +47,12 @@
     "build": "pnpm run clean && vite build && node scripts/check-imports.mjs",
     "check:imports": "node scripts/check-imports.mjs",
     "clean": "rm -rf dist",
-    "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@eventuras/ratio-ui-core": "workspace:^"
   },
   "devDependencies": {
-    "@eventuras/eslint-config": "^1.0.6",
     "@eventuras/typescript-config": "^1.1.1",
     "@eventuras/vite-config": "^0.5.0",
     "@types/react": "^19.3.3",

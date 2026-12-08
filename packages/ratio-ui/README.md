@@ -79,7 +79,7 @@ Package scripts:
 
 ```bash
 pnpm --filter @eventuras/ratio-ui build
-pnpm --filter @eventuras/ratio-ui lint
+pnpm lint packages/ratio-ui
 ```
 
 Tests run from the repository root with Vitest:

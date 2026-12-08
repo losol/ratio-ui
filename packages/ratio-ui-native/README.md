@@ -164,6 +164,6 @@ The components are shown through react-native-web in the repo's
 Storybook, under **Native**. That covers layout, colour, type and press
 behaviour; fonts and shadows should still be checked on a device.
 
-Like `ratio-ui-core`, the package has a rule in eslint and in the build:
+Like `ratio-ui-core`, the package has a lint rule (Biome) and a build check:
 it imports React Native and `@eventuras/ratio-ui-core`, never `react-dom`,
 `react-native-web` or a web package of the family.
