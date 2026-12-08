@@ -83,7 +83,7 @@ export function knobFromNormal(
   step?: number,
 ): number {
   const n = clamp01(normal);
-  let value = scale === 'log' ? min * Math.pow(max / min, n) : min + n * (max - min);
+  let value = scale === 'log' ? min * (max / min) ** n : min + n * (max - min);
   if (step && scale === 'linear') value = min + Math.round((value - min) / step) * step;
   return Math.min(max, Math.max(min, value));
 }

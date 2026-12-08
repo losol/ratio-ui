@@ -66,7 +66,7 @@ export function stepParticles(particles: readonly FxParticle[], dt: number): FxP
       if (p.shell) next.push(...burst(p.shell, { x: p.x, y: p.y }));
       continue;
     }
-    const keep = Math.pow(p.drag, t);
+    const keep = p.drag ** t;
     const vx = p.vx * keep;
     const vy = p.vy * keep + p.gravity * t;
     next.push({
