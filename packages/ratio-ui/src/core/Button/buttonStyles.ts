@@ -34,8 +34,10 @@ export const buttonStyles = {
   outline:
     `border border-border-2 font-medium hover:border-(--primary) hover:bg-card-hover ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
+  // Hover darkens the fill rather than fading it: an opacity fade lets the
+  // page through and takes the label below 4.5:1.
   danger:
-    `border border-transparent font-medium bg-error hover:opacity-90 ` +
+    `border border-transparent font-medium bg-error hover:bg-[color-mix(in_oklch,var(--error-solid)_88%,black)] ` +
     `text-error-on rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
 };
 
