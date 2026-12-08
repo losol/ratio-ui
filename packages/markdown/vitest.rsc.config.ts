@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { type Plugin, parseAst } from 'vite';
 import { defaultServerConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -7,20 +8,23 @@ import { defineConfig } from 'vitest/config';
  * `react-server` export condition, as a server component's do in Next.js or
  * any other RSC bundler. There, `react` resolves to its server build, which
  * has no `createContext`, `useContext`, `useState` or `useEffect`, so a
- * module that calls one of them at the top fails on import.
+ * module that calls one of them at the top fails on import. The tests render
+ * with React's own RSC renderer, from `react-server-dom-parcel`: its client
+ * references carry their module's name, so it needs no client manifest.
  *
  * Two things a bundler does for the server graph are done here as well:
  *
  * - A module that starts with `'use client'` is not loaded. Its exports
- *   become client references, like the ones React's RSC bundler plugins
- *   make, and its imports are never followed (`clientReferences` below).
+ *   become client references, made with React's `createClientReference`, and
+ *   its imports are never followed (`clientReferences` below).
  * - Packages that import React are bundled (inlined) rather than loaded by
  *   Node. Node links a missing named import from a CommonJS module as an
  *   error, a bundler as `undefined`: `react-markdown` imports `useEffect` for
  *   its `MarkdownHooks`, which no server component calls.
  */
 
-const CLIENT_REFERENCE = "Symbol.for('react.client.reference')";
+// By path, so that a `'use client'` module in any package can import it.
+const rscServer = createRequire(import.meta.url).resolve('react-server-dom-parcel/server.node');
 
 /** Whether the module's directive prologue holds `'use client'`. */
 const isClientModule = (body: ReturnType<typeof parseAst>['body']) => {
@@ -55,7 +59,11 @@ const exportNames = (body: ReturnType<typeof parseAst>['body'], id: string) => {
   return names;
 };
 
-/** Swaps each `'use client'` module for client references to its exports. */
+/**
+ * Swaps each `'use client'` module for client references to its exports. A
+ * reference names the module by its file path, which the test's client side
+ * imports.
+ */
 const clientReferences = (): Plugin => ({
   name: 'rsc-client-references',
   transform(code, id) {
@@ -63,36 +71,22 @@ const clientReferences = (): Plugin => ({
     const { body } = parseAst(code);
     if (!isClientModule(body)) return;
     const refs = exportNames(body, id).map((name) => {
-      const ref = `clientReference(${JSON.stringify(`${id}#${name}`)})`;
+      const ref = `createClientReference(${JSON.stringify(id)}, ${JSON.stringify(name)}, [])`;
       return name === 'default' ? `export default ${ref};` : `export const ${name} = ${ref};`;
     });
-    return {
-      code: [
-        // A function, as React's own client references are: a server module
-        // may pass one on, render it, or attach it as a static, but calling
-        // it is a bug.
-        'const clientReference = (id) => Object.defineProperties(',
-        '  () => { throw new Error("Called a client component on the server: " + id); },',
-        `  { $$typeof: { value: ${CLIENT_REFERENCE} }, $$id: { value: id } },`,
-        ');',
-        ...refs,
-      ].join('\n'),
-      map: null,
-    };
+    const imports = `import { createClientReference } from ${JSON.stringify(rscServer)};`;
+    return { code: [imports, ...refs].join('\n'), map: null };
   },
 });
 
-const conditions = ['react-server', ...defaultServerConditions];
-
 export default defineConfig({
   plugins: [clientReferences()],
-  resolve: { conditions },
-  ssr: { resolve: { conditions, externalConditions: ['react-server'] } },
+  ssr: { resolve: { conditions: ['react-server', ...defaultServerConditions] } },
   test: {
     name: '@eventuras/markdown (react-server)',
     environment: 'node',
     include: ['src/**/*.rsc.test.{ts,tsx}'],
-    // Node resolves the packages it loads itself (React) with these.
+    // Node resolves the packages it loads itself (React) with this.
     execArgv: ['--conditions=react-server'],
     server: { deps: { inline: ['react-markdown', 'lucide-react'] } },
   },
