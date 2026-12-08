@@ -4,6 +4,12 @@
   "extends": "//",
   "overrides": [
     {
+      // tsconfig.json excludes this file, so it compiles under the root
+      // tsconfig's classic JSX transform and needs React as a value.
+      "includes": ["src/storyFrame.tsx"],
+      "javascript": { "jsxRuntime": "reactClassic" }
+    },
+    {
       // The native renderer: React Native and the theme data, never the web's
       // DOM or its components (see ratio-ui-core's docs/adr/0001-vanilla-tier.md).
       "includes": ["src/**", "!src/**/*.stories.tsx"],
