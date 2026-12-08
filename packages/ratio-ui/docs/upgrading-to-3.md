@@ -80,37 +80,46 @@ back to English, so pass only what you translate.
 | Component | 2.x prop | Use instead |
 | --- | --- | --- |
 | `Announcement` | `dismissLabel` | `labels.dismiss` |
-| `Chat.Log` | `reactionsLabel` | `labels.reactions` |
-| `Chat.Users` | `onlineLabel`, `awayLabel` | `labels.online`, `labels.away` (functions of the count) |
-| `Chat.Users` | `youLabel`, `opLabel` | `labels.you`, `labels.op` |
+| `ChatLog` | `reactionsLabel` | `labels.reactions` |
+| `ChatUsers` | `onlineLabel`, `awayLabel` | `labels.online`, `labels.away` (functions of the count) |
+| `ChatUsers` | `youLabel`, `opLabel` | `labels.you`, `labels.op` |
 | `CommandPalette` | `emptyMessage` (with `{query}`) | `labels.empty` (a function of the query) |
 | `Console` | `countLabel` | `labels.count` |
 | `FileDrawer` | `downloadLabel`, `closeLabel` | `labels.download`, `labels.close` |
 | `FileUpload` | `dropzoneLabel`, `buttonLabel` | `labels.dropHint`, `labels.browse` (strings only: `dropzoneLabel` took a node, so a JSX label has to become text) |
 | `Lookup` | `emptyState`, `minCharsMessage` | `labels.empty`, `labels.minChars` |
-| `Menu` (theme item) | `lightLabel`, `darkLabel` | `labels.light`, `labels.dark` |
+| `Menu.ThemeToggle` | `lightLabel`, `darkLabel` | `labels.light`, `labels.dark` |
 | `Panel` | `dismissLabel` | `labels.dismiss` |
 | `Pagination` | `labels.navigation` | `aria-label` on `Pagination` |
 
 ### `ariaLabel` becomes `aria-label`
 
-`ActionButton`, `Avatar`, `Button`, `CopyButton`, `Navbar` and `ThemeToggle`
-take the native `aria-label`.
+`ActionButton`, `Avatar`, `Button`, `CopyButton`, `Navbar.Toggle` and
+`ThemeToggle` take the native `aria-label`.
 
 ### React Aria names
 
 | Component | 2.x prop | Use instead |
 | --- | --- | --- |
-| `Select` | `value`, `defaultValue` | `selectedKey`, `defaultSelectedKey` |
+| `Select` | `selectedKey`, `defaultSelectedKey` | `value`, `defaultValue` |
+| `Select` | `onSelectionChange(value)` | `onChange(value)` (same argument: the value, or `null` when cleared) |
 | `Select` | `disabled`, `required` | `isDisabled`, `isRequired` |
 | `ToggleButtonGroup` | `value` | `selectedKeys` (an iterable of keys) |
 | `ToggleButtonGroup` | `onChange(value)` | `onSelectionChange(keys: Set<Key>)` |
+
+If you already moved `Select` to `selectedKey`, `defaultSelectedKey` and
+`onSelectionChange` on the advice of an earlier version of this guide: React
+Aria has since deprecated those names on its `Select` in favour of `value`,
+`defaultValue` and `onChange`, so ratio-ui follows it and the names move back.
+Both forms work in 2.x. If you never moved, `value` and `defaultValue` are the
+current names: keep them, and use `onChange` for the handler. If you pass both, `selectedKey` wins over `value`,
+`defaultSelectedKey` over `defaultValue`, and both handlers fire.
 
 ### Other props
 
 | Component | 2.x prop | Use instead |
 | --- | --- | --- |
-| `Chat.Log`, `Chat.MessageCard` | `linkAs` | `LinkComponent` |
+| `ChatLog`, `ChatMessageCard` | `linkAs` | `LinkComponent` |
 | `CommandPalette` item | `descriptionHtml` | `description` + `highlights` (character ranges, rendered as `<mark>`; no HTML is injected) |
 | `CopyButton` | `withLabel` | `showLabel` |
 | `Footer` | `dark` | `surface="dark"` |
