@@ -138,7 +138,7 @@ describe('compound children sorted in the server-safe shell', () => {
     const dialog = screen.getByRole('dialog');
     const close = within(dialog).getAllByRole('button', { name: 'Close drawer' });
     expect(close).toHaveLength(1);
-    expect(close[0].closest('header')).not.toBeNull();
+    expect(close[0]!.closest('header')).not.toBeNull();
   });
 
   it('Button tightens the pill around Button.Avatar', () => {

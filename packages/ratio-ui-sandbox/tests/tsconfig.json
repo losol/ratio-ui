@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    // frame.test.ts imports scripts/frame-document.mjs; its JSDoc gives the types.
+    "allowJs": true
+  },
+  "include": [".", "../src"]
+}

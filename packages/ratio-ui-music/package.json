@@ -70,7 +70,8 @@
   "scripts": {
     "build": "tsc --noEmit && vite build && node scripts/check-core-imports.mjs && node scripts/check-exports.mjs",
     "check:core-imports": "node scripts/check-core-imports.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@eventuras/ratio-ui": "workspace:^",

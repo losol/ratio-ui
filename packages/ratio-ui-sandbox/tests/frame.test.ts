@@ -54,8 +54,8 @@ describe('buildFrameDocument', () => {
 
   it('declares the import map before the module script, and loads the stylesheets', () => {
     const scripts = [...doc.querySelectorAll('script')];
-    expect(scripts[0].type).toBe('importmap');
-    expect(scripts[1].getAttribute('src')).toBe('./frame.js');
+    expect(scripts[0]!.type).toBe('importmap');
+    expect(scripts[1]!.getAttribute('src')).toBe('./frame.js');
     expect(
       [...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href')),
     ).toEqual(['./fonts.css', './ratio-ui.css']);

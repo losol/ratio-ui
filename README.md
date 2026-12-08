@@ -49,8 +49,9 @@ pnpm build          # build all packages with Turbo
 pnpm lint           # lint and check formatting with Biome; fails on any finding
 pnpm lint:fix       # format and apply Biome's safe fixes
 pnpm format         # format JavaScript and TypeScript files
+pnpm typecheck      # typecheck every package, tests included
 pnpm test           # run all tests (unit + Storybook play tests; needs Chromium)
-pnpm test:unit      # package unit tests only
+pnpm test:unit      # package unit tests only (fails first if a test file is not collected)
 pnpm test:storybook # Storybook play tests in Chromium
 pnpm dev            # same as pnpm storybook
 ```
@@ -77,7 +78,8 @@ pnpm exec vitest run --project ratio-ui   # one package's unit tests
 ```
 
 Storybook and the Vitest workspace are configured at the repository root, so
-`@eventuras/ratio-ui` has no `storybook` or `test` script of its own.
+`@eventuras/ratio-ui` has no `storybook` script of its own. Its `test` script
+runs the unit tests only; the Storybook tests run from the root.
 
 ## Repository Layout
 

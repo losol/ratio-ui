@@ -50,7 +50,8 @@
   },
   "scripts": {
     "build": "tsc && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@eventuras/ratio-ui": "workspace:*",
