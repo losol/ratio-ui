@@ -14,7 +14,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const to255 = (v: number) => Math.round(clamp01(v) * 255);
 
 // Linear sRGB → sRGB transfer curve.
-const gamma = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+const gamma = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
 /**
  * OKLCH → sRGB, by Björn Ottosson's matrices. Out-of-gamut colours are

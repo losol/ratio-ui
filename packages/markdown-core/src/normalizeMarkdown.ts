@@ -19,7 +19,7 @@ export function normalizeMarkdown(input: string): string {
 
   // Unescape backslash-escaped markdown characters
   // Common markdown special chars that might be escaped: * _ ` # [ ] ( ) ! + - . > |
-  out = out.replaceAll(/\\([*_`#\[\]()!+\-.>|\\])/g, '$1');
+  out = out.replaceAll(/\\([*_`#[\]()!+\-.>|\\])/g, '$1');
 
   // NFC compose
   return out.normalize('NFC');

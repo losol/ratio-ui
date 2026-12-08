@@ -84,7 +84,7 @@ describe('fxRandom', () => {
 describe('stepParticles', () => {
   it('applies drag, then gravity, then moves', () => {
     const [p] = stepParticles([particle()], 0.05);
-    const keep = Math.pow(0.5, 0.05);
+    const keep = 0.5 ** 0.05;
     expect(p!.vx).toBeCloseTo(100 * keep);
     expect(p!.vy).toBeCloseTo(-200 * keep + 1000 * 0.05);
     expect(p!.x).toBeCloseTo(p!.vx * 0.05);
