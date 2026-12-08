@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@eventuras/typescript-config": "^1.1.1",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
@@ -41,7 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/browser-playwright": "^4.1.11",
     "playwright": "^1.65.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-native-web": "~0.21.4",
