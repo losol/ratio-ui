@@ -472,23 +472,39 @@ export const OccasionMotif: Story = {
  * one — so the bar's text stays readable over each — the
  * occasion slot for flag colours. Six zones for a pride week, three for a
  * national day; the app owns the list, and must check AA contrast of the
- * bar text over every colour it passes.
+ * bar text over every colour it passes. On a dark bar `screen` lightens, so
+ * the dark scheme takes a deeper step of each hue (`light-dark()`) to keep
+ * the links at 4.5:1.
  */
+const washColor = {
+  red: 'light-dark(#E4322B, #CB060F)',
+  orange: 'light-dark(#F08A1D, #953600)',
+  yellow: 'light-dark(#F5C93B, #714800)',
+  green: 'light-dark(#3E9B54, #005C16)',
+  blue: 'light-dark(#2C5FA8, #1A4D95)',
+  violet: 'light-dark(#7A4A9E, #6B3B8E)',
+};
+
 export const OccasionWash: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <div className="space-y-6">
       <Navbar
         bgColor="bg-surface"
-        wash={['#E4322B', '#F08A1D', '#F5C93B', '#3E9B54', '#2C5FA8', '#7A4A9E']}
+        wash={[
+          washColor.red,
+          washColor.orange,
+          washColor.yellow,
+          washColor.green,
+          washColor.blue,
+          washColor.violet,
+        ]}
         aria-label="Site — six colours"
       >
         {athenaeum}
       </Navbar>
       <Navbar
         bgColor="bg-surface"
-        wash={['#E4322B', '#F5C93B', '#2C5FA8']}
+        wash={[washColor.red, washColor.yellow, washColor.blue]}
         aria-label="Site — three colours"
       >
         {athenaeum}
