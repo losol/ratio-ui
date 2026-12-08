@@ -1,0 +1,40 @@
+{
+  "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": false,
+  "extends": "//",
+  "overrides": [
+    {
+      // The native renderer: React Native and the theme data, never the web's
+      // DOM or its components (see ratio-ui-core's docs/adr/0001-vanilla-tier.md).
+      "includes": ["src/**", "!src/**/*.stories.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react-dom",
+                      "react-dom/**",
+                      "react-native-web",
+                      "react-native-web/**",
+                      "@eventuras/ratio-ui",
+                      "@eventuras/ratio-ui/**",
+                      "@eventuras/ratio-ui-next",
+                      "@eventuras/ratio-ui-next/**",
+                      "@eventuras/ratio-ui-shiki",
+                      "@eventuras/ratio-ui-shiki/**"
+                    ],
+                    "message": "ratio-ui-native renders with React Native only; share through @eventuras/ratio-ui-core, not the web packages."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

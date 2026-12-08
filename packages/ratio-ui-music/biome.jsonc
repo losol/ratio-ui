@@ -1,0 +1,38 @@
+{
+  "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": false,
+  "extends": "//",
+  "overrides": [
+    {
+      // `/core` is the part a renderer without React or a DOM can use: maths
+      // and types only. `scripts/check-core-imports.mjs` fails the build on a
+      // stricter form of the same rule.
+      "includes": ["src/core/**", "!**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react/**",
+                      "react-dom",
+                      "react-dom/**",
+                      "react-native",
+                      "react-native/**",
+                      "@eventuras/**"
+                    ],
+                    "message": "@eventuras/ratio-ui-music/core holds maths and types only, with no React and no DOM."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
