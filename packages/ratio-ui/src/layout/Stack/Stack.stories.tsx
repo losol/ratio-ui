@@ -93,8 +93,6 @@ const OutlineGroup = ({
  * title and its caption on one line, and `rail` for nesting.
  */
 export const QuestionnaireOutline: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: { children: null },
   render: () => (
     <div style={{ maxWidth: 760, margin: '0 auto' }}>

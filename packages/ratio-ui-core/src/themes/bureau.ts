@@ -97,12 +97,12 @@ export const bureau = defineTheme({
     // Success, info and warning are the standard theme's, which the CSS
     // cascades into Bureau; written out here until the standard theme has
     // its own file to inherit from.
-    successSolid: '#2e9a62',
+    successSolid: '#03834d',
     successOnSolid: 'oklch(0.9851 0.0001 263.3)',
     successBg: '#eaf7f0',
     successBorder: '#bfe8d2',
     successText: '#1f6b46',
-    infoSolid: '#2f7fa0',
+    infoSolid: '#297a9b',
     infoOnSolid: 'oklch(0.9851 0.0001 263.3)',
     infoBg: '#eaf4fa',
     infoBorder: '#c6e3f1',

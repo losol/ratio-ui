@@ -22,8 +22,8 @@ export type BadgeProps = {
   status?: Status;
   /**
    * Visual treatment.
-   * - `'filled'` (default) — solid status-tinted background with white
-   *   text. Use for prominent indicators where the badge needs to read
+   * - `'filled'` (default) — solid status-tinted background with the
+   *   status's on-solid text colour. Use for prominent indicators where the badge needs to read
    *   from across the page.
    * - `'subtle'` — outline pill with mono-uppercase text on a quiet
    *   tinted background. Use as a category tag or kicker where the
@@ -52,10 +52,10 @@ export type BadgeProps = {
 
 const filledStatusClasses: Record<Status, string> = {
   neutral: 'bg-neutral-700 dark:bg-neutral-800 text-white',
-  info: 'bg-info text-white',
-  success: 'bg-success text-white',
-  warning: 'bg-warning text-white',
-  error: 'bg-error text-white',
+  info: 'bg-info text-info-on',
+  success: 'bg-success text-success-on',
+  warning: 'bg-warning text-warning-on',
+  error: 'bg-error text-error-on',
 };
 
 const subtleStatusClasses: Record<Status, string> = {
@@ -135,9 +135,11 @@ export const Badge: React.FC<BadgeProps> = ({
     !isSubtle && !isSoft && 'text-xs rounded',
   );
 
+  // A term and its description: `<dt>` and `<dd>` are only valid inside a
+  // `<dl>`, so the badge is the list.
   if (definition && label) {
     return (
-      <span className={cn(base, 'flex overflow-hidden', className)}>
+      <dl className={cn(base, 'flex overflow-hidden', className)}>
         <dt
           className={cn(
             'px-2 py-2 font-medium uppercase tracking-wide',
@@ -147,7 +149,7 @@ export const Badge: React.FC<BadgeProps> = ({
           {label}
         </dt>
         <dd className="px-2 py-2 m-0">{children}</dd>
-      </span>
+      </dl>
     );
   }
 

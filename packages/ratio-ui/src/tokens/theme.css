@@ -274,14 +274,16 @@
 
   --focus-ring: oklch(0.52 0.082 226 / 0.45);
 
-  /* Status */
-  --success-solid: #2e9a62;
+  /* Status. Each solid carries its on-solid text at WCAG AA (4.5:1) or
+     better; the dark arm keeps the solids, so this holds there too. Text on
+     a surface uses the -text tokens, not the solids. */
+  --success-solid: #03834d;
   --success-on-solid: var(--color-neutral-50);
   --success-bg: #eaf7f0;
   --success-border: #bfe8d2;
   --success-text: #1f6b46;
 
-  --info-solid: #2f7fa0;
+  --info-solid: #297a9b;
   --info-on-solid: var(--color-neutral-50);
   --info-bg: #eaf4fa;
   --info-border: #c6e3f1;
@@ -293,7 +295,7 @@
   --warning-border: #ffe0a3;
   --warning-text: #8a4b05;
 
-  --error-solid: #d64545;
+  --error-solid: #ce3d3e;
   --error-on-solid: var(--color-neutral-50);
   --error-bg: #fdeeee;
   --error-border: #f6caca;

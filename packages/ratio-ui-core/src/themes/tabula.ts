@@ -95,17 +95,17 @@ export const tabula = defineTheme({
     // The status families are the standard theme's, which the CSS cascades
     // into Tabula; written out here until the standard theme has its own
     // file to inherit from.
-    errorSolid: '#d64545',
+    errorSolid: '#ce3d3e',
     errorOnSolid: neutral50,
     errorBg: '#fdeeee',
     errorBorder: '#f6caca',
     errorText: '#8e2a2a',
-    successSolid: '#2e9a62',
+    successSolid: '#03834d',
     successOnSolid: neutral50,
     successBg: '#eaf7f0',
     successBorder: '#bfe8d2',
     successText: '#1f6b46',
-    infoSolid: '#2f7fa0',
+    infoSolid: '#297a9b',
     infoOnSolid: neutral50,
     infoBg: '#eaf4fa',
     infoBorder: '#c6e3f1',
