@@ -176,7 +176,7 @@ describe('Sandbox', () => {
 
     fromFrame(frame(), { type: 'hello' });
 
-    expect(post.mock.calls[0][0]).toMatchObject({ theme: 'atelier', colorScheme: 'light' });
+    expect(post.mock.calls[0]![0]).toMatchObject({ theme: 'atelier', colorScheme: 'light' });
   });
 
   it('loads a fresh frame when the code changes, and recovers from a failure', () => {
@@ -190,7 +190,7 @@ describe('Sandbox', () => {
     const post = spyOnPost(second);
     fromFrame(second, { type: 'hello' });
 
-    expect(post.mock.calls[0][0]).toMatchObject({ type: 'run', code: 'two' });
+    expect(post.mock.calls[0]![0]).toMatchObject({ type: 'run', code: 'two' });
   });
 
   it('keeps the frame when a parent re-renders with equal props', () => {

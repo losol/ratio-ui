@@ -34,7 +34,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@eventuras/ratio-ui": "workspace:*",

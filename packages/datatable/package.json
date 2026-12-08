@@ -27,7 +27,8 @@
   ],
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch"
+    "dev": "vite build --watch",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@eventuras/ratio-ui": "workspace:*",

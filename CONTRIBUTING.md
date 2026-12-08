@@ -35,6 +35,20 @@ commands are documented in [`README.md`](README.md).
 - Keep business logic out of Ratio UI. Components should stay reusable across
   Eventuras products.
 
+## Tests
+
+- Put a component's unit tests next to it in `src`, as `Button.test.tsx`. The
+  root `tests/` folder of a package is for tests that cover many components.
+- Every test file must be collected by a Vitest project. `pnpm test:unit` fails
+  first if one is not; add the package to `projects` in `vitest.config.ts` or
+  widen the package's `include`.
+- Type tests (`*.types.test.ts` or `.tsx`) hold no runtime tests. `tsc` checks
+  them through `pnpm typecheck`, which also covers each package's `tests/`.
+- Every story is an accessibility test: it fails on an axe violation. When a
+  story has a known violation that the pull request does not fix, set
+  `parameters: { a11y: { test: 'todo' } }` on that story with a
+  `// TODO(a11y): fix <rule>, then drop this override.` comment above it.
+
 ## Linting And Formatting
 
 `pnpm lint` runs [Biome](https://biomejs.dev) over the whole repository and
@@ -91,6 +105,7 @@ describe package changes that should be published.
 - [ ] The change has been discussed and agreed on before the pull request was opened.
 - [ ] The relevant Storybook stories cover the changed states.
 - [ ] `pnpm lint` passes, or `pnpm lint <path>` passes for a narrow change.
+- [ ] `pnpm typecheck` passes.
 - [ ] `pnpm test` passes when behavior is affected.
 - [ ] `pnpm build` passes when exports, CSS entry points, package config, or type output changed.
 - [ ] A changeset is included when the change should be released.

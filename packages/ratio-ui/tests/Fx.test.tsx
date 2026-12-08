@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { confetti, nationalDay, rain, snow, winter } from '@eventuras/ratio-ui-core/fx';
-import { play, type FxPlayback } from '../src/fx/play';
+import {
+  confetti,
+  type FxEffect,
+  nationalDay,
+  rain,
+  snow,
+  winter,
+} from '@eventuras/ratio-ui-core/fx';
+import { type FxPlayback, type PlayOptions, play } from '../src/fx/play';
 import { useFx } from '../src/fx/useFx';
 
 const overlay = () => document.querySelector('canvas[data-ratio-fx]');
@@ -26,8 +33,8 @@ function visibility(value: boolean) {
   document.dispatchEvent(new Event('visibilitychange'));
 }
 
-function start(...args: Parameters<typeof play>) {
-  const playback = play(...args);
+function start<Options>(effect: FxEffect<Options>, options?: Partial<Options> & PlayOptions) {
+  const playback = play(effect, options);
   handles.push(playback);
   return playback;
 }

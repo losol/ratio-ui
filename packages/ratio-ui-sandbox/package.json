@@ -44,7 +44,9 @@
   },
   "scripts": {
     "build": "tsc --noEmit && vite build && node scripts/build-runtime.mjs",
-    "build:runtime": "node scripts/build-runtime.mjs"
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tests"
   },
   "devDependencies": {
     "@eventuras/ratio-ui": "workspace:^",

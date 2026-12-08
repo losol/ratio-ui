@@ -25,7 +25,8 @@
     "storybook:build": "storybook build",
     "test": "vitest run",
     "test:storybook": "vitest run --project storybook --project table-layout",
-    "test:unit": "vitest run --project '!storybook' --project '!table-layout'"
+    "test:unit": "node scripts/check-tests-collected.mjs && vitest run --project '!storybook' --project '!table-layout'",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

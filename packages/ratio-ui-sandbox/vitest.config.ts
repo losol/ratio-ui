@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     name: 'ratio-ui-sandbox',
     environment: 'jsdom',
-    include: ['tests/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
   },
 });
