@@ -98,11 +98,11 @@ export const Featured: Story = {
 
 /** With `onPress` the whole card is one button, named by its content. */
 export const Pressable: Story = {
-  // TODO(a11y): fix color-contrast, label-content-name-mismatch, then drop this override.
+  // TODO(a11y): fix color-contrast, then drop this override.
   parameters: { a11y: { test: 'todo' } },
   args: { onPress: fn() },
   render: (args) => (
-    <Card onPress={args.onPress} aria-label="Open the volunteer handbook">
+    <Card onPress={args.onPress}>
       <View style={{ gap: 4 }}>
         <Heading level={4}>Volunteer handbook</Heading>
         <Text tone="muted" size="sm">
@@ -113,7 +113,7 @@ export const Pressable: Story = {
   ),
   play: async ({ canvasElement, args }) => {
     const [card] = within(canvasElement).getAllByRole('button', {
-      name: 'Open the volunteer handbook',
+      name: /Volunteer handbook/,
     });
     await userEvent.click(card!);
     await expect(args.onPress).toHaveBeenCalledTimes(1);
