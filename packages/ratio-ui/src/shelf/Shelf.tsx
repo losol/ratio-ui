@@ -243,6 +243,7 @@ export function ShelfRoot({
   };
 
   // The edge that has more beyond it fades, so a tray that scrolls shows it does.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: new children change how far the tray scrolls, so the edges are measured again
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;

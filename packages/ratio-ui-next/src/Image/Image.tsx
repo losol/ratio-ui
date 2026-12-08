@@ -30,7 +30,9 @@ export const NextImageRenderer = (p: ImageRendererProps) => {
     <NextImage
       alt={alt}
       className={className}
+      // biome-ignore lint/suspicious/noExplicitAny: ratio-ui's and next/image's props differ; the rest is passed through as the caller set it
       {...(rest as any)}
+      // biome-ignore lint/suspicious/noExplicitAny: as above: `unoptimized` is a next/image prop the ratio-ui props do not declare
       unoptimized={(rest as any).unoptimized ?? shouldSkipOptimization}
     />
   );

@@ -182,6 +182,7 @@ export function CodeEditor({
   );
 
   // Create the editor once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: created once with the props it starts from; later changes are synced by the effects below
   useEffect(() => {
     if (!host.current) return;
     ensureTokenStyles(host.current.ownerDocument);
@@ -233,9 +234,6 @@ export function CodeEditor({
       editor.destroy();
       view.current = null;
     };
-    // Created once with the props it starts from; later changes are synced by
-    // the effects below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Keep the document in step with `value`. An echo of the editor's own edit
@@ -263,6 +261,7 @@ export function CodeEditor({
 
   // The language. A name is loaded, then put in unless the name has moved on
   // or the editor is gone by then. An extension is the first one given.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the name only; an extension is read once (see `ownLanguage`)
   useEffect(() => {
     const v = view.current;
     if (!v) return;
@@ -280,8 +279,6 @@ export function CodeEditor({
     return () => {
       current = false;
     };
-    // Follows the name only; an extension is read once (see `ownLanguage`).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [languageName]);
   useEffect(() => {
     view.current?.dispatch({

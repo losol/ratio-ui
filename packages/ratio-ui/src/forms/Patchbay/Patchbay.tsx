@@ -250,6 +250,7 @@ export function PatchbayRoot({
   }, [ports]);
 
   // Children, cables or ports changed: measure before paint.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: children and cables move the ports, so they are measured again before paint
   useLayoutEffect(measure, [measure, children, connections]);
 
   // The layout moves under the ports: a card opens, a column wraps, a font
@@ -463,6 +464,7 @@ export function PatchbayRoot({
         className={cn('patchbay', readOnly && 'patchbay--read-only', className)}
       >
         {children}
+        {/* biome-ignore lint/a11y/noSvgWithoutTitle: the cable layer: hidden when read-only, otherwise each cable is a labelled role="button" inside */}
         <svg className="patchbay-cables" aria-hidden={readOnly || undefined}>
           {cables.map(({ key, c, a, b, color, name, endA, endB }) => {
             const d = path(a, b);
@@ -586,7 +588,6 @@ export function PatchbayPort({
     if (!ref.current) return;
     return ctx.register({ id, direction, kind, name: spoken, color, anchor, el: ref.current });
     // `register` is stable; re-register when the port's facts change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ctx.register, id, direction, kind, spoken, color, anchor]);
 
   if (anchor) {

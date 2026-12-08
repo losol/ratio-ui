@@ -67,6 +67,8 @@
 [data-motion='none']::after,
 [data-motion='none'] *::before,
 [data-motion='none'] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: data-motion="none" must beat any component animation, including inline and utility ones */
   animation: none !important;
+  /* biome-ignore lint/complexity/noImportantStyles: as above, for transitions */
   transition: none !important;
 }

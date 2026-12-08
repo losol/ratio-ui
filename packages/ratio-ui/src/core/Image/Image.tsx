@@ -45,6 +45,7 @@ export interface ImageProps {
 
 /** Native `<img>` fallback, lazy-loaded unless told otherwise. */
 const NativeImg = ({ loading, ...rest }: ImageRendererProps) => (
+  // biome-ignore lint/a11y/useAltText: `alt` is a required prop of ImageRendererProps and arrives through `rest`
   <img loading={(loading as ImageProps['loading']) ?? 'lazy'} decoding="async" {...rest} />
 );
 

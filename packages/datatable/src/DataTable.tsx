@@ -75,6 +75,7 @@ export type DataTableRow<TData extends RowData> = Row<DataTableFeatures, TData>;
  * columns without importing TanStack. `TValue` defaults to `any` because one
  * table mixes columns of different value types.
  */
+// biome-ignore lint/suspicious/noExplicitAny: public default type parameter, explained above; narrowing it would break consumers' column arrays
 export type DataTableColumnDef<TData extends RowData, TValue extends CellData = any> = ColumnDef<
   DataTableFeatures,
   TData,
@@ -93,6 +94,7 @@ export function createColumnHelper<TData extends RowData>() {
 /** How many rows may be open at once while the table owns expansion. */
 export type DataTableExpansionMode = 'single' | 'multiple';
 
+// biome-ignore lint/suspicious/noExplicitAny: public default type parameter: `DataTableProps` without a row type takes any row; narrowing it would break consumers
 export type DataTableProps<TData extends RowData = any> = {
   /** Column definitions — build them with `createColumnHelper`. */
   columns: DataTableColumnDef<TData>[];

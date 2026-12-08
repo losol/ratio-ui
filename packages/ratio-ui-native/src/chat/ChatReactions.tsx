@@ -48,6 +48,7 @@ export const ChatReactions: React.FC<ChatReactionsProps> = ({
           backgroundColor: reaction.me ? theme.colors.chatReactionMeBg : theme.colors.card,
         };
         const label = (
+          // biome-ignore lint/correctness/useJsxKeyInIterable: the element is stored in `label` and returned inside a keyed Pressable or View below
           <Text size="xs" weight="semibold">
             {reaction.emoji} {reaction.count}
           </Text>

@@ -155,6 +155,7 @@ export const Sandbox: React.FC<SandboxProps> = ({
     onErrorRef.current = onError;
   }, [onError]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: theme is read when the frame says hello; later changes are posted by the effect below, so they must not re-subscribe this listener
   useEffect(() => {
     if (!frameOrigin) return;
     const post = (message: SandboxHostMessage) =>
@@ -195,9 +196,6 @@ export const Sandbox: React.FC<SandboxProps> = ({
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-    // Theme is read when the frame says hello; later changes are posted by
-    // the effect below, so they must not re-subscribe this listener.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frameOrigin, code, propsJson, lang, minHeight, maxHeight]);
 
   // Keep the frame on the page's theme: explicit props win, otherwise mirror
@@ -223,6 +221,7 @@ export const Sandbox: React.FC<SandboxProps> = ({
     return () => observer.disconnect();
   }, [ready, frameOrigin, theme, colorScheme]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: clears the start-up timer when a new run starts, not only on unmount
   useEffect(() => () => clearTimeout(timerRef.current), [runKey]);
 
   // A frame that has loaded but never starts the code is a broken runtime, a

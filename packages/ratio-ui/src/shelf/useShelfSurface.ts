@@ -16,6 +16,7 @@ export interface UseShelfSurfaceOptions {
    * `false` to refuse — the drop then counts as cancelled and the shelf's
    * `onAdd` does not fire.
    */
+  // biome-ignore lint/suspicious/noConfusingVoidType: public callback type: a handler may return nothing, or false to refuse
   onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void;
 }
 

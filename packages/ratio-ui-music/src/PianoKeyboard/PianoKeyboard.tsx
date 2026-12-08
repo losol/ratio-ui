@@ -297,6 +297,7 @@ export function PianoKeyboard({
   );
 
   // --- Overflow: measured, and measured again when the box or the keys resize.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies change the keys' widths, so the overflow is measured again when they change
   useLayoutEffect(() => {
     const box = boxRef.current;
     const strip = stripRef.current;
@@ -335,6 +336,7 @@ export function PianoKeyboard({
   const focusTo = focusRange?.to;
   // On mount and when the range changes: open on the focus range, or on the
   // lowest keys when there is none.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: layout and key widths move the focus range on screen, so it is scrolled to again when they change
   useLayoutEffect(() => {
     const stretch = focusFrom === undefined || focusTo === undefined ? null : stretchOf({ from: focusFrom, to: focusTo });
     scrollTo(stretch ?? 'start', 'centre');

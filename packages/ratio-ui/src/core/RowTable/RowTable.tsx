@@ -140,8 +140,10 @@ export function RowTable<T>({
         className="ratio-row-table__table"
       >
         <div role="rowgroup">
+          {/* biome-ignore lint/a11y/useFocusableInteractive: a row of a static ARIA table; only the link inside a row takes focus */}
           <div role="row" className="ratio-row-table__row ratio-row-table__row--header">
             {columns.map((column, index) => (
+              // biome-ignore lint/a11y/useFocusableInteractive: a column header of a static ARIA table, not a sortable control
               <div
                 key={column.key}
                 role="columnheader"
@@ -153,6 +155,7 @@ export function RowTable<T>({
               </div>
             ))}
             {withChevron && (
+              // biome-ignore lint/a11y/useFocusableInteractive: a column header of a static ARIA table, not a sortable control
               <div
                 role="columnheader"
                 aria-hidden="true"
@@ -166,6 +169,7 @@ export function RowTable<T>({
             {rows.map((row) => {
               const href = rowHref?.(row);
               return (
+                // biome-ignore lint/a11y/useFocusableInteractive: a row of a static ARIA table; only the link inside a row takes focus
                 <div
                   key={rowKey(row)}
                   role="row"

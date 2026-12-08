@@ -23,6 +23,7 @@ import {
   numberFormatter,
   stackSeries,
   valueExtent,
+  // biome-ignore lint/suspicious/noShadowRestrictedNames: the chart helper from ratio-ui-core (see charts/stack.ts)
   valueOf,
   type BandScale,
   type ChartNumberFormat,
@@ -235,6 +236,7 @@ export function ChartLegend({ interactive, style }: ChartLegendProps) {
       {series.map((s) => {
         const on = !muted.has(s.key);
         const item = (
+          // biome-ignore lint/correctness/useJsxKeyInIterable: the element is stored in `item` and returned inside a keyed parent below
           <View
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, opacity: on ? 1 : 0.55 }}
           >

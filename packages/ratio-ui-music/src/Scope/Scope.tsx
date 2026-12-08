@@ -222,6 +222,7 @@ export function Scope({
     };
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the controller reads `paused` itself; the effect only has to run when it changes
   useEffect(() => {
     controller.current?.sync();
   }, [paused]);

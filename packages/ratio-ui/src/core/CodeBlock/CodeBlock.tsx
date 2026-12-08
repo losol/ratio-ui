@@ -224,6 +224,7 @@ export function CodeBlock({
   // Right-hand toolbar lives outside the collapse toggle so its clicks
   // don't fold the block.
   const actions = showHeader && (
+    // biome-ignore lint/a11y/noStaticElementInteractions: stops toolbar clicks from folding the block (role="presentation"); the buttons inside handle the keyboard
     <div
       className="codeblock__actions"
       onClick={(e) => e.stopPropagation()}
@@ -302,6 +303,7 @@ export function CodeBlock({
               takes. Its own wrapper isolates clicks so they don't toggle
               collapse (like `actions`). */}
           {languageSelector && (
+            // biome-ignore lint/a11y/noStaticElementInteractions: stops language-selector clicks from folding the block, like `actions`
             <div
               className="codeblock__language"
               onClick={(e) => e.stopPropagation()}

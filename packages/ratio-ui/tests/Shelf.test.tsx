@@ -6,6 +6,7 @@ import { Shelf, useShelfSurface, type ShelfItem, type ShelfPoint, type ShelfVia 
 // The surface sits at 100,100–300,300 on screen; jsdom lays nothing out.
 const BOX = { left: 100, top: 100, right: 300, bottom: 300, width: 200, height: 200, x: 100, y: 100 };
 
+// biome-ignore lint/suspicious/noConfusingVoidType: mirrors the public `onDrop` type
 function Bench({ onDrop }: { onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void }) {
   const { surfaceProps, over } = useShelfSurface({ onDrop });
   return (
@@ -22,6 +23,7 @@ function Bench({ onDrop }: { onDrop: (item: ShelfItem, point: ShelfPoint) => boo
   );
 }
 
+// biome-ignore lint/suspicious/noConfusingVoidType: mirrors the public `onDrop` type
 function setup(onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void = () => {}) {
   const onAdd = vi.fn<(item: ShelfItem, via: ShelfVia) => void>();
   const drop = vi.fn(onDrop);

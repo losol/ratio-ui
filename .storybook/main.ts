@@ -108,6 +108,7 @@ const config: StorybookConfig = {
   // per-component CSS without a prior `dist` build — CI installs with
   // `--ignore-scripts`, and the built dist JS no longer imports its own CSS.
   viteFinal: (viteConfig) => {
+    // biome-ignore lint/suspicious/noAssignInExpressions: creates the alias config when Vite has none and keeps a handle on it
     const resolve = (viteConfig.resolve ??= {});
     const existing = Array.isArray(resolve.alias)
       ? resolve.alias
@@ -163,13 +164,16 @@ const config: StorybookConfig = {
     // dependency optimizer alike.
     const extensions = ['.web.js', '.web.mjs', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'];
     resolve.extensions = extensions;
+    // biome-ignore lint/suspicious/noAssignInExpressions: creates optimizeDeps when Vite has none and keeps a handle on it
     const optimizeDeps = (viteConfig.optimizeDeps ??= {});
+    // biome-ignore lint/suspicious/noAssignInExpressions: creates rolldownOptions when Vite has none and keeps a handle on it
     const rolldownOptions = (optimizeDeps.rolldownOptions ??= {});
     rolldownOptions.resolve = { ...rolldownOptions.resolve, extensions };
     // The optimizer bundles the lazy `require('../fabric/NativeSvg…Module')`
     // calls without the alias above; the TurboModuleRegistry they import is
     // shimmed to `undefined` there, as nothing on the web calls them.
     rolldownOptions.shimMissingExports = true;
+    // biome-ignore lint/suspicious/noAssignInExpressions: creates the plugin list when Vite has none, then adds to it
     (viteConfig.plugins ??= []).push(sandboxRuntime);
     return viteConfig;
   },
