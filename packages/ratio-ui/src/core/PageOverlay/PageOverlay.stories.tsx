@@ -49,11 +49,10 @@ export const Default: Story = {
 };
 
 export const ErrorVariant: Story = {
-  // TODO(a11y): fix aria-dialog-name, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: true,
     status: 'error',
+    'aria-label': 'Server Error',
     children: (
       <ErrorBlock type="server-error" status="error">
         <ErrorBlock.Title>Server Error</ErrorBlock.Title>
@@ -71,11 +70,10 @@ export const ErrorVariant: Story = {
 };
 
 export const InfoVariant: Story = {
-  // TODO(a11y): fix aria-dialog-name, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: true,
     status: 'info',
+    'aria-label': 'Page Not Found',
     children: (
       <ErrorBlock type="not-found" status="info">
         <ErrorBlock.Title>Page Not Found</ErrorBlock.Title>
@@ -93,11 +91,10 @@ export const InfoVariant: Story = {
 };
 
 export const WarningVariant: Story = {
-  // TODO(a11y): fix aria-dialog-name, color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: true,
     status: 'warning',
+    'aria-label': 'Maintenance Mode',
     children: (
       <ErrorBlock type="generic" status="warning">
         <ErrorBlock.Title>Maintenance Mode</ErrorBlock.Title>
@@ -106,7 +103,7 @@ export const WarningVariant: Story = {
         </ErrorBlock.Description>
         <ErrorBlock.Details>Expected completion time: 2 hours</ErrorBlock.Details>
         <ErrorBlock.Actions>
-          <button className="px-4 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-700 transition-colors">
+          <button className="px-4 py-2 bg-amber-700 text-white rounded-md hover:bg-amber-800 transition-colors">
             Check Status
           </button>
         </ErrorBlock.Actions>
@@ -116,16 +113,17 @@ export const WarningVariant: Story = {
 };
 
 export const WithCustomContent: Story = {
-  // TODO(a11y): fix aria-dialog-name, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: true,
     status: 'neutral',
+    'aria-labelledby': 'custom-overlay-title',
     children: (
       <div className="max-w-md text-center text-white space-y-6">
         <div>
           <h1 className="text-5xl font-bold mb-2">🚀</h1>
-          <h2 className="text-3xl font-bold mb-4">Coming Soon</h2>
+          <h2 id="custom-overlay-title" className="text-3xl font-bold mb-4">
+            Coming Soon
+          </h2>
           <p className="text-lg mb-6">
             We&apos;re working hard to bring you something amazing. Stay tuned!
           </p>
@@ -144,14 +142,15 @@ export const WithCustomContent: Story = {
 };
 
 export const NonFullScreen: Story = {
-  // TODO(a11y): fix aria-dialog-name, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: false,
     status: 'info',
+    'aria-labelledby': 'inline-overlay-title',
     children: (
       <div className="text-center text-white p-12">
-        <h2 className="text-2xl font-bold mb-4">Modal Overlay</h2>
+        <h2 id="inline-overlay-title" className="text-2xl font-bold mb-4">
+          Modal Overlay
+        </h2>
         <p className="mb-4">This overlay is not fullscreen</p>
         <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
           Close
@@ -162,11 +161,10 @@ export const NonFullScreen: Story = {
 };
 
 export const ErrorWithContactInfo: Story = {
-  // TODO(a11y): fix aria-dialog-name, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     fullScreen: true,
     status: 'error',
+    'aria-label': 'Critical Error',
     children: (
       <ErrorBlock type="server-error" status="error">
         <ErrorBlock.Title>Critical Error</ErrorBlock.Title>
