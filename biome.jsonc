@@ -50,10 +50,33 @@
         "useIndexOf": "error",
         "useLiteralKeys": "error"
       },
+      "a11y": {
+        // ratio-ui builds ARIA patterns on generic elements on purpose: a
+        // CSS-grid table of div[role=row|cell] (RowTable), div[role=meter]
+        // (Meter, ProgressRing), div[role=group], SVG paths with role=button
+        // (Patchbay). The rule asks for the native element in each case, which
+        // would change layout and styling, not the accessibility tree.
+        "useSemanticElements": "off",
+        // Components take a `role` prop of their own (Diploma.Signature's job
+        // title, Panel's `role={null}` to drop a default role); check DOM
+        // elements only.
+        "useValidAriaRole": { "level": "error", "options": { "ignoreNonDom": true } }
+      },
       "correctness": {
         "useParseIntRadix": "error"
       },
       "style": {
+        // Non-null assertions are used where the code has just checked the
+        // value or indexes a list it built (347 sites, most in tests and
+        // stories). typescript-eslint's recommended set, which this replaces,
+        // does not have the rule either.
+        "noNonNullAssertion": "off",
+        // Fires on any later selector with lower specificity for the same
+        // element, whatever the properties. The component CSS puts variant and
+        // state selectors (a footer band, a pending port) before the base rule
+        // and relies on them winning by specificity, so every hit is that
+        // pattern.
+        "noDescendingSpecificity": "off",
         "useArrayLiterals": "error",
         "useExponentiationOperator": "error",
         "useNodejsImportProtocol": "error",
@@ -61,9 +84,50 @@
         "useTemplate": "error"
       },
       "suspicious": {
+        // Lists here are positional renderings without an identity of their
+        // own: chart rows and axis ticks, code lines, highlighter tokens, text
+        // segments, poster layers. The index is the identity, and none of them
+        // is reordered under stateful children.
+        "noArrayIndexKey": "off",
         "noDuplicateFields": "error",
         "noQuickfixBiome": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      // Stories, tests and the Storybook config: demo markup and test
+      // scaffolding, not shipped code.
+      "includes": ["**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx", "**/tests/**", ".storybook/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            // Demo buttons outside forms; their type does not matter.
+            "useButtonType": "off",
+            // Demo links with href="#".
+            "useValidAnchor": "off",
+            // Decorative demo artwork.
+            "noSvgWithoutTitle": "off"
+          },
+          "complexity": {
+            // Tests wrap node arrays in a fragment for renderToStaticMarkup and
+            // put children in fragments to test how components walk them.
+            "noUselessFragments": "off"
+          },
+          "correctness": {
+            // Test and story components are defined inside the test or render
+            // function on purpose.
+            "noComponentHookFactories": "off",
+            // Native stories put text inside the package's Button, which wraps
+            // strings in <Text>.
+            "noReactNativeRawText": "off"
+          },
+          "suspicious": {
+            // Mocked modules and the Storybook decorator signature.
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    }
+  ]
 }
