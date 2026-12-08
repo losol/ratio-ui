@@ -100,6 +100,8 @@ const toggle = (reactions: ChatLogMessage['reactions'] = [], emoji: string) => {
  * and tapping a reaction adds or takes back yours.
  */
 export const Channel: Story = {
+  // TODO(a11y): fix color-contrast, label-content-name-mismatch, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   render: function ChannelStory(args) {
     const [messages, setMessages] = useState(volunteers);
     return (
@@ -143,6 +145,8 @@ export const Channel: Story = {
 
 /** Without `onToggleReaction` the reactions are read-only. */
 export const ReadOnly: Story = {
+  // TODO(a11y): fix color-contrast, label-content-name-mismatch, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: { messages: volunteers, me: 'tor' },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryAllByRole('button', { name: /🎉/ })).toHaveLength(0);

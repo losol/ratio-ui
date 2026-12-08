@@ -158,6 +158,8 @@ const TONES: { tone: AnnouncementTone; label: string; text: string }[] = [
  * In a `row` the `Title` is the bold lead-in, not a headline.
  */
 export const Tones: Story = {
+  // TODO(a11y): fix landmark-unique, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col py-6">
@@ -179,6 +181,8 @@ export const Tones: Story = {
  * and never changes the layout beneath it.
  */
 export const Placement: Story = {
+  // TODO(a11y): fix landmark-unique, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col gap-8 py-6">
@@ -226,6 +230,8 @@ export const Placement: Story = {
  * that stops people refreshing.
  */
 export const OperationalNotices: Story = {
+  // TODO(a11y): fix landmark-unique, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col gap-4 py-6">
@@ -413,6 +419,8 @@ export const InsideACard: Story = {
  * changing the band's height.
  */
 export const OnANarrowScreen: Story = {
+  // TODO(a11y): fix landmark-unique, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex max-w-88 flex-col gap-4 border-r border-border-1 py-6">

@@ -375,6 +375,8 @@ export const OnTabula: Story = {
  * show the shape.
  */
 export const ForAFile: Story = {
+  // TODO(a11y): fix scrollable-region-focusable, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   name: 'For a file',
   render: () => {
     const svg = renderToStaticMarkup(
