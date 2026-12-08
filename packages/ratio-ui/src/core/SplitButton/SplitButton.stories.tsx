@@ -1,6 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-vite';
 import { Download, Send, Trash2, Pencil } from '../../icons';
-import { fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 
 import { SplitButton, SplitButtonProps } from './SplitButton';
 
@@ -46,6 +46,11 @@ Playground.args = {
     { id: 'delete', label: 'Delete', onClick: fn(), icon: <Trash2 className="w-4 h-4" /> },
   ],
 };
+// The chevron half holds only an icon, so it takes its name from `labels.more`.
+Playground.play = async ({ canvasElement }) => {
+  const trigger = within(canvasElement).getByRole('button', { name: 'More actions' });
+  await expect(trigger).toHaveAttribute('aria-haspopup', 'true');
+};
 
 export const Primary = Template.bind({});
 Primary.args = {
@@ -55,6 +60,12 @@ Primary.args = {
     { id: 'save-draft', label: 'Save as draft', onClick: fn() },
     { id: 'save-publish', label: 'Save and publish', onClick: fn() },
   ],
+  labels: { more: 'More save options' },
+};
+Primary.play = async ({ canvasElement }) => {
+  await expect(
+    within(canvasElement).getByRole('button', { name: 'More save options' }),
+  ).toBeInTheDocument();
 };
 
 export const WithIcons = Template.bind({});

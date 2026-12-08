@@ -128,7 +128,7 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
         className={({ isSelected, isHovered, isFocusVisible, isDisabled }) =>
           cn(
             'inline-flex items-center justify-center rounded-pill font-semibold',
-            'cursor-pointer whitespace-nowrap outline-none transition-colors duration-150',
+            'cursor-pointer whitespace-nowrap outline-none focus-visible:outline-hidden transition-colors duration-150',
             PILL_SIZE[size],
             // A chip or a tint stands alone, so its own outline is what makes it
             // read as a control when off. A segment sits in a track that frames it.
@@ -166,7 +166,7 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
             // (tokens/choice.css), shared with RadioGroup's options.
             'flex flex-col items-center justify-center gap-1 font-semibold',
             'rounded-(--choice-radius) border-(length:--choice-border-width)',
-            'cursor-pointer outline-none transition-colors duration-150',
+            'cursor-pointer outline-none focus-visible:outline-hidden transition-colors duration-150',
             TILE_SIZE[size],
             isSelected
               ? 'border-(--primary) bg-(--primary) text-(--text-on-primary)'
@@ -194,7 +194,7 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
           'px-4 py-2 rounded-lg',
           'transition-all duration-200',
           'cursor-pointer',
-          'outline-none',
+          'outline-none focus-visible:outline-hidden',
 
           // Variant base
           styles.base,

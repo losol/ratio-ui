@@ -420,7 +420,7 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
             const isPending = pending?.key === key;
             const name = nameOf(row, column, span);
             const cellClass = cn(
-              'rounded-lg border-2 outline-none',
+              'rounded-lg border-2 outline-none focus-visible:outline-hidden',
               'transition-[background-color,border-color,transform,box-shadow] duration-150',
               'focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
               s.cell,
@@ -477,7 +477,7 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
                   onClick={() => onRowPress(row.id)}
                   className={cn(
                     headerClass,
-                    'cursor-pointer outline-none transition-transform',
+                    'cursor-pointer outline-none focus-visible:outline-hidden transition-transform',
                     'focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
                     'active:scale-105 disabled:cursor-not-allowed',
                   )}

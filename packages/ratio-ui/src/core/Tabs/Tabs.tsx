@@ -55,7 +55,7 @@ export interface TabsComponent extends React.FC<TabsProps> {
 const styles = {
   tabList: 'flex list-none overflow-x-auto border-b border-border-1',
   tab: {
-    base: 'flex items-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) transition-colors whitespace-nowrap -mb-px border-b-2',
+    base: 'flex items-center cursor-pointer outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring) transition-colors whitespace-nowrap -mb-px border-b-2',
     selected: 'border-(--primary) text-(--text)',
     notSelected: 'border-transparent text-(--text-muted) hover:text-(--text)',
   },
@@ -157,7 +157,7 @@ export const TabsRoot: React.FC<TabsProps> = ({
             id={id}
             className={cn(
               sized.panel,
-              'outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+              'outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
             )}
           >
             {child.props.children}

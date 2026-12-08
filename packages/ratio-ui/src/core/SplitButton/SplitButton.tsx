@@ -20,6 +20,12 @@ export interface SplitButtonAction {
   icon?: ReactNode;
 }
 
+/** Built-in text of `SplitButton`. Each entry falls back to English. */
+export interface SplitButtonLabels {
+  /** Name of the button that opens the secondary actions. @default 'More actions' */
+  more?: string;
+}
+
 export interface SplitButtonProps {
   /** Primary action label */
   children: ReactNode;
@@ -39,10 +45,12 @@ export interface SplitButtonProps {
   icon?: ReactNode;
   /** Test ID for testing */
   testId?: string;
+  /** Built-in text. Each entry falls back to English. */
+  labels?: SplitButtonLabels;
 }
 
 const menuItemStyles =
-  'cursor-pointer flex w-full items-center gap-2 px-3 py-2 hover:bg-card-hover text-(--text) outline-none';
+  'cursor-pointer flex w-full items-center gap-2 px-3 py-2 hover:bg-card-hover text-(--text) outline-none focus-visible:outline-hidden';
 
 const menuStyles =
   'min-w-48 origin-top-right bg-card border border-border-1 shadow-(--popover-shadow) rounded-lg overflow-hidden';
@@ -57,6 +65,7 @@ export function SplitButton({
   disabled = false,
   icon,
   testId,
+  labels,
 }: Readonly<SplitButtonProps>) {
   const isDisabled = disabled || loading;
   const sizeClasses = buttonSizes[size];
@@ -91,10 +100,11 @@ export function SplitButton({
       {/* Dropdown trigger */}
       <MenuTrigger>
         <AriaButton
+          aria-label={labels?.more ?? 'More actions'}
           isDisabled={isDisabled}
           className={`${baseClasses} px-2 ${disabledClasses} rounded-l-none border-l border-l-gray-400/30 flex items-center`}
         >
-          <ChevronDown className="h-4 w-4" />
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
         </AriaButton>
         <Popover placement="bottom end">
           <AriaMenu

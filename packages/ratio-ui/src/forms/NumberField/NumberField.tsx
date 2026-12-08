@@ -47,7 +47,7 @@ const styles = {
     'border border-border-1',
     'text-(--text-muted)',
     'hover:bg-card-hover',
-    'focus:outline-none focus:ring-2 focus:ring-(--focus-ring)',
+    'focus:outline-hidden focus:ring-2 focus:ring-(--focus-ring)',
     'disabled:opacity-50 disabled:cursor-not-allowed',
     'transition-colors',
   ].join(' '),
@@ -56,7 +56,7 @@ const styles = {
     'rounded-lg',
     'border border-border-1',
     'text-(--text)',
-    'focus:outline-none focus:ring-2 focus:ring-(--focus-ring)',
+    'focus:outline-hidden focus:ring-2 focus:ring-(--focus-ring)',
     'disabled:opacity-50 disabled:cursor-not-allowed',
   ].join(' '),
 
@@ -70,7 +70,7 @@ const styles = {
     'bg-transparent',
     'text-(--text-muted)',
     'hover:bg-card-hover',
-    'focus:outline-none focus:ring-2 focus:ring-(--focus-ring)',
+    'focus:outline-hidden focus:ring-2 focus:ring-(--focus-ring)',
     'disabled:opacity-50 disabled:cursor-not-allowed',
     'transition-colors',
   ].join(' '),
@@ -79,7 +79,7 @@ const styles = {
     'border-x border-border-1',
     'text-(--text)',
     'font-semibold',
-    'focus:outline-none',
+    'focus:outline-hidden',
   ].join(' '),
 } as const;
 

@@ -35,7 +35,7 @@ export const ChatText: React.FC<ChatTextProps> = ({ segments, opensInNewTab }) =
           // Breaks anywhere, so a long URL never widens the log.
           className={cn(
             'wrap-anywhere rounded-xs text-(--primary) underline decoration-1 underline-offset-2',
-            'hover:decoration-2 focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+            'hover:decoration-2 focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
           )}
         >
           {segment.value}

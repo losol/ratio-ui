@@ -214,7 +214,7 @@ export function Lookup<T>({
             id={inputId}
             className={
               inputClassName ??
-              'w-full px-3 py-2 pr-16 border border-border-1 bg-card text-(--text) placeholder:text-(--text-subtle) rounded-lg focus:outline-none focus:ring-2 focus:ring-(--focus-ring)'
+              'w-full px-3 py-2 pr-16 border border-border-1 bg-card text-(--text) placeholder:text-(--text-subtle) rounded-lg focus:outline-hidden focus:ring-2 focus:ring-(--focus-ring)'
             }
             placeholder={placeholder}
           />
@@ -234,7 +234,7 @@ export function Lookup<T>({
           <Button
             aria-label={labels?.clear ?? 'Clear search'}
             onPress={clearInput}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-(--text-subtle) hover:text-(--text) focus:outline-none focus:ring-2 focus:ring-(--focus-ring) group-data-empty:hidden cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-(--text-subtle) hover:text-(--text) focus:outline-hidden focus:ring-2 focus:ring-(--focus-ring) group-data-empty:hidden cursor-pointer"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -246,7 +246,7 @@ export function Lookup<T>({
           unstyled
           className={
             listClassName ??
-            'mt-1 bg-card border border-border-1 rounded-lg shadow-(--popover-shadow) max-h-60 overflow-auto outline-none'
+            'mt-1 bg-card border border-border-1 rounded-lg shadow-(--popover-shadow) max-h-60 overflow-auto outline-none focus-visible:outline-hidden'
           }
           selectionMode="single"
           onSelectionChange={handleSelectionChange}

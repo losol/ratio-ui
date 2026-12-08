@@ -103,7 +103,7 @@ const styles = {
   trigger:
     'w-full flex items-center justify-between gap-2 bg-card border text-(--text) transition-colors ' +
     'hover:border-(--primary) ' +
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) ' +
+    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring) ' +
     'disabled:opacity-70 disabled:cursor-not-allowed',
   value: 'flex-1 truncate text-left text-(--text)',
   // Muted (not subtle): a subtle placeholder dimmed further by the disabled
@@ -114,7 +114,7 @@ const styles = {
     'min-w-(--trigger-width) mt-1 rounded-lg bg-card border border-border-1 shadow-(--popover-shadow) overflow-hidden',
   listBox: 'max-h-60 overflow-auto p-1',
   itemBase:
-    'flex items-center justify-between gap-2 cursor-pointer select-none text-(--text) outline-none transition-colors',
+    'flex items-center justify-between gap-2 cursor-pointer select-none text-(--text) outline-none focus-visible:outline-hidden transition-colors',
 };
 
 /**

@@ -212,7 +212,7 @@ const NavTreeLabelsContext = createContext<NavTreeLabels | undefined>(undefined)
 // Row chrome shared by links and toggle rows. The active row is tinted with
 // the primary-100/900 pair (the same tint recipe as ToggleButton/Menu).
 const ROW =
-  'relative flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors outline-none ' +
+  'relative flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors outline-none focus-visible:outline-hidden ' +
   'focus-visible:ring-2 focus-visible:ring-(--focus-ring)';
 // Active = accent (Ochre) tint + a 3px accent bar — the same "current"
 // marker Menu uses, per the design system's navbar spec.
@@ -224,7 +224,7 @@ const ROW_ACTIVE = cn(
 // Horizontal tab: accent underline overlapping the list rule.
 const HTAB =
   'relative flex items-center gap-2 py-3 text-[13.5px] font-medium whitespace-nowrap ' +
-  'transition-colors outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)';
+  'transition-colors outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)';
 const HTAB_ACTIVE = cn(
   'text-(--text) font-semibold',
   'after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-px',
@@ -656,7 +656,7 @@ function NavTreeRow({
           <LinkTag
             href={node.href}
             aria-current={active ? 'page' : undefined}
-            className="flex min-w-0 flex-1 items-center gap-2.5 py-2 outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) rounded-md"
+            className="flex min-w-0 flex-1 items-center gap-2.5 py-2 outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring) rounded-md"
           >
             {iconNode}
             <span className="min-w-0 flex-1 truncate">{node.title}</span>
@@ -671,7 +671,7 @@ function NavTreeRow({
                 ? (labels?.collapse ?? defaultCollapse)(titleText)
                 : (labels?.expand ?? defaultExpand)(titleText)
             }
-            className="rounded-md p-1.5 outline-none transition-colors hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-(--focus-ring)"
+            className="rounded-md p-1.5 outline-none focus-visible:outline-hidden transition-colors hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-(--focus-ring)"
           >
             {chevron}
           </button>

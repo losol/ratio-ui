@@ -350,7 +350,7 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
         'flex max-w-[30rem] flex-col gap-2 rounded-md border border-border-1 bg-(--chat-bubble-bg) p-2.5 text-(--text)',
         // In a narrow log the text column is the row, so the prompt spans it.
         '@max-lg/chat:max-w-none',
-        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
         className,
       )}
     >

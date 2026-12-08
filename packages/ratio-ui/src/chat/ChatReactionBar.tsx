@@ -41,7 +41,7 @@ const POPOVER_SURFACE =
   'border border-border-1 bg-(--chat-popover-bg)';
 
 const ICON_BUTTON = cn(
-  'grid size-7 place-items-center rounded-pill leading-none outline-none',
+  'grid size-7 place-items-center rounded-pill leading-none outline-none focus-visible:outline-hidden',
   'transition-[background-color,transform] duration-200 ease-out',
   'data-[hovered]:bg-(--chat-row-hover-bg) data-[focus-visible]:ring-2 data-[focus-visible]:ring-(--focus-ring)',
 );
@@ -109,7 +109,7 @@ export const ChatReactionBar: React.FC<ChatReactionBarProps> = ({
               <Menu
                 aria-label={moreLabel}
                 onAction={key => onReact(String(key))}
-                className="grid grid-cols-6 gap-0.5 p-1.5 outline-none"
+                className="grid grid-cols-6 gap-0.5 p-1.5 outline-none focus-visible:outline-hidden"
               >
                 {more.map(emoji => (
                   <MenuItem
@@ -118,7 +118,7 @@ export const ChatReactionBar: React.FC<ChatReactionBarProps> = ({
                     textValue={emoji}
                     aria-label={reactWith(emoji)}
                     className={cn(
-                      'grid size-8 cursor-pointer place-items-center rounded-lg text-[17px] leading-none outline-none',
+                      'grid size-8 cursor-pointer place-items-center rounded-lg text-[17px] leading-none outline-none focus-visible:outline-hidden',
                       'data-[hovered]:bg-(--chat-row-hover-bg) data-[focused]:bg-(--chat-row-hover-bg)',
                       'data-[focus-visible]:ring-2 data-[focus-visible]:ring-(--focus-ring)',
                     )}
