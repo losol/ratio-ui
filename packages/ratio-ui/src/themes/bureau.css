@@ -71,6 +71,13 @@
   --text-on-secondary: #20242c;  /* derived: ink on muted paper */
   --text-on-accent: #20242c;     /* derived: ink reads on ochre */
 
+  /* Brand colours as text (derived). The muted-paper secondary and the
+     ochre are too light to read on the paper, so both are darkened, hue
+     kept. Secondary 4.8:1 on the paper, 6.2:1 on cards, 5.8:1 on card
+     hover; accent 4.8:1 / 6.2:1 / 5.9:1. */
+  --secondary-text: #66604f;
+  --accent-text: #7c5a02;
+
   /* Surfaces */
   --surface: #e6e0d1;            /* paper */
   --surface-glass: color-mix(in oklch, var(--surface) 88%, transparent);
@@ -224,6 +231,12 @@
   --text-on-primary: #14140f;    /* derived: ink on teal (6.3:1) */
   --text-on-secondary: #f0e7d2;  /* derived */
   --text-on-accent: #14140f;     /* derived: ink on gold */
+
+  /* Brand colours as text (derived). The card-toned secondary is lifted,
+     hue kept: 6.2:1 on the paper, 5.4:1 on cards, 4.9:1 on card hover. The
+     gold carries text as it is: 11.5:1 / 9.9:1 / 9.0:1. */
+  --secondary-text: #93978d;
+  --accent-text: #ffc23d;
 
   /* Surfaces */
   --surface: #14140f;            /* paper/bg */

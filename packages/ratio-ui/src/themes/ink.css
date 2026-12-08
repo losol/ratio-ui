@@ -61,6 +61,12 @@
   --text-on-secondary: oklch(0.22 0.006 80);
   --text-on-accent: oklch(0.96 0.006 85);
 
+  /* Brand colours as text. The secondary grey is a fill, so its text is
+     darkened, hue and chroma kept: 4.9:1 on the paper, 5.6:1 on cards, 5.9:1
+     on card hover. The accent already carries text: 5.0:1 / 5.7:1 / 5.9:1. */
+  --secondary-text: oklch(0.5 0.008 85);
+  --accent-text: oklch(0.5 0.085 72);
+
   /* Text — warm near-black, low chroma. */
   --text: oklch(0.2 0.005 80);
   --text-muted: oklch(0.42 0.006 80);
@@ -99,6 +105,12 @@
   --text-on-primary: oklch(0.165 0.005 75);
   --text-on-secondary: oklch(0.94 0.012 85);
   --text-on-accent: oklch(0.165 0.005 75);
+
+  /* Brand colours as text. The secondary grey lifted, hue and chroma kept:
+     5.8:1 on the ink, 5.3:1 on cards, 4.9:1 on card hover. The accent
+     carries text as it is: 10.3:1 / 9.3:1 / 8.7:1. */
+  --secondary-text: oklch(0.645 0.006 80);
+  --accent-text: oklch(0.8 0.09 80);
 
   /* Text — warm off-white, then two quieter steps. */
   --text: oklch(0.94 0.012 85);

@@ -59,6 +59,7 @@ Light arm (`:root[data-theme="tabula"]`, also `.surface-light`):
 | --- | --- | --- |
 | `--primary` | `#0b6a78` | petrol; 5.6:1 on the sand, 6.9:1 on the sheet |
 | `--secondary` | `#ddf1f4` | ice, the tint |
+| `--secondary-text` / `--accent-text` | `#536467` / `#815909` | derived: ice darkened to a slate petrol, and the inherited ochre a step darker, so both reach 4.8:1 on the sand and 6.2:1 on the sheet |
 | `--text` / `--text-muted` / `--text-subtle` | `#1e2a2e` / `#4a5558` / `#566265` | subtle is derived: 4.8:1 on the sand, where the footer sets its headings in it |
 | `--text-on-primary` | `#ffffff` | |
 | `--surface` | `#e7e1d1` | sand |
@@ -83,7 +84,9 @@ the status families and the mono face inherit the standard theme.
 Dark arm (`[data-color-scheme="dark"]`, also `.surface-dark`): primary
 `#3e9aa8` (5.0:1 on the sheet), text `#e9e4d6` / `#b8b3a6`, surface `#101c1f`,
 card `#172629`, borders `#2d3f43` / `#3e9aa8`, input `#0e1a1d`, no navbar
-shadow.
+shadow. Secondary text is `#7ba0a6` (5.5:1 on the sheet); accent text is the
+standard dark ochre, `oklch(0.88 0.105 88)`, said again so the light arm's
+darker one does not cascade into dark.
 
 ## What Ratio had to learn
 

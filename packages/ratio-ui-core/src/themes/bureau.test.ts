@@ -61,16 +61,17 @@ const light = (name: string): string | undefined =>
 const dark = (name: string): string | undefined =>
   darkCss[name] ?? lightCss[name] ?? unvar(standardDark[name] ?? standardLight[name], dark);
 
+// The keys the theme sets, so each has a value, optional ones included.
 const modeKeys = Object.keys(bureau.light) as (keyof ThemeMode)[];
 
 describe('bureau matches ratio-ui/src/themes/bureau.css', () => {
   it.each(modeKeys)('light --%s', (key) => {
-    expect(toCssValue(bureau.light[key])).toBe(light(cssName(key)));
+    expect(toCssValue(bureau.light[key]!)).toBe(light(cssName(key)));
   });
 
   // What the dark block leaves out cascades from light, as `defineTheme` does.
   it.each(modeKeys)('dark --%s', (key) => {
-    expect(toCssValue(bureau.dark[key])).toBe(dark(cssName(key)));
+    expect(toCssValue(bureau.dark[key]!)).toBe(dark(cssName(key)));
   });
 
   it.each(Object.keys(bureau.radius) as (keyof typeof bureau.radius)[])('--radius-%s', (step) => {

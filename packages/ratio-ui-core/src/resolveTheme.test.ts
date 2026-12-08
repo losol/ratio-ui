@@ -184,6 +184,27 @@ describe('resolveTheme', () => {
     expect(theme.light.surfaceGlass).toEqual(mix('surface', 0.88, 'oklch'));
   });
 
+  // The test theme sets neither, as a theme written before them does not;
+  // the web's `Text` falls back to `--text-muted` the same way.
+  it('gives the brand text colours the muted text when a theme leaves them out', () => {
+    expect(resolved.light.secondaryText).toBe('#5c5644');
+    expect(resolved.light.accentText).toBe('#5c5644');
+    expect(resolved.dark.accentText).toBe(resolved.dark.textMuted);
+    expect('secondaryText' in theme.light).toBe(false);
+  });
+
+  it('keeps the brand text colours a theme sets, references included', () => {
+    const withText = resolveTheme(
+      defineTheme({
+        ...theme,
+        light: { ...light, secondaryText: '#66604f', accentText: mix('primary', 1) },
+        dark: {},
+      }),
+    );
+    expect(withText.light.secondaryText).toBe('#66604f');
+    expect(withText.light.accentText).toBe('#20304d');
+  });
+
   it('refuses a reference that loops', () => {
     const looped = defineTheme({
       ...theme,

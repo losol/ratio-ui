@@ -96,6 +96,13 @@ standard theme.
 | `--secondary` | secondary surfaces/buttons |
 | `--accent` | highlights |
 | `--text-on-primary` / `--text-on-secondary` / `--text-on-accent` | text drawn on each brand fill (must contrast it) |
+| `--secondary-text` / `--accent-text` | the secondary and accent colours as text (`Text color="secondary"` / `"accent"`): same hue, lightness adjusted to reach WCAG AA (4.5:1) on `--surface` and `--card` |
+
+`--secondary` is usually a fill a step off the surface, and a bright accent
+rarely reads on a light page, so neither is used for text. When you change
+`--secondary` or `--accent`, set the matching `-text` token in each mode too;
+otherwise the standard theme's values apply. `Text` reads them with a
+fallback to `--text-muted`, for token sets that do not define them at all.
 
 ### Text
 
