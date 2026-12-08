@@ -33,16 +33,16 @@ export const SingleDay: StoryObj = {
 };
 
 export const MultiDay: StoryObj = {
-  // TODO(a11y): fix heading-order, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <article className="max-w-2xl mx-auto">
       <Heading as="h1">Nordic Developer Conference</Heading>
-      <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
+      <p className="text-lg text-(--text-muted) mb-8">
         Tromsø, 10–12 June 2026 · Arctic Convention Centre
       </p>
 
       <Heading as="h2">Wednesday 10 June</Heading>
+
+      <Heading as="h3">Morning</Heading>
       <Schedule>
         <ScheduleItem time="09:00–09:30" title="Registration and coffee" />
         <ScheduleItem
@@ -106,6 +106,8 @@ export const MultiDay: StoryObj = {
       </Schedule>
 
       <Heading as="h2">Friday 12 June</Heading>
+
+      <Heading as="h3">Morning</Heading>
       <Schedule>
         <ScheduleItem
           time="09:00–10:00"
@@ -126,6 +128,10 @@ export const MultiDay: StoryObj = {
           speaker="Lars Eriksen, developer advocate"
         />
         <ScheduleItem time="12:30–13:30" title="Lunch" />
+      </Schedule>
+
+      <Heading as="h3">Afternoon</Heading>
+      <Schedule>
         <ScheduleItem
           time="13:30–14:30"
           title="Panel: Open source sustainability"

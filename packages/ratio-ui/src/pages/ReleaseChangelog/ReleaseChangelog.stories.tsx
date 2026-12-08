@@ -210,7 +210,11 @@ const Changelog = () => {
             layout="inline"
             marker="ring"
             status={release.changes.length ? 'warning' : 'neutral'}
-            title={<span className="font-mono text-base">{release.version}</span>}
+            title={
+              <Heading as="h2" className="m-0 font-mono text-base font-medium tracking-normal">
+                {release.version}
+              </Heading>
+            }
             timestamp={release.date}
             actor={
               release.changes.length
@@ -240,7 +244,5 @@ const Changelog = () => {
 };
 
 export const Default: Story = {
-  // TODO(a11y): fix heading-order, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => <Changelog />,
 };

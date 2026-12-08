@@ -258,25 +258,28 @@ const SURFACES: FooterSurface[] = [
 export const Surfaces: FooterStory = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
     {SURFACES.map((surface) => (
-      <Footer key={surface} surface={surface}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 40 }}>
-          <Footer.Brand name={`surface="${surface}"`} mission="A place for careful reading." />
-          <Footer.LinkColumn title="Services">
-            <Footer.Link href="#">My page</Footer.Link>
-            <Footer.Link tag="Soon">Cases and applications</Footer.Link>
-          </Footer.LinkColumn>
-          <Footer.Publisher publisher={samplePublisher} />
-        </div>
-        <Footer.BottomBar copyright="© 2026 Meridian">
-          <a href="#">Privacy</a>
-          <a href="#">English</a>
-        </Footer.BottomBar>
-      </Footer>
+      // Each variant sits in its own labelled section: a <footer> inside
+      // sectioning content is not a contentinfo landmark, so the page keeps
+      // at most one.
+      <section key={surface} aria-label={`Footer, surface ${surface}`}>
+        <Footer surface={surface}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 40 }}>
+            <Footer.Brand name={`surface="${surface}"`} mission="A place for careful reading." />
+            <Footer.LinkColumn title="Services">
+              <Footer.Link href="#">My page</Footer.Link>
+              <Footer.Link tag="Soon">Cases and applications</Footer.Link>
+            </Footer.LinkColumn>
+            <Footer.Publisher publisher={samplePublisher} />
+          </div>
+          <Footer.BottomBar copyright="© 2026 Meridian">
+            <a href="#">Privacy</a>
+            <a href="#">English</a>
+          </Footer.BottomBar>
+        </Footer>
+      </section>
     ))}
   </div>
 );
-// TODO(a11y): fix landmark-no-duplicate-contentinfo, landmark-unique, then drop this override.
-Surfaces.parameters = { a11y: { test: 'todo' } };
 
 /**
  * A single-row footer for denser surfaces (apps, dashboards, docs): brand and

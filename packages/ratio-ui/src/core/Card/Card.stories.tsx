@@ -242,8 +242,6 @@ export const TileWithHover: Story = {
 };
 
 export const GridWithImage: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     className: 'grid grid-cols-1 md:grid-cols-2',
     children: (
@@ -258,7 +256,7 @@ export const GridWithImage: Story = {
             Grid Layout
           </Heading>
           <p>This card uses grid layout with an image and content side by side on desktop.</p>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-(--text-muted)">
             The grid collapses to a single column on mobile.
           </p>
         </Box>
@@ -268,8 +266,6 @@ export const GridWithImage: Story = {
 };
 
 export const GridOutline: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     transparent: true,
     border: true,
@@ -286,7 +282,7 @@ export const GridOutline: Story = {
             Product Card
           </Heading>
           <p>Outline variant with grid layout.</p>
-          <p className="mt-4 text-sm text-gray-600">Perfect for product listings.</p>
+          <p className="mt-4 text-sm text-(--text-muted)">Perfect for product listings.</p>
         </Box>
       </>
     ),
@@ -294,8 +290,6 @@ export const GridOutline: Story = {
 };
 
 export const GridWithLargeGap: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     className: 'grid grid-cols-1 md:grid-cols-2',
     gap: 'lg',
@@ -311,7 +305,7 @@ export const GridWithLargeGap: Story = {
             Large Gap
           </Heading>
           <p>This grid uses a large gap between columns.</p>
-          <p className="mt-2 text-sm text-gray-600">gap="lg" provides more breathing room.</p>
+          <p className="mt-2 text-sm text-(--text-muted)">gap="lg" provides more breathing room.</p>
         </Box>
       </>
     ),

@@ -567,7 +567,7 @@ const MinimalExample = () => {
   return (
     <div className="p-8 min-h-100">
       <div className="max-w-md">
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-(--text-muted) mb-4">
           Start typing to filter countries (e.g., "nor", "swe")
         </p>
         <AutoComplete
@@ -602,9 +602,7 @@ const MinimalExample = () => {
                 }
               }}
               renderEmptyState={() => (
-                <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                  No countries found
-                </div>
+                <div className="px-3 py-2 text-sm text-(--text-muted)">No countries found</div>
               )}
             >
               {(item) => {
@@ -614,15 +612,13 @@ const MinimalExample = () => {
             </ListBox>
           )}
         </AutoComplete>
-        <p className="text-xs text-gray-500 mt-2">Current input: "{inputValue}"</p>
+        <p className="text-xs text-(--text-muted) mt-2">Current input: "{inputValue}"</p>
       </div>
     </div>
   );
 };
 
 export const Minimal: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => <MinimalExample />,
 };
 

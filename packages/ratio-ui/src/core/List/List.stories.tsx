@@ -88,11 +88,9 @@ export const MarkdownCompact: ListStory = () => (
 );
 
 export const CustomStyling: ListStory = () => (
-  <List as="ul" className="bg-gray-50 p-4 rounded" itemClassName="font-semibold">
+  <List as="ul" className="bg-card p-4 rounded" itemClassName="font-semibold">
     <ListItem>Custom styled item</ListItem>
     <ListItem>Another custom item</ListItem>
     <ListItem>Third custom item</ListItem>
   </List>
 );
-// TODO(a11y): fix color-contrast, then drop this override.
-CustomStyling.parameters = { a11y: { test: 'todo' } };

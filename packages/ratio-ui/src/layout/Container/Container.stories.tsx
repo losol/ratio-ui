@@ -241,16 +241,14 @@ export const WithComplexContent: ContainerStory = () => (
       <p className="text-lg">A container with rich content layout.</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className={contentBg}>
-          <h3 className="font-semibold mb-2">Section 1</h3>
+          <h2 className="font-semibold mb-2">Section 1</h2>
           <p>Content for section 1</p>
         </div>
         <div className={contentBg}>
-          <h3 className="font-semibold mb-2">Section 2</h3>
+          <h2 className="font-semibold mb-2">Section 2</h2>
           <p>Content for section 2</p>
         </div>
       </div>
     </Container>
   </PageBg>
 );
-// TODO(a11y): fix heading-order, then drop this override.
-WithComplexContent.parameters = { a11y: { test: 'todo' } };
