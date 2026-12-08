@@ -16,6 +16,8 @@ export default defineConfig({
       // and setup files each package declares actually apply — a plain include
       // pattern would run them in the default node environment and fail.
       './packages/markdown',
+      // MarkdownContent from a React Server Component (`react-server` condition).
+      './packages/markdown/vitest.rsc.config.ts',
       './packages/markdown-react',
       './packages/markdown-core',
       './packages/ratio-ui-core',

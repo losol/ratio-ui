@@ -1,4 +1,3 @@
-import { createContext, useContext } from 'react';
 import type React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -135,220 +134,257 @@ const DefaultTableCell: NonNullable<MarkdownRenderers['tableCell']> = (props) =>
 
 type ResolvedRenderers = Required<MarkdownRenderers>;
 
-/**
- * What the element overrides read when they render: the renderer set, with
- * defaults filled in, and the engine props they depend on.
- *
- * The overrides are defined once, below, and take their settings from here
- * rather than closing over the engine's props. A component created during
- * render is a new component type on every render, and React remounts all it
- * renders — every paragraph, link and code block, with whatever state they
- * held: a highlighted fence, a drawn diagram, a running widget. Through
- * context, new settings re-render the elements instead.
- */
-type EngineSettings = {
-  slots: ResolvedRenderers;
-  allowExternalLinks: boolean;
-  fence: React.ComponentType<MarkdownCodeBlockProps>;
-};
-
-const EngineContext = createContext<EngineSettings | null>(null);
-
-const useEngine = (): EngineSettings => {
-  const settings = useContext(EngineContext);
-  if (!settings) throw new Error('A markdown element rendered outside MarkdownEngine.');
-  return settings;
-};
-
 /** The component react-markdown takes for an element, without tag-name aliases. */
 type Override<Tag extends keyof Components> = Exclude<Components[Tag], string | undefined>;
+
+/**
+ * Element overrides are made from the components they render and reused: one
+ * override per renderer slot component (and per `codeBlock`), made the first
+ * time that component is seen and cached for as long as it lives.
+ *
+ * Settings cannot come from context: this module must load in a React Server
+ * Component, where React has no `createContext`. So each override closes over
+ * the slot it renders. Making them during render would hand React new
+ * component types each time, and React would remount all they render — every
+ * paragraph, link and code block, with whatever state they held: a
+ * highlighted fence, a drawn diagram, a running widget. Keyed by the slot
+ * component, the same renderers give the same overrides on every render, and
+ * a new renderer set re-renders the elements whose slots did not change.
+ */
+const perComponent = <Slot extends object, Made>(make: (slot: Slot) => Made) => {
+  const made = new WeakMap<Slot, Made>();
+  return (slot: Slot): Made => {
+    let override = made.get(slot);
+    if (!override) {
+      override = make(slot);
+      made.set(slot, override);
+    }
+    return override;
+  };
+};
 
 // Translate react-markdown's element overrides into renderer-slot calls.
 // Slots never see hast `node`s, and HTML's deprecated `color` attribute is
 // dropped where react-markdown's types carry it (it collides with
 // design-system color props).
 
-const MarkdownLink: Override<'a'> = ({ node, href, children, ...props }) => {
-  const { slots, allowExternalLinks } = useEngine();
-  // Block external links if not allowed (rehype-sanitize already handles dangerous protocols)
-  if (!allowExternalLinks && isExternalUrl(href)) {
-    return <span>{children}</span>;
-  }
-  return (
-    <slots.link href={href || ''} {...props}>
-      {children}
-    </slots.link>
+/**
+ * Two link overrides per `link` slot: one that lets external URLs through
+ * and one that does not. Switching `allowExternalLinks` switches between
+ * them, which remounts the links (only the links).
+ */
+const linkOverrides = perComponent((Link: ResolvedRenderers['link']) => {
+  const make = (allowExternalLinks: boolean): Override<'a'> => {
+    // biome-ignore lint/correctness/noComponentHookFactories: made once per `link` component and cached by `perComponent`, not during a render
+    const MarkdownLink: Override<'a'> = ({ node, href, children, ...props }) => {
+      // Block external links if not allowed (rehype-sanitize already handles dangerous protocols)
+      if (!allowExternalLinks && isExternalUrl(href)) {
+        return <span>{children}</span>;
+      }
+      return (
+        <Link href={href || ''} {...props}>
+          {children}
+        </Link>
+      );
+    };
+    return MarkdownLink;
+  };
+  return { allowed: make(true), blocked: make(false) };
+});
+
+/** As `linkOverrides`, for images. */
+const imageOverrides = perComponent((Image: ResolvedRenderers['image']) => {
+  const make = (allowExternalLinks: boolean): Override<'img'> => {
+    // biome-ignore lint/correctness/noComponentHookFactories: made once per `image` component and cached by `perComponent`, not during a render
+    const MarkdownImage: Override<'img'> = ({ node, src, alt, ...props }) => {
+      // Block external images if not allowed (rehype-sanitize already handles dangerous protocols)
+      if (!allowExternalLinks && isExternalUrl(src)) {
+        return null;
+      }
+      return <Image src={src} alt={alt} {...props} />;
+    };
+    return MarkdownImage;
+  };
+  return { allowed: make(true), blocked: make(false) };
+});
+
+const paragraphOverride = perComponent((Paragraph: ResolvedRenderers['paragraph']) => {
+  const MarkdownParagraph: Override<'p'> = ({ node, color, children, ...props }) => (
+    <Paragraph {...props}>{children}</Paragraph>
   );
-};
+  return MarkdownParagraph;
+});
 
-const MarkdownImage: Override<'img'> = ({ node, src, alt, ...props }) => {
-  const { slots, allowExternalLinks } = useEngine();
-  // Block external images if not allowed (rehype-sanitize already handles dangerous protocols)
-  if (!allowExternalLinks && isExternalUrl(src)) {
-    return null;
-  }
-  return <slots.image src={src} alt={alt} {...props} />;
-};
-
-const MarkdownParagraph: Override<'p'> = ({ node, color, children, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.paragraph {...props}>{children}</slots.paragraph>;
-};
-
-const headingOverride = (level: 1 | 2 | 3 | 4 | 5 | 6): Override<'h1'> => {
-  // biome-ignore lint/correctness/noComponentHookFactories: `headingOverride` runs once per level at module scope (see `components` below), not during a render
-  const MarkdownHeading: Override<'h1'> = ({ node, children, ...props }) => {
-    const { slots } = useEngine();
-    return (
-      <slots.heading level={level} {...props}>
+/** The six heading overrides (`h1` to `h6`) for a `heading` slot. */
+const headingOverrides = perComponent((Heading: ResolvedRenderers['heading']) => {
+  const make = (level: 1 | 2 | 3 | 4 | 5 | 6): Override<'h1'> => {
+    // biome-ignore lint/correctness/noComponentHookFactories: made once per `heading` component and cached by `perComponent`, not during a render
+    const MarkdownHeading: Override<'h1'> = ({ node, children, ...props }) => (
+      <Heading level={level} {...props}>
         {children}
-      </slots.heading>
+      </Heading>
+    );
+    return MarkdownHeading;
+  };
+  return { h1: make(1), h2: make(2), h3: make(3), h4: make(4), h5: make(5), h6: make(6) };
+});
+
+/** Both list overrides (`ul`, `ol`) for a `list` slot. */
+const listOverrides = perComponent((List: ResolvedRenderers['list']) => {
+  const MarkdownUnorderedList: Override<'ul'> = ({ node, ...props }) => (
+    <List ordered={false} {...props} />
+  );
+  const MarkdownOrderedList: Override<'ol'> = ({ node, ...props }) => (
+    <List ordered={true} {...props} />
+  );
+  return { ul: MarkdownUnorderedList, ol: MarkdownOrderedList };
+});
+
+const listItemOverride = perComponent((ListItem: ResolvedRenderers['listItem']) => {
+  const MarkdownListItem: Override<'li'> = ({ node, ...props }) => <ListItem {...props} />;
+  return MarkdownListItem;
+});
+
+const blockquoteOverride = perComponent((Blockquote: ResolvedRenderers['blockquote']) => {
+  const MarkdownBlockquote: Override<'blockquote'> = ({ children, className, cite }) => (
+    <Blockquote className={className} cite={cite}>
+      {children}
+    </Blockquote>
+  );
+  return MarkdownBlockquote;
+});
+
+const codeOverride = perComponent((InlineCode: ResolvedRenderers['inlineCode']) => {
+  const MarkdownCode: Override<'code'> = ({ node, className, children, ...props }) => {
+    // Inline code (no `language-` class) goes to the inlineCode renderer.
+    // Fenced blocks (`language-*`) are rendered by the `pre` override below
+    // — here the element is passed through so `pre` can read its language
+    // class and text.
+    const isBlock = className?.startsWith('language-');
+    if (isBlock) {
+      return (
+        <code className={className} {...props}>
+          {children}
+        </code>
+      );
+    }
+    return <InlineCode className={className}>{children}</InlineCode>;
+  };
+  return MarkdownCode;
+});
+
+/** The `pre` override for a fence component: `codeBlock`, else the `codeBlock` slot. */
+const preOverride = perComponent((FenceBlock: React.ComponentType<MarkdownCodeBlockProps>) => {
+  const MarkdownPre: Override<'pre'> = ({ children }) => {
+    // react-markdown wraps a fence as `<pre><code class="language-…">…</code></pre>`.
+    // Pull the text + language out of that single <code> child and hand the
+    // codeBlock renderer a plain `{ code, language }` call instead of a
+    // bare, hardcoded-grey <pre>.
+    const codeEl = Array.isArray(children) ? children[0] : children;
+    const codeProps =
+      codeEl && typeof codeEl === 'object' && 'props' in codeEl
+        ? (codeEl as React.ReactElement<{ className?: string; children?: React.ReactNode }>).props
+        : undefined;
+    const raw = codeProps?.children;
+    const text =
+      typeof raw === 'string' ? raw : Array.isArray(raw) ? raw.join('') : String(raw ?? '');
+    // `\S+` (not `\w+`) so info strings with dashes/symbols survive, e.g.
+    // `objective-c`, `c++`. The class holds a single token, so there is no
+    // trailing metadata to guard against.
+    const language = /language-(\S+)/.exec(codeProps?.className ?? '')?.[1];
+    return (
+      <FenceBlock
+        code={text.replace(/\r?\n$/, '')}
+        language={language ?? 'Text'}
+        showLineNumbers={false}
+        showDownload={false}
+        showCollapse={false}
+      />
     );
   };
-  return MarkdownHeading;
-};
+  return MarkdownPre;
+});
 
-const MarkdownUnorderedList: Override<'ul'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.list ordered={false} {...props} />;
-};
+const dividerOverride = perComponent((Divider: ResolvedRenderers['divider']) => {
+  const MarkdownDivider: Override<'hr'> = ({ className }) => <Divider className={className} />;
+  return MarkdownDivider;
+});
 
-const MarkdownOrderedList: Override<'ol'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.list ordered={true} {...props} />;
-};
+const strongOverride = perComponent((Strong: ResolvedRenderers['strong']) => {
+  const MarkdownStrong: Override<'strong'> = ({ node, ...props }) => <Strong {...props} />;
+  return MarkdownStrong;
+});
 
-const MarkdownListItem: Override<'li'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.listItem {...props} />;
-};
-
-const MarkdownBlockquote: Override<'blockquote'> = ({ children, className, cite }) => {
-  const { slots } = useEngine();
-  return (
-    <slots.blockquote className={className} cite={cite}>
-      {children}
-    </slots.blockquote>
-  );
-};
-
-const MarkdownCode: Override<'code'> = ({ node, className, children, ...props }) => {
-  const { slots } = useEngine();
-  // Inline code (no `language-` class) goes to the inlineCode renderer.
-  // Fenced blocks (`language-*`) are rendered by the `pre` override below
-  // — here the element is passed through so `pre` can read its language
-  // class and text.
-  const isBlock = className?.startsWith('language-');
-  if (isBlock) {
-    return (
-      <code className={className} {...props}>
-        {children}
-      </code>
-    );
-  }
-  return <slots.inlineCode className={className}>{children}</slots.inlineCode>;
-};
-
-const MarkdownPre: Override<'pre'> = ({ children }) => {
-  const { fence: FenceBlock } = useEngine();
-  // react-markdown wraps a fence as `<pre><code class="language-…">…</code></pre>`.
-  // Pull the text + language out of that single <code> child and hand the
-  // codeBlock renderer a plain `{ code, language }` call instead of a
-  // bare, hardcoded-grey <pre>.
-  const codeEl = Array.isArray(children) ? children[0] : children;
-  const codeProps =
-    codeEl && typeof codeEl === 'object' && 'props' in codeEl
-      ? (codeEl as React.ReactElement<{ className?: string; children?: React.ReactNode }>).props
-      : undefined;
-  const raw = codeProps?.children;
-  const text =
-    typeof raw === 'string' ? raw : Array.isArray(raw) ? raw.join('') : String(raw ?? '');
-  // `\S+` (not `\w+`) so info strings with dashes/symbols survive, e.g.
-  // `objective-c`, `c++`. The class holds a single token, so there is no
-  // trailing metadata to guard against.
-  const language = /language-(\S+)/.exec(codeProps?.className ?? '')?.[1];
-  return (
-    <FenceBlock
-      code={text.replace(/\r?\n$/, '')}
-      language={language ?? 'Text'}
-      showLineNumbers={false}
-      showDownload={false}
-      showCollapse={false}
-    />
-  );
-};
-
-const MarkdownDivider: Override<'hr'> = ({ className }) => {
-  const { slots } = useEngine();
-  return <slots.divider className={className} />;
-};
-
-const MarkdownStrong: Override<'strong'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.strong {...props} />;
-};
-
-const MarkdownEm: Override<'em'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.em {...props} />;
-};
+const emOverride = perComponent((Em: ResolvedRenderers['em']) => {
+  const MarkdownEm: Override<'em'> = ({ node, ...props }) => <Em {...props} />;
+  return MarkdownEm;
+});
 
 // GFM tables. Cells carry their column alignment as `style.textAlign`.
-const MarkdownTable: Override<'table'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.table {...props} />;
-};
+const tableOverride = perComponent((Table: ResolvedRenderers['table']) => {
+  const MarkdownTable: Override<'table'> = ({ node, ...props }) => <Table {...props} />;
+  return MarkdownTable;
+});
 
-const MarkdownTableHead: Override<'thead'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.tableHead {...props} />;
-};
+const tableHeadOverride = perComponent((TableHead: ResolvedRenderers['tableHead']) => {
+  const MarkdownTableHead: Override<'thead'> = ({ node, ...props }) => <TableHead {...props} />;
+  return MarkdownTableHead;
+});
 
-const MarkdownTableBody: Override<'tbody'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.tableBody {...props} />;
-};
+const tableBodyOverride = perComponent((TableBody: ResolvedRenderers['tableBody']) => {
+  const MarkdownTableBody: Override<'tbody'> = ({ node, ...props }) => <TableBody {...props} />;
+  return MarkdownTableBody;
+});
 
-const MarkdownTableRow: Override<'tr'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.tableRow {...props} />;
-};
+const tableRowOverride = perComponent((TableRow: ResolvedRenderers['tableRow']) => {
+  const MarkdownTableRow: Override<'tr'> = ({ node, ...props }) => <TableRow {...props} />;
+  return MarkdownTableRow;
+});
 
-const MarkdownTableHeadCell: Override<'th'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.tableHeadCell {...props} />;
-};
+const tableHeadCellOverride = perComponent((TableHeadCell: ResolvedRenderers['tableHeadCell']) => {
+  const MarkdownTableHeadCell: Override<'th'> = ({ node, ...props }) => (
+    <TableHeadCell {...props} />
+  );
+  return MarkdownTableHeadCell;
+});
 
-const MarkdownTableCell: Override<'td'> = ({ node, ...props }) => {
-  const { slots } = useEngine();
-  return <slots.tableCell {...props} />;
-};
+const tableCellOverride = perComponent((TableCell: ResolvedRenderers['tableCell']) => {
+  const MarkdownTableCell: Override<'td'> = ({ node, ...props }) => <TableCell {...props} />;
+  return MarkdownTableCell;
+});
 
-const components: Components = {
-  a: MarkdownLink,
-  img: MarkdownImage,
-  p: MarkdownParagraph,
-  h1: headingOverride(1),
-  h2: headingOverride(2),
-  h3: headingOverride(3),
-  h4: headingOverride(4),
-  h5: headingOverride(5),
-  h6: headingOverride(6),
-  ul: MarkdownUnorderedList,
-  ol: MarkdownOrderedList,
-  li: MarkdownListItem,
-  blockquote: MarkdownBlockquote,
-  code: MarkdownCode,
-  pre: MarkdownPre,
-  hr: MarkdownDivider,
-  strong: MarkdownStrong,
-  em: MarkdownEm,
-  table: MarkdownTable,
-  thead: MarkdownTableHead,
-  tbody: MarkdownTableBody,
-  tr: MarkdownTableRow,
-  th: MarkdownTableHeadCell,
-  td: MarkdownTableCell,
+/**
+ * The element overrides for a renderer set. Each comes from its cache, so the
+ * same slot components always give the same override components.
+ */
+const overridesFor = (
+  slots: ResolvedRenderers,
+  allowExternalLinks: boolean,
+  fence: React.ComponentType<MarkdownCodeBlockProps>,
+): Components => {
+  const policy = allowExternalLinks ? 'allowed' : 'blocked';
+  const lists = listOverrides(slots.list);
+  return {
+    a: linkOverrides(slots.link)[policy],
+    img: imageOverrides(slots.image)[policy],
+    p: paragraphOverride(slots.paragraph),
+    ...headingOverrides(slots.heading),
+    ul: lists.ul,
+    ol: lists.ol,
+    li: listItemOverride(slots.listItem),
+    blockquote: blockquoteOverride(slots.blockquote),
+    code: codeOverride(slots.inlineCode),
+    pre: preOverride(fence),
+    hr: dividerOverride(slots.divider),
+    strong: strongOverride(slots.strong),
+    em: emOverride(slots.em),
+    table: tableOverride(slots.table),
+    thead: tableHeadOverride(slots.tableHead),
+    tbody: tableBodyOverride(slots.tableBody),
+    tr: tableRowOverride(slots.tableRow),
+    th: tableHeadCellOverride(slots.tableHeadCell),
+    td: tableCellOverride(slots.tableCell),
+  };
 };
 
 /**
@@ -384,11 +420,7 @@ export const MarkdownEngine = ({
     tableHeadCell: renderers.tableHeadCell ?? DefaultTableHeadCell,
     tableCell: renderers.tableCell ?? DefaultTableCell,
   };
-  const settings: EngineSettings = {
-    slots,
-    allowExternalLinks,
-    fence: codeBlock ?? slots.codeBlock,
-  };
+  const components = overridesFor(slots, allowExternalLinks, codeBlock ?? slots.codeBlock);
 
   // Strip HTML tags if requested (useful for legacy content with HTML-wrapped markdown)
   let processedMarkdown = markdown;
@@ -435,7 +467,7 @@ export const MarkdownEngine = ({
     : components;
 
   return (
-    <EngineContext.Provider value={settings}>
+    <>
       {heading && <slots.heading level={2}>{heading}</slots.heading>}
       <ReactMarkdown
         remarkPlugins={[remarkGfm, ...(extraRemarkPlugins ?? [])]}
@@ -444,6 +476,6 @@ export const MarkdownEngine = ({
       >
         {source}
       </ReactMarkdown>
-    </EngineContext.Provider>
+    </>
   );
 };

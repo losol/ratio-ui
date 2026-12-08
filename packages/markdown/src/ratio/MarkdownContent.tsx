@@ -7,7 +7,12 @@ import {
   type MarkdownRenderOptions,
 } from '@eventuras/markdown-react';
 import { ratioRenderers } from './renderers';
-import { CalloutLabelsContext, LabelledCallout, type CalloutLabels } from './calloutComponents';
+import {
+  TitledCallout,
+  calloutTitleSanitizeSchema,
+  rehypeCalloutTitles,
+  type CalloutLabels,
+} from './calloutComponents';
 
 /** Built-in text of `MarkdownContent`. Each entry falls back to English. */
 export interface MarkdownContentLabels {
@@ -27,8 +32,6 @@ export type MarkdownContentProps = MarkdownRenderOptions & {
   labels?: MarkdownContentLabels;
 };
 
-const noLabels: CalloutLabels = {};
-
 /**
  * Markdown rendered with Ratio UI components: `@eventuras/markdown-react`'s
  * engine bound to `ratioRenderers`. Parsing, sanitization, and URL policy live
@@ -39,6 +42,7 @@ export const MarkdownContent = ({
   callouts = true,
   labels,
   remarkPlugins,
+  rehypePlugins,
   sanitizeSchemaExtension,
   customComponents,
   ...props
@@ -48,6 +52,7 @@ export const MarkdownContent = ({
       <MarkdownEngine
         renderers={ratioRenderers}
         remarkPlugins={remarkPlugins}
+        rehypePlugins={rehypePlugins}
         sanitizeSchemaExtension={sanitizeSchemaExtension}
         customComponents={customComponents}
         {...props}
@@ -55,26 +60,36 @@ export const MarkdownContent = ({
     );
   }
 
+  // The caller's overrides win, including their own `callout`, which gets
+  // the elements as before. The default is one component whatever the
+  // labels: the titles travel on the elements (`rehypeCalloutTitles`), not
+  // in context, which a server component does not have, nor in a component
+  // per label set, which would remount what the callouts hold when the
+  // labels change.
+  const ownCallout = !customComponents || !('callout' in customComponents);
+  const calloutSchema = ownCallout
+    ? mergeSanitizeSchemas(calloutSanitizeSchema, calloutTitleSanitizeSchema)
+    : calloutSanitizeSchema;
+
   return (
-    <CalloutLabelsContext.Provider value={labels?.callouts ?? noLabels}>
-      <MarkdownEngine
-        renderers={ratioRenderers}
-        // Consumers who wired callouts up themselves may pass the plugin too;
-        // running it once is enough.
-        remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter((p) => p !== remarkCallout)]}
-        sanitizeSchemaExtension={
-          sanitizeSchemaExtension
-            ? mergeSanitizeSchemas(calloutSanitizeSchema, sanitizeSchemaExtension)
-            : calloutSanitizeSchema
-        }
-        // The caller's overrides win, including their own `callout`. The
-        // default is one component whatever the labels, which come through
-        // context: a callout component made per render would remount
-        // everything inside the callouts each time.
-        customComponents={{ callout: LabelledCallout, ...customComponents } as MarkdownComponents}
-        {...props}
-      />
-    </CalloutLabelsContext.Provider>
+    <MarkdownEngine
+      renderers={ratioRenderers}
+      // Consumers who wired callouts up themselves may pass the plugin too;
+      // running it once is enough.
+      remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter((p) => p !== remarkCallout)]}
+      rehypePlugins={
+        ownCallout
+          ? [...(rehypePlugins ?? []), [rehypeCalloutTitles, labels?.callouts]]
+          : rehypePlugins
+      }
+      sanitizeSchemaExtension={
+        sanitizeSchemaExtension
+          ? mergeSanitizeSchemas(calloutSchema, sanitizeSchemaExtension)
+          : calloutSchema
+      }
+      customComponents={{ callout: TitledCallout, ...customComponents } as MarkdownComponents}
+      {...props}
+    />
   );
 };
 

@@ -297,6 +297,20 @@ describe('MarkdownContent', () => {
       expect(mounts).toEqual(['const a = 1;']);
     });
 
+    it('takes alert titles from labels, not from the content', () => {
+      // The title travels on the element as `data-callout-title`; raw HTML
+      // must not be able to set it.
+      const { container } = render(
+        <MarkdownContent
+          markdown={'<callout data-callout-title="Forged">Body.</callout>'}
+          rehypePlugins={[rehypeRaw]}
+          labels={{ callouts: { note: 'Merk' } }}
+        />,
+      );
+      expect(container.textContent).toContain('Merk');
+      expect(container.textContent).not.toContain('Forged');
+    });
+
     it('keeps alerts as plain blockquotes with callouts={false}', () => {
       const { container } = render(
         <MarkdownContent markdown={'> [!NOTE]\n> Plain.'} callouts={false} />,
