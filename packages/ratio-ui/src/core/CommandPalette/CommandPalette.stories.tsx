@@ -87,8 +87,6 @@ function highlightRanges(text: string, query: string): Array<[number, number]> {
  * trigger or press ⌘K, then try `the`, `cell`, or `spacetime`.
  */
 export const Default: Story = {
-  // TODO(a11y): fix label-content-name-mismatch, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: function LiveSearch() {
     const [items, setItems] = useState<CommandPaletteItem[]>([]);
 
@@ -126,8 +124,6 @@ export const Default: Story = {
  * and hint via `shortcut` / `shortcutHint`.
  */
 export const CommandMenu: Story = {
-  // TODO(a11y): fix label-content-name-mismatch, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: function CommandMenuStory() {
     const COMMANDS: CommandPaletteItem[] = [
       { id: 'new-doc', title: 'New document', description: 'Create a blank page' },

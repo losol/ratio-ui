@@ -5,6 +5,7 @@
 'use client';
 
 import type React from 'react';
+import { useId } from 'react';
 import { cn } from '../../utils/cn';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { CopyStateIcon } from '../CopyStateIcon';
@@ -31,7 +32,11 @@ export interface CopyLabelProps {
 
 /** Built-in text of `CopyLabel`. Each entry falls back to English. */
 export interface CopyLabelLabels {
-  /** Name of the copy button, given the label. @default (label) => `Copy ${label} to clipboard` */
+  /**
+   * What the copy button does, given the label. Screen readers announce it as
+   * the button's description; the button's name is the label and the value.
+   * @default (label) => `Copy ${label} to clipboard`
+   */
   copyValue?: (label: string) => string;
   /** Tooltip of the copy button. @default 'Copy to clipboard' */
   tooltip?: string;
@@ -57,6 +62,9 @@ const FOCUS_RING =
  * <CopyLabel label="Email" value="user@example.com" variant="inline" />
  * ```
  *
+ * The button is named by the visible label and value (WCAG 2.5.3 Label in
+ * Name), and `labels.copyValue` describes what it does.
+ *
  * @beta This component is experimental — prop shape may change before release.
  */
 export const CopyLabel: React.FC<CopyLabelProps> = ({
@@ -74,6 +82,16 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
     tooltip = 'Copy to clipboard',
     copied: copiedText = 'Copied',
   } = labels ?? {};
+  const descriptionId = useId();
+  // Name the button by the text it shows, so the visible text is part of its
+  // accessible name (WCAG 2.5.3 Label in Name).
+  const name =
+    copied && variant === 'inline' ? `${label} ${value} ${copiedText}` : `${label} ${value}`;
+  const description = (
+    <span id={descriptionId} className="sr-only">
+      {copyValue(label)}
+    </span>
+  );
 
   if (variant === 'inline') {
     return (
@@ -90,7 +108,8 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
         <button
           type="button"
           onClick={() => copy(value)}
-          aria-label={copyValue(label)}
+          aria-label={name}
+          aria-describedby={descriptionId}
           title={tooltip}
           className={cn(
             'inline-flex items-center gap-2 min-w-0',
@@ -120,6 +139,7 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
             </Text>
           )}
         </button>
+        {description}
       </div>
     );
   }
@@ -133,7 +153,8 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
       <button
         type="button"
         onClick={() => copy(value)}
-        aria-label={copyValue(label)}
+        aria-label={name}
+        aria-describedby={descriptionId}
         title={tooltip}
         className={cn(
           'flex items-center gap-3 w-full',
@@ -160,6 +181,7 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
           <CopyStateIcon copied={copied} />
         </span>
       </button>
+      {description}
     </div>
   );
 };

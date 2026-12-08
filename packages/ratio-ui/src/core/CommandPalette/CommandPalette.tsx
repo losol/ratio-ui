@@ -127,6 +127,9 @@ export function CommandPalette({
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);
 
+  // The shortcut as `aria-keyshortcuts` spells it, e.g. `K`.
+  const shortcutKey = SHORTCUT_KEYS[shortcut]?.toUpperCase();
+
   // Global keyboard shortcut
   useEffect(() => {
     const key = SHORTCUT_KEYS[shortcut];
@@ -234,10 +237,13 @@ export function CommandPalette({
         type="button"
         onClick={open}
         className={`flex items-center gap-2 rounded-lg border border-border-1 px-3 py-1.5 text-sm text-(--text-subtle) transition-colors hover:border-border-2 hover:text-(--text) ${className}`}
-        aria-label={placeholder}
+        aria-keyshortcuts={shortcutKey ? `Meta+${shortcutKey} Control+${shortcutKey}` : undefined}
       >
         <SearchIcon aria-hidden="true" className="h-4 w-4" />
-        <span className="hidden sm:inline">{placeholder}</span>
+        {/* The visible text names the button (WCAG 2.5.3 Label in Name). On a
+            narrow screen only the icon shows, and the placeholder stays as
+            screen-reader text so the button keeps its name. */}
+        <span className="sr-only sm:not-sr-only">{placeholder}</span>
         {shortcutHint && <Kbd className="hidden sm:inline-flex">{shortcutHint}</Kbd>}
       </button>
 
