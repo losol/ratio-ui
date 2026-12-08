@@ -1,8 +1,12 @@
 # @eventuras/ratio-ui-sandbox
 
 > ⚠️ **Alpha.** Experimental and unstable — the API may change or be removed
-> without notice, and it is published under the `alpha` npm dist-tag. Pin an
-> exact version if you depend on it.
+> without notice, and it is meant to be published under the `alpha` npm
+> dist-tag. Pin an exact version if you depend on it.
+>
+> **Not on npm yet.** The repository has no publish workflow for this package,
+> so a release tags it but does not publish it, and the install command below
+> fails until one is added.
 
 Runs a piece of React code in a frame on a separate origin, so content authors can embed small interactive examples in an article without the code reaching the page around it. The package has two parts that are versioned together:
 

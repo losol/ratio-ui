@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect, waitFor } from 'storybook/test';
 
 import { Button } from '../../core/Button';
 import { FileDrawer } from './FileDrawer';
@@ -42,6 +43,21 @@ export const WithHtmlContent: Story = {
     content: sampleHtml,
     closeLabel: 'Close',
     onClose: () => {},
+  },
+  play: async () => {
+    // The preview frame's border uses the --border-1 token. The drawer
+    // renders in a portal, so look in the whole document.
+    const frame = await waitFor(() => {
+      const el = document.querySelector<HTMLIFrameElement>('iframe[title="Certificate Preview"]');
+      expect(el).not.toBeNull();
+      return el!;
+    });
+    const probe = document.createElement('div');
+    probe.style.borderColor = 'var(--border-1)';
+    frame.parentElement!.appendChild(probe);
+    const expected = getComputedStyle(probe).borderTopColor;
+    probe.remove();
+    await expect(getComputedStyle(frame).borderTopColor).toBe(expected);
   },
 };
 

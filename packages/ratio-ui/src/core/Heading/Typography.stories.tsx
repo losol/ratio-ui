@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { expect } from 'storybook/test';
 
 import { Blockquote } from '../Blockquote/Blockquote';
 import { Lead } from '../Lead/Lead';
@@ -59,6 +60,19 @@ export const HeadingScale: StoryObj = {
       </p>
     </article>
   ),
+  play: async ({ canvasElement }) => {
+    // ratio-ui.css gives h3 a top margin of --space-m. It once read the
+    // undefined --space-md, which left the margin at 0.
+    const h3 = canvasElement.querySelector('h3');
+    expect(h3).not.toBeNull();
+    const probe = document.createElement('div');
+    probe.style.marginTop = 'var(--space-m)';
+    canvasElement.appendChild(probe);
+    const spaceM = getComputedStyle(probe).marginTop;
+    probe.remove();
+    expect(parseFloat(spaceM)).toBeGreaterThan(0);
+    expect(getComputedStyle(h3!).marginTop).toBe(spaceM);
+  },
 };
 
 /** A realistic article layout showing headings, lead, lists, and blockquote together. */

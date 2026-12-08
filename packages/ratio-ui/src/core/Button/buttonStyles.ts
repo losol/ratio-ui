@@ -32,7 +32,7 @@ export const buttonStyles = {
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
   light: `font-medium bg-primary-100 text-(--text-dark) dark:text-(--text-light) hover:bg-primary-200 dark:bg-primary-800 dark:hover:bg-primary-700 ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  text: `font-medium bg-transparent hover:bg-primary-200 hover:bg-opacity-20 rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
+  text: `font-medium bg-transparent hover:bg-primary-200/20 rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
   outline:
     `border border-border-2 font-medium hover:border-(--primary) hover:bg-card-hover ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,

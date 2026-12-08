@@ -87,7 +87,7 @@ export const FileDrawer = ({
           <iframe
             src={iframeSrc}
             sandbox="allow-same-origin"
-            className="w-full flex-1 rounded border border-border bg-white"
+            className="w-full flex-1 rounded border border-border-1 bg-white"
             title={title}
           />
         )}

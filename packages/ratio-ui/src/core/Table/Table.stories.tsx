@@ -120,7 +120,7 @@ const triggerOnEnterOrSpace =
 export const WithCaptionAndFoot: TableStory = () => {
   const logRow = (label: string) => () => console.log(`row: ${label}`);
   const clickableRowClasses =
-    'cursor-pointer hover:bg-card-hover focus:outline-2 focus:outline-(--text-link)';
+    'cursor-pointer hover:bg-card-hover focus:outline-2 focus:outline-(--focus-ring)';
 
   return (
     <Table>

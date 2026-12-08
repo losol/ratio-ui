@@ -1,8 +1,12 @@
 # @eventuras/ratio-ui-music
 
 > ⚠️ **Alpha.** Experimental and unstable — the API may change or be removed
-> without notice, and it is published under the `alpha` npm dist-tag. Pin an
-> exact version if you depend on it.
+> without notice, and it is meant to be published under the `alpha` npm
+> dist-tag. Pin an exact version if you depend on it.
+>
+> **Not on npm yet.** The repository has no publish workflow for this package,
+> so a release tags it but does not publish it, and the install command below
+> fails until one is added.
 
 Presentational music controls for [Ratio UI](https://github.com/losol/ratio-ui): piano keys, pads, a scope, a beat indicator. The controls draw and report presses. They make no sound: no Web Audio, no Web MIDI and no scheduler. State comes in through props and changes go out through callbacks.
 

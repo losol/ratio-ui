@@ -122,11 +122,12 @@
     "src/themes"
   ],
   "scripts": {
-    "build": "tsc --noEmit && vite build && node scripts/build-components-css.mjs && node scripts/check-client-statics.mjs && node scripts/check-server-graph.mjs && node scripts/check-token-syntax.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/build-components-css.mjs && node scripts/check-client-statics.mjs && node scripts/check-server-graph.mjs && node scripts/check-token-syntax.mjs && node scripts/check-token-refs.mjs",
     "lint": "eslint .",
     "check:client-statics": "node scripts/check-client-statics.mjs",
     "check:server-graph": "node scripts/check-server-graph.mjs",
-    "check:token-syntax": "node scripts/check-token-syntax.mjs"
+    "check:token-syntax": "node scripts/check-token-syntax.mjs",
+    "check:token-refs": "node scripts/check-token-refs.mjs"
   },
   "dependencies": {
     "@eventuras/ratio-ui-core": "workspace:^",

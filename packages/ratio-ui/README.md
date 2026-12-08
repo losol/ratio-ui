@@ -31,8 +31,13 @@ This includes the design tokens, Tailwind-generated component utilities, and
 global page styles. See [`docs/css-exports.md`](docs/css-exports.md) for the
 available CSS entry points and theme initialization requirements.
 
-If your app also imports `tailwindcss`, import ratio-ui first and Tailwind
-afterwards so app-defined responsive variants win at equal specificity:
+If your app also imports `tailwindcss`, the import order matters, and each
+order has a cost today: with ratio-ui first, Tailwind resets some of ratio-ui's
+theme values (font stacks, two radii, the neutral scale); with Tailwind first,
+ratio-ui's bundled utilities beat your responsive variants. Your Tailwind build
+also cannot generate ratio-ui's token utilities such as `bg-card` or `p-md`.
+[`docs/css-exports.md`](docs/css-exports.md#import-order-when-your-app-runs-tailwind)
+explains both and how to work around them. The usual setup:
 
 ```css
 @import '@eventuras/ratio-ui/ratio-ui.css'; /* or components.css */
@@ -55,7 +60,7 @@ barrel:
 import { Button } from '@eventuras/ratio-ui/core/Button';
 import { Card } from '@eventuras/ratio-ui/core/Card';
 import { Dialog } from '@eventuras/ratio-ui/layout/Dialog';
-import { TextField } from '@eventuras/ratio-ui/forms/Input';
+import { TextField } from '@eventuras/ratio-ui/forms';
 ```
 
 ## Local Development
@@ -64,18 +69,25 @@ From the repository root:
 
 ```bash
 pnpm install
-pnpm --filter @eventuras/ratio-ui storybook
+pnpm storybook
 ```
 
-Storybook runs on <http://localhost:6006>.
+Storybook runs on <http://localhost:6006>. It is configured at the repository
+root (`.storybook/`), not in this package.
 
-Other package scripts:
+Package scripts:
 
 ```bash
 pnpm --filter @eventuras/ratio-ui build
 pnpm --filter @eventuras/ratio-ui lint
-pnpm --filter @eventuras/ratio-ui test
-pnpm --filter @eventuras/ratio-ui test:watch
+```
+
+Tests run from the repository root with Vitest:
+
+```bash
+pnpm exec vitest run --project ratio-ui  # this package's unit tests (tests/)
+pnpm exec vitest --project ratio-ui      # the same, in watch mode
+pnpm test:storybook                      # Storybook play tests, in Chromium
 ```
 
 ## Source Layout
