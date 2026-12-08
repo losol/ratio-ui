@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // ratio-ui-core is the vanilla tier — see docs/adr/0001-vanilla-tier.md.
 // React and the DOM belong in @eventuras/ratio-ui, React Native in
-// @eventuras/ratio-ui-native. (eslint carries the same rule, but repo lint
-// is warn-only — this fails the build.)
+// @eventuras/ratio-ui-native. (Lint carries the same rule in biome.jsonc;
+// this checks it at build time too.)
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';

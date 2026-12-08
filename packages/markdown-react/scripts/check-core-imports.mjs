@@ -2,8 +2,8 @@
 // This package is the design-system-agnostic markdown engine — see
 // ../markdown/docs/adr/0001-engine-renderer-split.md. Design-system mappings
 // live in binding packages (@eventuras/markdown); this guard keeps the engine
-// clean. (eslint carries the same rule, but repo lint is warn-only — this
-// fails the build.)
+// clean. (Lint carries the same rule in biome.jsonc; this checks it at
+// build time too.)
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // ratio-ui-native renders with React Native only. It shares with the web
 // through @eventuras/ratio-ui-core and never imports the web packages or
-// the DOM. (eslint carries the same rule, but repo lint is warn-only —
-// this fails the build.) Stories are exempt: they run on the web.
+// the DOM. (Lint carries the same rule in biome.jsonc; this checks it at
+// build time too.) Stories are exempt: they run on the web.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
