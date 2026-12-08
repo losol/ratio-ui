@@ -146,6 +146,8 @@ const SemanticScale = () => (
 );
 
 export const SemanticSpacing: Story = {
+  // TODO(a11y): fix color-contrast, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   name: 'Semantic Scale (Space type)',
   render: () => <SemanticScale />,
 };

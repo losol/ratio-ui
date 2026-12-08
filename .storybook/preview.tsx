@@ -21,10 +21,10 @@ const preview: Preview = {
       theme: themes.dark,
     },
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: 'todo',
+      // Every story fails its test on an a11y violation. A story with a known
+      // violation sets `parameters: { a11y: { test: 'todo' } }` next to a
+      // `TODO(a11y)` comment naming the rule, until the violation is fixed.
+      test: 'error',
     },
     layout: 'fullscreen', // Use fullscreen layout to show body background
   },

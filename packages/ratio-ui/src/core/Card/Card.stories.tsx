@@ -242,6 +242,8 @@ export const TileWithHover: Story = {
 };
 
 export const GridWithImage: Story = {
+  // TODO(a11y): fix color-contrast, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     className: 'grid grid-cols-1 md:grid-cols-2',
     children: (
@@ -266,6 +268,8 @@ export const GridWithImage: Story = {
 };
 
 export const GridOutline: Story = {
+  // TODO(a11y): fix color-contrast, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     transparent: true,
     border: true,
@@ -290,6 +294,8 @@ export const GridOutline: Story = {
 };
 
 export const GridWithLargeGap: Story = {
+  // TODO(a11y): fix color-contrast, then drop this override.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     className: 'grid grid-cols-1 md:grid-cols-2',
     gap: 'lg',
