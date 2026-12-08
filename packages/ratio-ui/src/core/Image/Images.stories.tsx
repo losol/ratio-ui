@@ -32,12 +32,10 @@ export const DefaultImg: Story = {
 // Auto-figure when caption is present
 // ————————————————————————————————————————————————————————————————
 export const WithCaption: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     caption: 'A calm view over the valley at dusk.',
     wrapperClassName: 'max-w-xl py-6',
-    figCaptionClassName: 'mt-2 text-sm text-center text-gray-600',
+    figCaptionClassName: 'mt-2 text-sm text-center text-(--text-muted)',
     imgClassName: 'h-auto w-full rounded-xl',
   },
 };

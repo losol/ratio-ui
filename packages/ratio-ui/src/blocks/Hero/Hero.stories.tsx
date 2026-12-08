@@ -193,12 +193,13 @@ export const Watermark: Story = {
  * and the occasion slot for flag colours; the app owns the list.
  */
 export const Arcs: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <Hero arcs={['#E4322B', '#F08A1D', '#F5C93B', '#3E9B54', '#2C5FA8', '#7A4A9E']}>
       <Hero.Main>
-        <Hero.Eyebrow className="text-[#7A4A9E]">Pride week · 20–28 June</Hero.Eyebrow>
+        {/* Small text: the purple takes a lighter step on a dark page to keep 4.5:1. */}
+        <Hero.Eyebrow className="text-[light-dark(#7A4A9E,#A675CD)]">
+          Pride week · 20–28 June
+        </Hero.Eyebrow>
         <Hero.Title className="text-(--text)">
           Everyone is <em className="font-serif text-[#7A4A9E]">welcome</em> in the reading room
         </Hero.Title>
