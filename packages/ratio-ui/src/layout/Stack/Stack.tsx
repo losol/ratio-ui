@@ -131,9 +131,8 @@ export const Stack: React.FC<StackProps> = ({
   const railClass = rail && direction === 'vertical' ? 'border-l border-border-1 pl-5' : '';
   let dividerClass = '';
   if (dividers) {
-    dividerClass = direction === 'vertical'
-      ? 'divide-y divide-border-1'
-      : 'divide-x divide-border-1';
+    dividerClass =
+      direction === 'vertical' ? 'divide-y divide-border-1' : 'divide-x divide-border-1';
   }
 
   const classes = [

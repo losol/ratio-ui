@@ -13,90 +13,166 @@ const scales: Record<string, ScaleConfig> = {
     label: 'Primary — Linseed Blue',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-primary-50', 100: 'bg-primary-100', 200: 'bg-primary-200', 300: 'bg-primary-300',
-      400: 'bg-primary-400', 500: 'bg-primary-500', 600: 'bg-primary-600', 700: 'bg-primary-700',
-      800: 'bg-primary-800', 900: 'bg-primary-900', 950: 'bg-primary-950',
+      50: 'bg-primary-50',
+      100: 'bg-primary-100',
+      200: 'bg-primary-200',
+      300: 'bg-primary-300',
+      400: 'bg-primary-400',
+      500: 'bg-primary-500',
+      600: 'bg-primary-600',
+      700: 'bg-primary-700',
+      800: 'bg-primary-800',
+      900: 'bg-primary-900',
+      950: 'bg-primary-950',
     },
   },
   secondary: {
     label: 'Secondary — Linen',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-secondary-50', 100: 'bg-secondary-100', 200: 'bg-secondary-200', 300: 'bg-secondary-300',
-      400: 'bg-secondary-400', 500: 'bg-secondary-500', 600: 'bg-secondary-600', 700: 'bg-secondary-700',
-      800: 'bg-secondary-800', 900: 'bg-secondary-900', 950: 'bg-secondary-950',
+      50: 'bg-secondary-50',
+      100: 'bg-secondary-100',
+      200: 'bg-secondary-200',
+      300: 'bg-secondary-300',
+      400: 'bg-secondary-400',
+      500: 'bg-secondary-500',
+      600: 'bg-secondary-600',
+      700: 'bg-secondary-700',
+      800: 'bg-secondary-800',
+      900: 'bg-secondary-900',
+      950: 'bg-secondary-950',
     },
   },
   accent: {
     label: 'Accent — Ochre',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-accent-50', 100: 'bg-accent-100', 200: 'bg-accent-200', 300: 'bg-accent-300',
-      400: 'bg-accent-400', 500: 'bg-accent-500', 600: 'bg-accent-600', 700: 'bg-accent-700',
-      800: 'bg-accent-800', 900: 'bg-accent-900', 950: 'bg-accent-950',
+      50: 'bg-accent-50',
+      100: 'bg-accent-100',
+      200: 'bg-accent-200',
+      300: 'bg-accent-300',
+      400: 'bg-accent-400',
+      500: 'bg-accent-500',
+      600: 'bg-accent-600',
+      700: 'bg-accent-700',
+      800: 'bg-accent-800',
+      900: 'bg-accent-900',
+      950: 'bg-accent-950',
     },
   },
   neutral: {
     label: 'Neutral',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-neutral-50', 100: 'bg-neutral-100', 200: 'bg-neutral-200', 300: 'bg-neutral-300',
-      400: 'bg-neutral-400', 500: 'bg-neutral-500', 600: 'bg-neutral-600', 700: 'bg-neutral-700',
-      800: 'bg-neutral-800', 900: 'bg-neutral-900', 950: 'bg-neutral-950',
+      50: 'bg-neutral-50',
+      100: 'bg-neutral-100',
+      200: 'bg-neutral-200',
+      300: 'bg-neutral-300',
+      400: 'bg-neutral-400',
+      500: 'bg-neutral-500',
+      600: 'bg-neutral-600',
+      700: 'bg-neutral-700',
+      800: 'bg-neutral-800',
+      900: 'bg-neutral-900',
+      950: 'bg-neutral-950',
     },
   },
   success: {
     label: 'Success — Mint Green',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-success-50', 100: 'bg-success-100', 200: 'bg-success-200', 300: 'bg-success-300',
-      400: 'bg-success-400', 500: 'bg-success-500', 600: 'bg-success-600', 700: 'bg-success-700',
-      800: 'bg-success-800', 900: 'bg-success-900', 950: 'bg-success-950',
+      50: 'bg-success-50',
+      100: 'bg-success-100',
+      200: 'bg-success-200',
+      300: 'bg-success-300',
+      400: 'bg-success-400',
+      500: 'bg-success-500',
+      600: 'bg-success-600',
+      700: 'bg-success-700',
+      800: 'bg-success-800',
+      900: 'bg-success-900',
+      950: 'bg-success-950',
     },
   },
   warning: {
     label: 'Warning — Amber',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-warning-50', 100: 'bg-warning-100', 200: 'bg-warning-200', 300: 'bg-warning-300',
-      400: 'bg-warning-400', 500: 'bg-warning-500', 600: 'bg-warning-600', 700: 'bg-warning-700',
-      800: 'bg-warning-800', 900: 'bg-warning-900', 950: 'bg-warning-950',
+      50: 'bg-warning-50',
+      100: 'bg-warning-100',
+      200: 'bg-warning-200',
+      300: 'bg-warning-300',
+      400: 'bg-warning-400',
+      500: 'bg-warning-500',
+      600: 'bg-warning-600',
+      700: 'bg-warning-700',
+      800: 'bg-warning-800',
+      900: 'bg-warning-900',
+      950: 'bg-warning-950',
     },
   },
   error: {
     label: 'Error — Coral Red',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-error-50', 100: 'bg-error-100', 200: 'bg-error-200', 300: 'bg-error-300',
-      400: 'bg-error-400', 500: 'bg-error-500', 600: 'bg-error-600', 700: 'bg-error-700',
-      800: 'bg-error-800', 900: 'bg-error-900', 950: 'bg-error-950',
+      50: 'bg-error-50',
+      100: 'bg-error-100',
+      200: 'bg-error-200',
+      300: 'bg-error-300',
+      400: 'bg-error-400',
+      500: 'bg-error-500',
+      600: 'bg-error-600',
+      700: 'bg-error-700',
+      800: 'bg-error-800',
+      900: 'bg-error-900',
+      950: 'bg-error-950',
     },
   },
   info: {
     label: 'Info — Sky Blue',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-info-50', 100: 'bg-info-100', 200: 'bg-info-200', 300: 'bg-info-300',
-      400: 'bg-info-400', 500: 'bg-info-500', 600: 'bg-info-600', 700: 'bg-info-700',
-      800: 'bg-info-800', 900: 'bg-info-900', 950: 'bg-info-950',
+      50: 'bg-info-50',
+      100: 'bg-info-100',
+      200: 'bg-info-200',
+      300: 'bg-info-300',
+      400: 'bg-info-400',
+      500: 'bg-info-500',
+      600: 'bg-info-600',
+      700: 'bg-info-700',
+      800: 'bg-info-800',
+      900: 'bg-info-900',
+      950: 'bg-info-950',
     },
   },
   support: {
     label: 'Support — Sage Green',
     steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
     bg: {
-      50: 'bg-support-50', 100: 'bg-support-100', 200: 'bg-support-200', 300: 'bg-support-300',
-      400: 'bg-support-400', 500: 'bg-support-500', 600: 'bg-support-600', 700: 'bg-support-700',
-      800: 'bg-support-800', 900: 'bg-support-900', 950: 'bg-support-950',
+      50: 'bg-support-50',
+      100: 'bg-support-100',
+      200: 'bg-support-200',
+      300: 'bg-support-300',
+      400: 'bg-support-400',
+      500: 'bg-support-500',
+      600: 'bg-support-600',
+      700: 'bg-support-700',
+      800: 'bg-support-800',
+      900: 'bg-support-900',
+      950: 'bg-support-950',
     },
   },
 };
 
 const Swatch = ({ name, step, bgClass }: { name: string; step: number; bgClass: string }) => (
   <div className="flex flex-col items-center gap-1">
-    <div className={`h-12 w-full rounded border border-neutral-300 dark:border-neutral-700 ${bgClass}`} />
+    <div
+      className={`h-12 w-full rounded border border-neutral-300 dark:border-neutral-700 ${bgClass}`}
+    />
     <span className="text-xs font-mono text-(--text-muted)">{step}</span>
-    <span className="text-[10px] font-mono text-(--text-subtle)">{name}-{step}</span>
+    <span className="text-[10px] font-mono text-(--text-subtle)">
+      {name}-{step}
+    </span>
   </div>
 );
 
@@ -117,7 +193,9 @@ const OpacityDemo = () => (
     <h3 className="text-sm font-semibold mb-2">Opacity Modifiers</h3>
     <p className="text-xs text-(--text-muted) mb-3">
       With oklch in <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">@theme</code>,
-      opacity modifiers like <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">bg-primary-500/50</code> work at build time.
+      opacity modifiers like{' '}
+      <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">bg-primary-500/50</code>{' '}
+      work at build time.
     </p>
     <div className="flex gap-2 items-end">
       <div className="flex flex-col items-center gap-1">

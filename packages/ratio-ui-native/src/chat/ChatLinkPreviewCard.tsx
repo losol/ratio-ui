@@ -21,7 +21,10 @@ const THUMB = 64;
  * The card under a message: site name, title, description and a square
  * thumbnail. One pressable target, named by the title.
  */
-export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({ preview, onOpenLink }) => {
+export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
+  preview,
+  onOpenLink,
+}) => {
   const theme = useTheme();
   const { colors } = theme;
   const { url, title, description, image } = preview;
@@ -65,7 +68,11 @@ export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({ previe
           {previewLabel(preview)}
         </Text>
         {title && (
-          <Text weight="semibold" numberOfLines={2} style={{ lineHeight: theme.fontSize.base * 1.3 }}>
+          <Text
+            weight="semibold"
+            numberOfLines={2}
+            style={{ lineHeight: theme.fontSize.base * 1.3 }}
+          >
             {title}
           </Text>
         )}

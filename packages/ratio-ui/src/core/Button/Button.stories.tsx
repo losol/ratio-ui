@@ -114,13 +114,7 @@ TextButton.play = async ({ canvasElement }) => {
 };
 
 export const AllCombinations = () => {
-  const variants: ButtonProps['variant'][] = [
-    'primary',
-    'secondary',
-    'outline',
-    'light',
-    'text',
-  ];
+  const variants: ButtonProps['variant'][] = ['primary', 'secondary', 'outline', 'light', 'text'];
 
   const states: { label: string; props: Partial<ButtonProps>; onSurfaceDark?: boolean }[] = [
     { label: 'Default', props: {} },
@@ -142,21 +136,14 @@ export const AllCombinations = () => {
           <div className="flex flex-wrap gap-2">
             {states.map(({ label, props, onSurfaceDark }) => {
               const btn = (
-                <Button
-                  key={`${variant}-${label}`}
-                  variant={variant}
-                  {...props}
-                >
+                <Button key={`${variant}-${label}`} variant={variant} {...props}>
                   {label}
                 </Button>
               );
 
               if (onSurfaceDark) {
                 return (
-                  <div
-                    key={`${variant}-${label}`}
-                    className="surface-dark bg-black p-2 rounded"
-                  >
+                  <div key={`${variant}-${label}`} className="surface-dark bg-black p-2 rounded">
                     {btn}
                   </div>
                 );
@@ -172,7 +159,6 @@ export const AllCombinations = () => {
 };
 AllCombinations.storyName = 'All Variants & States';
 
-
 // Tests
 // Module‑scoped spies so play() can see them
 let enabledSpy: ReturnType<typeof fn>;
@@ -182,9 +168,9 @@ let loadingSpy: ReturnType<typeof fn>;
 export const ButtonTest: StoryObj<typeof Button> = {
   // Custom render that sets up three buttons
   render: () => {
-    enabledSpy  = fn();
+    enabledSpy = fn();
     disabledSpy = fn();
-    loadingSpy  = fn();
+    loadingSpy = fn();
 
     return (
       <div className="flex flex-col gap-2">
@@ -203,9 +189,9 @@ export const ButtonTest: StoryObj<typeof Button> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    const btnDefault  = canvas.getByRole('button', { name: 'Default' });
+    const btnDefault = canvas.getByRole('button', { name: 'Default' });
     const btnDisabled = canvas.getByRole('button', { name: 'Disabled' });
-    const btnLoading  = canvas.getByRole('button', { name: 'Loading' });
+    const btnLoading = canvas.getByRole('button', { name: 'Loading' });
 
     // 1) Default button calls its spy
     await userEvent.click(btnDefault);
@@ -229,7 +215,7 @@ let legacyDisabledSpy: ReturnType<typeof fn>;
 export const DeprecatedPropsTest: StoryObj<typeof Button> = {
   name: 'Deprecated props (onClick, disabled)',
   render: () => {
-    legacyEnabledSpy  = fn();
+    legacyEnabledSpy = fn();
     legacyDisabledSpy = fn();
 
     return (

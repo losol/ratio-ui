@@ -47,8 +47,14 @@ function setup(props: Partial<PadProps> = {}) {
   return { pad: screen.getByTestId('pad'), onDown, onUp };
 }
 
-const pointer = (type: 'pointerdown' | 'pointerup' | 'pointercancel', target: Element, init: Record<string, unknown> = {}) => {
-  const event = createEvent[type === 'pointerdown' ? 'pointerDown' : type === 'pointerup' ? 'pointerUp' : 'pointerCancel'](target, {
+const pointer = (
+  type: 'pointerdown' | 'pointerup' | 'pointercancel',
+  target: Element,
+  init: Record<string, unknown> = {},
+) => {
+  const event = createEvent[
+    type === 'pointerdown' ? 'pointerDown' : type === 'pointerup' ? 'pointerUp' : 'pointerCancel'
+  ](target, {
     pointerId: 1,
     pointerType: 'touch',
     button: 0,
@@ -56,7 +62,8 @@ const pointer = (type: 'pointerdown' | 'pointerup' | 'pointercancel', target: El
   });
   // jsdom's PointerEvent lacks these on some versions.
   for (const [key, value] of Object.entries({ pointerId: 1, pointerType: 'touch', ...init })) {
-    if ((event as unknown as Record<string, unknown>)[key] !== value) Object.defineProperty(event, key, { value });
+    if ((event as unknown as Record<string, unknown>)[key] !== value)
+      Object.defineProperty(event, key, { value });
   }
   act(() => {
     fireEvent(target, event);
@@ -69,10 +76,18 @@ describe('Pad pointers', () => {
     const { pad, onDown, onUp } = setup();
     pointer('pointerdown', pad);
     expect(onDown).toHaveBeenCalledTimes(1);
-    expect(onDown).toHaveBeenCalledWith({ at: expect.any(Number), source: 'pointer:1', pointerType: 'touch' });
+    expect(onDown).toHaveBeenCalledWith({
+      at: expect.any(Number),
+      source: 'pointer:1',
+      pointerType: 'touch',
+    });
     pointer('pointerup', pad);
     expect(onUp).toHaveBeenCalledTimes(1);
-    expect(onUp).toHaveBeenCalledWith({ at: expect.any(Number), source: 'pointer:1', pointerType: 'touch' });
+    expect(onUp).toHaveBeenCalledWith({
+      at: expect.any(Number),
+      source: 'pointer:1',
+      pointerType: 'touch',
+    });
   });
 
   it('takes the pointer, and stops its default', () => {
@@ -198,12 +213,20 @@ describe('Pad keys', () => {
     const down = createEvent.keyDown(pad, { key, code });
     fireEvent(pad, down);
     expect(down.defaultPrevented).toBe(true);
-    expect(onDown).toHaveBeenCalledWith({ at: expect.any(Number), source: `key:${name}`, pointerType: 'keyboard' });
+    expect(onDown).toHaveBeenCalledWith({
+      at: expect.any(Number),
+      source: `key:${name}`,
+      pointerType: 'keyboard',
+    });
     expect(pad.getAttribute('data-held')).toBe('true');
     const up = createEvent.keyUp(pad, { key, code });
     fireEvent(pad, up);
     expect(up.defaultPrevented).toBe(true);
-    expect(onUp).toHaveBeenCalledWith({ at: expect.any(Number), source: `key:${name}`, pointerType: 'keyboard' });
+    expect(onUp).toHaveBeenCalledWith({
+      at: expect.any(Number),
+      source: `key:${name}`,
+      pointerType: 'keyboard',
+    });
     expect(pad.getAttribute('data-held')).toBeNull();
   });
 

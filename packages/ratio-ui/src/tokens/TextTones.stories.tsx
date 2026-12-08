@@ -21,8 +21,8 @@ const Entry = () => (
   <div>
     <p className="m-0 font-serif text-lg font-semibold text-(--text)">Almagest</p>
     <p className="m-0 mt-1 max-w-[48ch] text-sm text-(--text-muted)">
-      Claudius Ptolemy&apos;s mathematical treatise on the motions of the stars
-      and planets — the authority on astronomy for fourteen centuries.
+      Claudius Ptolemy&apos;s mathematical treatise on the motions of the stars and planets — the
+      authority on astronomy for fourteen centuries.
     </p>
     <p className="m-0 mt-1.5 text-xs text-(--text-subtle)">
       Shelf μ-13 · 13 books · copied Alexandria, 2nd century CE
@@ -56,8 +56,12 @@ export const OnSurfaceAndCard: Story = {
         <div className={label}>Hierarchy at a glance</div>
         <div className="flex flex-col gap-1 text-sm">
           <span className="text-(--text)">--text — body copy (Ptolemy wrote it)</span>
-          <span className="text-(--text-muted)">--text-muted — secondary text (what the treatise covers)</span>
-          <span className="text-(--text-subtle)">--text-subtle — hints &amp; metadata (where the scroll lives)</span>
+          <span className="text-(--text-muted)">
+            --text-muted — secondary text (what the treatise covers)
+          </span>
+          <span className="text-(--text-subtle)">
+            --text-subtle — hints &amp; metadata (where the scroll lives)
+          </span>
         </div>
       </section>
     </div>

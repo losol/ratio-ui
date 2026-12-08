@@ -148,10 +148,7 @@ const ACCENT_INSET: Record<PanelAccent, Record<PanelSize, string>> = {
   },
 };
 
-const VARIANT_PRESETS: Record<
-  PanelVariant,
-  { accent: PanelAccent; surface: PanelSurface }
-> = {
+const VARIANT_PRESETS: Record<PanelVariant, { accent: PanelAccent; surface: PanelSurface }> = {
   alert: { accent: 'flush', surface: 'filled' },
   callout: { accent: 'none', surface: 'outline' },
   notice: { accent: 'none', surface: 'filled' },
@@ -171,8 +168,7 @@ const CHROME_TOKENS = [
 ].join(' ');
 
 const isSlot = (child: ReactNode, name: string): boolean =>
-  React.isValidElement(child) &&
-  (child.type as { displayName?: string })?.displayName === name;
+  React.isValidElement(child) && (child.type as { displayName?: string })?.displayName === name;
 
 /**
  * Panel — a bordered block that carries a status: a warning in a form, a
@@ -237,28 +233,37 @@ const PanelRoot: React.FC<PanelProps> = ({
 
   if (process.env.NODE_ENV !== 'production') {
     if (collapsible && href) {
-      console.warn('[ratio-ui] Panel: `href` and `collapsible` are mutually exclusive; `collapsible` wins.');
+      console.warn(
+        '[ratio-ui] Panel: `href` and `collapsible` are mutually exclusive; `collapsible` wins.',
+      );
     }
     // A link root swallows everything inside it, so a nested control is both
     // invalid HTML and unreachable by keyboard.
-    if (href && (dismissible || React.Children.toArray(children).some(c => isSlot(c, 'Panel.Footer')))) {
-      console.warn('[ratio-ui] Panel: a panel with `href` must not contain buttons or links — drop `dismissible`/`Panel.Footer`, or make the link a `Panel.Footer` action instead.');
+    if (
+      href &&
+      (dismissible || React.Children.toArray(children).some((c) => isSlot(c, 'Panel.Footer')))
+    ) {
+      console.warn(
+        '[ratio-ui] Panel: a panel with `href` must not contain buttons or links — drop `dismissible`/`Panel.Footer`, or make the link a `Panel.Footer` action instead.',
+      );
     }
     const hasSlot = React.Children.toArray(children).some(
-      child =>
+      (child) =>
         isSlot(child, 'Panel.Header') ||
         isSlot(child, 'Panel.Body') ||
         isSlot(child, 'Panel.Footer') ||
         isSlot(child, 'Panel.Meta'),
     );
     if (children && !hasSlot) {
-      console.warn('[ratio-ui] Panel: bare children are wrapped in `Panel.Body`. Wrap them yourself to silence this.');
+      console.warn(
+        '[ratio-ui] Panel: bare children are wrapped in `Panel.Body`. Wrap them yourself to silence this.',
+      );
     }
   }
 
   // v1 passed content straight in; keep that working by wrapping it.
   const hasSlot = React.Children.toArray(children).some(
-    child =>
+    (child) =>
       isSlot(child, 'Panel.Header') ||
       isSlot(child, 'Panel.Body') ||
       isSlot(child, 'Panel.Footer') ||
@@ -270,7 +275,7 @@ const PanelRoot: React.FC<PanelProps> = ({
   // row outside one. It cannot read that from the DOM, so the root hands it
   // down — cheaper than a context, and it keeps Panel server-safe.
   if (collapsible) {
-    content = React.Children.map(content, child =>
+    content = React.Children.map(content, (child) =>
       isSlot(child, 'Panel.Header')
         ? React.cloneElement(child as React.ReactElement<PanelHeaderProps>, { asSummary: true })
         : child,
@@ -287,7 +292,8 @@ const PanelRoot: React.FC<PanelProps> = ({
     // `tint` keeps the body on the card surface, so it overrides the fill.
     resolvedAccent === 'tint' ? 'border' : SURFACE_CLASSES[resolvedSurface],
     ACCENT_CLASSES[resolvedAccent],
-    href && 'block no-underline text-inherit transition-colors hover:bg-card-hover hover:border-border-2',
+    href &&
+      'block no-underline text-inherit transition-colors hover:bg-card-hover hover:border-border-2',
     dismissible && CHROME_TOKENS,
     buildSpacingClasses(spacingProps),
     className,
@@ -331,7 +337,7 @@ const PanelRoot: React.FC<PanelProps> = ({
       <details
         {...shared}
         {...(open === undefined ? { open: defaultOpen } : { open })}
-        onToggle={onToggle && (event => onToggle(event.currentTarget.open))}
+        onToggle={onToggle && ((event) => onToggle(event.currentTarget.open))}
       >
         {body}
       </details>
@@ -398,7 +404,10 @@ const PanelHeader: React.FC<PanelHeaderProps> = ({
   const inner = (
     <>
       {icon && (
-        <span aria-hidden className="mt-0.5 flex-none text-(--panel-solid) [&>svg]:h-4.5 [&>svg]:w-4.5">
+        <span
+          aria-hidden
+          className="mt-0.5 flex-none text-(--panel-solid) [&>svg]:h-4.5 [&>svg]:w-4.5"
+        >
           {icon}
         </span>
       )}
@@ -408,7 +417,9 @@ const PanelHeader: React.FC<PanelHeaderProps> = ({
 
   if (asSummary) {
     if (process.env.NODE_ENV !== 'production' && actions) {
-      console.warn('[ratio-ui] Panel.Header: `actions` is ignored in a collapsible panel — move them to `Panel.Footer`.');
+      console.warn(
+        '[ratio-ui] Panel.Header: `actions` is ignored in a collapsible panel — move them to `Panel.Footer`.',
+      );
     }
     return (
       // Native disclosure: the summary is the button, so no JS is needed.

@@ -30,9 +30,7 @@ const ScheduleItem: React.FC<ScheduleItemProps> = ({
     <time className="text-sm font-medium text-(--text-subtle) pt-0.5">{time}</time>
     <div>
       <h4>{title}</h4>
-      {speaker && (
-        <p className="text-sm text-(--text-muted) mt-0.5">{speaker}</p>
-      )}
+      {speaker && <p className="text-sm text-(--text-muted) mt-0.5">{speaker}</p>}
       {description && <p className="mt-1 text-sm">{description}</p>}
     </div>
   </li>

@@ -77,7 +77,11 @@ export function Stamp({
     <Component
       aria-hidden={decorative || undefined}
       className={cn('ratio-stamp', SIZE[size], TONE[tone], className)}
-      style={tilt === undefined ? style : ({ ...style, '--stamp-tilt': `${tilt}deg` } as React.CSSProperties)}
+      style={
+        tilt === undefined
+          ? style
+          : ({ ...style, '--stamp-tilt': `${tilt}deg` } as React.CSSProperties)
+      }
       {...rest}
     >
       {children}

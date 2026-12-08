@@ -46,8 +46,10 @@ export const UserProfile: DescriptionListStory = () => (
     <DescriptionList.Item>
       <DescriptionList.Term>Address</DescriptionList.Term>
       <DescriptionList.Definition>
-        123 Main Street<br />
-        Oslo, 0123<br />
+        123 Main Street
+        <br />
+        Oslo, 0123
+        <br />
         Norway
       </DescriptionList.Definition>
     </DescriptionList.Item>
@@ -91,7 +93,9 @@ export const MetaRows: DescriptionListStory = () => (
     </div>
     <DescriptionList variant="meta">
       <DescriptionList.Description term="Lecturer">Michael Faraday</DescriptionList.Description>
-      <DescriptionList.Description term="Location">Royal Institution, London</DescriptionList.Description>
+      <DescriptionList.Description term="Location">
+        Royal Institution, London
+      </DescriptionList.Description>
       <DescriptionList.Description term="Held">December 1860</DescriptionList.Description>
       <DescriptionList.Description term="Audience">Young people</DescriptionList.Description>
     </DescriptionList>

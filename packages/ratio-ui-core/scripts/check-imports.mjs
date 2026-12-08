@@ -39,7 +39,7 @@ for (const file of files) {
     .forEach((line, i) => {
       // Doc-comment lines may show imports as examples.
       if (/^\s*(\*|\/\/|\/\*)/.test(line)) return;
-      if (BANNED.some(re => re.test(line))) {
+      if (BANNED.some((re) => re.test(line))) {
         offences.push(`${relative(pkgRoot, file)}:${i + 1}  ${line.trim()}`);
       }
     });

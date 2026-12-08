@@ -54,14 +54,36 @@ const labelSize = {
 // `SwitchButton`, the `<label>` that renders — the element RAC's deprecated
 // `Switch` rendered too, so the DOM and the class hooks stay the same.
 const FIELD_KEYS = new Set<string>([
-  'isSelected', 'defaultSelected', 'onChange', 'value', 'name', 'form',
-  'isDisabled', 'isReadOnly', 'autoFocus', 'excludeFromTabOrder', 'inputRef',
-  'onFocus', 'onBlur', 'onFocusChange', 'onKeyDown', 'onKeyUp',
-  'onPress', 'onPressStart', 'onPressEnd', 'onPressChange', 'onPressUp',
+  'isSelected',
+  'defaultSelected',
+  'onChange',
+  'value',
+  'name',
+  'form',
+  'isDisabled',
+  'isReadOnly',
+  'autoFocus',
+  'excludeFromTabOrder',
+  'inputRef',
+  'onFocus',
+  'onBlur',
+  'onFocusChange',
+  'onKeyDown',
+  'onKeyUp',
+  'onPress',
+  'onPressStart',
+  'onPressEnd',
+  'onPressChange',
+  'onPressUp',
   // React Aria's press handling calls `onClick`; `SwitchButton` would drop it.
   'onClick',
-  'id', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-details',
-  'aria-controls', 'slot',
+  'id',
+  'aria-label',
+  'aria-labelledby',
+  'aria-describedby',
+  'aria-details',
+  'aria-controls',
+  'slot',
 ]);
 
 function splitProps(props: Record<string, unknown>) {

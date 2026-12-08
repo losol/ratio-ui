@@ -25,7 +25,10 @@ const samplePublisher: Publisher = {
 const Logo = () => (
   <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden>
     <rect x="3" y="4" width="22" height="20" rx="3" fill="var(--color-primary-600)" />
-    <path d="M6 4 H16.6 V24 H6 A3 3 0 0 1 3 21 V7 A3 3 0 0 1 6 4 Z" fill="var(--color-accent-700)" />
+    <path
+      d="M6 4 H16.6 V24 H6 A3 3 0 0 1 3 21 V7 A3 3 0 0 1 6 4 Z"
+      fill="var(--color-accent-700)"
+    />
   </svg>
 );
 
@@ -83,7 +86,13 @@ export const Shell: FooterStory = () => (
  */
 export const BuildingBlocks: FooterStory = () => (
   <Footer>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 40 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+        gap: 40,
+      }}
+    >
       <Footer.Brand
         logo={<Logo />}
         name="Meridian"
@@ -136,7 +145,10 @@ export const Editorial: FooterStory = () => (
           Status
         </Footer.Link>
       </Footer.LinkColumn>
-      <Footer.Newsletter label="Stay in the loop" hint="Occasional notes on new writing and releases.">
+      <Footer.Newsletter
+        label="Stay in the loop"
+        hint="Occasional notes on new writing and releases."
+      >
         <SignupForm />
       </Footer.Newsletter>
     </div>
@@ -177,7 +189,10 @@ export const EditorialDark: FooterStory = () => (
           Status
         </Footer.Link>
       </Footer.LinkColumn>
-      <Footer.Newsletter label="Stay in the loop" hint="Occasional notes on new writing and releases.">
+      <Footer.Newsletter
+        label="Stay in the loop"
+        hint="Occasional notes on new writing and releases."
+      >
         <SignupForm />
       </Footer.Newsletter>
     </div>
@@ -223,7 +238,14 @@ export const DisplayWordmark: FooterStory = () => (
   </Footer>
 );
 
-const SURFACES: FooterSurface[] = ['default', 'transparent', 'primary', 'secondary', 'accent', 'dark'];
+const SURFACES: FooterSurface[] = [
+  'default',
+  'transparent',
+  'primary',
+  'secondary',
+  'accent',
+  'dark',
+];
 
 /**
  * `surface` picks the fill. On `primary`, `secondary` and `accent` the
@@ -235,7 +257,7 @@ const SURFACES: FooterSurface[] = ['default', 'transparent', 'primary', 'seconda
  */
 export const Surfaces: FooterStory = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-    {SURFACES.map(surface => (
+    {SURFACES.map((surface) => (
       <Footer key={surface} surface={surface}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 40 }}>
           <Footer.Brand name={`surface="${surface}"`} mission="A place for careful reading." />
@@ -293,25 +315,61 @@ export const ClassicWithChildren: FooterStory = () => (
       <div>
         <h3 className="mb-2 font-semibold">Resources</h3>
         <ul className="space-y-1">
-          <li><a href="#/docs" className="hover:underline">Documentation</a></li>
-          <li><a href="#/api" className="hover:underline">API</a></li>
-          <li><a href="#/support" className="hover:underline">Support</a></li>
+          <li>
+            <a href="#/docs" className="hover:underline">
+              Documentation
+            </a>
+          </li>
+          <li>
+            <a href="#/api" className="hover:underline">
+              API
+            </a>
+          </li>
+          <li>
+            <a href="#/support" className="hover:underline">
+              Support
+            </a>
+          </li>
         </ul>
       </div>
       <div>
         <h3 className="mb-2 font-semibold">Company</h3>
         <ul className="space-y-1">
-          <li><a href="#/about" className="hover:underline">About</a></li>
-          <li><a href="#/contact" className="hover:underline">Contact</a></li>
-          <li><a href="#/privacy" className="hover:underline">Privacy</a></li>
+          <li>
+            <a href="#/about" className="hover:underline">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#/contact" className="hover:underline">
+              Contact
+            </a>
+          </li>
+          <li>
+            <a href="#/privacy" className="hover:underline">
+              Privacy
+            </a>
+          </li>
         </ul>
       </div>
       <div>
         <h3 className="mb-2 font-semibold">Legal</h3>
         <ul className="space-y-1">
-          <li><a href="#/terms" className="hover:underline">Terms</a></li>
-          <li><a href="#/privacy-policy" className="hover:underline">Privacy Policy</a></li>
-          <li><a href="#/cookie-policy" className="hover:underline">Cookie Policy</a></li>
+          <li>
+            <a href="#/terms" className="hover:underline">
+              Terms
+            </a>
+          </li>
+          <li>
+            <a href="#/privacy-policy" className="hover:underline">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="#/cookie-policy" className="hover:underline">
+              Cookie Policy
+            </a>
+          </li>
         </ul>
       </div>
     </div>

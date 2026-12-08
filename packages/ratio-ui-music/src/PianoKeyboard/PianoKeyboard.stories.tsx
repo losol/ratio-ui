@@ -57,7 +57,9 @@ function Held(props: Readonly<PianoKeyboardProps>) {
         props.onDown?.(midi, press);
       }}
       onUp={(midi, press) => {
-        setHeld((keys) => keys.filter((key) => !(key.midi === midi && key.source === press.source)));
+        setHeld((keys) =>
+          keys.filter((key) => !(key.midi === midi && key.source === press.source)),
+        );
         props.onUp?.(midi, press);
       }}
     />
@@ -73,7 +75,9 @@ const panel: CSSProperties = {
 };
 
 /** The same keyboard on a light surface and in a `.surface-dark` scope. */
-function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+function OnBothSurfaces({
+  children,
+}: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <div className="surface-light" style={panel}>
@@ -139,8 +143,14 @@ export const Playable: Story = {
     // With `onDown`, Enter is a press like the pointer's: onDown and onUp,
     // and no onPress.
     await user.keyboard('{Enter}');
-    await expect(lastPress(args.onDown)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
-    await expect(lastPress(args.onUp)).toEqual([61, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(lastPress(args.onDown)).toEqual([
+      61,
+      expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' }),
+    ]);
+    await expect(lastPress(args.onUp)).toEqual([
+      61,
+      expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' }),
+    ]);
     await expect(args.onDown).toHaveBeenCalledTimes(2);
     await expect(args.onUp).toHaveBeenCalledTimes(2);
     await expect(args.onPress).not.toHaveBeenCalled();
@@ -180,7 +190,9 @@ export const HeldWithTheKeyboard: Story = {
     await expect(args.onDown).toHaveBeenCalledTimes(1);
     const [midi, press] = lastPress(args.onDown);
     await expect(midi).toBe(60);
-    await expect(press).toEqual(expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }));
+    await expect(press).toEqual(
+      expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }),
+    );
     await expect(press.at).toBeGreaterThanOrEqual(before - 1);
     await expect(press.at).toBeLessThanOrEqual(performance.now());
     await waitFor(() => expect(c4).toHaveAttribute('data-down', 'moved'));
@@ -190,7 +202,10 @@ export const HeldWithTheKeyboard: Story = {
     // Let go: one onUp with the same source, and no click to onPress.
     await user.keyboard('[/Space]');
     await expect(args.onUp).toHaveBeenCalledTimes(1);
-    await expect(lastPress(args.onUp)).toEqual([60, expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' })]);
+    await expect(lastPress(args.onUp)).toEqual([
+      60,
+      expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }),
+    ]);
     await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
     await expect(args.onPress).not.toHaveBeenCalled();
 
@@ -202,7 +217,10 @@ export const HeldWithTheKeyboard: Story = {
     await user.keyboard('{ArrowRight}');
     await expect(keyOf(keys, 61)).toHaveFocus();
     await expect(args.onUp).toHaveBeenCalledTimes(2);
-    await expect(lastPress(args.onUp)).toEqual([60, expect.objectContaining({ source: 'key:Enter' })]);
+    await expect(lastPress(args.onUp)).toEqual([
+      60,
+      expect.objectContaining({ source: 'key:Enter' }),
+    ]);
     await waitFor(() => expect(c4).not.toHaveAttribute('data-down'));
     await expect(keyOf(keys, 61)).not.toHaveAttribute('data-down');
     await user.keyboard('{/Enter}');
@@ -211,7 +229,9 @@ export const HeldWithTheKeyboard: Story = {
     await expect(args.onPress).not.toHaveBeenCalled();
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -226,7 +246,11 @@ export const Scrolling: Story = {
     const [reveal, setReveal] = useState<number | null>(null);
     return (
       <div style={{ width: 320, maxWidth: '100%' }}>
-        <Held {...args} reveal={reveal} lit={reveal === null ? [] : [{ midi: reveal, tone: 'primary' }]} />
+        <Held
+          {...args}
+          reveal={reveal}
+          lit={reveal === null ? [] : [{ midi: reveal, tone: 'primary' }]}
+        />
         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
           {[48, 67, 84].map((midi) => (
             <button key={midi} type="button" onClick={() => setReveal(midi)}>
@@ -254,7 +278,10 @@ export const Scrolling: Story = {
 
     // It opened with C4–E4 in the middle of the box.
     const box = keys.getBoundingClientRect();
-    const middleOfRange = (keyOf(keys, 60).getBoundingClientRect().left + keyOf(keys, 64).getBoundingClientRect().right) / 2;
+    const middleOfRange =
+      (keyOf(keys, 60).getBoundingClientRect().left +
+        keyOf(keys, 64).getBoundingClientRect().right) /
+      2;
     await expect(Math.abs(middleOfRange - (box.left + box.width / 2))).toBeLessThan(2);
 
     // Revealing a far key scrolls it into view with a white key of room.
@@ -289,7 +316,9 @@ export const Scrolling: Story = {
     await expect(b5).toHaveFocus();
     await expect(getComputedStyle(b5, '::after').outlineWidth).toBe('3px');
     const overlap = b5.getBoundingClientRect();
-    await expect(document.elementFromPoint(overlap.left + 4, overlap.top + 20)).toBe(keyOf(keys, 82));
+    await expect(document.elementFromPoint(overlap.left + 4, overlap.top + 20)).toBe(
+      keyOf(keys, 82),
+    );
     // This keyboard does not glide, so a finger still scrolls it sideways.
     await expect(getComputedStyle(keys).touchAction).toBe('manipulation');
   },
@@ -381,7 +410,10 @@ export const PressOnly: Story = {
     // Enter on the focused key presses it too.
     keyOf(keys, 62).focus();
     await user.keyboard('{Enter}');
-    await expect(lastPress(args.onPress)).toEqual([62, expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' })]);
+    await expect(lastPress(args.onPress)).toEqual([
+      62,
+      expect.objectContaining({ source: 'key:Enter', pointerType: 'keyboard' }),
+    ]);
     await expect(args.onPress).toHaveBeenCalledTimes(2);
   },
 };
@@ -407,7 +439,15 @@ export const LitKeys: Story = {
     ],
   },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <PianoKeyboard {...args} aria-label={`Piano on a ${surface} surface`} testId={`keys-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => (
+        <PianoKeyboard
+          {...args}
+          aria-label={`Piano on a ${surface} surface`}
+          testId={`keys-${surface}`}
+        />
+      )}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -421,14 +461,19 @@ export const LitKeys: Story = {
       await expect(tones).not.toContain(colour(61));
       await expect(canvas.getByTestId(`keys-${surface}-middle-c`)).toBeVisible();
       // A held key has gone down 3 px.
-      await waitFor(() => expect(getComputedStyle(keyOf(keys, 69)).transform).toBe('matrix(1, 0, 0, 1, 0, 3)'));
+      await waitFor(() =>
+        expect(getComputedStyle(keyOf(keys, 69)).transform).toBe('matrix(1, 0, 0, 1, 0, 3)'),
+      );
     }
     // White keys are white and black keys black on both surfaces.
-    const white = (surface: string) => getComputedStyle(keyOf(canvas.getByTestId(`keys-${surface}`), 62)).backgroundColor;
+    const white = (surface: string) =>
+      getComputedStyle(keyOf(canvas.getByTestId(`keys-${surface}`), 62)).backgroundColor;
     await expect(white('dark')).toBe(white('light'));
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -452,13 +497,18 @@ export const NamedByTheApp: Story = {
     testId: 'keys',
     from: 60,
     to: 72,
-    keyName: (midi) => `${['C', 'Ciss', 'D', 'Diss', 'E', 'F', 'Fiss', 'G', 'Giss', 'A', 'B', 'H'][midi % 12]} ${Math.floor(midi / 12) - 1}`,
-    keyLabel: (midi) => (isBlackKey(midi) ? null : ['C', '', 'D', '', 'E', 'F', '', 'G', '', 'A', '', 'H'][midi % 12]),
+    keyName: (midi) =>
+      `${['C', 'Ciss', 'D', 'Diss', 'E', 'F', 'Fiss', 'G', 'Giss', 'A', 'B', 'H'][midi % 12]} ${Math.floor(midi / 12) - 1}`,
+    keyLabel: (midi) =>
+      isBlackKey(midi) ? null : ['C', '', 'D', '', 'E', 'F', '', 'G', '', 'A', '', 'H'][midi % 12],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: 'H 4' })).toHaveAttribute('data-midi', '71');
-    await expect(canvas.getByRole('button', { name: 'H 4' })).toHaveAttribute('data-key-name', 'H 4');
+    await expect(canvas.getByRole('button', { name: 'H 4' })).toHaveAttribute(
+      'data-key-name',
+      'H 4',
+    );
   },
 };
 
@@ -479,7 +529,16 @@ export const Disabled: Story = {
  * the mark. No component variant is needed.
  */
 export const OnADarkRack: Story = {
-  args: { testId: 'keys', from: 48, to: 72, layout: 'fit', size: 'sm', glide: true, markMiddleC: true, down: [52] },
+  args: {
+    testId: 'keys',
+    from: 48,
+    to: 72,
+    layout: 'fit',
+    size: 'sm',
+    glide: true,
+    markMiddleC: true,
+    down: [52],
+  },
   render: (args) => (
     <div
       className="surface-dark"

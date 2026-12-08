@@ -11,13 +11,7 @@ import NextLink from 'next/link';
 import { Link as CoreLink, type LinkProps } from '@eventuras/ratio-ui/core/Link';
 
 export const Link = React.forwardRef<HTMLAnchorElement, Omit<LinkProps, 'component'>>(
-  (props, ref) => (
-    <CoreLink
-      component={NextLink}
-      ref={ref}
-      {...props}
-    />
-  )
+  (props, ref) => <CoreLink component={NextLink} ref={ref} {...props} />,
 );
 
 Link.displayName = 'NextLink';

@@ -3,4 +3,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 export { AppShell } from './AppShell';
-export type { AppShellHeaderProps, AppShellLabels, AppShellMainProps, AppShellProps } from './AppShell';
+export type {
+  AppShellHeaderProps,
+  AppShellLabels,
+  AppShellMainProps,
+  AppShellProps,
+} from './AppShell';

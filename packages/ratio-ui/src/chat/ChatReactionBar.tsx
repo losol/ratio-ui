@@ -6,14 +6,7 @@
 
 import type React from 'react';
 import { useState } from 'react';
-import {
-  Button,
-  Menu,
-  MenuItem,
-  MenuTrigger,
-  Popover,
-  Toolbar,
-} from 'react-aria-components';
+import { Button, Menu, MenuItem, MenuTrigger, Popover, Toolbar } from 'react-aria-components';
 import { Link, SmilePlus } from '../icons';
 import { cn } from '../utils/cn';
 
@@ -38,8 +31,7 @@ export interface ChatReactionBarProps {
   className?: string;
 }
 
-const POPOVER_SURFACE =
-  'border border-border-1 bg-(--chat-popover-bg)';
+const POPOVER_SURFACE = 'border border-border-1 bg-(--chat-popover-bg)';
 
 const ICON_BUTTON = cn(
   'grid size-7 place-items-center rounded-pill leading-none outline-none focus-visible:outline-hidden',
@@ -82,7 +74,7 @@ export const ChatReactionBar: React.FC<ChatReactionBarProps> = ({
         className,
       )}
     >
-      {quick.map(emoji => (
+      {quick.map((emoji) => (
         <Button
           key={emoji}
           aria-label={reactWith(emoji)}
@@ -109,10 +101,10 @@ export const ChatReactionBar: React.FC<ChatReactionBarProps> = ({
             >
               <Menu
                 aria-label={moreLabel}
-                onAction={key => onReact(String(key))}
+                onAction={(key) => onReact(String(key))}
                 className="grid grid-cols-6 gap-0.5 p-1.5 outline-none focus-visible:outline-hidden"
               >
-                {more.map(emoji => (
+                {more.map((emoji) => (
                   <MenuItem
                     key={emoji}
                     id={emoji}

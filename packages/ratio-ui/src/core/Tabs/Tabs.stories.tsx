@@ -29,27 +29,25 @@ export const Basic: Story = {
         <Tabs.Item id="life" title="Life">
           <p className="mb-2 font-semibold">Maria Skłodowska (1867–1934)</p>
           <p>
-            Born in Warsaw, she moved to Paris to study at the Sorbonne — one of
-            few universities then open to women — and worked from a shed-turned-lab
-            with her husband Pierre.
+            Born in Warsaw, she moved to Paris to study at the Sorbonne — one of few universities
+            then open to women — and worked from a shed-turned-lab with her husband Pierre.
           </p>
         </Tabs.Item>
 
         <Tabs.Item id="discoveries" title="Discoveries">
           <p className="mb-2 font-semibold">Polonium and radium, 1898</p>
           <p>
-            Curie isolated two new elements and coined the term{' '}
-            <em>radioactivity</em> for the radiation they emitted — showing it was
-            a property of the atom itself, not a chemical reaction.
+            Curie isolated two new elements and coined the term <em>radioactivity</em> for the
+            radiation they emitted — showing it was a property of the atom itself, not a chemical
+            reaction.
           </p>
         </Tabs.Item>
 
         <Tabs.Item id="legacy" title="Legacy">
           <p className="mb-2 font-semibold">Two Nobel Prizes, two sciences</p>
           <p>
-            Physics (1903) and Chemistry (1911) — still the only person awarded
-            Nobel Prizes in two different sciences. Her notebooks remain
-            radioactive to this day.
+            Physics (1903) and Chemistry (1911) — still the only person awarded Nobel Prizes in two
+            different sciences. Her notebooks remain radioactive to this day.
           </p>
         </Tabs.Item>
       </>
@@ -70,17 +68,29 @@ export const ManyTabsOverflow: Story = {
   args: {
     children: [
       { name: 'Hypatia', fact: 'Taught mathematics and astronomy in Alexandria around 400 CE.' },
-      { name: 'Ibn al-Haytham', fact: 'Put optics on an experimental footing — an early scientific method.' },
+      {
+        name: 'Ibn al-Haytham',
+        fact: 'Put optics on an experimental footing — an early scientific method.',
+      },
       { name: 'Galileo', fact: 'Turned the telescope on Jupiter and found its moons.' },
-      { name: 'Newton', fact: 'Unified falling apples and orbiting planets under one law of gravitation.' },
-      { name: 'Euler', fact: 'Gave mathematics much of its modern notation, including e, i and f(x).' },
+      {
+        name: 'Newton',
+        fact: 'Unified falling apples and orbiting planets under one law of gravitation.',
+      },
+      {
+        name: 'Euler',
+        fact: 'Gave mathematics much of its modern notation, including e, i and f(x).',
+      },
       { name: 'Darwin', fact: 'Explained the diversity of life through natural selection.' },
       { name: 'Maxwell', fact: 'Wrote four equations that made light an electromagnetic wave.' },
       { name: 'Curie', fact: 'Discovered polonium and radium; coined the word radioactivity.' },
       { name: 'Einstein', fact: 'Showed that time and space bend — and that E = mc².' },
       { name: 'Noether', fact: 'Proved every symmetry of nature hides a conservation law.' },
       { name: 'Turing', fact: 'Defined what a computer can compute — before computers existed.' },
-      { name: 'Franklin', fact: 'Photographed the X-ray diffraction pattern that revealed the DNA helix.' },
+      {
+        name: 'Franklin',
+        fact: 'Photographed the X-ray diffraction pattern that revealed the DNA helix.',
+      },
     ].map(({ name, fact }) => (
       <Tabs.Item key={name} id={name.toLowerCase().replace(/\s+/g, '-')} title={name}>
         <p className="mb-2 font-semibold">{name}</p>
@@ -106,14 +116,13 @@ export const Representations: Story = {
         <Tabs.Item id="view" title="View">
           <p className="mb-1 font-semibold">Kepler&apos;s third law (1619)</p>
           <p>
-            The square of a planet&apos;s orbital period is proportional to the
-            cube of its semi-major axis: <em>T² ∝ a³</em>. Published in{' '}
-            <em>Harmonices Mundi</em>.
+            The square of a planet&apos;s orbital period is proportional to the cube of its
+            semi-major axis: <em>T² ∝ a³</em>. Published in <em>Harmonices Mundi</em>.
           </p>
         </Tabs.Item>
         <Tabs.Item id="json" title="JSON">
           <pre className="font-mono text-sm leading-relaxed">
-{`{
+            {`{
   "law": "Kepler's third law",
   "statement": "T² ∝ a³",
   "published": 1619,
@@ -123,7 +132,7 @@ export const Representations: Story = {
         </Tabs.Item>
         <Tabs.Item id="xml" title="XML">
           <pre className="font-mono text-sm leading-relaxed">
-{`<law name="Kepler's third law" published="1619">
+            {`<law name="Kepler's third law" published="1619">
   <statement>T² ∝ a³</statement>
   <source>Harmonices Mundi</source>
 </law>`}
@@ -229,8 +238,8 @@ export const TitleWithMarker: Story = {
           aria-label="Transcription — needs attention"
         >
           <p>
-            Three lines of the papyrus are unread. The scribe&apos;s hand changes
-            halfway down the column.
+            Three lines of the papyrus are unread. The scribe&apos;s hand changes halfway down the
+            column.
           </p>
         </Tabs.Item>
         <Tabs.Item
@@ -242,8 +251,8 @@ export const TitleWithMarker: Story = {
           }
         >
           <p>
-            Four recorded owners between the Fayum and the reading room, the
-            earliest a village archive.
+            Four recorded owners between the Fayum and the reading room, the earliest a village
+            archive.
           </p>
         </Tabs.Item>
         <Tabs.Item id="notes" title="Notes">

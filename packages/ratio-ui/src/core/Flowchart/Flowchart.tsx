@@ -82,12 +82,17 @@ function FlowchartRoot({
   const kids = React.Children.toArray(children);
   const edges: PatchbayConnection[] = kids.flatMap((child) =>
     isNode(child)
-      ? listOf(child.props.from).map((from) => ({ from: `${from}.out`, to: `${child.props.id}.in` }))
+      ? listOf(child.props.from).map((from) => ({
+          from: `${from}.out`,
+          to: `${child.props.id}.in`,
+        }))
       : [],
   );
   const outs = new Set(edges.map((e) => e.from));
   const content = kids.map((child) =>
-    isNode(child) ? React.cloneElement(child, { hasOut: outs.has(`${child.props.id}.out`) }) : child,
+    isNode(child)
+      ? React.cloneElement(child, { hasOut: outs.has(`${child.props.id}.out`) })
+      : child,
   );
 
   return (
@@ -96,7 +101,13 @@ function FlowchartRoot({
       style={{ '--flowchart-columns': columns } as React.CSSProperties}
       data-testid={testId}
     >
-      <Patchbay readOnly connector={connector} connections={edges} aria-label={ariaLabel} className="flowchart-grid">
+      <Patchbay
+        readOnly
+        connector={connector}
+        connections={edges}
+        aria-label={ariaLabel}
+        className="flowchart-grid"
+      >
         {content}
       </Patchbay>
     </div>
@@ -108,7 +119,15 @@ FlowchartRoot.displayName = 'Flowchart';
  * A box of the chart. `from` names the box (or boxes) it follows; the chart
  * runs a line from each. `span` and `align` place it on the grid.
  */
-function FlowchartNode({ id, from, span = 1, align = 'stretch', className, children, hasOut = false }: Readonly<FlowchartNodeProps>) {
+function FlowchartNode({
+  id,
+  from,
+  span = 1,
+  align = 'stretch',
+  className,
+  children,
+  hasOut = false,
+}: Readonly<FlowchartNodeProps>) {
   const ins = listOf(from);
   return (
     <Card
@@ -119,11 +138,23 @@ function FlowchartNode({ id, from, span = 1, align = 'stretch', className, child
       style={{ gridColumn: span > 1 ? `span ${span}` : undefined, justifySelf: align }}
     >
       {ins.length > 0 && (
-        <Patchbay.Port anchor id={`${id}.in`} direction="in" name={id} className="flowchart-anchor flowchart-anchor--in" />
+        <Patchbay.Port
+          anchor
+          id={`${id}.in`}
+          direction="in"
+          name={id}
+          className="flowchart-anchor flowchart-anchor--in"
+        />
       )}
       {children}
       {hasOut && (
-        <Patchbay.Port anchor id={`${id}.out`} direction="out" name={id} className="flowchart-anchor flowchart-anchor--out" />
+        <Patchbay.Port
+          anchor
+          id={`${id}.out`}
+          direction="out"
+          name={id}
+          className="flowchart-anchor flowchart-anchor--out"
+        />
       )}
     </Card>
   );

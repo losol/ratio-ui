@@ -99,14 +99,14 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
             'cursor-pointer font-[inherit] text-left',
             'transition-colors duration-150',
             'hover:bg-card-hover',
-            FOCUS_RING
+            FOCUS_RING,
           )}
         >
           <span
             className={cn(
               'text-sm text-(--text)',
               'overflow-hidden text-ellipsis whitespace-nowrap',
-              mono && 'font-mono'
+              mono && 'font-mono',
             )}
           >
             {value}
@@ -143,7 +143,7 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
           'transition-[border-color,background] duration-200',
           copied ? 'border-(--primary) bg-primary-50' : 'border-border-1',
           !copied && 'hover:border-border-2 hover:bg-card-hover',
-          FOCUS_RING
+          FOCUS_RING,
         )}
       >
         <span
@@ -151,7 +151,7 @@ export const CopyLabel: React.FC<CopyLabelProps> = ({
             'flex-1 min-w-0',
             'overflow-hidden text-ellipsis whitespace-nowrap text-left',
             'text-sm text-(--text)',
-            mono && 'font-mono'
+            mono && 'font-mono',
           )}
         >
           {value}

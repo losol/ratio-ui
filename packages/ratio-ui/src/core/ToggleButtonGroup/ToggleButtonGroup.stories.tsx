@@ -75,9 +75,7 @@ export const WithCounts: ToggleButtonGroupStory = () => {
  * branch of philosophy.
  */
 export const MultipleSelection: ToggleButtonGroupStory = () => {
-  const [selected, setSelected] = useState<Set<Key>>(
-    () => new Set(['logic', 'ethics']),
-  );
+  const [selected, setSelected] = useState<Set<Key>>(() => new Set(['logic', 'ethics']));
 
   return (
     <div>
@@ -164,15 +162,30 @@ export const Sizes: ToggleButtonGroupStory = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'flex-start' }}>
       <div>
         <span style={fieldLabel}>Small</span>
-        <ToggleButtonGroup aria-label="Era (small)" size="sm" defaultSelectedKeys={['enlightenment']} options={eras} />
+        <ToggleButtonGroup
+          aria-label="Era (small)"
+          size="sm"
+          defaultSelectedKeys={['enlightenment']}
+          options={eras}
+        />
       </div>
       <div>
         <span style={fieldLabel}>Medium (default)</span>
-        <ToggleButtonGroup aria-label="Era (medium)" size="md" defaultSelectedKeys={['enlightenment']} options={eras} />
+        <ToggleButtonGroup
+          aria-label="Era (medium)"
+          size="md"
+          defaultSelectedKeys={['enlightenment']}
+          options={eras}
+        />
       </div>
       <div>
         <span style={fieldLabel}>Large</span>
-        <ToggleButtonGroup aria-label="Era (large)" size="lg" defaultSelectedKeys={['enlightenment']} options={eras} />
+        <ToggleButtonGroup
+          aria-label="Era (large)"
+          size="lg"
+          defaultSelectedKeys={['enlightenment']}
+          options={eras}
+        />
       </div>
     </div>
   );
@@ -205,7 +218,12 @@ export const DisabledSegment: ToggleButtonGroupStory = () => (
     options={[
       { value: 'mathematics', label: 'Mathematics' },
       { value: 'astronomy', label: 'Astronomy' },
-      { value: 'alchemy', label: 'Alchemy', isDisabled: true, title: 'Retired from the curriculum' },
+      {
+        value: 'alchemy',
+        label: 'Alchemy',
+        isDisabled: true,
+        title: 'Retired from the curriculum',
+      },
     ]}
   />
 );
@@ -266,8 +284,8 @@ export const Tints: ToggleButtonGroupStory = () => {
       size="sm"
       selectionMode="multiple"
       selectedKeys={mine}
-      onSelectionChange={next => {
-        setCounts(prev =>
+      onSelectionChange={(next) => {
+        setCounts((prev) =>
           Object.fromEntries(
             Object.entries(prev).map(([emoji, n]) => [
               emoji,
@@ -277,13 +295,25 @@ export const Tints: ToggleButtonGroupStory = () => {
         );
         setMine(next);
       }}
-      options={Object.entries(counts).map(([emoji, n]) => ({ value: emoji, label: `${emoji} ${n}` }))}
+      options={Object.entries(counts).map(([emoji, n]) => ({
+        value: emoji,
+        label: `${emoji} ${n}`,
+      }))}
     />
   );
 };
 
 const wave = (d: string) => (
-  <svg width="36" height="20" viewBox="0 0 28 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="36"
+    height="20"
+    viewBox="0 0 28 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d={d} />
   </svg>
 );
@@ -306,10 +336,22 @@ export const Tiles: ToggleButtonGroupStory = () => {
         selectedKeys={selected}
         onSelectionChange={setSelected}
         options={[
-          { value: 'sine', label: 'Sine', icon: wave('M1 8 C 4 1, 8 1, 10 8 S 16 15, 19 8 S 24 1, 27 8') },
+          {
+            value: 'sine',
+            label: 'Sine',
+            icon: wave('M1 8 C 4 1, 8 1, 10 8 S 16 15, 19 8 S 24 1, 27 8'),
+          },
           { value: 'triangle', label: 'Triangle', icon: wave('M1 8 L5 2 L13 14 L21 2 L27 11') },
-          { value: 'square', label: 'Square', icon: wave('M1 13 L1 3 L8 3 L8 13 L15 13 L15 3 L22 3 L22 13 L27 13') },
-          { value: 'sawtooth', label: 'Sawtooth', icon: wave('M1 13 L10 3 L10 13 L19 3 L19 13 L27 4') },
+          {
+            value: 'square',
+            label: 'Square',
+            icon: wave('M1 13 L1 3 L8 3 L8 13 L15 13 L15 3 L22 3 L22 13 L27 13'),
+          },
+          {
+            value: 'sawtooth',
+            label: 'Sawtooth',
+            icon: wave('M1 13 L10 3 L10 13 L19 3 L19 13 L27 4'),
+          },
         ]}
       />
       <p style={caption}>Waveform: {[...selected][0]}</p>
@@ -373,10 +415,22 @@ export const IconOnly: ToggleButtonGroupStory = () => (
     disallowEmptySelection
     defaultSelectedKeys={['sawtooth']}
     options={[
-      { value: 'sine', title: 'Sine', label: wave('M1 8 C 4 1, 8 1, 10 8 S 16 15, 19 8 S 24 1, 27 8') },
+      {
+        value: 'sine',
+        title: 'Sine',
+        label: wave('M1 8 C 4 1, 8 1, 10 8 S 16 15, 19 8 S 24 1, 27 8'),
+      },
       { value: 'triangle', title: 'Triangle', label: wave('M1 8 L5 2 L13 14 L21 2 L27 11') },
-      { value: 'square', title: 'Square', label: wave('M1 13 L1 3 L8 3 L8 13 L15 13 L15 3 L22 3 L22 13 L27 13') },
-      { value: 'sawtooth', title: 'Sawtooth', label: wave('M1 13 L10 3 L10 13 L19 3 L19 13 L27 4') },
+      {
+        value: 'square',
+        title: 'Square',
+        label: wave('M1 13 L1 3 L8 3 L8 13 L15 13 L15 3 L22 3 L22 13 L27 13'),
+      },
+      {
+        value: 'sawtooth',
+        title: 'Sawtooth',
+        label: wave('M1 13 L10 3 L10 13 L19 3 L19 13 L27 4'),
+      },
     ]}
   />
 );

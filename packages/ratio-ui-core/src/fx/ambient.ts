@@ -23,7 +23,9 @@ function field(name: string, budget: number, rain: boolean): FxAmbient<AmbientOp
     budget,
     spawn(viewport, options, random) {
       const intensity = options.intensity ?? 0.4;
-      const count = Math.round(budget * (Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : 0));
+      const count = Math.round(
+        budget * (Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : 0),
+      );
       const wind = options.wind ?? (rain ? 80 : 12);
       const vx = Number.isFinite(wind) ? Math.max(-500, Math.min(500, wind)) : 0;
       const colors = resolveFxColors(options.colors ?? [rain ? '#7696b3' : '#e8eef5']);
@@ -67,12 +69,17 @@ export const rain = field('rain', 200, true);
 
 /** Advance a field without mutating it; recycle below or beside the viewport. */
 export function stepAmbient<Options>(
-  effect: FxAmbient<Options>, particles: readonly FxParticle[], viewport: FxRect,
-  random: FxRandom, dt: number,
+  effect: FxAmbient<Options>,
+  particles: readonly FxParticle[],
+  viewport: FxRect,
+  random: FxRandom,
+  dt: number,
 ): FxParticle[] {
-  return stepParticles(particles.slice(0, effect.budget), dt).map(p =>
+  return stepParticles(particles.slice(0, effect.budget), dt).map((p) =>
     p.y > viewport.y + viewport.height + p.size ||
-    p.x < viewport.x - p.size || p.x > viewport.x + viewport.width + p.size
-      ? effect.recycle(p, viewport, random) : p,
+    p.x < viewport.x - p.size ||
+    p.x > viewport.x + viewport.width + p.size
+      ? effect.recycle(p, viewport, random)
+      : p,
   );
 }

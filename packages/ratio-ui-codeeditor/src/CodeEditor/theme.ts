@@ -28,7 +28,10 @@ export const ratioChrome: Extension = EditorView.theme({
     lineHeight: '1.6',
   },
   '.cm-content': { padding: '10px 0', caretColor: 'var(--code-text)' },
-  '&.cm-focused': { outline: 'none', boxShadow: '0 0 0 3px var(--focus-ring, rgba(127,178,214,0.4))' },
+  '&.cm-focused': {
+    outline: 'none',
+    boxShadow: '0 0 0 3px var(--focus-ring, rgba(127,178,214,0.4))',
+  },
   '.cm-gutters': {
     backgroundColor: 'var(--code-surface)',
     color: 'var(--code-gutter)',
@@ -73,14 +76,34 @@ export const ratioChrome: Extension = EditorView.theme({
 //   blue = keys / XML tags · green = strings · orange = numbers
 //   red = booleans, null, keywords · purple = attributes, functions
 const LIGHT = {
-  key: '#0550ae', str: '#0a7c42', num: '#953800', atom: '#cf222e', kw: '#cf222e',
-  com: '#6e7781', tag: '#0550ae', attr: '#8250df', fn: '#8250df', type: '#953800',
-  error: '#cf222e', warning: '#9a6700', info: '#0969da',
+  key: '#0550ae',
+  str: '#0a7c42',
+  num: '#953800',
+  atom: '#cf222e',
+  kw: '#cf222e',
+  com: '#6e7781',
+  tag: '#0550ae',
+  attr: '#8250df',
+  fn: '#8250df',
+  type: '#953800',
+  error: '#cf222e',
+  warning: '#9a6700',
+  info: '#0969da',
 };
 const DARK = {
-  key: '#79c0ff', str: '#7ee787', num: '#ffa657', atom: '#ff7b72', kw: '#ff7b72',
-  com: '#8b949e', tag: '#79c0ff', attr: '#d2a8ff', fn: '#d2a8ff', type: '#ffa657',
-  error: '#e5534b', warning: '#d4a72c', info: '#539bf5',
+  key: '#79c0ff',
+  str: '#7ee787',
+  num: '#ffa657',
+  atom: '#ff7b72',
+  kw: '#ff7b72',
+  com: '#8b949e',
+  tag: '#79c0ff',
+  attr: '#d2a8ff',
+  fn: '#d2a8ff',
+  type: '#ffa657',
+  error: '#e5534b',
+  warning: '#d4a72c',
+  info: '#539bf5',
 };
 
 const vars = (palette: Record<string, string>) =>
@@ -127,17 +150,34 @@ export const highlightExtension: Extension = syntaxHighlighting(
     { tag: [t.string, t.special(t.string), t.attributeValue], color: c('str') },
     { tag: [t.number], color: c('num') },
     { tag: [t.bool, t.null, t.atom], color: c('atom') },
-    { tag: [t.keyword, t.operator, t.modifier, t.controlKeyword, t.definitionKeyword], color: c('kw') },
+    {
+      tag: [t.keyword, t.operator, t.modifier, t.controlKeyword, t.definitionKeyword],
+      color: c('kw'),
+    },
     { tag: [t.comment, t.lineComment, t.blockComment], color: c('com'), fontStyle: 'italic' },
     { tag: [t.tagName, t.angleBracket], color: c('tag') },
     { tag: [t.attributeName], color: c('attr') },
     {
-      tag: [t.function(t.variableName), t.function(t.propertyName), t.function(t.definition(t.variableName))],
+      tag: [
+        t.function(t.variableName),
+        t.function(t.propertyName),
+        t.function(t.definition(t.variableName)),
+      ],
       color: c('fn'),
     },
     { tag: [t.typeName, t.className, t.definition(t.className)], color: c('type') },
     {
-      tag: [t.variableName, t.name, t.content, t.punctuation, t.separator, t.bracket, t.brace, t.squareBracket, t.paren],
+      tag: [
+        t.variableName,
+        t.name,
+        t.content,
+        t.punctuation,
+        t.separator,
+        t.bracket,
+        t.brace,
+        t.squareBracket,
+        t.paren,
+      ],
       color: 'var(--code-text)',
     },
   ]),

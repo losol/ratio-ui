@@ -19,7 +19,11 @@ export function StoryHeader(props: Readonly<StoryHeaderProps>) {
 
   return (
     <header
-      className={cn('story-header', buildSpacingClasses({ ...otherSpacing, paddingY, marginBottom, gap }), className)}
+      className={cn(
+        'story-header',
+        buildSpacingClasses({ ...otherSpacing, paddingY, marginBottom, gap }),
+        className,
+      )}
       data-testid={testId}
       {...rest}
     >

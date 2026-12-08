@@ -65,7 +65,9 @@ export const Default: Story = {
     // The shell fills the window, and the footer ends where it does.
     const shell = canvasElement.querySelector('.ratio-app-shell')!;
     const footer = canvasElement.querySelector('footer')!;
-    await expect(shell.getBoundingClientRect().height).toBeGreaterThanOrEqual(window.innerHeight - 1);
+    await expect(shell.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      window.innerHeight - 1,
+    );
     await expect(Math.round(footer.getBoundingClientRect().bottom)).toBe(
       Math.round(shell.getBoundingClientRect().bottom),
     );
@@ -88,7 +90,10 @@ export const SkipLinkLabelAndTarget: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('link', { name: 'Hopp til hovedinnhold' })).toHaveAttribute('href', '#innhold');
+    await expect(canvas.getByRole('link', { name: 'Hopp til hovedinnhold' })).toHaveAttribute(
+      'href',
+      '#innhold',
+    );
   },
 };
 

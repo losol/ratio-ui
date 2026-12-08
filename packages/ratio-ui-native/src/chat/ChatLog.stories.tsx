@@ -13,13 +13,13 @@ const meta: Meta<typeof ChatLog> = {
     docs: {
       description: {
         component:
-          'The channel log for React Native, shown through react-native-web: nick and time above the text, as the web lays out a narrow log. Links and mentions are read by `@eventuras/ratio-ui-core/chat`, the same rules as the web\'s `Chat.Log`.',
+          "The channel log for React Native, shown through react-native-web: nick and time above the text, as the web lays out a narrow log. Links and mentions are read by `@eventuras/ratio-ui-core/chat`, the same rules as the web's `Chat.Log`.",
       },
     },
   },
   args: { onOpenLink: fn() },
   decorators: [
-    Story => (
+    (Story) => (
       <BothModes>
         <View style={{ height: 520 }}>
           <Story />
@@ -62,7 +62,13 @@ const volunteers: ChatLogMessage[] = [
     text: '@tor do we have extra lanyards?',
     reactions: [{ emoji: '👍', count: 2, me: true }],
   },
-  { id: 'm3', time: '09:46', nick: 'tor', role: 'op', text: 'Two boxes behind the desk. Ask for @jonas.' },
+  {
+    id: 'm3',
+    time: '09:46',
+    nick: 'tor',
+    role: 'op',
+    text: 'Two boxes behind the desk. Ask for @jonas.',
+  },
   { id: 'a1', type: 'action', time: '09:53', nick: 'marcus', text: 'heads to room 2.04' },
   { id: 'd2', type: 'divider', text: 'New messages' },
   {
@@ -81,11 +87,11 @@ const volunteers: ChatLogMessage[] = [
 
 /** Add your reaction, or take it back. */
 const toggle = (reactions: ChatLogMessage['reactions'] = [], emoji: string) => {
-  const hit = reactions.find(r => r.emoji === emoji);
+  const hit = reactions.find((r) => r.emoji === emoji);
   const next = hit
-    ? reactions.map(r => (r === hit ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r))
+    ? reactions.map((r) => (r === hit ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r))
     : [...reactions, { emoji, count: 1, me: true }];
-  return next.filter(r => r.count > 0);
+  return next.filter((r) => r.count > 0);
 };
 
 /**
@@ -102,7 +108,9 @@ export const Channel: Story = {
         messages={messages}
         me="tor"
         onToggleReaction={(id, emoji) =>
-          setMessages(prev => prev.map(m => (m.id === id ? { ...m, reactions: toggle(m.reactions, emoji) } : m)))
+          setMessages((prev) =>
+            prev.map((m) => (m.id === id ? { ...m, reactions: toggle(m.reactions, emoji) } : m)),
+          )
         }
       />
     );
@@ -126,7 +134,10 @@ export const Channel: Story = {
     const [thumbs] = all.getAllByRole('button', { name: '👍 2' });
     await expect(thumbs).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(thumbs!);
-    await expect(all.getAllByRole('button', { name: '👍 1' })[0]).toHaveAttribute('aria-pressed', 'false');
+    await expect(all.getAllByRole('button', { name: '👍 1' })[0]).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   },
 };
 

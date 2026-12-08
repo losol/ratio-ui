@@ -48,7 +48,7 @@ for (const file of files) {
 
 if (offences.length > 0) {
   console.error(
-    'markdown-core must stay framework-agnostic (see @eventuras/markdown docs/adr/0001-engine-renderer-split.md):\n'
+    'markdown-core must stay framework-agnostic (see @eventuras/markdown docs/adr/0001-engine-renderer-split.md):\n',
   );
   for (const offence of offences) console.error(`  ${offence}`);
   process.exit(1);

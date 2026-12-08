@@ -118,8 +118,7 @@ export const AlertDialog = ({
   // that doesn't exist or can't receive focus. When `confirmText` is set
   // we focus the input instead — the user has to type before they can act.
   const desiredFocus: AlertDialogAutoFocus =
-    autoFocusButton ??
-    (variant === 'destructive' || variant === 'error' ? 'cancel' : 'primary');
+    autoFocusButton ?? (variant === 'destructive' || variant === 'error' ? 'cancel' : 'primary');
 
   const isFocusable: Record<AlertDialogAutoFocus, boolean> = {
     primary: !primaryDisabled,
@@ -127,13 +126,8 @@ export const AlertDialog = ({
     cancel: Boolean(cancelLabel),
   };
 
-  const fallbackOrder: AlertDialogAutoFocus[] = [
-    desiredFocus,
-    'cancel',
-    'primary',
-    'secondary',
-  ];
-  const focusTarget = fallbackOrder.find(t => isFocusable[t]);
+  const fallbackOrder: AlertDialogAutoFocus[] = [desiredFocus, 'cancel', 'primary', 'secondary'];
+  const focusTarget = fallbackOrder.find((t) => isFocusable[t]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -180,11 +174,7 @@ export const AlertDialog = ({
         {gateActive && (
           <div className="mt-4 flex flex-col gap-2">
             {hasConfirmLabel && (
-              <label
-                id={confirmLabelId}
-                htmlFor={confirmInputId}
-                className="text-sm text-(--text)"
-              >
+              <label id={confirmLabelId} htmlFor={confirmInputId} className="text-sm text-(--text)">
                 {confirmLabel}
               </label>
             )}
@@ -192,8 +182,8 @@ export const AlertDialog = ({
               ref={confirmInputRef}
               id={confirmInputId}
               value={confirmInput}
-              onChange={e => setConfirmInput(e.target.value)}
-              onKeyDown={e => {
+              onChange={(e) => setConfirmInput(e.target.value)}
+              onKeyDown={(e) => {
                 if (e.key === 'Enter' && !confirmMismatch && !isPrimaryActionDisabled) {
                   e.preventDefault();
                   handlePrimary();

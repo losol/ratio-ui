@@ -29,7 +29,9 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const toggle = await canvas.findByRole('button', { name: 'Switch to dark mode' });
     await userEvent.click(toggle);
-    await expect(await canvas.findByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+    await expect(
+      await canvas.findByRole('button', { name: 'Switch to light mode' }),
+    ).toBeInTheDocument();
   },
 };
 

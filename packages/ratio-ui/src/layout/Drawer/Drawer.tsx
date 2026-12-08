@@ -38,7 +38,9 @@ interface DrawerComponent extends React.FC<DrawerProps> {
 const Eyebrow: React.FC<EyebrowProps> = OverlayEyebrow;
 
 const Body: React.FC<BodyProps> = ({ children, className }) => (
-  <div className={cn('min-h-0 grow overflow-y-auto overscroll-contain px-5 pb-4 md:px-6', className)}>
+  <div
+    className={cn('min-h-0 grow overflow-y-auto overscroll-contain px-5 pb-4 md:px-6', className)}
+  >
     {children}
   </div>
 );

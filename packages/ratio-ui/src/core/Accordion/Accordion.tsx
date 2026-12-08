@@ -21,14 +21,12 @@ export interface AccordionItemProps
   name?: string;
 }
 
-export interface AccordionSummaryProps
-  extends React.HTMLAttributes<HTMLElement> {
+export interface AccordionSummaryProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   hideChevron?: boolean;
 }
 
-export interface AccordionContentProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
@@ -41,24 +39,13 @@ function Root({ children }: Readonly<AccordionProps>) {
 
 function Item({ children, className, ...rest }: Readonly<AccordionItemProps>) {
   return (
-    <details
-      className={cn(
-        'group rounded-md border border-border-1 bg-card',
-        className,
-      )}
-      {...rest}
-    >
+    <details className={cn('group rounded-md border border-border-1 bg-card', className)} {...rest}>
       {children}
     </details>
   );
 }
 
-function Summary({
-  children,
-  className,
-  hideChevron,
-  ...rest
-}: Readonly<AccordionSummaryProps>) {
+function Summary({ children, className, hideChevron, ...rest }: Readonly<AccordionSummaryProps>) {
   return (
     <summary
       className={cn(
@@ -80,11 +67,7 @@ function Summary({
   );
 }
 
-function Content({
-  children,
-  className,
-  ...rest
-}: Readonly<AccordionContentProps>) {
+function Content({ children, className, ...rest }: Readonly<AccordionContentProps>) {
   return (
     <div
       className={cn(

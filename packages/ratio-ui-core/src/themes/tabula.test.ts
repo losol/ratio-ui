@@ -14,14 +14,18 @@ import { tabula } from './tabula';
 // the data to it: every value here must write back to the CSS as it stands,
 // or to the standard theme's value where Tabula leaves a token alone.
 const read = (path: string) =>
-  readFileSync(new URL(`../../../ratio-ui/src/${path}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  readFileSync(new URL(`../../../ratio-ui/src/${path}`, import.meta.url), 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    '',
+  );
 
 type Block = Record<string, string>;
 const blocks = (css: string, selectorHas: string): Block => {
   const out: Block = {};
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     if (!selector!.includes(selectorHas)) continue;
-    for (const [, name, value] of body!.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) out[name!] = value!.trim();
+    for (const [, name, value] of body!.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g))
+      out[name!] = value!.trim();
   }
   return out;
 };
@@ -32,8 +36,14 @@ const chatCss = read('tokens/chat.css');
 // What Tabula leaves out, the standard theme's semantic blocks and the chat
 // tokens give it: the CSS cascades them into every theme.
 const palette = blocks(standardCss, '@theme');
-const standardLight = { ...blocks(standardCss, '.surface-light'), ...blocks(chatCss, '.surface-light') };
-const standardDark = { ...blocks(standardCss, '.surface-dark'), ...blocks(chatCss, '.surface-dark') };
+const standardLight = {
+  ...blocks(standardCss, '.surface-light'),
+  ...blocks(chatCss, '.surface-light'),
+};
+const standardDark = {
+  ...blocks(standardCss, '.surface-dark'),
+  ...blocks(chatCss, '.surface-dark'),
+};
 
 // Tabula's light arm doubles as its `.surface-light` context, and its dark
 // arm as `.surface-dark`, so the blocks are found by those names.
@@ -47,27 +57,28 @@ const unvar = (value: string | undefined, mode: (name: string) => string | undef
   value?.replace(/^var\(--([\w-]+)\)$/, (_, name: string) =>
     name.startsWith('color-') ? (lightCss[name] ?? palette[name] ?? value) : (mode(name) ?? value),
   );
-const light = (name: string): string | undefined => lightCss[name] ?? unvar(standardLight[name], light);
+const light = (name: string): string | undefined =>
+  lightCss[name] ?? unvar(standardLight[name], light);
 const dark = (name: string): string | undefined =>
   darkCss[name] ?? lightCss[name] ?? unvar(standardDark[name] ?? standardLight[name], dark);
 
 const modeKeys = Object.keys(tabula.light) as (keyof ThemeMode)[];
 
 describe('tabula matches ratio-ui/src/themes/tabula.css', () => {
-  it.each(modeKeys)('light --%s', key => {
+  it.each(modeKeys)('light --%s', (key) => {
     expect(toCssValue(tabula.light[key])).toBe(light(cssName(key)));
   });
 
   // What the dark block leaves out cascades from light, as `defineTheme` does.
-  it.each(modeKeys)('dark --%s', key => {
+  it.each(modeKeys)('dark --%s', (key) => {
     expect(toCssValue(tabula.dark[key])).toBe(dark(cssName(key)));
   });
 
-  it.each(Object.keys(tabula.radius) as (keyof typeof tabula.radius)[])('--radius-%s', step => {
+  it.each(Object.keys(tabula.radius) as (keyof typeof tabula.radius)[])('--radius-%s', (step) => {
     expect(toCssValue(tabula.radius[step])).toBe(lightCss[`radius-${step}`]);
   });
 
-  it.each(['display', 'body'] as const)('--font-%s names the family', role => {
+  it.each(['display', 'body'] as const)('--font-%s names the family', (role) => {
     expect(lightCss[`font-${role}`]).toMatch(new RegExp(`^"${tabula.font[role]}"`));
   });
 
@@ -79,14 +90,22 @@ describe('tabula matches ratio-ui/src/themes/tabula.css', () => {
     expect(read('themes/bureau-fonts.css')).toContain(`font-family: "${tabula.font.mono}"`);
   });
 
-  it.each(Object.keys(tabula.scale.primary).map(Number) as ScaleStep[])('--color-primary-%s', step => {
-    expect(tabula.scale.primary[step]).toBe(lightCss[`color-primary-${step}`]);
-  });
+  it.each(Object.keys(tabula.scale.primary).map(Number) as ScaleStep[])(
+    '--color-primary-%s',
+    (step) => {
+      expect(tabula.scale.primary[step]).toBe(lightCss[`color-primary-${step}`]);
+    },
+  );
 
   // Tabula inherits the standard accent scale.
-  it.each(Object.keys(tabula.scale.accent).map(Number) as ScaleStep[])('--color-accent-%s', step => {
-    expect(tabula.scale.accent[step]).toBe(lightCss[`color-accent-${step}`] ?? palette[`color-accent-${step}`]);
-  });
+  it.each(Object.keys(tabula.scale.accent).map(Number) as ScaleStep[])(
+    '--color-accent-%s',
+    (step) => {
+      expect(tabula.scale.accent[step]).toBe(
+        lightCss[`color-accent-${step}`] ?? palette[`color-accent-${step}`],
+      );
+    },
+  );
 
   const { button, card, chat } = tabula.components;
 
@@ -101,7 +120,7 @@ describe('tabula matches ratio-ui/src/themes/tabula.css', () => {
     expect(button.pressedScale).toBe(1);
   });
 
-  it.each(['xs', 'sm', 'md'] as const)('--card-shadow-%s', tier => {
+  it.each(['xs', 'sm', 'md'] as const)('--card-shadow-%s', (tier) => {
     expect(lightCss[`card-shadow-${tier}`]).toBe(toCssValue(card.shadow[tier]));
   });
 
@@ -140,7 +159,7 @@ describe('tabula resolves for a renderer without CSS', () => {
   });
 
   it('has no rounded corner', () => {
-    expect(Object.values(resolved.radius).every(r => r === 0)).toBe(true);
+    expect(Object.values(resolved.radius).every((r) => r === 0)).toBe(true);
   });
 
   // The CSS comment's claim, held: the scale's steps are absolute, 700 the

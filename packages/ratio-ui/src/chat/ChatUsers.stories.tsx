@@ -34,7 +34,7 @@ const users = [
 
 /** The aside of a channel, at its usual 200px. */
 export const InAChannel: Story = {
-  render: args => (
+  render: (args) => (
     <div className="h-96 w-50 border border-border-1">
       <ChatUsers {...args} />
     </div>
@@ -77,6 +77,6 @@ export const AllPresent: Story = {
   render: InAChannel.render,
   args: {
     ...InAChannel.args,
-    users: users.filter(u => !u.away),
+    users: users.filter((u) => !u.away),
   },
 };

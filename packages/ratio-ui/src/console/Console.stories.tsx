@@ -50,51 +50,143 @@ const SOURCE_COLORS = {
 
 const SAMPLE: SampleEntry[] = [
   {
-    id: 'e1', hh: '18', mm: '42', ss: '11', ms: '234',
-    level: 'info', source: 'Realtime', sourceColor: SOURCE_COLORS.Realtime,
-    message: (<>Client connected: <b>leo@losen.com</b> · connection <code>conn_7g3hx</code></>),
+    id: 'e1',
+    hh: '18',
+    mm: '42',
+    ss: '11',
+    ms: '234',
+    level: 'info',
+    source: 'Realtime',
+    sourceColor: SOURCE_COLORS.Realtime,
+    message: (
+      <>
+        Client connected: <b>leo@losen.com</b> · connection <code>conn_7g3hx</code>
+      </>
+    ),
     meta: '12 active',
-    payload: { user: 'leo@losen.com', connectionId: 'conn_7g3hx', transport: 'WebSockets', activeConnections: 12 },
+    payload: {
+      user: 'leo@losen.com',
+      connectionId: 'conn_7g3hx',
+      transport: 'WebSockets',
+      activeConnections: 12,
+    },
   },
   {
-    id: 'e2', hh: '18', mm: '42', ss: '35', ms: '012',
-    level: 'debug', source: 'HTTP', sourceColor: SOURCE_COLORS.HTTP,
-    message: (<><code>GET</code> /api/articles?status=published → <b>200 OK</b></>),
+    id: 'e2',
+    hh: '18',
+    mm: '42',
+    ss: '35',
+    ms: '012',
+    level: 'debug',
+    source: 'HTTP',
+    sourceColor: SOURCE_COLORS.HTTP,
+    message: (
+      <>
+        <code>GET</code> /api/articles?status=published → <b>200 OK</b>
+      </>
+    ),
     meta: '38 ms',
-    payload: { method: 'GET', path: '/api/articles', status: 200, durationMs: 38, requestId: 'req_91kf2' },
+    payload: {
+      method: 'GET',
+      path: '/api/articles',
+      status: 200,
+      durationMs: 38,
+      requestId: 'req_91kf2',
+    },
   },
   {
-    id: 'e3', hh: '18', mm: '42', ss: '58', ms: '441',
-    level: 'info', source: 'Enrollment', sourceColor: SOURCE_COLORS.Enrollment,
-    message: (<>New enrollment: <b>Workshop: System design</b> · 18 / 30 seats</>),
+    id: 'e3',
+    hh: '18',
+    mm: '42',
+    ss: '58',
+    ms: '441',
+    level: 'info',
+    source: 'Enrollment',
+    sourceColor: SOURCE_COLORS.Enrollment,
+    message: (
+      <>
+        New enrollment: <b>Workshop: System design</b> · 18 / 30 seats
+      </>
+    ),
     meta: 'Leo Losen',
-    payload: { workshopId: 'wsh_42', attendee: { name: 'Leo Losen', id: 'usr_881' }, seatsTaken: 18, seatsTotal: 30 },
+    payload: {
+      workshopId: 'wsh_42',
+      attendee: { name: 'Leo Losen', id: 'usr_881' },
+      seatsTaken: 18,
+      seatsTotal: 30,
+    },
   },
   {
-    id: 'e4', hh: '18', mm: '43', ss: '02', ms: '108',
-    level: 'success', source: 'Payment', sourceColor: SOURCE_COLORS.Payment,
-    message: (<>Payment captured: <code>ord_7K2J</code> · 49 EUR · card</>),
+    id: 'e4',
+    hh: '18',
+    mm: '43',
+    ss: '02',
+    ms: '108',
+    level: 'success',
+    source: 'Payment',
+    sourceColor: SOURCE_COLORS.Payment,
+    message: (
+      <>
+        Payment captured: <code>ord_7K2J</code> · 49 EUR · card
+      </>
+    ),
     meta: '✓ captured',
-    payload: { orderId: 'ord_7K2J', amount: 49, currency: 'EUR', provider: 'card', status: 'captured' },
+    payload: {
+      orderId: 'ord_7K2J',
+      amount: 49,
+      currency: 'EUR',
+      provider: 'card',
+      status: 'captured',
+    },
   },
   {
-    id: 'e5', hh: '18', mm: '43', ss: '19', ms: '772',
-    level: 'warning', source: 'HTTP', sourceColor: SOURCE_COLORS.HTTP,
-    message: (<><code>POST</code> /api/payments/charge → <b>429 Too Many Requests</b></>),
+    id: 'e5',
+    hh: '18',
+    mm: '43',
+    ss: '19',
+    ms: '772',
+    level: 'warning',
+    source: 'HTTP',
+    sourceColor: SOURCE_COLORS.HTTP,
+    message: (
+      <>
+        <code>POST</code> /api/payments/charge → <b>429 Too Many Requests</b>
+      </>
+    ),
     meta: 'retry 1/3',
     payload: { method: 'POST', path: '/api/payments/charge', status: 429, retry: 1, maxRetries: 3 },
   },
   {
-    id: 'e6', hh: '18', mm: '43', ss: '41', ms: '015',
-    level: 'error', source: 'Job', sourceColor: SOURCE_COLORS.Job,
-    message: (<>SMTP timeout after 30 s · queue: <b>3</b> pending emails</>),
+    id: 'e6',
+    hh: '18',
+    mm: '43',
+    ss: '41',
+    ms: '015',
+    level: 'error',
+    source: 'Job',
+    sourceColor: SOURCE_COLORS.Job,
+    message: (
+      <>
+        SMTP timeout after 30 s · queue: <b>3</b> pending emails
+      </>
+    ),
     meta: 'mail-out',
     payload: { error: 'ETIMEDOUT', host: 'mail-relay-01', queueRemaining: 3, willRetry: true },
   },
   {
-    id: 'e7', hh: '18', mm: '43', ss: '52', ms: '230',
-    level: 'info', source: 'Audit', sourceColor: SOURCE_COLORS.Audit,
-    message: (<><b>Leo Losen</b> updated workshop price: <code>wsh_19</code> · 39 → 49 EUR</>),
+    id: 'e7',
+    hh: '18',
+    mm: '43',
+    ss: '52',
+    ms: '230',
+    level: 'info',
+    source: 'Audit',
+    sourceColor: SOURCE_COLORS.Audit,
+    message: (
+      <>
+        <b>Leo Losen</b> updated workshop price: <code>wsh_19</code> · 39 → 49 EUR
+      </>
+    ),
     meta: 'settings',
     payload: { actor: 'Leo Losen', action: 'workshop.price.update', before: 39, after: 49 },
   },

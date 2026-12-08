@@ -79,7 +79,9 @@ export const WithScrollSpy: Story = {
   render: (args) => (
     <div className="mx-auto flex max-w-4xl gap-8 px-4">
       <article className="min-w-0 flex-1">
-        <h1>A reader&apos;s guide to Euclid&apos;s <em>Elements</em></h1>
+        <h1>
+          A reader&apos;s guide to Euclid&apos;s <em>Elements</em>
+        </h1>
         {args.headings.map((h) => (
           <section key={h.id} id={h.id} className="min-h-[60vh]">
             {h.level === 2 ? <h2>{h.text}</h2> : <h3>{h.text}</h3>}
@@ -102,7 +104,9 @@ export const WithScrollSpy: Story = {
 
     // Top of the page: the topmost heading is current before any has scrolled past.
     window.scrollTo({ top: 0 });
-    await waitFor(() => expect(link('Why the Elements endured')).toHaveAttribute('aria-current', 'location'));
+    await waitFor(() =>
+      expect(link('Why the Elements endured')).toHaveAttribute('aria-current', 'location'),
+    );
 
     // An anchor jump lands the heading exactly on the line — it becomes current.
     scrollTo('book-i');
@@ -115,7 +119,9 @@ export const WithScrollSpy: Story = {
 
     // The bottom of the page belongs to the last entry, however short.
     window.scrollTo({ top: document.documentElement.scrollHeight });
-    await waitFor(() => expect(link('Further reading')).toHaveAttribute('aria-current', 'location'));
+    await waitFor(() =>
+      expect(link('Further reading')).toHaveAttribute('aria-current', 'location'),
+    );
   },
 };
 

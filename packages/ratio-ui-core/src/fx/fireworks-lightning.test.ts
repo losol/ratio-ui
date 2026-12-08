@@ -28,8 +28,23 @@ const run = (start: FxParticle[], seconds: number) => {
 
 describe('the physics: waiting and bursting', () => {
   const rocket = (over: Partial<FxParticle> = {}): FxParticle => ({
-    x: 0, y: 500, vx: 0, vy: -400, gravity: 0, drag: 1, rotation: 0, spin: 0, flip: 0, flipSpeed: 0,
-    size: 4, color: '#fff', shape: 'circle', age: 0, life: 0.5, twinkle: 0, ...over,
+    x: 0,
+    y: 500,
+    vx: 0,
+    vy: -400,
+    gravity: 0,
+    drag: 1,
+    rotation: 0,
+    spin: 0,
+    flip: 0,
+    flipSpeed: 0,
+    size: 4,
+    color: '#fff',
+    shape: 'circle',
+    age: 0,
+    life: 0.5,
+    twinkle: 0,
+    ...over,
   });
 
   it('holds a particle with a negative age still and invisible until it starts', () => {
@@ -76,15 +91,19 @@ describe('fireworks', () => {
   });
 
   it('rises from the top of an element, not through it', () => {
-    const [r] = fireworks.spawn({ x: 100, y: 300, width: 200, height: 50 }, { rockets: 1 }, fxRandom(2));
+    const [r] = fireworks.spawn(
+      { x: 100, y: 300, width: 200, height: 50 },
+      { rockets: 1 },
+      fxRandom(2),
+    );
     expect(r).toMatchObject({ x: 200, y: 300 });
   });
 
   it('bursts each rocket near its height, within the width, and is over in a few seconds', () => {
     const rockets = fireworks.spawn(ground, { height: 360, width: 320 }, fxRandom(3));
     const frames = run(rockets, 6);
-    const sparks = frames.find(f => f.length > rockets.length)!;
-    const burstAt = sparks.filter(p => !p.shell)[0]!;
+    const sparks = frames.find((f) => f.length > rockets.length)!;
+    const burstAt = sparks.filter((p) => !p.shell)[0]!;
     expect(600 - burstAt.y).toBeGreaterThan(360 * 0.75 - 10);
     expect(600 - burstAt.y).toBeLessThanOrEqual(360 + 10);
     expect(Math.abs(burstAt.x - 400)).toBeLessThanOrEqual(160 + 1);
@@ -117,16 +136,20 @@ describe('lightning', () => {
   it('can start from a given point, and keeps its branches thinner', () => {
     const plan = lightning.strike(target, { from: { x: 10, y: 20 }, branches: 3 }, fxRandom(6));
     expect(plan.bolts[0]!.points[0]).toEqual({ x: 10, y: 20 });
-    const branches = plan.bolts.filter(b => b.branch);
+    const branches = plan.bolts.filter((b) => b.branch);
     expect(branches).toHaveLength(3);
     for (const b of branches) expect(b.width).toBeLessThan(plan.bolts[0]!.width);
-    expect(lightning.strike(target, { branches: 99 }, fxRandom(6)).bolts.filter(b => b.branch)).toHaveLength(4);
+    expect(
+      lightning.strike(target, { branches: 99 }, fxRandom(6)).bolts.filter((b) => b.branch),
+    ).toHaveLength(4);
   });
 
   it('plans at most two flashes, well inside the cap, and is the same for the same seed', () => {
     expect(lightning.strike(target, {}, fxRandom(7)).flashes).toEqual([0, 140]);
     expect(lightning.strike(target, { restrike: false }, fxRandom(7)).flashes).toEqual([0]);
-    expect(lightning.strike(target, {}, fxRandom(8))).toEqual(lightning.strike(target, {}, fxRandom(8)));
+    expect(lightning.strike(target, {}, fxRandom(8))).toEqual(
+      lightning.strike(target, {}, fxRandom(8)),
+    );
   });
 
   it('shakes only when asked, and never more than 12 px', () => {

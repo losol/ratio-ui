@@ -8,13 +8,37 @@ import { BothModes } from '../storyFrame';
 // The same day as the web's `HourByHour` story: the model is shared, so the
 // app's chart and the site's agree on every tick and every stack.
 const hours = [
-  [0.1, 0.2, 0, 0.3], [0.1, 0.2, 0, 0.28], [0.15, 0.2, 0, 0.27], [0.2, 0.15, 0, 0.27],
-  [0.2, 0.15, 0, 0.27], [0.2, 0.15, 0, 0.28], [0.25, 0.15, 0, 0.35], [0.25, 0.15, 0, 0.45],
-  [0.2, 0.2, 0, 0.42], [0.2, 0.15, 0.02, 0.38], [0.3, 0.15, 0.06, 0.36], [0.4, 0.15, 0.1, 0.36],
-  [0.5, 0.15, 0.12, 0.4], [0.6, 0.15, 0.1, 0.38], [0.7, 0.15, 0.06, 0.37], [0.75, 0.15, 0, 0.4],
-  [0.7, 0.2, 0, 0.5], [0.6, 0.2, 0, 0.62], [0.5, 0.2, 0, 0.66], [0.45, 0.2, 0, 0.6],
-  [0.4, 0.2, 0, 0.52], [0.35, 0.2, 0, 0.45], [0.3, 0.2, 0, 0.38], [0.25, 0.2, 0, 0.33],
-].map(([wind, water, sun, use], h) => ({ hour: String(h).padStart(2, '0'), wind, water, sun, use }));
+  [0.1, 0.2, 0, 0.3],
+  [0.1, 0.2, 0, 0.28],
+  [0.15, 0.2, 0, 0.27],
+  [0.2, 0.15, 0, 0.27],
+  [0.2, 0.15, 0, 0.27],
+  [0.2, 0.15, 0, 0.28],
+  [0.25, 0.15, 0, 0.35],
+  [0.25, 0.15, 0, 0.45],
+  [0.2, 0.2, 0, 0.42],
+  [0.2, 0.15, 0.02, 0.38],
+  [0.3, 0.15, 0.06, 0.36],
+  [0.4, 0.15, 0.1, 0.36],
+  [0.5, 0.15, 0.12, 0.4],
+  [0.6, 0.15, 0.1, 0.38],
+  [0.7, 0.15, 0.06, 0.37],
+  [0.75, 0.15, 0, 0.4],
+  [0.7, 0.2, 0, 0.5],
+  [0.6, 0.2, 0, 0.62],
+  [0.5, 0.2, 0, 0.66],
+  [0.45, 0.2, 0, 0.6],
+  [0.4, 0.2, 0, 0.52],
+  [0.35, 0.2, 0, 0.45],
+  [0.3, 0.2, 0, 0.38],
+  [0.25, 0.2, 0, 0.33],
+].map(([wind, water, sun, use], h) => ({
+  hour: String(h).padStart(2, '0'),
+  wind,
+  water,
+  sun,
+  use,
+}));
 
 const energy = [
   { key: 'wind', label: 'Wind', stack: 'production' },
@@ -67,7 +91,14 @@ async function expectBarsOnZero(canvasElement: HTMLElement) {
 export const HourByHour: Story = {
   render: () => (
     <Card>
-      <Chart data={hours} x="hour" xLabel="Hour" unit="kW" series={energy} label="Production and consumption, hour by hour">
+      <Chart
+        data={hours}
+        x="hour"
+        xLabel="Hour"
+        unit="kW"
+        series={energy}
+        label="Production and consumption, hour by hour"
+      >
         <Heading level={3}>Hour by hour</Heading>
         <Chart.Legend />
         <Chart.Plot height={200}>
@@ -83,7 +114,9 @@ export const HourByHour: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Two modes side by side: everything twice.
-    await expect(canvas.getAllByRole('img', { name: 'Production and consumption, hour by hour' })).toHaveLength(2);
+    await expect(
+      canvas.getAllByRole('img', { name: 'Production and consumption, hour by hour' }),
+    ).toHaveLength(2);
     await expect(canvas.getAllByTestId('chart-bar-sun')).toHaveLength(12);
     const ticks = canvas.getAllByTestId('chart-ytick').map((el) => el.textContent);
     await expect(ticks.slice(0, 5)).toEqual(['0.00', '0.25', '0.50', '0.75', '1.00 kW']);
@@ -99,7 +132,13 @@ export const HourByHour: Story = {
 export const Interactive: Story = {
   render: () => (
     <Card>
-      <Chart data={hours.slice(8, 20)} x="hour" unit="kW" series={energy} label="Production and consumption, daytime">
+      <Chart
+        data={hours.slice(8, 20)}
+        x="hour"
+        unit="kW"
+        series={energy}
+        label="Production and consumption, daytime"
+      >
         <Chart.Legend interactive />
         <Chart.Plot height={200}>
           <Chart.Grid />

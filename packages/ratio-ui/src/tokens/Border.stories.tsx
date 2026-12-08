@@ -38,18 +38,12 @@ const AllBorders = () => (
     <h3 className="text-sm font-semibold mt-8 mb-3">Border Colors</h3>
     <div className="flex gap-4">
       <div className="flex flex-col items-center gap-2">
-        <div
-          className="h-16 w-32 rounded-lg"
-          style={{ border: '2px solid var(--border-1)' }}
-        />
+        <div className="h-16 w-32 rounded-lg" style={{ border: '2px solid var(--border-1)' }} />
         <span className="text-xs font-mono text-(--text-subtle)">--border-1</span>
         <span className="text-xs text-(--text-muted)">Default</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <div
-          className="h-16 w-32 rounded-lg"
-          style={{ border: '2px solid var(--border-2)' }}
-        />
+        <div className="h-16 w-32 rounded-lg" style={{ border: '2px solid var(--border-2)' }} />
         <span className="text-xs font-mono text-(--text-subtle)">--border-2</span>
         <span className="text-xs text-(--text-muted)">Emphasis</span>
       </div>
@@ -83,7 +77,8 @@ const BorderPropsDemo = () => (
   <div className="p-6 max-w-5xl">
     <h2 className="text-lg font-bold mb-1">BorderProps API</h2>
     <p className="text-sm text-(--text-muted) mb-6">
-      Typed border props: <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">border</code>,{' '}
+      Typed border props:{' '}
+      <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">border</code>,{' '}
       <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">borderColor</code>,{' '}
       <code className="bg-neutral-100 dark:bg-neutral-800 px-1 rounded">radius</code>.
     </p>
@@ -91,7 +86,7 @@ const BorderPropsDemo = () => (
     {/* Border variants */}
     <h3 className="text-sm font-semibold mb-3">Variants</h3>
     <div className="flex gap-6 mb-8 flex-wrap">
-      <BorderBox label='border={true}' props={{ border: true, radius: 'md' }} />
+      <BorderBox label="border={true}" props={{ border: true, radius: 'md' }} />
       <BorderBox label='border="default"' props={{ border: 'default', radius: 'md' }} />
       <BorderBox label='border="strong"' props={{ border: 'strong', radius: 'md' }} />
       <BorderBox label='border="subtle"' props={{ border: 'subtle', radius: 'md' }} />
@@ -100,7 +95,9 @@ const BorderPropsDemo = () => (
     {/* Border colors */}
     <h3 className="text-sm font-semibold mb-3">Colors</h3>
     <div className="flex gap-4 mb-8 flex-wrap">
-      {(['default', 'subtle', 'strong', 'primary', 'success', 'warning', 'error', 'info'] as const).map(color => (
+      {(
+        ['default', 'subtle', 'strong', 'primary', 'success', 'warning', 'error', 'info'] as const
+      ).map((color) => (
         <BorderBox
           key={color}
           label={`borderColor="${color}"`}
@@ -112,12 +109,8 @@ const BorderPropsDemo = () => (
     {/* Radius scale */}
     <h3 className="text-sm font-semibold mb-3">Radius</h3>
     <div className="flex gap-6 flex-wrap">
-      {(['none', 'sm', 'md', 'lg', 'xl', 'full'] as const).map(r => (
-        <BorderBox
-          key={r}
-          label={`radius="${r}"`}
-          props={{ border: true, radius: r }}
-        />
+      {(['none', 'sm', 'md', 'lg', 'xl', 'full'] as const).map((r) => (
+        <BorderBox key={r} label={`radius="${r}"`} props={{ border: true, radius: r }} />
       ))}
     </div>
   </div>

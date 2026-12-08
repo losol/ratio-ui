@@ -22,7 +22,7 @@ export default meta;
 
 type PaginationStory = StoryFn<PaginationProps>;
 
-export const Playground: PaginationStory = args => <Pagination {...args} />;
+export const Playground: PaginationStory = (args) => <Pagination {...args} />;
 
 export const FirstPage: PaginationStory = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -73,7 +73,9 @@ export const Interactive: PaginationStory = () => {
   return (
     <div>
       <div className="text-center mb-4">
-        <p>Current page: {currentPage} of {totalPages}</p>
+        <p>
+          Current page: {currentPage} of {totalPages}
+        </p>
         <p className="text-sm text-gray-600">Click the buttons to navigate</p>
       </div>
       <Pagination

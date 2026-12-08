@@ -6,7 +6,13 @@
 
 import { Children, forwardRef, isValidElement } from 'react';
 
-import { ButtonAvatar, ButtonLabel, ButtonRoot, type ButtonParts, type ButtonProps } from './Button';
+import {
+  ButtonAvatar,
+  ButtonLabel,
+  ButtonRoot,
+  type ButtonParts,
+  type ButtonProps,
+} from './Button';
 
 /**
  * Server-safe carrier for the compound statics. `forwardRef` rather than a
@@ -21,7 +27,9 @@ const ButtonShell = forwardRef<HTMLButtonElement, ButtonProps>(function Button(p
   // `ButtonAvatar`. Here both sides hold the same reference.
   const childArray = Children.toArray(props.children);
   const parts: ButtonParts = {
-    hasParts: childArray.some((c) => isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel)),
+    hasParts: childArray.some(
+      (c) => isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel),
+    ),
     hasAvatar: childArray.some((c) => isValidElement(c) && c.type === ButtonAvatar),
   };
   return <ButtonRoot {...props} parts={parts} ref={ref} />;

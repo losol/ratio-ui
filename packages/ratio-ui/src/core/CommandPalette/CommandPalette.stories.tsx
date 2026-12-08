@@ -103,8 +103,7 @@ export const Default: Story = {
           const lower = q.toLowerCase();
           setItems(
             ARTICLES.filter(
-              (a) =>
-                a.title.toLowerCase().includes(lower) || a.body.toLowerCase().includes(lower),
+              (a) => a.title.toLowerCase().includes(lower) || a.body.toLowerCase().includes(lower),
             ).map((a) => ({
               id: a.id,
               title: a.title,
@@ -130,7 +129,11 @@ export const CommandMenu: Story = {
       { id: 'new-doc', title: 'New document', description: 'Create a blank page' },
       { id: 'invite', title: 'Invite teammate', description: 'Send an invitation by email' },
       { id: 'toggle-theme', title: 'Toggle theme', description: 'Switch between light and dark' },
-      { id: 'shortcuts', title: 'Keyboard shortcuts', description: 'Show every available shortcut' },
+      {
+        id: 'shortcuts',
+        title: 'Keyboard shortcuts',
+        description: 'Show every available shortcut',
+      },
     ];
     const [items, setItems] = useState<CommandPaletteItem[]>(COMMANDS);
 

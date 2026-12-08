@@ -28,7 +28,12 @@ const styles = {
  * @param {DescriptionProps} props - The properties passed to the description component.
  * @returns {React.ReactElement | null} The description component or null if no children are provided.
  */
-const InputDescription: React.FC<DescriptionProps> = ({ id, children, className, unstyled = false }) => {
+const InputDescription: React.FC<DescriptionProps> = ({
+  id,
+  children,
+  className,
+  unstyled = false,
+}) => {
   if (!children) return null;
 
   return (

@@ -17,7 +17,12 @@ import {
 
 describe('niceTicks', () => {
   it('lands on nice numbers and widens the domain to whole steps', () => {
-    expect(niceTicks(0, 0.95, 4)).toEqual({ min: 0, max: 1, step: 0.25, ticks: [0, 0.25, 0.5, 0.75, 1] });
+    expect(niceTicks(0, 0.95, 4)).toEqual({
+      min: 0,
+      max: 1,
+      step: 0.25,
+      ticks: [0, 0.25, 0.5, 0.75, 1],
+    });
     expect(niceTicks(0, 0.95, 2).ticks).toEqual([0, 0.5, 1]);
     expect(niceTicks(3, 97).ticks).toEqual([0, 20, 40, 60, 80, 100]);
   });
@@ -104,7 +109,7 @@ describe('stackSeries', () => {
 });
 
 describe('numberFormatter', () => {
-  it('writes the axis step\'s decimals on every tick, in the locale', () => {
+  it("writes the axis step's decimals on every tick, in the locale", () => {
     const f = numberFormatter({ locale: 'nb' }, 0.25);
     expect([0, 0.5, 1].map(f)).toEqual(['0,00', '0,50', '1,00']);
     expect(numberFormatter({ locale: 'en' }, 0.5)(1)).toBe('1.0');

@@ -359,9 +359,7 @@ export const GroupFilter: Story = {
                         />
                       ),
                     },
-                    ...(works.length
-                      ? works
-                      : [{ id: 'empty', title: 'No works match.' }]),
+                    ...(works.length ? works : [{ id: 'empty', title: 'No works match.' }]),
                   ],
                 },
               ],
@@ -469,7 +467,11 @@ export const ExpandingRail: Story = {
                       ],
                     },
                     { title: 'Readers', href: '#/readers', icon: <Users size={ICON} /> },
-                    { title: 'Instruments', href: '#/instruments', icon: <Telescope size={ICON} /> },
+                    {
+                      title: 'Instruments',
+                      href: '#/instruments',
+                      icon: <Telescope size={ICON} />,
+                    },
                   ],
                 },
               ]}

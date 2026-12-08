@@ -22,7 +22,7 @@ export default meta;
 
 type ToggleButtonStory = StoryFn<ToggleButtonProps>;
 
-export const Playground: ToggleButtonStory = args => {
+export const Playground: ToggleButtonStory = (args) => {
   const [isSelected, setSelected] = useState(false);
   return (
     <ToggleButton {...args} isSelected={isSelected} onChange={setSelected}>

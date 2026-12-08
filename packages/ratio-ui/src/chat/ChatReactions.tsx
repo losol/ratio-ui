@@ -22,7 +22,6 @@ export interface ChatReactionsProps {
   className?: string;
 }
 
-
 /**
  * Chat.Reactions — the emoji tally under a message. Each reaction is a tint
  * toggle, on when you have reacted; the row is one tab stop, and the arrow
@@ -45,14 +44,14 @@ export const ChatReactions: React.FC<ChatReactionsProps> = ({
       size="sm"
       selectionMode="multiple"
       aria-label={ariaLabel}
-      selectedKeys={reactions.filter(r => r.me).map(r => r.emoji)}
+      selectedKeys={reactions.filter((r) => r.me).map((r) => r.emoji)}
       // The group reports the whole selection; the reaction that changed is the
       // one whose membership no longer matches `me`.
-      onSelectionChange={keys => {
-        const toggled = reactions.find(r => keys.has(r.emoji) !== !!r.me);
+      onSelectionChange={(keys) => {
+        const toggled = reactions.find((r) => keys.has(r.emoji) !== !!r.me);
         if (toggled) onToggle?.(toggled.emoji);
       }}
-      options={reactions.map(r => ({ value: r.emoji, label: `${r.emoji} ${r.count}` }))}
+      options={reactions.map((r) => ({ value: r.emoji, label: `${r.emoji} ${r.count}` }))}
       // Chat themes re-skin reactions through their own tokens.
       className={cn(
         '[--toggle-tint-bg:var(--chat-reaction-me-bg)] [--toggle-tint-border:var(--chat-reaction-me-border)]',

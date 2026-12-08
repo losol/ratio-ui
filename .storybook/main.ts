@@ -9,7 +9,7 @@ const packagesDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'package
 if (!existsSync(packagesDir)) {
   throw new Error(
     `[.storybook/main.ts] No "packages/" directory found at ${packagesDir}. ` +
-    'Storybook expects to run from a repo with a packages/ workspace.',
+      'Storybook expects to run from a repo with a packages/ workspace.',
   );
 }
 
@@ -60,7 +60,10 @@ const sandboxRuntime = {
       const inside = file.startsWith(sandboxRuntimeDir + sep);
       if (!inside || !existsSync(file) || !statSync(file).isFile()) return next();
       res.statusCode = 200;
-      res.setHeader('Content-Type', sandboxRuntimeTypes[extname(file)] ?? 'application/octet-stream');
+      res.setHeader(
+        'Content-Type',
+        sandboxRuntimeTypes[extname(file)] ?? 'application/octet-stream',
+      );
       // The frame is another origin than this server: its module scripts and
       // fonts are cross-origin requests.
       res.setHeader('Access-Control-Allow-Origin', '*');
@@ -78,7 +81,7 @@ const config: StorybookConfig = {
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-mcp',
-    '@storybook/addon-vitest'
+    '@storybook/addon-vitest',
   ],
   framework: {
     name: '@storybook/react-vite',
@@ -143,7 +146,10 @@ const config: StorybookConfig = {
       { find: /^react-native$/, replacement: 'react-native-web' },
       {
         find: /^react-native-svg$/,
-        replacement: join(packagesDir, 'ratio-ui-native/node_modules/react-native-svg/lib/module/elements.web.js'),
+        replacement: join(
+          packagesDir,
+          'ratio-ui-native/node_modules/react-native-svg/lib/module/elements.web.js',
+        ),
       },
       // Two React Native internals its web build still reaches for, which
       // react-native-web does not ship: the asset registry, and the
@@ -162,7 +168,17 @@ const config: StorybookConfig = {
     // …and inside it, `./resolveAssetUri` is `resolveAssetUri.web.js`: the
     // web twin wins wherever there is one, in the dev server and in the
     // dependency optimizer alike.
-    const extensions = ['.web.js', '.web.mjs', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'];
+    const extensions = [
+      '.web.js',
+      '.web.mjs',
+      '.mjs',
+      '.js',
+      '.mts',
+      '.ts',
+      '.jsx',
+      '.tsx',
+      '.json',
+    ];
     resolve.extensions = extensions;
     // biome-ignore lint/suspicious/noAssignInExpressions: creates optimizeDeps when Vite has none and keeps a handle on it
     const optimizeDeps = (viteConfig.optimizeDeps ??= {});

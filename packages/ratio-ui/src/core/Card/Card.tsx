@@ -19,7 +19,10 @@ export type CardShadow = 'none' | 'xs' | 'sm' | 'md';
 export interface CardProps
   extends SpacingProps,
     BorderProps,
-    Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className' | 'color' | 'onToggle' | 'style'> {
+    Omit<
+      React.HTMLAttributes<HTMLElement>,
+      'children' | 'className' | 'color' | 'onToggle' | 'style'
+    > {
   children?: ReactNode;
   as?: React.ElementType;
   className?: string;
@@ -104,7 +107,6 @@ const SHADOW_CLASSES: Record<CardShadow, string> = {
   md: 'card-shadow-md',
 };
 
-
 const CardRoot: React.FC<CardProps> = ({
   transparent = false,
   shadow,
@@ -155,8 +157,15 @@ const CardRoot: React.FC<CardProps> = ({
 
   const {
     padding: _padding,
-    paddingX, paddingY, paddingTop, paddingBottom,
-    margin, marginX, marginY, marginTop, marginBottom,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
     border: _border,
     borderColor,
     radius: _radius,
@@ -165,8 +174,15 @@ const CardRoot: React.FC<CardProps> = ({
 
   const spacingClasses = buildSpacingClasses({
     padding,
-    paddingX, paddingY, paddingTop, paddingBottom,
-    margin, marginX, marginY, marginTop, marginBottom,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
     gap,
   });
   // A featured card's frame comes from `.ratio-card--featured` (Card.css), in
@@ -199,9 +215,15 @@ const CardRoot: React.FC<CardProps> = ({
     const body = withFooterGap(kids.filter((child) => !isSlot(child, 'Card.Header')));
     content = (
       <>
-        {header && React.cloneElement(header as React.ReactElement<CardHeaderProps>, { asSummary: true })}
+        {header &&
+          React.cloneElement(header as React.ReactElement<CardHeaderProps>, { asSummary: true })}
         {body.length > 0 && (
-          <div className={cn(hasFooter && 'flex flex-col', buildSpacingClasses({ marginTop: gap, gap: hasFooter ? gap : undefined }))}>
+          <div
+            className={cn(
+              hasFooter && 'flex flex-col',
+              buildSpacingClasses({ marginTop: gap, gap: hasFooter ? gap : undefined }),
+            )}
+          >
             {body}
           </div>
         )}
@@ -266,8 +288,7 @@ export interface CardHeaderProps {
 }
 
 const isSlot = (child: ReactNode, name: string): boolean =>
-  React.isValidElement(child) &&
-  (child.type as { displayName?: string })?.displayName === name;
+  React.isValidElement(child) && (child.type as { displayName?: string })?.displayName === name;
 
 /**
  * The top row of a card: the title, and a `summary` at the end. In a
@@ -276,7 +297,12 @@ const isSlot = (child: ReactNode, name: string): boolean =>
  * card — a button inside a summary cannot be pressed without also
  * toggling the card.
  */
-const CardHeader: React.FC<CardHeaderProps> = ({ children, summary, className, asSummary = false }) => {
+const CardHeader: React.FC<CardHeaderProps> = ({
+  children,
+  summary,
+  className,
+  asSummary = false,
+}) => {
   const inner = (
     <>
       <div className="min-w-0 flex-1">{children}</div>
@@ -374,7 +400,12 @@ export interface CardFooterProps {
  * Sinks to the bottom of the card, so footers line up across a row of
  * cards of different heights, and rules itself off from the content.
  */
-const CardFooter: React.FC<CardFooterProps> = ({ children, divider = true, className, gap = 'sm' }) => (
+const CardFooter: React.FC<CardFooterProps> = ({
+  children,
+  divider = true,
+  className,
+  gap = 'sm',
+}) => (
   <div
     className={cn(
       'mt-auto flex items-center justify-between gap-2',

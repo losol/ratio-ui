@@ -197,7 +197,12 @@ export interface FooterNewsletterProps {
   className?: string;
 }
 
-const FooterNewsletter: React.FC<FooterNewsletterProps> = ({ label, hint, children, className }) => (
+const FooterNewsletter: React.FC<FooterNewsletterProps> = ({
+  label,
+  hint,
+  children,
+  className,
+}) => (
   <div className={cn('ratio-footer__newsletter', className)}>
     <div className="ratio-footer__newsletter-label">{label}</div>
     {hint ? <p className="ratio-footer__newsletter-hint">{hint}</p> : null}
@@ -336,7 +341,11 @@ const FooterClassic: React.FC<FooterClassicProps> = ({
               <p>{publisher.phone}</p>
               {publisher.email && <ObfuscatedEmail email={publisher.email} className="block" />}
               {publisher.organizationNumber && (
-                <p>{(labels?.organizationNumber ?? defaultOrganizationNumber)(publisher.organizationNumber)}</p>
+                <p>
+                  {(labels?.organizationNumber ?? defaultOrganizationNumber)(
+                    publisher.organizationNumber,
+                  )}
+                </p>
               )}
             </div>
           )}

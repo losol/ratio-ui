@@ -12,13 +12,7 @@ import { cn } from '../utils/cn';
 // close button and eyebrow whichever way the panel arrives, so the two
 // components can't drift apart. Internal — not part of the public API.
 
-export const OverlayCloseButton = ({
-  onPress,
-  label,
-}: {
-  onPress: () => void;
-  label: string;
-}) => (
+export const OverlayCloseButton = ({ onPress, label }: { onPress: () => void; label: string }) => (
   <ActionButton
     round
     variant="ghost"
@@ -40,7 +34,10 @@ export const OverlayEyebrow = ({
   className?: string;
 }) => (
   <span
-    className={cn('text-[11px] font-semibold tracking-[0.08em] text-(--accent) uppercase', className)}
+    className={cn(
+      'text-[11px] font-semibold tracking-[0.08em] text-(--accent) uppercase',
+      className,
+    )}
   >
     {children}
   </span>

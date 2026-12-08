@@ -73,9 +73,7 @@ export type MarkdownRenderers = {
   tableBody?: React.ComponentType<{ children?: React.ReactNode } & MarkdownRendererAttributes>;
   tableRow?: React.ComponentType<{ children?: React.ReactNode } & MarkdownRendererAttributes>;
   /** A header cell (`<th>`). */
-  tableHeadCell?: React.ComponentType<
-    { children?: React.ReactNode } & MarkdownRendererAttributes
-  >;
+  tableHeadCell?: React.ComponentType<{ children?: React.ReactNode } & MarkdownRendererAttributes>;
   /** A body cell (`<td>`). */
   tableCell?: React.ComponentType<{ children?: React.ReactNode } & MarkdownRendererAttributes>;
 };

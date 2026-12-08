@@ -19,7 +19,8 @@ export interface ButtonGroupProps
 }
 
 export const ButtonGroup: React.FC<ButtonGroupProps> = (props) => {
-  const [spacing, { wrap = false, className, children, testId, ...rest }] = extractSpacingProps(props);
+  const [spacing, { wrap = false, className, children, testId, ...rest }] =
+    extractSpacingProps(props);
   const { gap = 'xs', ...otherSpacing } = spacing;
 
   return (

@@ -37,7 +37,12 @@ export interface TableOfContentsLabels {
  * has scrolled past the top of the viewport (or past `offset`), via
  * `useActiveSection` — and marks it `aria-current="location"`.
  */
-export function TableOfContents({ headings, offset = 0, className = '', labels }: Readonly<TableOfContentsProps>) {
+export function TableOfContents({
+  headings,
+  offset = 0,
+  className = '',
+  labels,
+}: Readonly<TableOfContentsProps>) {
   const { title = 'On this page' } = labels ?? {};
   const titleId = useId();
   const activeId = useActiveSection(
@@ -49,7 +54,9 @@ export function TableOfContents({ headings, offset = 0, className = '', labels }
 
   return (
     <nav aria-labelledby={titleId} className={`text-sm ${className}`}>
-      <p id={titleId} className="mb-3 font-medium text-(--text)">{title}</p>
+      <p id={titleId} className="mb-3 font-medium text-(--text)">
+        {title}
+      </p>
       <ul className="space-y-2">
         {headings.map((heading) => (
           <li key={heading.id}>
@@ -57,9 +64,10 @@ export function TableOfContents({ headings, offset = 0, className = '', labels }
               href={`#${heading.id}`}
               aria-current={activeId === heading.id ? 'location' : undefined}
               className={`block transition-colors ${heading.level === 3 ? 'pl-3' : ''}
-                ${activeId === heading.id
-                  ? 'font-medium text-(--primary)'
-                  : 'text-(--text-subtle) hover:text-(--text)'
+                ${
+                  activeId === heading.id
+                    ? 'font-medium text-(--primary)'
+                    : 'text-(--text-subtle) hover:text-(--text)'
                 }`}
             >
               {heading.text}

@@ -53,13 +53,15 @@ export interface BreadcrumbProps extends Omit<AriaBreadcrumbProps, 'className'> 
  * </Breadcrumbs>
  * ```
  */
-export function Breadcrumbs({ className = '', LinkComponent, children, ...props }: Readonly<BreadcrumbsProps>) {
+export function Breadcrumbs({
+  className = '',
+  LinkComponent,
+  children,
+  ...props
+}: Readonly<BreadcrumbsProps>) {
   return (
     <LinkContext.Provider value={LinkComponent}>
-      <AriaBreadcrumbs
-        className={`flex items-center text-sm ${className}`}
-        {...props}
-      >
+      <AriaBreadcrumbs className={`flex items-center text-sm ${className}`} {...props}>
         {children}
       </AriaBreadcrumbs>
     </LinkContext.Provider>
@@ -69,7 +71,12 @@ export function Breadcrumbs({ className = '', LinkComponent, children, ...props 
 /**
  * Individual breadcrumb item
  */
-export function Breadcrumb({ href, className = '', children, ...props }: Readonly<BreadcrumbProps>) {
+export function Breadcrumb({
+  href,
+  className = '',
+  children,
+  ...props
+}: Readonly<BreadcrumbProps>) {
   const LinkComponent = useContext(LinkContext);
 
   const linkClasses = `text-(--primary) hover:underline ${className}`;
@@ -79,7 +86,11 @@ export function Breadcrumb({ href, className = '', children, ...props }: Readonl
       {({ isCurrent }) => (
         <>
           {href && LinkComponent ? (
-            <LinkComponent href={href} className={linkClasses} aria-current={isCurrent ? 'page' : undefined}>
+            <LinkComponent
+              href={href}
+              className={linkClasses}
+              aria-current={isCurrent ? 'page' : undefined}
+            >
               {children}
             </LinkComponent>
           ) : href ? (
@@ -87,7 +98,10 @@ export function Breadcrumb({ href, className = '', children, ...props }: Readonl
               {children}
             </a>
           ) : (
-            <span className={`text-(--text-muted) ${className}`} aria-current={isCurrent ? 'page' : undefined}>
+            <span
+              className={`text-(--text-muted) ${className}`}
+              aria-current={isCurrent ? 'page' : undefined}
+            >
               {children}
             </span>
           )}

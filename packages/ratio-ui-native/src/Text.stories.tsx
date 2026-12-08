@@ -10,12 +10,12 @@ const meta: Meta<typeof Text> = {
     docs: {
       description: {
         component:
-          '`@eventuras/ratio-ui-native` — React Native, shown here through react-native-web. Text in the theme\'s body font, size and colour; Heading in the display font, announced with its level.',
+          "`@eventuras/ratio-ui-native` — React Native, shown here through react-native-web. Text in the theme's body font, size and colour; Heading in the display font, announced with its level.",
       },
     },
   },
   decorators: [
-    Story => (
+    (Story) => (
       <BothModes>
         <Story />
       </BothModes>
@@ -31,7 +31,9 @@ export const Default: Story = {
     <>
       <Heading level={1}>Spaced repetition</Heading>
       <Heading level={3}>Why it works</Heading>
-      <Text>Reviewing right before you forget beats cramming. The interval grows with each recall.</Text>
+      <Text>
+        Reviewing right before you forget beats cramming. The interval grows with each recall.
+      </Text>
       <Text tone="muted" size="sm">
         Muted, a step down: the date, the author, a count.
       </Text>
@@ -54,7 +56,7 @@ export const Default: Story = {
 export const Scale: Story = {
   render: () => (
     <>
-      {(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'] as const).map(size => (
+      {(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'] as const).map((size) => (
         <Text key={size} size={size}>
           {size} — The quick brown fox
         </Text>

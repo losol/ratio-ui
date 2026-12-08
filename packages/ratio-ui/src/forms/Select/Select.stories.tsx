@@ -333,10 +333,17 @@ export const AccessibleDescription: Story = {
   render: (args) => (
     <div>
       <p id="discipline-help">Choose your area of study.</p>
-      <Select {...args} label="Discipline" aria-describedby="discipline-help" testId="described-select" />
+      <Select
+        {...args}
+        label="Discipline"
+        aria-describedby="discipline-help"
+        testId="described-select"
+      />
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByTestId('described-select')).toHaveAccessibleDescription('Choose your area of study.');
+    await expect(within(canvasElement).getByTestId('described-select')).toHaveAccessibleDescription(
+      'Choose your area of study.',
+    );
   },
 };

@@ -71,14 +71,22 @@ export function freshId(kind: string, items: readonly SurfaceItem[]): string {
 // --- Column --------------------------------------------------------------
 
 /** `item` put at `index` of the list (the item itself taken out first, if it was there). */
-export function columnPlace<T extends SurfaceItem>(items: readonly T[], item: T, index: number): T[] {
+export function columnPlace<T extends SurfaceItem>(
+  items: readonly T[],
+  item: T,
+  index: number,
+): T[] {
   const rest = items.filter((other) => other.id !== item.id);
   const at = Math.max(0, Math.min(rest.length, index));
   return [...rest.slice(0, at), item, ...rest.slice(at)];
 }
 
 /** The item `id` moved one place up or down, or `null` at the end it is already at. */
-export function columnStep<T extends SurfaceItem>(items: readonly T[], id: string, dir: SurfaceDirection): T[] | null {
+export function columnStep<T extends SurfaceItem>(
+  items: readonly T[],
+  id: string,
+  dir: SurfaceDirection,
+): T[] | null {
   const from = items.findIndex((item) => item.id === id);
   if (from < 0) return null;
   const to = dir === 'up' || dir === 'left' ? from - 1 : from + 1;
@@ -101,7 +109,9 @@ export function rowsOf<T extends SurfaceRowsItem>(items: readonly T[]): T[][] {
 
 /** Rows back to a flat list, numbered 0, 1, 2… */
 export function rowsFlat<T extends SurfaceRowsItem>(rows: readonly (readonly T[])[]): T[] {
-  return rows.filter((row) => row.length > 0).flatMap((row, r) => row.map((item) => (item.row === r ? item : { ...item, row: r })));
+  return rows
+    .filter((row) => row.length > 0)
+    .flatMap((row, r) => row.map((item) => (item.row === r ? item : { ...item, row: r })));
 }
 
 /**
@@ -116,7 +126,9 @@ export function fitWidths(widths: readonly number[], total: number): number[] {
   const exact = safe.map((w) => (w * total) / sum);
   const out = exact.map((e) => Math.max(1, Math.floor(e)));
   let left = total - out.reduce((a, b) => a + b, 0);
-  const byRemainder = exact.map((e, i) => ({ i, r: e - Math.floor(e) })).sort((a, b) => b.r - a.r || a.i - b.i);
+  const byRemainder = exact
+    .map((e, i) => ({ i, r: e - Math.floor(e) }))
+    .sort((a, b) => b.r - a.r || a.i - b.i);
   for (let k = 0; left > 0; k = (k + 1) % out.length, left--) out[byRemainder[k]!.i]! += 1;
   // Raising a share to its minimum of 1 can overshoot: take back from the widest.
   while (left < 0) {
@@ -146,7 +158,11 @@ export function shareOf(others: number): number {
  * `place` counts rows and indices as they are with the item still where it
  * was, so a place read off the screen can be passed as it is.
  */
-export function rowsPlace<T extends SurfaceRowsItem>(items: readonly T[], item: T, place: SurfaceRowsPlace): T[] | null {
+export function rowsPlace<T extends SurfaceRowsItem>(
+  items: readonly T[],
+  item: T,
+  place: SurfaceRowsPlace,
+): T[] | null {
   const rows = rowsOf(items).map((row) => [...row]);
   const fromRow = rows.findIndex((row) => row.some((other) => other.id === item.id));
   let placed: T;
@@ -165,7 +181,13 @@ export function rowsPlace<T extends SurfaceRowsItem>(items: readonly T[], item: 
       if (target.length + 1 > TWELVE) return null;
       const share = shareOf(target.length);
       placed = { ...item, width: share };
-      const narrowed = withWidths(target, fitWidths(target.map((other) => other.width), TWELVE - share));
+      const narrowed = withWidths(
+        target,
+        fitWidths(
+          target.map((other) => other.width),
+          TWELVE - share,
+        ),
+      );
       narrowed.splice(index, 0, placed);
       rows[place.row] = narrowed;
     }
@@ -177,14 +199,27 @@ export function rowsPlace<T extends SurfaceRowsItem>(items: readonly T[], item: 
     if (i < 0) continue;
     row.splice(i, 1);
     if (row.length > 0 && !row.includes(placed)) {
-      row.splice(0, row.length, ...withWidths(row, fitWidths(row.map((other) => other.width), TWELVE)));
+      row.splice(
+        0,
+        row.length,
+        ...withWidths(
+          row,
+          fitWidths(
+            row.map((other) => other.width),
+            TWELVE,
+          ),
+        ),
+      );
     }
   }
   return rowsFlat(rows);
 }
 
 /** Where the item `id` is: its row and its index in that row. */
-export function rowsPlaceOf<T extends SurfaceRowsItem>(items: readonly T[], id: string): SurfaceRowsPlace | null {
+export function rowsPlaceOf<T extends SurfaceRowsItem>(
+  items: readonly T[],
+  id: string,
+): SurfaceRowsPlace | null {
   const rows = rowsOf(items);
   for (let r = 0; r < rows.length; r++) {
     const index = rows[r]!.findIndex((item) => item.id === id);
@@ -199,7 +234,11 @@ export function rowsPlaceOf<T extends SurfaceRowsItem>(items: readonly T[], id: 
  * row of its own above or below; an item alone in its row joins the row
  * above or below, at its end. `null` when there is nowhere to go.
  */
-export function rowsStep<T extends SurfaceRowsItem>(items: readonly T[], id: string, dir: SurfaceDirection): T[] | null {
+export function rowsStep<T extends SurfaceRowsItem>(
+  items: readonly T[],
+  id: string,
+  dir: SurfaceDirection,
+): T[] | null {
   const rows = rowsOf(items);
   const at = rowsPlaceOf(items, id);
   if (!at) return null;
@@ -227,7 +266,13 @@ export function rowsRemove<T extends SurfaceRowsItem>(items: readonly T[], id: s
   const rows = rowsOf(items).map((row) => {
     if (!row.some((item) => item.id === id)) return row;
     const rest = row.filter((item) => item.id !== id);
-    return withWidths(rest, fitWidths(rest.map((item) => item.width), TWELVE));
+    return withWidths(
+      rest,
+      fitWidths(
+        rest.map((item) => item.width),
+        TWELVE,
+      ),
+    );
   });
   return rowsFlat(rows);
 }
@@ -240,7 +285,12 @@ export function nextRow(items: readonly SurfaceRowsItem[]): number {
 // --- Grid ----------------------------------------------------------------
 
 /** Whether a footprint at `at` stays inside a `columns × rows` grid. */
-export function gridInBounds(at: SurfaceCell, size: SurfaceSize, columns: number, rows: number): boolean {
+export function gridInBounds(
+  at: SurfaceCell,
+  size: SurfaceSize,
+  columns: number,
+  rows: number,
+): boolean {
   return at.col >= 0 && at.row >= 0 && at.col + size.w <= columns && at.row + size.h <= rows;
 }
 

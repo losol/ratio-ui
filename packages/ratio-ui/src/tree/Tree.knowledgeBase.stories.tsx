@@ -7,7 +7,16 @@ import { type CSSProperties, useMemo, useState } from 'react';
 import type { Key, Selection } from 'react-aria-components';
 import { Badge } from '../core/Badge';
 import { Kbd } from '../core/Kbd';
-import { ChevronDown, ChevronUp, File, Folder, FolderOpen, MoreHorizontal, Search, X } from '../icons';
+import {
+  ChevronDown,
+  ChevronUp,
+  File,
+  Folder,
+  FolderOpen,
+  MoreHorizontal,
+  Search,
+  X,
+} from '../icons';
 import { Tree, type TreeNode, type TreeNodeState } from './Tree';
 
 /**
@@ -214,7 +223,11 @@ function KnowledgeBase() {
 
   const renderRow = (node: Subject, state: TreeNodeState) => {
     const area = state.level === 1 && state.hasChildren;
-    const color = area ? 'var(--accent)' : state.hasChildren ? 'var(--primary)' : 'var(--text-subtle)';
+    const color = area
+      ? 'var(--accent)'
+      : state.hasChildren
+        ? 'var(--primary)'
+        : 'var(--text-subtle)';
     return (
       <span
         className="group"
@@ -222,7 +235,11 @@ function KnowledgeBase() {
       >
         <span aria-hidden style={{ display: 'inline-flex', color }}>
           {state.hasChildren ? (
-            state.isExpanded ? <FolderOpen size={16} /> : <Folder size={16} />
+            state.isExpanded ? (
+              <FolderOpen size={16} />
+            ) : (
+              <Folder size={16} />
+            )
           ) : (
             <File size={15} />
           )}
@@ -311,8 +328,24 @@ function KnowledgeBase() {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ position: 'relative', flex: '1 1 200px', minWidth: '170px', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '11px', display: 'flex', color: 'var(--text-subtle)', pointerEvents: 'none' }}>
+            <div
+              style={{
+                position: 'relative',
+                flex: '1 1 200px',
+                minWidth: '170px',
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <span
+                style={{
+                  position: 'absolute',
+                  left: '11px',
+                  display: 'flex',
+                  color: 'var(--text-subtle)',
+                  pointerEvents: 'none',
+                }}
+              >
                 <Search size={16} />
               </span>
               <input
@@ -337,7 +370,17 @@ function KnowledgeBase() {
                   type="button"
                   title="Clear search"
                   onClick={() => setQuery('')}
-                  style={{ position: 'absolute', right: '8px', display: 'flex', padding: '3px', border: 'none', background: 'transparent', color: 'var(--text-subtle)', cursor: 'pointer', borderRadius: '999px' }}
+                  style={{
+                    position: 'absolute',
+                    right: '8px',
+                    display: 'flex',
+                    padding: '3px',
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'var(--text-subtle)',
+                    cursor: 'pointer',
+                    borderRadius: '999px',
+                  }}
                 >
                   <X size={15} />
                 </button>
@@ -371,7 +414,12 @@ function KnowledgeBase() {
               >
                 <ChevronDown size={16} />
               </button>
-              <button type="button" title="Collapse all" style={ghostBtn} onClick={() => setExpanded(new Set())}>
+              <button
+                type="button"
+                title="Collapse all"
+                style={ghostBtn}
+                onClick={() => setExpanded(new Set())}
+              >
                 <ChevronUp size={16} />
               </button>
             </div>
@@ -397,7 +445,16 @@ function KnowledgeBase() {
               <button
                 type="button"
                 onClick={() => setSelected(new Set())}
-                style={{ marginLeft: 'auto', fontSize: '13px', fontFamily: 'var(--font-body)', color: 'var(--primary)', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+                style={{
+                  marginLeft: 'auto',
+                  fontSize: '13px',
+                  fontFamily: 'var(--font-body)',
+                  color: 'var(--primary)',
+                  background: 'transparent',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
               >
                 Clear
               </button>

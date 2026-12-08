@@ -115,7 +115,9 @@ describe('BeatIndicator speech', () => {
   it('hides the visuals from assistive technology and is not a live region', () => {
     const { container } = renderBeat({ current: 1 });
     expect(dot()?.getAttribute('aria-hidden')).toBe('true');
-    expect(container.querySelector('.ratio-beat__numbers')?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelector('.ratio-beat__numbers')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
     expect(spoken()?.closest('[aria-hidden="true"]')).toBeNull();
     expect(root().getAttribute('aria-live')).toBeNull();
     expect(root().getAttribute('role')).toBeNull();

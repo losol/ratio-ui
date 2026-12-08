@@ -284,7 +284,8 @@ export function NavTree({
   }
   const current: Current = { path: currentPath, key: selectedKey };
 
-  const isOpenWith = (overrides: Record<string, boolean>) =>
+  const isOpenWith =
+    (overrides: Record<string, boolean>) =>
     (node: NavTreeLinkItem, key: string, depth: number): boolean => {
       if (controlled) return controlledSet.has(key);
       const derived =
@@ -375,7 +376,10 @@ export function NavTree({
       <nav aria-label={ariaLabel} className={cn('text-[14.5px]', className)}>
         {resolvedGroups.map((group, index) => (
           // Index is always part of the key: two groups may share a label.
-          <div key={`${group.label ?? 'group'}-${index}`} className={index > 0 ? 'mt-6' : undefined}>
+          <div
+            key={`${group.label ?? 'group'}-${index}`}
+            className={index > 0 ? 'mt-6' : undefined}
+          >
             {group.label &&
               (iconOnly ? (
                 // In the rail, a hairline stands in for the group label.
@@ -417,9 +421,7 @@ function nodeKey(node: NavTreeItem, index: number): string {
  */
 function branchKey(node: NavTreeItem, parentKey: string, index: number): string {
   return (
-    node.id ??
-    node.href ??
-    (typeof node.title === 'string' ? node.title : `${parentKey}/${index}`)
+    node.id ?? node.href ?? (typeof node.title === 'string' ? node.title : `${parentKey}/${index}`)
   );
 }
 
@@ -469,8 +471,7 @@ function actionKey(node: NavTreeItem): string | undefined {
 
 function isCurrent(node: NavTreeItem, current: Current): boolean {
   return (
-    isActive(node.href, current.path) ||
-    (current.key != null && actionKey(node) === current.key)
+    isActive(node.href, current.path) || (current.key != null && actionKey(node) === current.key)
   );
 }
 
@@ -592,17 +593,14 @@ function NavTreeRow({
   // Text for the chevron's accessible name. A ReactNode title can't be
   // interpolated (it would stringify to "[object Object]"), so fall back to
   // the item's id, then to a bare "Expand"/"Collapse".
-  const titleText =
-    typeof node.title === 'string' ? node.title : node.id;
+  const titleText = typeof node.title === 'string' ? node.title : node.id;
 
   const iconNode = node.icon && (
     <span aria-hidden className="shrink-0">
       {node.icon}
     </span>
   );
-  const trailingNode = node.trailing && (
-    <span className="ml-auto shrink-0">{node.trailing}</span>
-  );
+  const trailingNode = node.trailing && <span className="ml-auto shrink-0">{node.trailing}</span>;
   const chevron = (
     <ChevronRight
       aria-hidden="true"
@@ -618,7 +616,11 @@ function NavTreeRow({
     // Accessible name for the icon row: string title, else id, else href —
     // so a rail row is never announced empty.
     const railLabel = titleText ?? node.href;
-    const rowClass = cn(ROW, 'justify-center px-2', railActive ? ROW_ACTIVE : cn(ROW_IDLE, rowTone(node)));
+    const rowClass = cn(
+      ROW,
+      'justify-center px-2',
+      railActive ? ROW_ACTIVE : cn(ROW_IDLE, rowTone(node)),
+    );
     const inner = node.icon ? (
       <span aria-hidden className="shrink-0">
         {node.icon}

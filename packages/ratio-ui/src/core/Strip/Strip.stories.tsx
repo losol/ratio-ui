@@ -28,7 +28,11 @@ const MapPin = () => (
     strokeWidth="1.5"
     viewBox="0 0 24 24"
   >
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"
+    />
     <circle cx="12" cy="9" r="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -38,21 +42,22 @@ export const Default: Story = {
     hoverEffect: true,
     href: '#',
   },
-  render: args => (
+  render: (args) => (
     <div className="max-w-4xl">
       <Strip {...args}>
         <Strip.Lead>
           <span>14.–16. SEP 2026</span>
         </Strip.Lead>
         <Strip.Body>
-          <Badge variant="subtle" className="self-start">Course</Badge>
+          <Badge variant="subtle" className="self-start">
+            Course
+          </Badge>
           <h3 className="font-serif text-xl leading-tight tracking-tight text-(--primary) m-0">
             Three-column horizontal card example
           </h3>
           <p className="text-sm text-(--text-muted) m-0 max-w-prose">
-            Body slot takes flexible width. Use it for titles, headlines, and short
-            descriptions. The leading and trailing slots stay fixed-width on wide
-            screens.
+            Body slot takes flexible width. Use it for titles, headlines, and short descriptions.
+            The leading and trailing slots stay fixed-width on wide screens.
           </p>
         </Strip.Body>
         <Strip.Trail>

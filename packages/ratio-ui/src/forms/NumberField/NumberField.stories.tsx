@@ -140,12 +140,20 @@ export const AccessibleDescriptions: Story = {
   render: () => (
     <div>
       <p id="quantity-help">Caller quantity guidance.</p>
-      <NumberField label="Quantity" description="Choose a quantity." errorMessage="Quantity is invalid." isInvalid aria-describedby="quantity-help" />
+      <NumberField
+        label="Quantity"
+        description="Choose a quantity."
+        errorMessage="Quantity is invalid."
+        isInvalid
+        aria-describedby="quantity-help"
+      />
     </div>
   ),
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Quantity' });
-    await expect(input).toHaveAccessibleDescription('Choose a quantity. Quantity is invalid. Caller quantity guidance.');
+    await expect(input).toHaveAccessibleDescription(
+      'Choose a quantity. Quantity is invalid. Caller quantity guidance.',
+    );
     const ids = input.getAttribute('aria-describedby')!.split(/\s+/);
     await expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) await expect(document.getElementById(id)).not.toBeNull();

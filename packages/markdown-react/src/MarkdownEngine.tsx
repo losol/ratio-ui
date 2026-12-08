@@ -131,9 +131,7 @@ const DefaultTableRow: NonNullable<MarkdownRenderers['tableRow']> = (props) => <
 const DefaultTableHeadCell: NonNullable<MarkdownRenderers['tableHeadCell']> = (props) => (
   <th {...props} />
 );
-const DefaultTableCell: NonNullable<MarkdownRenderers['tableCell']> = (props) => (
-  <td {...props} />
-);
+const DefaultTableCell: NonNullable<MarkdownRenderers['tableCell']> = (props) => <td {...props} />;
 
 type ResolvedRenderers = Required<MarkdownRenderers>;
 
@@ -260,8 +258,7 @@ const MarkdownPre: Override<'pre'> = ({ children }) => {
   const codeEl = Array.isArray(children) ? children[0] : children;
   const codeProps =
     codeEl && typeof codeEl === 'object' && 'props' in codeEl
-      ? (codeEl as React.ReactElement<{ className?: string; children?: React.ReactNode }>)
-          .props
+      ? (codeEl as React.ReactElement<{ className?: string; children?: React.ReactNode }>).props
       : undefined;
   const raw = codeProps?.children;
   const text =
@@ -420,10 +417,7 @@ export const MarkdownEngine = ({
         ],
         // Per-tag concatenation, not a shallow spread: extending a tag the
         // default schema already covers must add to its allowlist, not replace it.
-        attributes: mergeAttributes(
-          defaultSchema.attributes,
-          sanitizeSchemaExtension.attributes
-        ),
+        attributes: mergeAttributes(defaultSchema.attributes, sanitizeSchemaExtension.attributes),
       }
     : defaultSchema;
 

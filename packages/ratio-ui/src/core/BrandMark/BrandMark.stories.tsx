@@ -27,7 +27,12 @@ const Logo = () => (
 // Drawn in currentColor, so it takes the band's ink.
 const BandLogo = () => (
   <svg viewBox="0 0 48 56" role="img" aria-label="Fjordby">
-    <path d="M2 2h44v26c0 14-10 22-22 26C12 50 2 42 2 28Z" fill="none" stroke="currentColor" strokeWidth="3" />
+    <path
+      d="M2 2h44v26c0 14-10 22-22 26C12 50 2 42 2 28Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+    />
     <path d="M10 34l8-10 6 7 5-5 9 8" fill="none" stroke="currentColor" strokeWidth="3" />
   </svg>
 );

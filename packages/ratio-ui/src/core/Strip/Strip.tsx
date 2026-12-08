@@ -19,7 +19,9 @@ import { cn } from '../../utils/cn';
 
 export type StripShadow = 'none' | 'xs' | 'sm' | 'md';
 
-export interface StripProps extends BorderProps, Pick<SpacingProps, 'margin' | 'marginX' | 'marginY' | 'marginTop' | 'marginBottom'> {
+export interface StripProps
+  extends BorderProps,
+    Pick<SpacingProps, 'margin' | 'marginX' | 'marginY' | 'marginTop' | 'marginBottom'> {
   children?: ReactNode;
   as?: React.ElementType;
   href?: string;
@@ -154,7 +156,11 @@ const StripRoot: React.FC<StripProps> = ({
   children,
   className,
   testId,
-  margin, marginX, marginY, marginTop, marginBottom,
+  margin,
+  marginX,
+  marginY,
+  marginTop,
+  marginBottom,
   ...border
 }) => {
   const Component: React.ElementType = as ?? (href ? 'a' : 'div');
@@ -164,7 +170,10 @@ const StripRoot: React.FC<StripProps> = ({
   const bgClasses = color ? surfaceBgClasses[color] : 'bg-card';
 
   const transitionClasses = hoverEffect ? 'transition-all duration-200 ease-out' : '';
-  const hoverShadow = shadow === 'none' ? 'hover:shadow-(--card-hover-shadow-tile)' : 'hover:shadow-(--card-hover-shadow)';
+  const hoverShadow =
+    shadow === 'none'
+      ? 'hover:shadow-(--card-hover-shadow-tile)'
+      : 'hover:shadow-(--card-hover-shadow)';
   const hoverClasses = hoverEffect
     ? cn('hover:border-(--primary) hover:-translate-y-px', hoverShadow)
     : '';
@@ -176,7 +185,11 @@ const StripRoot: React.FC<StripProps> = ({
   });
 
   const spacingClasses = buildSpacingClasses({
-    margin, marginX, marginY, marginTop, marginBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
   });
 
   // Slot separators echo the outer border on/off state. Signaled to

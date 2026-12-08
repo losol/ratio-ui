@@ -77,7 +77,9 @@ const CalloutPanel = ({
       <Panel.Header icon={<Icon />} className="pb-1.5">
         <Panel.Title className="text-(--panel-text)">{labels[key] ?? label}</Panel.Title>
       </Panel.Header>
-      <Panel.Body className="[&>:first-child]:mt-0 [&>:last-child]:mb-0 [&>:last-child]:pb-0">{children}</Panel.Body>
+      <Panel.Body className="[&>:first-child]:mt-0 [&>:last-child]:mb-0 [&>:last-child]:pb-0">
+        {children}
+      </Panel.Body>
     </Panel>
   );
 };

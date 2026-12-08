@@ -104,18 +104,14 @@ export const Loading = Template.bind({});
 Loading.args = {
   loading: true,
   children: 'Processing...',
-  actions: [
-    { id: 'action', label: 'Other action', onClick: fn() },
-  ],
+  actions: [{ id: 'action', label: 'Other action', onClick: fn() }],
 };
 
 export const Disabled = Template.bind({});
 Disabled.args = {
   disabled: true,
   children: 'Disabled',
-  actions: [
-    { id: 'action', label: 'Other action', onClick: fn() },
-  ],
+  actions: [{ id: 'action', label: 'Other action', onClick: fn() }],
 };
 
 export const AllVariants = () => {
@@ -137,11 +133,7 @@ export const AllVariants = () => {
       {variants.map((variant) => (
         <div key={variant} className="flex items-center gap-4">
           <span className="w-24 text-sm font-medium">{variant}</span>
-          <SplitButton
-            variant={variant}
-            onClick={fn()}
-            actions={actions}
-          >
+          <SplitButton variant={variant} onClick={fn()} actions={actions}>
             {variant}
           </SplitButton>
         </div>
@@ -153,9 +145,7 @@ export const AllVariants = () => {
 export const AllSizes = () => {
   const sizes: SplitButtonProps['size'][] = ['sm', 'md', 'lg'];
 
-  const actions = [
-    { id: 'action1', label: 'Action 1', onClick: fn() },
-  ];
+  const actions = [{ id: 'action1', label: 'Action 1', onClick: fn() }];
 
   return (
     <div className="space-y-4">

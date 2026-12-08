@@ -33,7 +33,14 @@ export const Default: Story = {
     const [bpm, setBpm] = useState(120);
     return (
       <Setting label="Tempo" description="Beats per minute">
-        <Counter value={bpm} onChange={setBpm} minValue={40} maxValue={240} step={4} formatValue={(v) => `${v} bpm`} />
+        <Counter
+          value={bpm}
+          onChange={setBpm}
+          minValue={40}
+          maxValue={240}
+          step={4}
+          formatValue={(v) => `${v} bpm`}
+        />
       </Setting>
     );
   },
@@ -59,7 +66,14 @@ export const ARow: Story = {
     return (
       <div className="flex flex-wrap items-end gap-4">
         <Setting label="Tempo">
-          <Counter value={bpm} onChange={setBpm} minValue={40} maxValue={240} step={4} formatValue={(v) => `${v} bpm`} />
+          <Counter
+            value={bpm}
+            onChange={setBpm}
+            minValue={40}
+            maxValue={240}
+            step={4}
+            formatValue={(v) => `${v} bpm`}
+          />
         </Setting>
         <Setting label="Meter">
           <ToggleButtonGroup

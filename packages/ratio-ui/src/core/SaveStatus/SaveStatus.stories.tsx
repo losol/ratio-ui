@@ -68,7 +68,12 @@ export const AutosavingForm: Story = {
             <SaveStatus status={state} savedAt={savedAt} />
           </span>
         </div>
-        <TextField name="title" label="Title" value={title} onChange={e => edit(e.target.value)} />
+        <TextField
+          name="title"
+          label="Title"
+          value={title}
+          onChange={(e) => edit(e.target.value)}
+        />
       </div>
     );
   },

@@ -87,7 +87,9 @@ export const ClassNameAndUnstyled: Story = {
       <TextField name="merged" label="Merged" className="font-mono" testId="merged" />
       <TextField name="bare" label="Unstyled" unstyled className="font-mono" testId="bare" />
       <Label className="uppercase">Merged label</Label>
-      <Label unstyled className="uppercase">Unstyled label</Label>
+      <Label unstyled className="uppercase">
+        Unstyled label
+      </Label>
       <Checkbox id="merged-check" className="w-6 h-6">
         <Checkbox.Label className="italic">Merged checkbox</Checkbox.Label>
       </Checkbox>
@@ -141,13 +143,21 @@ export const AccessibleDescriptions: Story = {
               multiline={multiline}
               noWrapper={multiline}
               description={hint ? 'Field guidance.' : undefined}
-              errors={error ? { [name]: { message: 'Please correct this field.' } } : { [name]: {} }}
+              errors={
+                error ? { [name]: { message: 'Please correct this field.' } } : { [name]: {} }
+              }
               aria-describedby=" caller-help  caller-extra caller-help "
             />
           );
         })}
         <TextField name="fallback" label="Fallback" description="Name-derived hint." />
-        <TextField name="dedup" label="Deduplicated" description="One hint." errors={{ dedup: { message: 'One error.' } }} aria-describedby="dedup-description dedup-error dedup-description" />
+        <TextField
+          name="dedup"
+          label="Deduplicated"
+          description="One hint."
+          errors={{ dedup: { message: 'One error.' } }}
+          aria-describedby="dedup-description dedup-error dedup-description"
+        />
         <TextField name="empty" id={undefined} label="Empty" errors={{ empty: {} }} />
       </div>
     );
@@ -157,13 +167,22 @@ export const AccessibleDescriptions: Story = {
     const fields = ['Email', 'Biography'].map((name) => canvas.getByRole('textbox', { name }));
     const check = async (hint: boolean, error: boolean) => {
       for (const field of fields) {
-        const ids = ['caller-help', 'caller-extra', ...(hint ? [`${field.id}-description`] : []), ...(error ? [`${field.id}-error`] : [])];
+        const ids = [
+          'caller-help',
+          'caller-extra',
+          ...(hint ? [`${field.id}-description`] : []),
+          ...(error ? [`${field.id}-error`] : []),
+        ];
         await expect(field).toHaveAttribute('aria-describedby', ids.join(' '));
-        await expect(field).toHaveAccessibleDescription(`Caller guidance. Extra guidance.${hint ? ' Field guidance.' : ''}${error ? ' Please correct this field.' : ''}`);
+        await expect(field).toHaveAccessibleDescription(
+          `Caller guidance. Extra guidance.${hint ? ' Field guidance.' : ''}${error ? ' Please correct this field.' : ''}`,
+        );
         for (const id of ids) {
           await expect(canvasElement.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
         }
-        await expect(field).toHaveAccessibleName(field.tagName === 'TEXTAREA' ? 'Biography' : 'Email');
+        await expect(field).toHaveAccessibleName(
+          field.tagName === 'TEXTAREA' ? 'Biography' : 'Email',
+        );
       }
     };
     await check(true, true);
@@ -176,8 +195,14 @@ export const AccessibleDescriptions: Story = {
     await check(true, false);
     await userEvent.click(canvas.getByRole('button', { name: 'Toggle error' }));
     await check(true, true);
-    await expect(canvas.getByRole('textbox', { name: 'Fallback' })).toHaveAttribute('aria-describedby', 'fallback-description');
-    await expect(canvas.getByRole('textbox', { name: 'Deduplicated' })).toHaveAttribute('aria-describedby', 'dedup-description dedup-error');
+    await expect(canvas.getByRole('textbox', { name: 'Fallback' })).toHaveAttribute(
+      'aria-describedby',
+      'fallback-description',
+    );
+    await expect(canvas.getByRole('textbox', { name: 'Deduplicated' })).toHaveAttribute(
+      'aria-describedby',
+      'dedup-description dedup-error',
+    );
     const empty = canvas.getByRole('textbox', { name: 'Empty' });
     await expect(empty).toHaveAttribute('id', 'empty');
     await expect(empty).not.toHaveAttribute('aria-describedby');

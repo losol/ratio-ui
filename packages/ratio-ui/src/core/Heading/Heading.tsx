@@ -17,9 +17,7 @@ const sizeClasses: Record<HeadingSize, string> = {
   lg: 'text-4xl',
 };
 
-export interface HeadingProps
-  extends SpacingProps,
-    React.HTMLAttributes<HTMLHeadingElement> {
+export interface HeadingProps extends SpacingProps, React.HTMLAttributes<HTMLHeadingElement> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   /**
    * Visual scale, decoupled from the semantic level. Unset (default) keeps

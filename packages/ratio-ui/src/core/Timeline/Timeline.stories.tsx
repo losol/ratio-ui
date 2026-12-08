@@ -26,11 +26,7 @@ export const Basic: Story = {
         title="Payment method updated"
         actor="Ada Lovelace"
       />
-      <Timeline.Item
-        timestamp="2026-04-19 11:00"
-        title="Order verified"
-        status="info"
-      />
+      <Timeline.Item timestamp="2026-04-19 11:00" title="Order verified" status="info" />
     </Timeline>
   ),
 };
@@ -45,7 +41,7 @@ export const WithMetadata: Story = {
         actor="Ada Lovelace"
       >
         <pre className="rounded bg-neutral-100 p-2 text-xs dark:bg-neutral-900">
-{JSON.stringify({ orderId: 42, total: 1200 }, null, 2)}
+          {JSON.stringify({ orderId: 42, total: 1200 }, null, 2)}
         </pre>
       </Timeline.Item>
       <Timeline.Item
@@ -53,7 +49,9 @@ export const WithMetadata: Story = {
         title="Payment method updated"
         actor="Ada Lovelace"
       >
-        <div>Changed from <strong>Email invoice</strong> to <strong>EHF invoice</strong>.</div>
+        <div>
+          Changed from <strong>Email invoice</strong> to <strong>EHF invoice</strong>.
+        </div>
       </Timeline.Item>
     </Timeline>
   ),
@@ -69,7 +67,12 @@ export const Markers: Story = {
     <Timeline {...args}>
       <Timeline.Item timestamp="10:00" title="Filled dot — an outcome" status="success" />
       <Timeline.Item timestamp="10:05" title="Hollow ring — a point in the series" marker="ring" />
-      <Timeline.Item timestamp="10:10" title="Ring in a status color" marker="ring" status="warning" />
+      <Timeline.Item
+        timestamp="10:10"
+        title="Ring in a status color"
+        marker="ring"
+        status="warning"
+      />
     </Timeline>
   ),
 };
@@ -131,7 +134,8 @@ export const ActivityFeed: Story = {
             status="info"
             title={
               <>
-                <strong>Order 1042</strong> was sent as an EHF invoice to <strong>Bergen kommune</strong>
+                <strong>Order 1042</strong> was sent as an EHF invoice to{' '}
+                <strong>Bergen kommune</strong>
               </>
             }
           />
@@ -194,8 +198,17 @@ export const Grouped: Story = {
   render: (args) => (
     <Timeline {...args}>
       <Timeline.Group label="Registration">
-        <Timeline.Item timestamp="2026-04-19 10:22" title="Order created" status="success" actor="Ada Lovelace" />
-        <Timeline.Item timestamp="2026-04-19 10:25" title="Payment method updated" actor="Ada Lovelace" />
+        <Timeline.Item
+          timestamp="2026-04-19 10:22"
+          title="Order created"
+          status="success"
+          actor="Ada Lovelace"
+        />
+        <Timeline.Item
+          timestamp="2026-04-19 10:25"
+          title="Payment method updated"
+          actor="Ada Lovelace"
+        />
       </Timeline.Group>
       <Timeline.Group label="Fulfilment">
         <Timeline.Item timestamp="2026-04-20 09:00" title="Invoice sent" status="info" />

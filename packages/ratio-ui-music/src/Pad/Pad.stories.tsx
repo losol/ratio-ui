@@ -41,7 +41,9 @@ const panel: CSSProperties = {
 };
 
 /** The same pads on a light surface and in a `.surface-dark` scope. */
-function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+function OnBothSurfaces({
+  children,
+}: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <div className="surface-light" style={panel}>
@@ -74,12 +76,24 @@ function Held(props: Readonly<PadProps>) {
 }
 
 /** A pointer event on the pad, as a browser sends it. */
-const send = (pad: HTMLElement, type: 'pointerdown' | 'pointerup', pointerId: number, pointerType = 'touch') =>
-  pad.dispatchEvent(new PointerEvent(type, { pointerId, pointerType, bubbles: true, cancelable: true, button: 0 }));
+const send = (
+  pad: HTMLElement,
+  type: 'pointerdown' | 'pointerup',
+  pointerId: number,
+  pointerType = 'touch',
+) =>
+  pad.dispatchEvent(
+    new PointerEvent(type, { pointerId, pointerType, bubbles: true, cancelable: true, button: 0 }),
+  );
 
 const noViolations = async (root: HTMLElement, exclude: string[] = []) => {
   const report = await axe.run({ include: [root], exclude: exclude.map((selector) => [selector]) });
-  await expect(report.violations.map((violation) => `${violation.id}: ${violation.help} ${violation.nodes.map((node) => `${node.target.join(' ')}: ${node.any.map((check) => check.message).join('|')}`).join(' ;; ')}`)).toEqual([]);
+  await expect(
+    report.violations.map(
+      (violation) =>
+        `${violation.id}: ${violation.help} ${violation.nodes.map((node) => `${node.target.join(' ')}: ${node.any.map((check) => check.message).join('|')}`).join(' ;; ')}`,
+    ),
+  ).toEqual([]);
 };
 
 /** A full-width tap target. A mouse press goes down and comes up; the pad shows held in between. */
@@ -87,7 +101,9 @@ export const Wide: Story = {
   args: { shape: 'wide', testId: 'pad' },
   render: (args) => (
     <OnBothSurfaces>
-      {(surface) => <Held {...args} aria-label={`Tap here on a ${surface} surface`} testId={`pad-${surface}`} />}
+      {(surface) => (
+        <Held {...args} aria-label={`Tap here on a ${surface} surface`} testId={`pad-${surface}`} />
+      )}
     </OnBothSurfaces>
   ),
   play: async ({ args, canvasElement }) => {
@@ -115,7 +131,12 @@ export const Grid: Story = {
       {(surface) => (
         <div
           data-testid={`grid-${surface}`}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.5rem', maxWidth: 480 }}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            gap: '0.5rem',
+            maxWidth: 480,
+          }}
         >
           {['Horn', 'Bell', 'Wave', 'Gull', 'Rope', 'Engine', 'Deck', 'Quay'].map((name, index) => (
             <Held
@@ -146,7 +167,9 @@ export const Grid: Story = {
       await expect(pad(3)).toHaveAttribute('data-held', 'true');
       await expect(getComputedStyle(pad(8)).borderTopStyle).toBe('dashed');
       // The selected pad has a border that the others lack.
-      await expect(getComputedStyle(pad(2)).borderTopColor).not.toBe(getComputedStyle(pad(1)).borderTopColor);
+      await expect(getComputedStyle(pad(2)).borderTopColor).not.toBe(
+        getComputedStyle(pad(1)).borderTopColor,
+      );
       // The corner text is drawn and stays out of the accessible name.
       await expect(within(pad(1)).getByText('1')).toBeVisible();
       await expect(canvas.getAllByRole('button', { name: '4 Gull' })).toHaveLength(2);
@@ -164,7 +187,14 @@ export const Dimmed: Story = {
   render: (args) => (
     <OnBothSurfaces>
       {(surface) => (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.5rem', maxWidth: 480 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            gap: '0.5rem',
+            maxWidth: 480,
+          }}
+        >
           <Pad {...args} aria-label="1 Horn" corner={1} testId={`pad-${surface}-plain`}>
             Horn
           </Pad>
@@ -174,7 +204,14 @@ export const Dimmed: Story = {
           <Pad {...args} aria-label="3 Wave" corner={3} dimmed held testId={`pad-${surface}-held`}>
             Wave
           </Pad>
-          <Pad {...args} aria-label="4 Gull" corner={4} dimmed selected testId={`pad-${surface}-selected`}>
+          <Pad
+            {...args}
+            aria-label="4 Gull"
+            corner={4}
+            dimmed
+            selected
+            testId={`pad-${surface}-selected`}
+          >
             Gull
           </Pad>
         </div>
@@ -184,7 +221,8 @@ export const Dimmed: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     for (const surface of ['light', 'dark']) {
-      const style = (name: string) => getComputedStyle(canvas.getByTestId(`pad-${surface}-${name}`));
+      const style = (name: string) =>
+        getComputedStyle(canvas.getByTestId(`pad-${surface}-${name}`));
       const dimmed = canvas.getByTestId(`pad-${surface}-dimmed`);
       // No opacity: the pad and its text are drawn at full strength.
       await expect(style('dimmed').opacity).toBe('1');
@@ -245,13 +283,21 @@ export const Keyboard: Story = {
     await user.keyboard(' ');
     await expect(args.onDown).toHaveBeenCalledTimes(2);
     await expect(args.onUp).toHaveBeenCalledTimes(2);
-    await expect(args.onDown).toHaveBeenLastCalledWith(expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }));
+    await expect(args.onDown).toHaveBeenLastCalledWith(
+      expect.objectContaining({ source: 'key:Space', pointerType: 'keyboard' }),
+    );
   },
 };
 
 /** What Civitas' tap pad is: not in the Tab order, named by `aria-label`, found by its test id. */
 export const NotFocusable: Story = {
-  args: { shape: 'wide', focusable: false, 'aria-label': 'Tap here to the beat', testId: 'tap-pad', children: 'Tap here' },
+  args: {
+    shape: 'wide',
+    focusable: false,
+    'aria-label': 'Tap here to the beat',
+    testId: 'tap-pad',
+    children: 'Tap here',
+  },
   render: (args) => <Held {...args} />,
   play: async ({ args, canvasElement }) => {
     const user = userEvent.setup();

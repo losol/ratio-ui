@@ -61,7 +61,7 @@ export const MarkdownContent = ({
         renderers={ratioRenderers}
         // Consumers who wired callouts up themselves may pass the plugin too;
         // running it once is enough.
-        remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter(p => p !== remarkCallout)]}
+        remarkPlugins={[remarkCallout, ...(remarkPlugins ?? []).filter((p) => p !== remarkCallout)]}
         sanitizeSchemaExtension={
           sanitizeSchemaExtension
             ? mergeSanitizeSchemas(calloutSanitizeSchema, sanitizeSchemaExtension)

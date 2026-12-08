@@ -46,7 +46,7 @@ export const Default: Story = {
 export const Status: Story = {
   render: () => (
     <Stack gap="sm">
-      {(['neutral', 'info', 'success', 'warning', 'error'] as const).map(status => (
+      {(['neutral', 'info', 'success', 'warning', 'error'] as const).map((status) => (
         <Panel key={status} status={status} accent="flush">
           <Panel.Header>
             <Panel.Title>{status}</Panel.Title>
@@ -66,7 +66,7 @@ export const Status: Story = {
 export const Accent: Story = {
   render: () => (
     <Stack gap="sm">
-      {(['none', 'pill', 'flush', 'top', 'ring', 'tint'] as const).map(accent => (
+      {(['none', 'pill', 'flush', 'top', 'ring', 'tint'] as const).map((accent) => (
         <Panel key={accent} status="info" accent={accent}>
           <Panel.Header>
             <Panel.Title>accent="{accent}"</Panel.Title>
@@ -86,7 +86,7 @@ export const Accent: Story = {
 export const Surface: Story = {
   render: () => (
     <Stack gap="sm">
-      {(['filled', 'card', 'outline', 'transparent'] as const).map(surface => (
+      {(['filled', 'card', 'outline', 'transparent'] as const).map((surface) => (
         <Panel key={surface} status="info" surface={surface}>
           <Panel.Header>
             <Panel.Title>surface="{surface}"</Panel.Title>
@@ -105,7 +105,7 @@ export const Surface: Story = {
 export const Size: Story = {
   render: () => (
     <Stack gap="sm">
-      {(['sm', 'md', 'lg'] as const).map(size => (
+      {(['sm', 'md', 'lg'] as const).map((size) => (
         <Panel key={size} status="info" accent="flush" size={size}>
           <Panel.Header>
             <Panel.Title>size="{size}"</Panel.Title>
@@ -133,8 +133,8 @@ export const Composed: Story = {
         <Panel.Description>Due 12 March 2026</Panel.Description>
       </Panel.Header>
       <Panel.Body>
-        We have not registered a payment for your booking. The seat is held until the
-        deadline passes.
+        We have not registered a payment for your booking. The seat is held until the deadline
+        passes.
       </Panel.Body>
       <Panel.Footer>
         <Button variant="outline" size="sm">
@@ -206,7 +206,7 @@ export const Controlled: Story = {
             collapsible
             surface="card"
             open={open[i]}
-            onToggle={next => setOpen(prev => prev.map((v, j) => (j === i ? next : v)))}
+            onToggle={(next) => setOpen((prev) => prev.map((v, j) => (j === i ? next : v)))}
           >
             <Panel.Header>
               <Panel.Title>{title}</Panel.Title>
@@ -259,12 +259,8 @@ export const MetaRows: Story = {
         <Panel.Title>Practical information</Panel.Title>
       </Panel.Header>
       <Panel.Meta>
-        <DescriptionList.Description term="Location">
-          Central Library
-        </DescriptionList.Description>
-        <DescriptionList.Description term="Date">
-          12–14 June 2026
-        </DescriptionList.Description>
+        <DescriptionList.Description term="Location">Central Library</DescriptionList.Description>
+        <DescriptionList.Description term="Date">12–14 June 2026</DescriptionList.Description>
         <DescriptionList.Description term="Price">£340</DescriptionList.Description>
       </Panel.Meta>
     </Panel>
@@ -304,8 +300,8 @@ export const StaticContent: Story = {
         <Panel.Title>Rendered with the page</Panel.Title>
       </Panel.Header>
       <Panel.Body>
-        This panel carries a status colour but announces nothing — it was in the
-        document when it loaded.
+        This panel carries a status colour but announces nothing — it was in the document when it
+        loaded.
       </Panel.Body>
     </Panel>
   ),
@@ -318,7 +314,9 @@ export const StaticContent: Story = {
 export const DismissLabelPrecedence: Story = {
   render: () => (
     <Stack gap="md">
-      <Panel dismissible onDismiss={() => {}}>Default name</Panel>
+      <Panel dismissible onDismiss={() => {}}>
+        Default name
+      </Panel>
       <Panel dismissible onDismiss={() => {}} dismissLabel="Skjul (gammel prop)">
         Deprecated prop
       </Panel>

@@ -12,11 +12,13 @@ type Story = StoryObj<typeof meta>;
 export const Localized: Story = {
   args: {
     'aria-label': 'Brødsmuler',
-    children: <>
-      <Breadcrumb href="/nb">Hjem</Breadcrumb>
-      <Breadcrumb href="/nb/tjenester#school">Skole og utdanning</Breadcrumb>
-      <Breadcrumb>Regning</Breadcrumb>
-    </>,
+    children: (
+      <>
+        <Breadcrumb href="/nb">Hjem</Breadcrumb>
+        <Breadcrumb href="/nb/tjenester#school">Skole og utdanning</Breadcrumb>
+        <Breadcrumb>Regning</Breadcrumb>
+      </>
+    ),
   },
   play: async ({ canvasElement }) => {
     const list = within(canvasElement).getByRole('list', { name: 'Brødsmuler' });

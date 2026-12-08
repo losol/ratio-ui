@@ -24,7 +24,7 @@ const bold10 = { size: 10, weight: 'bold' as const, letterSpacing: 0 };
 describe('posterTypeface', () => {
   const at100 = { size: 100, weight: 'bold' as const, letterSpacing: 0 };
 
-  it('measures the standard theme\'s body face, Source Sans 3', () => {
+  it("measures the standard theme's body face, Source Sans 3", () => {
     const sans = posterTypeface('Source Sans 3');
     expect(sans.family).toBe('"Source Sans 3", sans-serif');
     // "a": 504 regular, 527 bold, thousandths of an em.
@@ -39,8 +39,8 @@ describe('posterTypeface', () => {
   });
 
   it('has every face the themes ship, each with its own widths', () => {
-    const widths = ['Source Sans 3', 'Source Serif 4', 'Fira Sans', 'Fira Sans Condensed'].map(family =>
-      posterTypeface(family).measure('Secret Santa', at100),
+    const widths = ['Source Sans 3', 'Source Serif 4', 'Fira Sans', 'Fira Sans Condensed'].map(
+      (family) => posterTypeface(family).measure('Secret Santa', at100),
     );
     expect(new Set(widths).size).toBe(4);
     expect(posterTypeface('Source Serif 4').family).toBe('"Source Serif 4", serif');
@@ -51,10 +51,12 @@ describe('posterTypeface', () => {
   it('sets an unknown family in its name, measured as Source Sans 3', () => {
     const other = posterTypeface('Comic Neue');
     expect(other.family).toBe('"Comic Neue", sans-serif');
-    expect(other.measure('Hello', at100)).toBe(posterTypeface('Source Sans 3').measure('Hello', at100));
+    expect(other.measure('Hello', at100)).toBe(
+      posterTypeface('Source Sans 3').measure('Hello', at100),
+    );
   });
 
-  it('gives a theme\'s display and body faces, by default the standard theme\'s', () => {
+  it("gives a theme's display and body faces, by default the standard theme's", () => {
     expect(posterTypefaces().display.family).toBe('"Source Serif 4", serif');
     expect(posterTypefaces().body.family).toBe('"Source Sans 3", sans-serif');
     const bureau = posterTypefaces({ display: 'Fira Sans', body: 'Fira Sans' });
@@ -70,7 +72,7 @@ describe('posterTypeface', () => {
 describe('wrapText', () => {
   it('breaks between words to fit the width', () => {
     // 10 characters per line at size 10 in 50 units.
-    expect(wrapText('one two three four', 50, bold10, half).map(l => l.text)).toEqual([
+    expect(wrapText('one two three four', 50, bold10, half).map((l) => l.text)).toEqual([
       'one two',
       'three four',
     ]);
@@ -87,7 +89,7 @@ describe('wrapText', () => {
   });
 
   it('splits a word wider than the box', () => {
-    expect(wrapText('abcdefghij', 20, bold10, half).map(l => l.text)).toEqual([
+    expect(wrapText('abcdefghij', 20, bold10, half).map((l) => l.text)).toEqual([
       'abcd',
       'efgh',
       'ij',
@@ -136,7 +138,7 @@ describe('fitText', () => {
     );
     expect(fitted.overflow).toBe(true);
     expect(fitted.font.size).toBe(10);
-    expect(fitted.lines.map(l => l.text)).toEqual(['aaaa bbbb', 'cccc dddd…']);
+    expect(fitted.lines.map((l) => l.text)).toEqual(['aaaa bbbb', 'cccc dddd…']);
   });
 });
 
@@ -170,17 +172,23 @@ describe('layoutPoster', () => {
       body: 'Hello',
       signature: 'The mayor',
     });
-    expect(layout.layers.map(l => l.kind)).toEqual(['rect', 'image', 'text', 'text', 'rect']);
+    expect(layout.layers.map((l) => l.kind)).toEqual(['rect', 'image', 'text', 'text', 'rect']);
     expect(layout.layers[0]).toMatchObject({ fill: '#fafafa', width: 1080, height: 1080 });
     // The frame's stroke is centred on its line, so its outer side is at the inset.
-    expect(layout.layers[4]).toMatchObject({ x: 98, y: 98, width: 884, stroke: '#3f8aa0', strokeWidth: 16 });
+    expect(layout.layers[4]).toMatchObject({
+      x: 98,
+      y: 98,
+      width: 884,
+      stroke: '#3f8aa0',
+      strokeWidth: 16,
+    });
   });
 
   it('leaves out slots with no content', () => {
     const layout = layoutPoster(template, { body: 'Hello', signature: '  ', photo: null });
-    expect(layout.layers.filter(l => l.kind === 'text').map(l => (l as PosterTextLayer).slot)).toEqual([
-      'body',
-    ]);
+    expect(
+      layout.layers.filter((l) => l.kind === 'text').map((l) => (l as PosterTextLayer).slot),
+    ).toEqual(['body']);
   });
 
   it('places text by alignment, inherits the colour and centres it vertically', () => {
@@ -207,7 +215,9 @@ describe('layoutPoster', () => {
     expect(body.overflow).toBe(false);
     // Each line keeps two percent of the box spare.
     for (const line of body.lines) {
-      expect(posterTypeface('Source Sans 3').measure(line.text, body.font)).toBeLessThanOrEqual(780 * 0.98);
+      expect(posterTypeface('Source Sans 3').measure(line.text, body.font)).toBeLessThanOrEqual(
+        780 * 0.98,
+      );
     }
     expect(fitted.overflow).toEqual([]);
 
@@ -215,15 +225,20 @@ describe('layoutPoster', () => {
     expect(tooLong.overflow).toEqual(['body']);
   });
 
-  it('sets each slot in the theme\'s face for its role', () => {
+  it("sets each slot in the theme's face for its role", () => {
     const slots: PosterTemplate['slots'] = {
-      title: { kind: 'text', box: { x: 0, y: 0, width: 400, height: 100 }, size: 20, font: 'display' },
+      title: {
+        kind: 'text',
+        box: { x: 0, y: 0, width: 400, height: 100 },
+        size: 20,
+        font: 'display',
+      },
       body: { kind: 'text', box: { x: 0, y: 100, width: 400, height: 100 }, size: 20 },
     };
     const families = (fonts?: { display: string; body: string }) =>
       layoutPoster({ width: 400, height: 200, slots }, { title: 'A', body: 'B' }, { fonts })
         .layers.filter((l): l is PosterTextLayer => l.kind === 'text')
-        .map(l => l.family);
+        .map((l) => l.family);
     expect(families()).toEqual(['"Source Serif 4", serif', '"Source Sans 3", sans-serif']);
     expect(families({ display: 'Fira Sans Condensed', body: 'Fira Sans' })).toEqual([
       '"Fira Sans Condensed", sans-serif',
@@ -236,7 +251,14 @@ describe('layoutPoster', () => {
       {
         width: 400,
         height: 100,
-        slots: { title: { kind: 'text', box: { x: 0, y: 0, width: 400, height: 100 }, size: 20, uppercase: true } },
+        slots: {
+          title: {
+            kind: 'text',
+            box: { x: 0, y: 0, width: 400, height: 100 },
+            size: 20,
+            uppercase: true,
+          },
+        },
       },
       { title: 'drift i adventstid' },
     );

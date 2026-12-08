@@ -33,7 +33,7 @@ const Surface: React.FC<{ label: string; children: React.ReactNode }> = ({ label
 /** The story in Bureau light and Bureau dark, side by side, on the theme's own paper. */
 export const BothModes: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-    {(['light', 'dark'] as ColorScheme[]).map(scheme => (
+    {(['light', 'dark'] as ColorScheme[]).map((scheme) => (
       <RatioProvider key={scheme} colorScheme={scheme}>
         <Surface label={`bureau · ${scheme}`}>{children}</Surface>
       </RatioProvider>

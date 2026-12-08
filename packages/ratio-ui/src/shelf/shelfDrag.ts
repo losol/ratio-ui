@@ -73,7 +73,8 @@ export function surfaceAt(clientX: number, clientY: number): SurfaceEntry | null
   let hit: SurfaceEntry | null = null;
   surfaces.forEach((entry) => {
     const box = entry.el.getBoundingClientRect();
-    if (clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom) hit = entry;
+    if (clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom)
+      hit = entry;
   });
   return hit;
 }

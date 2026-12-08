@@ -33,7 +33,7 @@ export const InRoomRows: Story = {
         { room: '# speakers', count: 3, mention: false, label: '3 unread' },
         { room: '# volunteers', count: 5, mention: true, label: '5 unread, mentioned' },
         { room: '# av-support', count: 0, mention: true, label: 'mentioned' },
-      ].map(row => (
+      ].map((row) => (
         <li key={row.room} className="flex items-center justify-between rounded px-2.5 py-1.5">
           <span className={row.count || row.mention ? 'font-semibold' : 'text-(--text-muted)'}>
             {row.room}

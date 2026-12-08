@@ -116,7 +116,12 @@ export const AdminSidebar: Story = {
     const [collapsed, setCollapsed] = useState(false);
     return (
       <div className="flex h-[480px] items-start overflow-hidden">
-        <Sidebar aria-label="Archive console" top={0} collapsed={collapsed} style={{ height: '100%' }}>
+        <Sidebar
+          aria-label="Archive console"
+          top={0}
+          collapsed={collapsed}
+          style={{ height: '100%' }}
+        >
           <Sidebar.Header>{wordmark(collapsed)}</Sidebar.Header>
           <Sidebar.Body className={collapsed ? 'px-2' : undefined}>
             {archiveNav(collapsed)}
@@ -138,8 +143,8 @@ export const AdminSidebar: Story = {
           </Sidebar.Footer>
         </Sidebar>
         <main className="flex-1 p-8 text-sm text-(--text-muted)">
-          The sidebar keeps its header and footer pinned while the navigation
-          scrolls between them. Collapse it to get the icon rail.
+          The sidebar keeps its header and footer pinned while the navigation scrolls between them.
+          Collapse it to get the icon rail.
         </main>
       </div>
     );
@@ -180,10 +185,9 @@ export const ConsoleShell: Story = {
           <main className="h-full flex-1 overflow-y-auto p-8">
             <h1 className="font-serif text-2xl font-bold">Archive dashboard</h1>
             <p className="mt-2 max-w-[52ch] text-sm text-(--text-muted)">
-              Toggle the burger in the topbar: the sidebar animates between the
-              wide navigation and a 64px icon rail — the same NavTree, with
-              icon tooltips carrying the labels. The Library of Alexandria
-              would have approved of saving space; the Pinakes squeezed the
+              Toggle the burger in the topbar: the sidebar animates between the wide navigation and
+              a 64px icon rail — the same NavTree, with icon tooltips carrying the labels. The
+              Library of Alexandria would have approved of saving space; the Pinakes squeezed the
               whole collection into 120 scroll-cases.
             </p>
           </main>
@@ -289,8 +293,8 @@ export const DarkRail: Story = {
           <Heading as="h1">Readers</Heading>
         </Heading.Group>
         <p className="mt-2 max-w-[52ch] text-sm text-(--text-muted)">
-          The rail is pinned to the dark set while the page keeps the theme.
-          The record's name lives in the rail, so the H1 is the section.
+          The rail is pinned to the dark set while the page keeps the theme. The record's name lives
+          in the rail, so the H1 is the section.
         </p>
       </main>
     </div>

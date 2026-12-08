@@ -101,8 +101,16 @@ export const Text: React.FC<TextProps> = ({
   transform,
   className = '',
   icon,
-  padding, paddingX, paddingY, paddingTop, paddingBottom,
-  margin, marginX, marginY, marginTop, marginBottom,
+  padding,
+  paddingX,
+  paddingY,
+  paddingTop,
+  paddingBottom,
+  margin,
+  marginX,
+  marginY,
+  marginTop,
+  marginBottom,
   gap,
   testId,
   ...restHtmlProps
@@ -116,16 +124,24 @@ export const Text: React.FC<TextProps> = ({
     weight && weightClasses[weight],
     family && familyClasses[family],
     transform && transformClasses[transform],
-    buildSpacingClasses({ padding, paddingX, paddingY, paddingTop, paddingBottom, margin, marginX, marginY, marginTop, marginBottom, gap }),
+    buildSpacingClasses({
+      padding,
+      paddingX,
+      paddingY,
+      paddingTop,
+      paddingBottom,
+      margin,
+      marginX,
+      marginY,
+      marginTop,
+      marginBottom,
+      gap,
+    }),
     className,
   );
 
   return (
-    <Component
-      className={classes || undefined}
-      data-testid={testId}
-      {...restHtmlProps}
-    >
+    <Component className={classes || undefined} data-testid={testId} {...restHtmlProps}>
       {icon && <span className="mr-2 inline-flex items-center">{icon}</span>}
       {renderable}
     </Component>

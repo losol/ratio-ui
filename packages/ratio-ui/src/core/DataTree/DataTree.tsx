@@ -19,10 +19,7 @@ interface DataNodeBase {
  * are mutually exclusive — the union enforces it at the type level.
  */
 export type DataNode = DataNodeBase &
-  (
-    | { value?: React.ReactNode; children?: never }
-    | { value?: never; children: DataNode[] }
-  );
+  ({ value?: React.ReactNode; children?: never } | { value?: never; children: DataNode[] });
 
 export interface DataTreeProps {
   nodes: DataNode[];
@@ -64,13 +61,7 @@ function Leaf({ node }: { node: DataNode }): React.ReactElement {
  * One level, plain semantics: a single <dl> holding leaf rows and nested
  * groups (group term = <dt>, nested tree = <dd>). Used when not collapsible.
  */
-function PlainLevel({
-  nodes,
-  path,
-}: {
-  nodes: DataNode[];
-  path: string;
-}): React.ReactElement {
+function PlainLevel({ nodes, path }: { nodes: DataNode[]; path: string }): React.ReactElement {
   return (
     <dl className="datatree__dl">
       {nodes.map((node, i) => {
@@ -115,7 +106,7 @@ function CollapsibleLevel({
       out.push(
         <dl className="datatree__dl" key={`dl-${out.length}`}>
           {leafRun}
-        </dl>
+        </dl>,
       );
       leafRun = [];
     }
@@ -139,7 +130,7 @@ function CollapsibleLevel({
               defaultOpenDepth={defaultOpenDepth}
             />
           </div>
-        </details>
+        </details>,
       );
     } else {
       leafRun.push(<Leaf node={node} key={key} />);
@@ -176,12 +167,7 @@ export function DataTree({
   return (
     <div className={classes}>
       {collapsible ? (
-        <CollapsibleLevel
-          nodes={nodes}
-          depth={0}
-          path="root"
-          defaultOpenDepth={defaultOpenDepth}
-        />
+        <CollapsibleLevel nodes={nodes} depth={0} path="root" defaultOpenDepth={defaultOpenDepth} />
       ) : (
         <PlainLevel nodes={nodes} path="root" />
       )}

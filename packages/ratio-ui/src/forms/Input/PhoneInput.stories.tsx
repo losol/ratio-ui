@@ -24,13 +24,7 @@ const errorMessages: Record<string, string> = {
   maxLength: 'Phone number must be at most 15 digits',
 };
 
-const DemoWrapper = ({
-  children,
-  value,
-}: {
-  children: React.ReactNode;
-  value: string | null;
-}) => (
+const DemoWrapper = ({ children, value }: { children: React.ReactNode; value: string | null }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
     {children}
     <div>
@@ -171,7 +165,11 @@ export const AccessibleDescriptions: Story = {
           name="contactPhone"
           label="Contact phone"
           description={hint ? 'National number only.' : undefined}
-          errors={externalError ? { contactPhone: { message: 'Server rejected number.' } } : { contactPhone: {} }}
+          errors={
+            externalError
+              ? { contactPhone: { message: 'Server rejected number.' } }
+              : { contactPhone: {} }
+          }
           aria-describedby="phone-caller-help phone-caller-help"
         />
       </div>
@@ -182,19 +180,30 @@ export const AccessibleDescriptions: Story = {
     const number = canvas.getByRole('textbox', { name: 'Contact phone' });
     await expect(number).toHaveAttribute('id', 'custom-phone');
     await expect(number).toHaveAttribute('name', 'contactPhone');
-    await expect(number).toHaveAttribute('aria-describedby', 'phone-caller-help custom-phone-description custom-phone-error');
-    await expect(number).toHaveAccessibleDescription('Caller phone guidance. National number only. Server rejected number.');
+    await expect(number).toHaveAttribute(
+      'aria-describedby',
+      'phone-caller-help custom-phone-description custom-phone-error',
+    );
+    await expect(number).toHaveAccessibleDescription(
+      'Caller phone guidance. National number only. Server rejected number.',
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Toggle server error' }));
-    await expect(number).toHaveAccessibleDescription('Caller phone guidance. National number only.');
+    await expect(number).toHaveAccessibleDescription(
+      'Caller phone guidance. National number only.',
+    );
     await expect(number).not.toHaveAttribute('aria-invalid');
     await userEvent.type(number, '123');
     await userEvent.tab();
-    await expect(number).toHaveAccessibleDescription('Caller phone guidance. National number only. Norwegian phone numbers must be exactly 8 digits');
+    await expect(number).toHaveAccessibleDescription(
+      'Caller phone guidance. National number only. Norwegian phone numbers must be exactly 8 digits',
+    );
     await expect(number).toHaveAttribute('aria-invalid', 'true');
     await expect(number).toHaveAccessibleName('Contact phone');
     await userEvent.type(number, '45678');
     await userEvent.tab();
-    await expect(number).toHaveAccessibleDescription('Caller phone guidance. National number only.');
+    await expect(number).toHaveAccessibleDescription(
+      'Caller phone guidance. National number only.',
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Toggle phone hint' }));
     await expect(number).toHaveAttribute('aria-describedby', 'phone-caller-help');
     await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();

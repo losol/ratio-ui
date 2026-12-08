@@ -93,9 +93,21 @@ export interface SelectProps {
 
 /** Per-size trigger / icon / option metrics. */
 const SIZE: Record<SelectSize, { trigger: string; icon: string; item: string }> = {
-  sm: { trigger: 'px-2 py-1 text-xs rounded-md', icon: 'h-3.5 w-3.5', item: 'px-2 py-1 text-xs rounded' },
-  md: { trigger: 'px-2.5 py-1.5 text-sm rounded-lg', icon: 'h-4 w-4', item: 'px-2 py-1.5 text-sm rounded-md' },
-  lg: { trigger: 'px-3 py-2 text-base rounded-lg', icon: 'h-5 w-5', item: 'px-2.5 py-2 text-base rounded-md' },
+  sm: {
+    trigger: 'px-2 py-1 text-xs rounded-md',
+    icon: 'h-3.5 w-3.5',
+    item: 'px-2 py-1 text-xs rounded',
+  },
+  md: {
+    trigger: 'px-2.5 py-1.5 text-sm rounded-lg',
+    icon: 'h-4 w-4',
+    item: 'px-2 py-1.5 text-sm rounded-md',
+  },
+  lg: {
+    trigger: 'px-3 py-2 text-base rounded-lg',
+    icon: 'h-5 w-5',
+    item: 'px-2.5 py-2 text-base rounded-md',
+  },
 };
 
 const styles = {
@@ -199,9 +211,7 @@ export const Select: React.FC<SelectProps> = ({
         className={cn(
           styles.trigger,
           SIZE[size].trigger,
-          isInvalid
-            ? 'border-error hover:border-error'
-            : 'border-border-1',
+          isInvalid ? 'border-error hover:border-error' : 'border-border-1',
         )}
       >
         <SelectValue className={styles.value}>
@@ -211,7 +221,10 @@ export const Select: React.FC<SelectProps> = ({
             </span>
           )}
         </SelectValue>
-        <ChevronDown className={cn(SIZE[size].icon, 'shrink-0 text-(--text-subtle)')} aria-hidden="true" />
+        <ChevronDown
+          className={cn(SIZE[size].icon, 'shrink-0 text-(--text-subtle)')}
+          aria-hidden="true"
+        />
       </Button>
       <Popover className={styles.popover}>
         <ListBox className={styles.listBox}>

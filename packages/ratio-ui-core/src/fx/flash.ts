@@ -34,7 +34,7 @@ export interface FlashDecision {
  * simply not show — the rest of the effect still plays.
  */
 export function admitFlash(history: readonly number[], now: number): FlashDecision {
-  const recent = history.filter(t => t > now - WINDOW_MS && t <= now);
+  const recent = history.filter((t) => t > now - WINDOW_MS && t <= now);
   if (recent.length >= PER_SECOND) return { allowed: false, history: recent };
   return { allowed: true, history: [...recent, now] };
 }

@@ -10,7 +10,8 @@ const C4 = 60;
 const C6 = 84;
 
 /** `x` of one key in a layout. */
-const xOf = (from: number, to: number, midi: number) => pianoLayout(from, to).find((key) => key.midi === midi)?.x;
+const xOf = (from: number, to: number, midi: number) =>
+  pianoLayout(from, to).find((key) => key.midi === midi)?.x;
 
 describe('isBlackKey', () => {
   it('knows the five black keys of an octave', () => {
@@ -52,7 +53,12 @@ describe('pianoLayout', () => {
   });
 
   it('keeps every key inside the keyboard', () => {
-    for (const [from, to] of [[C4, C6], [61, 70], [21, 108], [66, 66]] as const) {
+    for (const [from, to] of [
+      [C4, C6],
+      [61, 70],
+      [21, 108],
+      [66, 66],
+    ] as const) {
       const width = whiteKeyCount(from, to);
       for (const key of pianoLayout(from, to)) {
         expect(key.x).toBeGreaterThanOrEqual(0);
@@ -113,8 +119,14 @@ describe('whiteKeyCount', () => {
   });
 
   it('is the number of white keys in the layout', () => {
-    for (const [from, to] of [[C4, C6], [61, 70], [48, 63]] as const) {
-      expect(whiteKeyCount(from, to)).toBe(pianoLayout(from, to).filter((key) => !key.black).length);
+    for (const [from, to] of [
+      [C4, C6],
+      [61, 70],
+      [48, 63],
+    ] as const) {
+      expect(whiteKeyCount(from, to)).toBe(
+        pianoLayout(from, to).filter((key) => !key.black).length,
+      );
     }
   });
 });

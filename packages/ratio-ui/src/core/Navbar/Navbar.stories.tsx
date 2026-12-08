@@ -134,7 +134,10 @@ export const ConsoleHeader: Story = {
           <Search size={16} />
         </Navbar.Toggle>
         <Menu>
-          <Menu.Trigger unstyled className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5">
+          <Menu.Trigger
+            unstyled
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5"
+          >
             <Avatar name="Hypatia" size="sm" />
             <span className="text-sm font-semibold">Hypatia</span>
             <Menu.Chevron className="h-5 w-5" />
@@ -289,7 +292,10 @@ export const StickyGlass: Story = {
         </Navbar.Links>
         <Navbar.Actions>
           <Menu>
-            <Menu.Trigger unstyled className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5">
+            <Menu.Trigger
+              unstyled
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5"
+            >
               <Avatar name="Reviel Netz" size="sm" />
               <Menu.Chevron className="h-5 w-5" />
             </Menu.Trigger>
@@ -310,9 +316,9 @@ export const StickyGlass: Story = {
           <h2>Under-text</h2>
           <p>
             Seven treatises by Archimedes, copied in Constantinople around 950: among them
-            <em> The Method of Mechanical Theorems</em>, in which he explains how he found
-            results by weighing shapes against each other before proving them — the working,
-            not just the proof.
+            <em> The Method of Mechanical Theorems</em>, in which he explains how he found results
+            by weighing shapes against each other before proving them — the working, not just the
+            proof.
           </p>
           <p>
             No other copy of <em>The Method</em> survives. Everything we know of how Archimedes
@@ -322,24 +328,24 @@ export const StickyGlass: Story = {
         <section id="over-text">
           <h2>Over-text</h2>
           <p>
-            In 1229 the parchment was washed, cut, folded and rebound as a prayer book. The
-            scribe was not destroying Archimedes; he was reusing expensive material for a text
-            he needed. Reuse was how most parchment survived at all.
+            In 1229 the parchment was washed, cut, folded and rebound as a prayer book. The scribe
+            was not destroying Archimedes; he was reusing expensive material for a text he needed.
+            Reuse was how most parchment survived at all.
           </p>
         </section>
         <section id="provenance">
           <h2>Provenance</h2>
           <p>
             The book surfaced in a Constantinople library catalogue in 1846, was read and
-            photographed by Johan Ludvig Heiberg in 1906, then vanished for most of a century —
-            long enough to acquire forged gold-leaf portraits painted over four of its pages by
-            someone hoping to raise the price.
+            photographed by Johan Ludvig Heiberg in 1906, then vanished for most of a century — long
+            enough to acquire forged gold-leaf portraits painted over four of its pages by someone
+            hoping to raise the price.
           </p>
           <p>
             It reappeared at auction in 1998, sold to a private buyer, and was deposited at the
-            Walters Art Museum in Baltimore the same year. Conservation took a decade: the
-            forgeries had to come off, the mould had to be stabilised, and the binding had to be
-            taken apart leaf by leaf before anything could be photographed flat.
+            Walters Art Museum in Baltimore the same year. Conservation took a decade: the forgeries
+            had to come off, the mould had to be stabilised, and the binding had to be taken apart
+            leaf by leaf before anything could be photographed flat.
           </p>
         </section>
         <section id="imaging">
@@ -347,8 +353,8 @@ export const StickyGlass: Story = {
           <p>
             Between 1998 and 2008 the pages were photographed under a dozen wavelengths and the
             faint iron-gall traces of the under-text separated from the over-text — and, on the
-            worst pages, teased out with synchrotron X-ray fluorescence. Every image was
-            published under an open licence.
+            worst pages, teased out with synchrotron X-ray fluorescence. Every image was published
+            under an open licence.
           </p>
         </section>
       </div>
@@ -380,8 +386,8 @@ export const OverlayGlass: Story = {
       </Navbar>
       <div className="flex h-64 items-end bg-linear-to-b from-primary-950 to-primary-800 p-6">
         <p className="max-w-[44ch] font-serif text-xl text-secondary-200">
-          &ldquo;Reserve your right to think, for even to think wrongly is better
-          than not to think at all.&rdquo; — attributed to Hypatia
+          &ldquo;Reserve your right to think, for even to think wrongly is better than not to think
+          at all.&rdquo; — attributed to Hypatia
         </p>
       </div>
     </div>
@@ -416,7 +422,10 @@ const athenaeum = (
 // occasions ship their own SVG (a sleigh, a flag at half mast); the slot
 // only sizes and places it.
 const winterSky = (
-  <svg viewBox="0 0 96 32" fill="currentColor"><path d="M0 30 C 24 22, 50 15, 74 10 L 76 15 C 52 20, 26 26, 0 30 Z" opacity=".6" /><polygon points="80.0,1.0 82.7,8.3 90.5,8.6 84.4,13.4 86.5,20.9 80.0,16.6 73.5,20.9 75.6,13.4 69.5,8.6 77.3,8.3" /></svg>
+  <svg viewBox="0 0 96 32" fill="currentColor">
+    <path d="M0 30 C 24 22, 50 15, 74 10 L 76 15 C 52 20, 26 26, 0 30 Z" opacity=".6" />
+    <polygon points="80.0,1.0 82.7,8.3 90.5,8.6 84.4,13.4 86.5,20.9 80.0,16.6 73.5,20.9 75.6,13.4 69.5,8.6 77.3,8.3" />
+  </svg>
 );
 
 /**
@@ -475,7 +484,11 @@ export const OccasionWash: Story = {
       >
         {athenaeum}
       </Navbar>
-      <Navbar bgColor="bg-surface" wash={['#E4322B', '#F5C93B', '#2C5FA8']} aria-label="Site — three colours">
+      <Navbar
+        bgColor="bg-surface"
+        wash={['#E4322B', '#F5C93B', '#2C5FA8']}
+        aria-label="Site — three colours"
+      >
         {athenaeum}
       </Navbar>
     </div>

@@ -12,7 +12,10 @@ const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { exports } = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8'));
 
 const targets = Object.entries(exports).flatMap(([subpath, target]) =>
-  (typeof target === 'string' ? [target] : Object.values(target)).map((file) => ({ subpath, file })),
+  (typeof target === 'string' ? [target] : Object.values(target)).map((file) => ({
+    subpath,
+    file,
+  })),
 );
 const missing = targets.filter(({ file }) => !existsSync(join(pkgRoot, file)));
 

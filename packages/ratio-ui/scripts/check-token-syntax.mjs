@@ -26,16 +26,36 @@ for (const line of readFileSync(join(pkgRoot, 'src/tokens/theme.css'), 'utf8').s
 
 // Tokens written in the arbitrary form. Everything else canonical.
 const ARBITRARY = new Set([
-  'text', 'text-muted', 'text-subtle', 'text-light', 'text-dark',
-  'text-on-primary', 'text-on-secondary', 'text-on-accent',
-  'primary', 'secondary', 'accent',
+  'text',
+  'text-muted',
+  'text-subtle',
+  'text-light',
+  'text-dark',
+  'text-on-primary',
+  'text-on-secondary',
+  'text-on-accent',
+  'primary',
+  'secondary',
+  'accent',
 ]);
 
 // `shadow` is deliberately absent: `shadow-card-hover` is `--shadow-card-hover`,
 // not a color alias.
 const PREFIXES = [
-  'bg', 'text', 'border', 'ring', 'outline', 'fill', 'stroke',
-  'divide', 'accent', 'caret', 'decoration', 'from', 'via', 'to',
+  'bg',
+  'text',
+  'border',
+  'ring',
+  'outline',
+  'fill',
+  'stroke',
+  'divide',
+  'accent',
+  'caret',
+  'decoration',
+  'from',
+  'via',
+  'to',
 ];
 
 // Boundaries: start/quote/whitespace/variant-colon/bracket before; nothing
@@ -80,6 +100,8 @@ for (const file of files) {
 
 if (fix) console.log(`check-token-syntax: fixed ${violations} occurrence(s)`);
 else if (violations) {
-  console.error(`\ncheck-token-syntax: ${violations} violation(s). Run with --fix, or see docs/adr/0002-token-utility-syntax.md.`);
+  console.error(
+    `\ncheck-token-syntax: ${violations} violation(s). Run with --fix, or see docs/adr/0002-token-utility-syntax.md.`,
+  );
   process.exit(1);
 } else console.log('check-token-syntax: ok');

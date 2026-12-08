@@ -22,7 +22,7 @@ export default meta;
 
 type ProductCardStory = StoryFn<ProductCardProps>;
 
-export const Playground: ProductCardStory = args => <ProductCard {...args} />;
+export const Playground: ProductCardStory = (args) => <ProductCard {...args} />;
 
 export const Basic: ProductCardStory = () => (
   <ProductCard

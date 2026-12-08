@@ -74,7 +74,7 @@ export const Rooms: Story = {
     // Opening a room reads it: the count and the mention both go.
     const open = (id: string) => {
       setActive(id);
-      setAlerts(prev => ({ ...prev, [id]: {} }));
+      setAlerts((prev) => ({ ...prev, [id]: {} }));
     };
 
     return (
@@ -115,13 +115,19 @@ export const AsLinks: Story = {
         label: 'Channels',
         rooms: [
           { id: 'general', kind: 'channel', name: 'general', href: '/chat/general', members: 128 },
-          { id: 'volunteers', kind: 'channel', name: 'volunteers', href: '/chat/volunteers', members: 47 },
+          {
+            id: 'volunteers',
+            kind: 'channel',
+            name: 'volunteers',
+            href: '/chat/volunteers',
+            members: 47,
+          },
           { id: 'speakers', kind: 'channel', name: 'speakers', href: '/chat/speakers', unread: 3 },
         ],
       },
     ],
   },
-  render: args => (
+  render: (args) => (
     <div className="w-58">
       <ChatChannelList {...args} />
     </div>

@@ -73,7 +73,8 @@ const FHIR_XML_ISSUES: EditorDiagnostic[] = [
   {
     line: 9,
     severity: 'error',
-    message: 'Patient.gender: "unknown-value" is not in the required value set (administrative-gender).',
+    message:
+      'Patient.gender: "unknown-value" is not in the required value set (administrative-gender).',
   },
 ];
 
@@ -134,7 +135,12 @@ export const TypeScript: Story = {
     const [value, setValue] = useState(TS_SAMPLE);
     return (
       <div style={{ maxWidth: 760 }}>
-        <CodeEditor value={value} onChange={setValue} language="ts" aria-label="TypeScript example" />
+        <CodeEditor
+          value={value}
+          onChange={setValue}
+          language="ts"
+          aria-label="TypeScript example"
+        />
       </div>
     );
   },
@@ -160,7 +166,11 @@ export const Controlled: Story = {
           aria-label="JSON"
         />
         <div className="flex items-center gap-3 text-sm">
-          <button type="button" className="rounded border px-2 py-1" onClick={() => setValue('{ "reset": true }')}>
+          <button
+            type="button"
+            className="rounded border px-2 py-1"
+            onClick={() => setValue('{ "reset": true }')}
+          >
             Reset
           </button>
           <span data-testid="state">
@@ -175,7 +185,9 @@ export const Controlled: Story = {
     const editor = canvas.getByRole('textbox', { name: 'JSON' });
     await userEvent.click(editor);
     await userEvent.keyboard('{End} ');
-    await waitFor(() => expect(canvas.getByTestId('state')).toHaveTextContent('11 characters, 1 edits'));
+    await waitFor(() =>
+      expect(canvas.getByTestId('state')).toHaveTextContent('11 characters, 1 edits'),
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
     await waitFor(() => expect(editor).toHaveTextContent('{ "reset": true }'));
     // Taken from outside: not counted as an edit.
@@ -206,10 +218,17 @@ export const Python: Story = {
   render: function PythonStory() {
     const [value, setValue] = useState(PYTHON_SAMPLE);
     const [ran, setRan] = useState<string | null>(null);
-    const [run] = useState(() => keymap.of([{ key: 'Mod-Enter', run: (view) => {
-      setRan(`${view.state.doc.lines} lines`);
-      return true;
-    } }]));
+    const [run] = useState(() =>
+      keymap.of([
+        {
+          key: 'Mod-Enter',
+          run: (view) => {
+            setRan(`${view.state.doc.lines} lines`);
+            return true;
+          },
+        },
+      ]),
+    );
     return (
       <div className="flex flex-col gap-2">
         <CodeEditor
@@ -218,7 +237,9 @@ export const Python: Story = {
           language="python"
           aria-label="Program"
           extensions={[run]}
-          diagnostics={[{ line: 13, severity: 'info', message: 'Ran to the end: 15 lines printed.' }]}
+          diagnostics={[
+            { line: 13, severity: 'info', message: 'Ran to the end: 15 lines printed.' },
+          ]}
         />
         <p className="m-0 text-sm text-(--text-muted)" data-testid="ran">
           {ran ? `Ran: ${ran}` : 'Ctrl+Enter to run.'}
@@ -234,7 +255,9 @@ export const Python: Story = {
     await userEvent.click(editor);
     // Tab indents: the line gains four spaces, and the focus stays.
     await userEvent.keyboard('{Control>}{Home}{/Control}{Tab}');
-    await waitFor(() => expect(editor.querySelector('.cm-line')?.textContent).toBe('    def fizzbuzz(n):'));
+    await waitFor(() =>
+      expect(editor.querySelector('.cm-line')?.textContent).toBe('    def fizzbuzz(n):'),
+    );
     expect(editor).toHaveFocus();
     await userEvent.keyboard('{Control>}{Enter}{/Control}');
     await waitFor(() => expect(canvas.getByTestId('ran')).toHaveTextContent('Ran: 13 lines'));
@@ -259,9 +282,9 @@ export const SurfaceContexts: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const colorOf = (band: string, text: string) => {
-      const span = [...canvas.getByTestId(band).querySelectorAll<HTMLElement>('.cm-line span')].find(
-        (el) => el.textContent === text,
-      );
+      const span = [
+        ...canvas.getByTestId(band).querySelectorAll<HTMLElement>('.cm-line span'),
+      ].find((el) => el.textContent === text);
       return span ? getComputedStyle(span).color : null;
     };
     await waitFor(() => expect(colorOf('light', '"light"')).toBe('rgb(10, 124, 66)'));
@@ -335,7 +358,9 @@ export const CharacterRow: Story = {
 
     // Minimal: a bracket typed is not closed for you, and no completion pops up.
     await userEvent.keyboard('{Enter}print(');
-    await waitFor(() => expect(editor.querySelectorAll('.cm-line')[1]?.textContent).toBe('    print('));
+    await waitFor(() =>
+      expect(editor.querySelectorAll('.cm-line')[1]?.textContent).toBe('    print('),
+    );
     expect(canvasElement.ownerDocument.querySelector('.cm-tooltip-autocomplete')).toBeNull();
 
     await userEvent.keyboard('{Control>}{Enter}{/Control}');

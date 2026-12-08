@@ -129,7 +129,8 @@ const Item: React.FC<TimelineItemProps> = ({
 }) => {
   const isInline = layout === 'inline' || layout === 'activity';
   const hasMeta = timestamp != null || actor != null;
-  const titleClass = layout === 'activity' ? 'text-sm text-(--text)' : 'text-sm font-medium text-(--text)';
+  const titleClass =
+    layout === 'activity' ? 'text-sm text-(--text)' : 'text-sm font-medium text-(--text)';
 
   return (
     <li
@@ -173,9 +174,7 @@ const Item: React.FC<TimelineItemProps> = ({
               )}
             </div>
           )}
-          <div className={cn(titleClass, hasMeta && 'mt-0.5')}>
-            {title}
-          </div>
+          <div className={cn(titleClass, hasMeta && 'mt-0.5')}>{title}</div>
         </>
       )}
       {children && <div className="mt-2 text-sm text-(--text-muted)">{children}</div>}

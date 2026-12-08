@@ -3,12 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
-import {
-  Pressable,
-  type PressableProps,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import type { FontSizeStep } from '@eventuras/ratio-ui-core';
 import { useTheme, type RatioTheme } from './RatioProvider';
 import { Text } from './Text';
@@ -90,7 +85,9 @@ export const Button: React.FC<ButtonProps> = ({
           borderRadius: theme.radius[button.radius],
           backgroundColor: bg,
           opacity: disabled ? 0.5 : 1,
-          boxShadow: flat ? undefined : theme.shadow(pressed ? button.pressedShadow : button.shadow),
+          boxShadow: flat
+            ? undefined
+            : theme.shadow(pressed ? button.pressedShadow : button.shadow),
           transform:
             pressed && !disabled
               ? [

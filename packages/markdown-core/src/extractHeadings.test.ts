@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { extractHeadings } from './extractHeadings';
 
 const slugify = (text: string) =>
-  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 describe('extractHeadings', () => {
   it('extracts h2/h3 with the injected slugify, skipping fences and h1', () => {

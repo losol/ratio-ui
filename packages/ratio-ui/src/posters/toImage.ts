@@ -52,7 +52,8 @@ export async function posterToBlob(
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
     return await new Promise<Blob>((resolve, reject) =>
       canvas.toBlob(
-        blob => (blob ? resolve(blob) : reject(new Error('posterToBlob: the canvas gave no image'))),
+        (blob) =>
+          blob ? resolve(blob) : reject(new Error('posterToBlob: the canvas gave no image')),
         type,
         quality,
       ),
@@ -71,17 +72,28 @@ export async function posterToBlob(
 export async function embedPosterFonts(markup: string): Promise<string> {
   const families = new Set(
     [...markup.matchAll(/font-family="([^"]*)"/g)]
-      .flatMap(match => decode(match[1]!).split(','))
-      .map(name => name.trim().replace(/^["']|["']$/g, '').toLowerCase())
+      .flatMap((match) => decode(match[1]!).split(','))
+      .map((name) =>
+        name
+          .trim()
+          .replace(/^["']|["']$/g, '')
+          .toLowerCase(),
+      )
       .filter(Boolean),
   );
-  const rules = fontFaceRules().filter(rule =>
-    families.has(rule.style.getPropertyValue('font-family').trim().replace(/^["']|["']$/g, '').toLowerCase()),
+  const rules = fontFaceRules().filter((rule) =>
+    families.has(
+      rule.style
+        .getPropertyValue('font-family')
+        .trim()
+        .replace(/^["']|["']$/g, '')
+        .toLowerCase(),
+    ),
   );
   const faces = await Promise.all(rules.map(embedded));
   const css = faces.filter(Boolean).join('\n');
   if (!css) return markup;
-  return markup.replace(/<svg\b[^>]*>/, open => `${open}<style>${css}</style>`);
+  return markup.replace(/<svg\b[^>]*>/, (open) => `${open}<style>${css}</style>`);
 }
 
 /** Every `@font-face` on the page, through `@import` and `@media`. */
@@ -123,8 +135,14 @@ async function embedded(rule: CSSFontFaceRule): Promise<string | null> {
       reader.onerror = () => reject(reader.error);
       reader.readAsDataURL(blob);
     });
-    const descriptors = ['font-family', 'font-weight', 'font-style', 'font-stretch', 'unicode-range']
-      .map(name => [name, rule.style.getPropertyValue(name)] as const)
+    const descriptors = [
+      'font-family',
+      'font-weight',
+      'font-style',
+      'font-stretch',
+      'unicode-range',
+    ]
+      .map((name) => [name, rule.style.getPropertyValue(name)] as const)
       .filter(([, value]) => value)
       .map(([name, value]) => `${name}:${value};`)
       .join('');
@@ -136,7 +154,10 @@ async function embedded(rule: CSSFontFaceRule): Promise<string | null> {
 
 /** Undoes the attribute escaping of XMLSerializer and React. */
 function decode(value: string): string {
-  return value.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 /** The root's `width` and `height`, which `Poster` always writes. */
@@ -145,6 +166,7 @@ function sizeOf(markup: string): { width: number; height: number } {
   const read = (name: string) => Number(root.match(new RegExp(`\\s${name}="([\\d.]+)"`))?.[1]);
   const width = read('width');
   const height = read('height');
-  if (!(width > 0 && height > 0)) throw new Error('posterToBlob: the <svg> needs a width and a height');
+  if (!(width > 0 && height > 0))
+    throw new Error('posterToBlob: the <svg> needs a width and a height');
   return { width, height };
 }

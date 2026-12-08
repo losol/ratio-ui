@@ -103,8 +103,12 @@ export function Pad({
     if (pointers.current.size + keys.current.size === 0) return;
     const at = performance.now();
     const ended: MusicPress[] = [
-      ...[...pointers.current].map(([id, pointerType]): MusicPress => ({ at, source: `pointer:${id}`, pointerType })),
-      ...[...keys.current].map((code): MusicPress => ({ at, source: `key:${code}`, pointerType: 'keyboard' })),
+      ...[...pointers.current].map(
+        ([id, pointerType]): MusicPress => ({ at, source: `pointer:${id}`, pointerType }),
+      ),
+      ...[...keys.current].map(
+        (code): MusicPress => ({ at, source: `key:${code}`, pointerType: 'keyboard' }),
+      ),
     ];
     pointers.current.clear();
     keys.current.clear();
@@ -146,7 +150,11 @@ export function Pad({
     const pointerType = pointerTypeOf(event);
     pointers.current.set(event.pointerId, pointerType);
     sync();
-    onDown?.({ at: pressTime(event.nativeEvent), source: `pointer:${event.pointerId}`, pointerType });
+    onDown?.({
+      at: pressTime(event.nativeEvent),
+      source: `pointer:${event.pointerId}`,
+      pointerType,
+    });
   };
 
   const handlePointerEnd = (event: PointerEvent<HTMLButtonElement>) => {

@@ -20,7 +20,7 @@ const meta: Meta<typeof ChatLog> = {
   },
   // The log fills its parent's height, so give it one.
   decorators: [
-    Story => (
+    (Story) => (
       <div className="flex h-[420px] max-w-3xl flex-col rounded-lg border border-border-1 bg-surface">
         <Story />
       </div>
@@ -49,7 +49,13 @@ const volunteers: ChatLogMessage[] = [
     text: '@tor do we have extra lanyards?',
     reactions: [{ emoji: '👍', count: 2, me: true }],
   },
-  { id: 'm3', time: '09:46', nick: 'tor', role: 'op', text: 'Two boxes behind the desk. Ask for @jonas.' },
+  {
+    id: 'm3',
+    time: '09:46',
+    nick: 'tor',
+    role: 'op',
+    text: 'Two boxes behind the desk. Ask for @jonas.',
+  },
   { id: 'a1', type: 'action', time: '09:53', nick: 'marcus', text: 'heads to room 2.04' },
   {
     id: 'e2',
@@ -136,18 +142,55 @@ export const Links: Story = {
     me: 'tor',
     'aria-label': '#links',
     messages: [
-      { id: '1', time: '10:00', nick: 'ingrid', role: 'op', text: 'Slides are up at https://example.org/talks/2026/keynote.' },
-      { id: '2', time: '10:01', nick: 'aisha', text: 'Background reading: https://en.wikipedia.org/wiki/Mercury_(planet), then the planning page (https://example.org/plan).' },
-      { id: '3', time: '10:02', nick: 'tor', text: 'Mind the schedule, @aisha — https://example.org/@aisha/schedule is yours, not a mention.' },
-      { id: '4', time: '10:03', nick: 'marcus', text: 'Not links: www.example.org, javascript:alert(1) and mailto:desk@example.org.' },
-      { id: '5', time: '10:04', nick: 'sofie', text: 'Also «https://example.org/room-2.04»! Breaks anywhere: https://example.org/a-very-long-path/that-keeps-going/and-going/with-no-spaces-in-it-at-all/until-the-row-would-overflow' },
-      { id: 'a1', type: 'action', time: '10:05', nick: 'marcus', text: 'posts https://example.org/photos?day=2' },
-      { id: 'e1', type: 'event', time: '10:06', text: 'ingrid set the topic to https://example.org/topic' },
+      {
+        id: '1',
+        time: '10:00',
+        nick: 'ingrid',
+        role: 'op',
+        text: 'Slides are up at https://example.org/talks/2026/keynote.',
+      },
+      {
+        id: '2',
+        time: '10:01',
+        nick: 'aisha',
+        text: 'Background reading: https://en.wikipedia.org/wiki/Mercury_(planet), then the planning page (https://example.org/plan).',
+      },
+      {
+        id: '3',
+        time: '10:02',
+        nick: 'tor',
+        text: 'Mind the schedule, @aisha — https://example.org/@aisha/schedule is yours, not a mention.',
+      },
+      {
+        id: '4',
+        time: '10:03',
+        nick: 'marcus',
+        text: 'Not links: www.example.org, javascript:alert(1) and mailto:desk@example.org.',
+      },
+      {
+        id: '5',
+        time: '10:04',
+        nick: 'sofie',
+        text: 'Also «https://example.org/room-2.04»! Breaks anywhere: https://example.org/a-very-long-path/that-keeps-going/and-going/with-no-spaces-in-it-at-all/until-the-row-would-overflow',
+      },
+      {
+        id: 'a1',
+        type: 'action',
+        time: '10:05',
+        nick: 'marcus',
+        text: 'posts https://example.org/photos?day=2',
+      },
+      {
+        id: 'e1',
+        type: 'event',
+        time: '10:06',
+        text: 'ingrid set the topic to https://example.org/topic',
+      },
     ],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const hrefs = canvas.getAllByRole('link').map(a => a.getAttribute('href'));
+    const hrefs = canvas.getAllByRole('link').map((a) => a.getAttribute('href'));
     await expect(hrefs).toEqual([
       'https://example.org/talks/2026/keynote',
       'https://en.wikipedia.org/wiki/Mercury_(planet)',
@@ -227,7 +270,9 @@ export const LinkPreview: Story = {
   args: { messages: linkPreviews, me: 'tor', 'aria-label': '#previews' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const map = canvas.getByRole('link', { name: 'Map of the conference centre opens in a new tab' });
+    const map = canvas.getByRole('link', {
+      name: 'Map of the conference centre opens in a new tab',
+    });
     await expect(map).toHaveAttribute('href', 'https://example.org/venue/map');
     await expect(map).toHaveAttribute('rel', 'noopener noreferrer ugc');
     const img = map.querySelector('img')!;
@@ -271,7 +316,13 @@ export const LinkPreviewLongText: Story = {
 /** In a narrow log the card spans the whole row, under the stacked header. */
 export const LinkPreviewNarrow: Story = {
   args: { messages: linkPreviews, me: 'tor', 'aria-label': '#previews' },
-  decorators: [Story => <div className="flex h-full w-[360px] flex-col"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex h-full w-[360px] flex-col">
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 /**
@@ -282,26 +333,48 @@ export const LinkPreviewNarrow: Story = {
  */
 export const Narrow: Story = {
   args: { messages: volunteers, me: 'tor', 'aria-label': '#volunteers' },
-  decorators: [Story => <div className="flex h-full w-[360px] flex-col"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex h-full w-[360px] flex-col">
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const text = canvas.getByText('Morning all — badge printing starts at 10 in the foyer.');
     const row = text.closest('.group\\/row')!;
     const [time, nick] = row.querySelectorAll(':scope > span');
     // Nick first on the header line, the time beside it; the text below, at the row's left edge.
-    await expect(nick!.getBoundingClientRect().left).toBeLessThan(time!.getBoundingClientRect().left);
+    await expect(nick!.getBoundingClientRect().left).toBeLessThan(
+      time!.getBoundingClientRect().left,
+    );
     // Same line: the two boxes overlap vertically (their fonts differ in size).
-    await expect(time!.getBoundingClientRect().top).toBeLessThan(nick!.getBoundingClientRect().bottom);
-    await expect(time!.getBoundingClientRect().bottom).toBeGreaterThan(nick!.getBoundingClientRect().top);
-    await expect(text.getBoundingClientRect().top).toBeGreaterThan(nick!.getBoundingClientRect().bottom - 1);
-    await expect(Math.round(text.getBoundingClientRect().left)).toBe(Math.round(nick!.getBoundingClientRect().left));
+    await expect(time!.getBoundingClientRect().top).toBeLessThan(
+      nick!.getBoundingClientRect().bottom,
+    );
+    await expect(time!.getBoundingClientRect().bottom).toBeGreaterThan(
+      nick!.getBoundingClientRect().top,
+    );
+    await expect(text.getBoundingClientRect().top).toBeGreaterThan(
+      nick!.getBoundingClientRect().bottom - 1,
+    );
+    await expect(Math.round(text.getBoundingClientRect().left)).toBe(
+      Math.round(nick!.getBoundingClientRect().left),
+    );
   },
 };
 
 /** The card reads on a dark surface too, with the same tokens. */
 export const LinkPreviewDark: Story = {
   args: { messages: linkPreviews, me: 'tor', 'aria-label': '#previews' },
-  decorators: [Story => <div className="surface-dark flex flex-1 flex-col bg-surface"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="surface-dark flex flex-1 flex-col bg-surface">
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 const tap = async (el: Element, { drift = 0 } = {}) => {
@@ -309,9 +382,7 @@ const tap = async (el: Element, { drift = 0 } = {}) => {
   const [x, y] = [left + 2, top + 2];
   const opts = { pointerType: 'touch', bubbles: true, composed: true };
   el.dispatchEvent(new PointerEvent('pointerdown', { ...opts, clientX: x, clientY: y }));
-  el.dispatchEvent(
-    new PointerEvent('pointerup', { ...opts, clientX: x + drift, clientY: y }),
-  );
+  el.dispatchEvent(new PointerEvent('pointerup', { ...opts, clientX: x + drift, clientY: y }));
 };
 
 /** A router's Link stands in for `a`: same props, and it tags what it renders. */
@@ -365,7 +436,12 @@ export const MessageLinks: Story = {
 
 /** A read-only log with `onCopyLink` still gets a bar, with just that button. */
 export const ReadOnlyCopyLink: Story = {
-  args: { messages: volunteers.map(withHref), me: 'tor', 'aria-label': '#volunteers', onCopyLink: fn() },
+  args: {
+    messages: volunteers.map(withHref),
+    me: 'tor',
+    'aria-label': '#volunteers',
+    onCopyLink: fn(),
+  },
   play: async ({ canvasElement }) => {
     const bar = within(canvasElement).getAllByRole('toolbar', { name: 'React to message' })[0]!;
     await expect(within(bar).getAllByRole('button')).toHaveLength(1);
@@ -433,7 +509,12 @@ export const TapToReveal: Story = {
 
 /** Without `onActivate` the log ignores taps, exactly as it did before. */
 export const TapIgnoredWithoutHandler: Story = {
-  args: { messages: volunteers.map(withHref), me: 'tor', 'aria-label': '#volunteers', onToggleReaction: fn() },
+  args: {
+    messages: volunteers.map(withHref),
+    me: 'tor',
+    'aria-label': '#volunteers',
+    onToggleReaction: fn(),
+  },
   play: async ({ canvasElement }) => {
     const row = canvasElement.querySelector<HTMLElement>('[data-message-id="m1"]')!;
     await tap(within(row).getByText(/badge printing/));
@@ -458,15 +539,21 @@ const older: ChatLogMessage[] = Array.from({ length: 40 }, (_, i) => ({
 export const Highlighted: Story = {
   render: function HighlightedStory() {
     const [messages, setMessages] = useState(volunteers);
-    const loadOlder = () => setMessages(prev => [...older, ...prev]);
+    const loadOlder = () => setMessages((prev) => [...older, ...prev]);
     const post = () =>
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         { id: `n${prev.length}`, time: '10:07', nick: 'marcus', text: `Update #${prev.length}` },
       ]);
     return (
       <>
-        <ChatLog messages={messages} me="tor" aria-label="#volunteers" highlightedId="old20" testId="log" />
+        <ChatLog
+          messages={messages}
+          me="tor"
+          aria-label="#volunteers"
+          highlightedId="old20"
+          testId="log"
+        />
         <div className="flex gap-2 border-t border-border-1 p-3">
           <Button size="sm" variant="outline" onPress={loadOlder}>
             Load older messages
@@ -501,7 +588,7 @@ export const Highlighted: Story = {
     // Let the smooth scroll finish before measuring.
     await waitFor(async () => {
       const before = log.scrollTop;
-      await new Promise(r => setTimeout(r, 150));
+      await new Promise((r) => setTimeout(r, 150));
       expect(log.scrollTop).toBe(before);
     });
     const scrollTop = log.scrollTop;
@@ -514,11 +601,11 @@ export const Highlighted: Story = {
 
 /** Add your reaction, or take it back; a reaction nobody has left goes away. */
 const toggle = (reactions: ChatLogMessage['reactions'] = [], emoji: string) => {
-  const hit = reactions.find(r => r.emoji === emoji);
+  const hit = reactions.find((r) => r.emoji === emoji);
   const next = hit
-    ? reactions.map(r => (r === hit ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r))
+    ? reactions.map((r) => (r === hit ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r))
     : [...reactions, { emoji, count: 1, me: true }];
-  return next.filter(r => r.count > 0);
+  return next.filter((r) => r.count > 0);
 };
 
 /**
@@ -532,8 +619,8 @@ export const Reactions: Story = {
     const [messages, setMessages] = useState(volunteers);
 
     const toggleReaction = (messageId: string, emoji: string) =>
-      setMessages(prev =>
-        prev.map(m => (m.id !== messageId ? m : { ...m, reactions: toggle(m.reactions, emoji) })),
+      setMessages((prev) =>
+        prev.map((m) => (m.id !== messageId ? m : { ...m, reactions: toggle(m.reactions, emoji) })),
       );
 
     return (
@@ -582,7 +669,9 @@ export const Reactions: Story = {
 export const ReadOnly: Story = {
   args: { messages: volunteers, me: 'tor', 'aria-label': '#volunteers' },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).queryByRole('toolbar', { name: 'React to message' })).toBeNull();
+    await expect(
+      within(canvasElement).queryByRole('toolbar', { name: 'React to message' }),
+    ).toBeNull();
   },
 };
 
@@ -626,9 +715,14 @@ export const FollowNewMessages: Story = {
       const log = logRef.current;
       // Measure before the new row lands; 24px of slack counts as "at the bottom".
       atBottom.current = !log || log.scrollHeight - log.scrollTop - log.clientHeight < 24;
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
-        { id: `n${prev.length}`, time: '10:07', nick: 'marcus', text: `Update #${prev.length - volunteers.length + 1}` },
+        {
+          id: `n${prev.length}`,
+          time: '10:07',
+          nick: 'marcus',
+          text: `Update #${prev.length - volunteers.length + 1}`,
+        },
       ]);
     };
 
@@ -651,15 +745,33 @@ export const FollowNewMessages: Story = {
 
 const yesterday: ChatLogMessage[] = [
   { id: 'c-d1', type: 'divider', text: 'Yesterday' },
-  { id: 'c1', time: '16:58', nick: 'ingrid', role: 'op', text: 'Thanks, everyone — the doors ran smoothly today.' },
-  { id: 'c2', time: '16:59', nick: 'ingrid', role: 'op', text: 'Same plan tomorrow: badges from nine.' },
+  {
+    id: 'c1',
+    time: '16:58',
+    nick: 'ingrid',
+    role: 'op',
+    text: 'Thanks, everyone — the doors ran smoothly today.',
+  },
+  {
+    id: 'c2',
+    time: '16:59',
+    nick: 'ingrid',
+    role: 'op',
+    text: 'Same plan tomorrow: badges from nine.',
+  },
   { id: 'c-e1', type: 'event', time: '17:02', text: 'aisha has left #volunteers' },
 ];
 
 const today: ChatLogMessage[] = [
   { id: 'c-d2', type: 'divider', text: 'Today' },
   { id: 'c-e2', type: 'event', time: '09:41', text: 'marcus has joined #volunteers' },
-  { id: 'c3', time: '09:42', nick: 'ingrid', role: 'op', text: 'Morning all — badge printing starts at 10 in the foyer.' },
+  {
+    id: 'c3',
+    time: '09:42',
+    nick: 'ingrid',
+    role: 'op',
+    text: 'Morning all — badge printing starts at 10 in the foyer.',
+  },
   {
     id: 'c4',
     time: '09:42',
@@ -697,7 +809,13 @@ const today: ChatLogMessage[] = [
       { emoji: '🙏', count: 1 },
     ],
   },
-  { id: 'c9', time: '10:04', nick: 'sofie', role: 'op', text: 'The keynote hall opens at 10:30 and we need four people on doors.' },
+  {
+    id: 'c9',
+    time: '10:04',
+    nick: 'sofie',
+    role: 'op',
+    text: 'The keynote hall opens at 10:30 and we need four people on doors.',
+  },
   { id: 'c10', time: '10:04', nick: 'sofie', role: 'op', text: 'Doors A to D, one person each.' },
   { id: 'c11', time: '10:05', nick: 'marcus', text: 'B' },
   { id: 'c12', time: '10:05', nick: 'aisha', role: 'voice', text: 'C for me' },
@@ -707,11 +825,13 @@ const today: ChatLogMessage[] = [
 ];
 
 /** Adds the machine time beside the display time, so the five-minute rule can run. */
-const sentOn = (day: number) => (m: ChatLogMessage): ChatLogMessage => {
-  if (!m.time) return m;
-  const [hours = 0, minutes = 0] = m.time.split(':').map(Number);
-  return { ...m, timestamp: new Date(2026, 10, day, hours, minutes) };
-};
+const sentOn =
+  (day: number) =>
+  (m: ChatLogMessage): ChatLogMessage => {
+    if (!m.time) return m;
+    const [hours = 0, minutes = 0] = m.time.split(':').map(Number);
+    return { ...m, timestamp: new Date(2026, 10, day, hours, minutes) };
+  };
 
 const conversation = [...yesterday.map(sentOn(7)), ...today.map(sentOn(8))];
 
@@ -720,7 +840,8 @@ const rowOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`[data-message-id="${id}"]`)!;
 
 /** A row's avatar: the hidden square beside the name line. */
-const avatarOf = (row: HTMLElement) => row.querySelector<HTMLElement>(':scope > [aria-hidden="true"]');
+const avatarOf = (row: HTMLElement) =>
+  row.querySelector<HTMLElement>(':scope > [aria-hidden="true"]');
 
 /**
  * `layout="cards"` gives each message a small card: a square avatar with
@@ -754,38 +875,63 @@ export const Cards: Story = {
     await expect(avatarOf(rowOf(canvasElement, 'c4'))).toBeNull();
     // The preview card still sits under the grouped message's text.
     await expect(
-      within(rowOf(canvasElement, 'c4')).getByRole('link', { name: /Map of the conference centre/ }),
+      within(rowOf(canvasElement, 'c4')).getByRole('link', {
+        name: /Map of the conference centre/,
+      }),
     ).toBeInTheDocument();
     // An event between two messages ends the group, as does a divider.
     await expect(avatarOf(rowOf(canvasElement, 'c3'))).not.toBeNull();
     await expect(avatarOf(rowOf(canvasElement, 'c8'))).not.toBeNull();
     // Each group has one head: ten groups of messages here.
-    const avatars = conversation.filter(m => {
+    const avatars = conversation.filter((m) => {
       const row = rowOf(canvasElement, m.id);
       return avatarOf(row) !== null;
     });
-    await expect(avatars.map(m => m.id)).toEqual(['c1', 'c3', 'c5', 'c6', 'c8', 'c9', 'c11', 'c12', 'c13', 'c14']);
+    await expect(avatars.map((m) => m.id)).toEqual([
+      'c1',
+      'c3',
+      'c5',
+      'c6',
+      'c8',
+      'c9',
+      'c11',
+      'c12',
+      'c13',
+      'c14',
+    ]);
     // Same nick, but eight minutes on: the pause starts a new group.
     await expect(avatarOf(rowOf(canvasElement, 'c14'))).toHaveTextContent('L');
 
     // The text lines up with the nick, not under the avatar.
     const text = within(head).getByText(/badge printing/);
     const nick = within(head).getByText('ingrid');
-    await expect(Math.round(text.getBoundingClientRect().left)).toBe(Math.round(nick.getBoundingClientRect().left));
-    await expect(text.getBoundingClientRect().left).toBeGreaterThan(avatar.getBoundingClientRect().right);
-    await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(nick.getBoundingClientRect().bottom - 1);
+    await expect(Math.round(text.getBoundingClientRect().left)).toBe(
+      Math.round(nick.getBoundingClientRect().left),
+    );
+    await expect(text.getBoundingClientRect().left).toBeGreaterThan(
+      avatar.getBoundingClientRect().right,
+    );
+    await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      nick.getBoundingClientRect().bottom - 1,
+    );
     // The text of a later message lines up with the head's text.
     const later = within(rowOf(canvasElement, 'c4')).getByText(/venue map is up/);
-    await expect(Math.round(later.getBoundingClientRect().left)).toBe(Math.round(text.getBoundingClientRect().left));
+    await expect(Math.round(later.getBoundingClientRect().left)).toBe(
+      Math.round(text.getBoundingClientRect().left),
+    );
     // Screen readers still hear who wrote a later message.
-    await expect(within(rowOf(canvasElement, 'c7')).getByText('tor', { exact: true })).toHaveClass('sr-only');
+    await expect(within(rowOf(canvasElement, 'c7')).getByText('tor', { exact: true })).toHaveClass(
+      'sr-only',
+    );
 
     // Role glyphs are hidden and named; your own nick is tinted, a mention is said.
     for (const glyph of canvas.getAllByText('@', { exact: true })) {
       await expect(glyph).toHaveAttribute('aria-hidden', 'true');
     }
     await expect(canvas.getAllByText('(op)', { exact: false }).length).toBeGreaterThan(0);
-    await expect(within(rowOf(canvasElement, 'c5')).getByText('Mentions you:', { exact: false })).toBeInTheDocument();
+    await expect(
+      within(rowOf(canvasElement, 'c5')).getByText('Mentions you:', { exact: false }),
+    ).toBeInTheDocument();
 
     // A divider is a capital label with a rule after it.
     const divider = rowOf(canvasElement, 'c-d2');
@@ -797,7 +943,9 @@ export const Cards: Story = {
       const row = rowOf(canvasElement, id);
       await expect(avatarOf(row)).toBeNull();
       const line = row.firstElementChild!;
-      await expect(Math.round(line.getBoundingClientRect().left)).toBe(Math.round(text.getBoundingClientRect().left));
+      await expect(Math.round(line.getBoundingClientRect().left)).toBe(
+        Math.round(text.getBoundingClientRect().left),
+      );
       await expect(line.getClientRects()).toHaveLength(1);
     }
     await expect(rowOf(canvasElement, 'c-a1')).toHaveTextContent('* marcus heads to room 2.04');
@@ -806,7 +954,9 @@ export const Cards: Story = {
     const highlighted = rowOf(canvasElement, 'c10');
     await expect(highlighted).toHaveAttribute('aria-current', 'true');
     await expect(getComputedStyle(within(highlighted).getByText('10:04')).opacity).toBe('1');
-    await expect(getComputedStyle(within(rowOf(canvasElement, 'c7')).getByText('09:46')).opacity).toBe('0');
+    await expect(
+      getComputedStyle(within(rowOf(canvasElement, 'c7')).getByText('09:46')).opacity,
+    ).toBe('0');
     // …and is scrolled into view inside the log.
     const log = canvas.getByRole('log');
     await waitFor(() => expect(log.scrollTop).toBeGreaterThan(0));
@@ -838,7 +988,9 @@ export const CardsWithAvatars: Story = {
     const picture = avatarOf(rowOf(canvasElement, 'c3'))!.querySelector('img')!;
     await expect(picture).toHaveAttribute('src', pictures.ingrid);
     // The picture fills the square.
-    await expect(picture.getBoundingClientRect().width).toBe(avatarOf(rowOf(canvasElement, 'c3'))!.getBoundingClientRect().width);
+    await expect(picture.getBoundingClientRect().width).toBe(
+      avatarOf(rowOf(canvasElement, 'c3'))!.getBoundingClientRect().width,
+    );
     // No picture, so the initial.
     await expect(avatarOf(rowOf(canvasElement, 'c5'))).toHaveTextContent('A');
     await expect(avatarOf(rowOf(canvasElement, 'c5'))!.querySelector('img')).toBeNull();
@@ -858,8 +1010,8 @@ export const CardsInteractive: Story = {
     const [activeId, setActiveId] = useState<string | undefined>(undefined);
     const toggleReaction = (messageId: string, emoji: string) => {
       args.onToggleReaction?.(messageId, emoji);
-      setMessages(prev =>
-        prev.map(m => (m.id !== messageId ? m : { ...m, reactions: toggle(m.reactions, emoji) })),
+      setMessages((prev) =>
+        prev.map((m) => (m.id !== messageId ? m : { ...m, reactions: toggle(m.reactions, emoji) })),
       );
     };
     return (
@@ -885,7 +1037,9 @@ export const CardsInteractive: Story = {
     const body = within(canvasElement.ownerDocument.body);
 
     // The time is the permalink, through the router's Link.
-    const link = within(rowOf(canvasElement, 'c3')).getByRole('link', { name: 'Message from ingrid at 09:42' });
+    const link = within(rowOf(canvasElement, 'c3')).getByRole('link', {
+      name: 'Message from ingrid at 09:42',
+    });
     await expect(link).toHaveAttribute('href', '#/rooms/volunteers/c3');
     await expect(link).toHaveAttribute('data-router');
     // A later message's time is a permalink too, hidden until its row is open.
@@ -895,23 +1049,31 @@ export const CardsInteractive: Story = {
     await expect(getComputedStyle(laterTime).pointerEvents).toBe('none');
 
     // The bar: a quick reaction adds one, the picker adds another, and "Copy link" reports the message.
-    const bar = within(within(rowOf(canvasElement, 'c3')).getByRole('toolbar', { name: 'React to message' }));
+    const bar = within(
+      within(rowOf(canvasElement, 'c3')).getByRole('toolbar', { name: 'React to message' }),
+    );
     const press = async (name: string) => {
       bar.getByRole('button', { name }).focus();
       await userEvent.keyboard('{Enter}');
     };
     await press('React with ❤️');
     await expect(args.onToggleReaction).toHaveBeenCalledWith('c3', '❤️');
-    await waitFor(() => expect(within(rowOf(canvasElement, 'c3')).getByText('❤️ 1')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(within(rowOf(canvasElement, 'c3')).getByText('❤️ 1')).toBeInTheDocument(),
+    );
     await press('More reactions');
     const party = await body.findByRole('menuitem', { name: 'React with 🎉' });
     party.focus();
     await userEvent.keyboard('{Enter}');
-    await waitFor(() => expect(within(rowOf(canvasElement, 'c3')).getByText('🎉 1')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(within(rowOf(canvasElement, 'c3')).getByText('🎉 1')).toBeInTheDocument(),
+    );
     await press('Copy link');
     await expect(args.onCopyLink).toHaveBeenCalledWith(expect.objectContaining({ id: 'c3' }));
     // The reactions under a message toggle too: taking back your 👍.
-    const reactions = within(rowOf(canvasElement, 'c5')).getByRole('toolbar', { name: 'Reactions' });
+    const reactions = within(rowOf(canvasElement, 'c5')).getByRole('toolbar', {
+      name: 'Reactions',
+    });
     within(reactions).getByRole('button', { name: /👍/ }).focus();
     await userEvent.keyboard('{Enter}');
     await expect(args.onToggleReaction).toHaveBeenCalledWith('c5', '👍');
@@ -932,7 +1094,13 @@ export const CardsInteractive: Story = {
 /** In a narrow log the cards keep their shape; the preview spans the text's column. */
 export const CardsNarrow: Story = {
   args: { layout: 'cards', messages: conversation, me: 'tor', 'aria-label': '#volunteers' },
-  decorators: [Story => <div className="flex h-full w-[360px] flex-col"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex h-full w-[360px] flex-col">
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvasElement }) => {
     // A long message never widens the log.
     const log = within(canvasElement).getByRole('log');
@@ -942,8 +1110,20 @@ export const CardsNarrow: Story = {
 
 /** The cards on a dark surface, with the same tokens. */
 export const CardsDark: Story = {
-  args: { layout: 'cards', messages: conversation, me: 'tor', highlightedId: 'c10', 'aria-label': '#volunteers' },
-  decorators: [Story => <div className="surface-dark flex flex-1 flex-col bg-surface"><Story /></div>],
+  args: {
+    layout: 'cards',
+    messages: conversation,
+    me: 'tor',
+    highlightedId: 'c10',
+    'aria-label': '#volunteers',
+  },
+  decorators: [
+    (Story) => (
+      <div className="surface-dark flex flex-1 flex-col bg-surface">
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 const briefing: ChatLogMessage[] = [
@@ -1014,8 +1194,10 @@ export const Prompts: Story = {
   render: function PromptsStory({ onRespond, ...args }) {
     const [messages, setMessages] = useState(args.messages);
     const patch = (id: string, change: object) =>
-      setMessages(prev =>
-        prev.map(m => (m.id === id && m.prompt ? { ...m, prompt: { ...m.prompt, ...change } } : m)),
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === id && m.prompt ? { ...m, prompt: { ...m.prompt, ...change } } : m,
+        ),
       );
     const respond = (id: string, response: ChatPromptResponse) => {
       onRespond?.(id, response);
@@ -1033,8 +1215,13 @@ export const Prompts: Story = {
     // One press answers a confirm, and the log names the message.
     const confirm = rowOfPrompt(canvasElement, 'p3');
     await userEvent.click(confirm.getByRole('button', { name: 'Yes, tell them' }));
-    await expect(args.onRespond).toHaveBeenLastCalledWith('p3', { kind: 'confirm', accepted: true });
-    await waitFor(() => expect(confirm.getByRole('group')).toHaveTextContent('Answered Yes, tell them'));
+    await expect(args.onRespond).toHaveBeenLastCalledWith('p3', {
+      kind: 'confirm',
+      accepted: true,
+    });
+    await waitFor(() =>
+      expect(confirm.getByRole('group')).toHaveTextContent('Answered Yes, tell them'),
+    );
     await expect(confirm.queryByRole('button', { name: 'No' })).toBeNull();
 
     // A choice is picked, then sent.
@@ -1043,14 +1230,20 @@ export const Prompts: Story = {
     await userEvent.click(choice.getByRole('button', { name: 'Send' }));
     await expect(args.onRespond).toHaveBeenLastCalledWith('p2', { kind: 'choice', values: ['b'] });
     await waitFor(() =>
-      expect(choice.getByRole('group', { name: 'Room for the briefing' })).toHaveTextContent('Answered Room 2.11'),
+      expect(choice.getByRole('group', { name: 'Room for the briefing' })).toHaveTextContent(
+        'Answered Room 2.11',
+      ),
     );
     await expect(choice.queryByRole('radio')).toBeNull();
 
     // What was answered or closed before stays as it was, beside the reactions.
-    await expect(rowOfPrompt(canvasElement, 'p4').getByRole('group', { name: 'Question' })).toHaveTextContent('Answered Yes');
+    await expect(
+      rowOfPrompt(canvasElement, 'p4').getByRole('group', { name: 'Question' }),
+    ).toHaveTextContent('Answered Yes');
     await expect(rowOfPrompt(canvasElement, 'p4').getByText('☕ 2')).toBeInTheDocument();
-    await expect(rowOfPrompt(canvasElement, 'p5').getByText('The shuttle has left')).toBeInTheDocument();
+    await expect(
+      rowOfPrompt(canvasElement, 'p5').getByText('The shuttle has left'),
+    ).toBeInTheDocument();
     await expect(args.onRespond).toHaveBeenCalledTimes(2);
   },
 };
@@ -1076,7 +1269,9 @@ export const PromptsReadOnly: Story = {
     for (const prompt of prompts) await expect(within(prompt).queryByRole('button')).toBeNull();
     await expect(log.queryByRole('radio')).toBeNull();
     await expect(log.getAllByRole('listitem')).toHaveLength(3);
-    await expect(rowOfPrompt(canvasElement, 'p4').getByRole('group', { name: 'Spørsmål' })).toHaveTextContent('Svart Yes');
+    await expect(
+      rowOfPrompt(canvasElement, 'p4').getByRole('group', { name: 'Spørsmål' }),
+    ).toHaveTextContent('Svart Yes');
   },
 };
 
@@ -1113,18 +1308,33 @@ export const PromptsTap: Story = {
 
 /** Prompts in the `cards` layout, lined up with the text. */
 export const PromptsCards: Story = {
-  args: { layout: 'cards', messages: briefing, me: 'tor', 'aria-label': '#briefing', onRespond: fn() },
+  args: {
+    layout: 'cards',
+    messages: briefing,
+    me: 'tor',
+    'aria-label': '#briefing',
+    onRespond: fn(),
+  },
   play: async ({ canvasElement, args }) => {
     const confirm = rowOfPrompt(canvasElement, 'p3');
     await userEvent.click(confirm.getByRole('button', { name: 'No' }));
-    await expect(args.onRespond).toHaveBeenLastCalledWith('p3', { kind: 'confirm', accepted: false });
+    await expect(args.onRespond).toHaveBeenLastCalledWith('p3', {
+      kind: 'confirm',
+      accepted: false,
+    });
   },
 };
 
 /** In a narrow log a prompt spans the row, and never widens the log. */
 export const PromptsNarrow: Story = {
   args: { messages: briefing, me: 'tor', 'aria-label': '#briefing', onRespond: fn() },
-  decorators: [Story => <div className="flex h-full w-[360px] flex-col"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex h-full w-[360px] flex-col">
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvasElement }) => {
     const log = within(canvasElement).getByRole('log');
     await expect(log.scrollWidth).toBe(log.clientWidth);

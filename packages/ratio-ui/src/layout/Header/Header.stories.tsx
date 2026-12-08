@@ -51,7 +51,9 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const header = canvasElement.querySelector('header');
     const button = canvas.getByRole('button', { name: 'New event' });
-    await expect(header).toContainElement(canvas.getByRole('heading', { level: 1, name: 'Events' }));
+    await expect(header).toContainElement(
+      canvas.getByRole('heading', { level: 1, name: 'Events' }),
+    );
     await expect(header).toContainElement(button);
     // The actions sit beside the heading block, never inside the <hgroup>.
     await expect(canvasElement.querySelector('hgroup')).not.toContainElement(button);
@@ -169,7 +171,9 @@ export const BareHeading: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const style = getComputedStyle(canvas.getByRole('heading', { level: 2, name: 'Recent activity' }));
+    const style = getComputedStyle(
+      canvas.getByRole('heading', { level: 2, name: 'Recent activity' }),
+    );
     await expect(style.marginTop).toBe('0px');
     await expect(style.marginBottom).toBe('0px');
   },

@@ -5,7 +5,7 @@
 import type { ComponentProps, FC, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 
-interface FormProps  {
+interface FormProps {
   action?: ComponentProps<'form'>['action'];
   children: ReactNode;
   onSubmit?: ComponentProps<'form'>['onSubmit'];
@@ -19,15 +19,14 @@ interface FormProps  {
 const defaultFormClassName = 'pt-6 pb-8 mb-4';
 
 export const Form: FC<FormProps> = (props) => {
-
   return (
     <form
-        action={props.action}
-        onSubmit={props.onSubmit}
-        className={cn(!props.unstyled && defaultFormClassName, props.className)}
-        data-testid={props.testId}
-      >
-        {props.children}
-      </form>
+      action={props.action}
+      onSubmit={props.onSubmit}
+      className={cn(!props.unstyled && defaultFormClassName, props.className)}
+      data-testid={props.testId}
+    >
+      {props.children}
+    </form>
   );
 };

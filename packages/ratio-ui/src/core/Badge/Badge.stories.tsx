@@ -87,11 +87,21 @@ export const Subtle: Story = {
 export const SubtleAllStatuses: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Badge variant="subtle" status="neutral">Course</Badge>
-      <Badge variant="subtle" status="info">Online</Badge>
-      <Badge variant="subtle" status="success">Available</Badge>
-      <Badge variant="subtle" status="warning">Few seats</Badge>
-      <Badge variant="subtle" status="error">Full</Badge>
+      <Badge variant="subtle" status="neutral">
+        Course
+      </Badge>
+      <Badge variant="subtle" status="info">
+        Online
+      </Badge>
+      <Badge variant="subtle" status="success">
+        Available
+      </Badge>
+      <Badge variant="subtle" status="warning">
+        Few seats
+      </Badge>
+      <Badge variant="subtle" status="error">
+        Full
+      </Badge>
     </div>
   ),
 };
@@ -112,13 +122,27 @@ export const Soft: Story = {
 export const SoftAllStatuses: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Badge variant="soft" status="neutral">Draft</Badge>
-      <Badge variant="soft" status="info">Planned</Badge>
-      <Badge variant="soft" status="success">Published</Badge>
-      <Badge variant="soft" status="warning">Few seats</Badge>
-      <Badge variant="soft" status="error">Full</Badge>
-      <Badge variant="soft" tone="primary">New</Badge>
-      <Badge variant="soft" tone="accent">Featured</Badge>
+      <Badge variant="soft" status="neutral">
+        Draft
+      </Badge>
+      <Badge variant="soft" status="info">
+        Planned
+      </Badge>
+      <Badge variant="soft" status="success">
+        Published
+      </Badge>
+      <Badge variant="soft" status="warning">
+        Few seats
+      </Badge>
+      <Badge variant="soft" status="error">
+        Full
+      </Badge>
+      <Badge variant="soft" tone="primary">
+        New
+      </Badge>
+      <Badge variant="soft" tone="accent">
+        Featured
+      </Badge>
     </div>
   ),
 };
@@ -163,10 +187,18 @@ export const Tones: Story = {
 export const Count: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-      <Badge variant="count" tone="primary">3</Badge>
-      <Badge variant="count" tone="primary">128</Badge>
-      <Badge variant="count" tone="accent">@</Badge>
-      <Badge variant="count" status="error">!</Badge>
+      <Badge variant="count" tone="primary">
+        3
+      </Badge>
+      <Badge variant="count" tone="primary">
+        128
+      </Badge>
+      <Badge variant="count" tone="accent">
+        @
+      </Badge>
+      <Badge variant="count" status="error">
+        !
+      </Badge>
     </div>
   ),
 };
@@ -187,20 +219,28 @@ export const InButton: Story = {
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         <Button icon={<ShoppingCart size={16} />}>
           <Button.Label>Checkout</Button.Label>
-          <Badge variant="count" tone="inherit">3</Badge>
+          <Badge variant="count" tone="inherit">
+            3
+          </Badge>
         </Button>
         <Button variant="secondary" icon={<ShoppingCart size={16} />}>
           <Button.Label>Checkout</Button.Label>
-          <Badge variant="count" tone="inherit">12</Badge>
+          <Badge variant="count" tone="inherit">
+            12
+          </Badge>
         </Button>
         <ActionButton round size="lg" aria-label="Cart, 3 items">
           <ShoppingCart size={18} />
-          <Badge variant="count" tone="inherit">3</Badge>
+          <Badge variant="count" tone="inherit">
+            3
+          </Badge>
         </ActionButton>
       </div>
       <Button block icon={<ShoppingCart size={16} />}>
         <Button.Label className="flex-1 text-start">Go to checkout</Button.Label>
-        <Badge variant="count" tone="inherit">3</Badge>
+        <Badge variant="count" tone="inherit">
+          3
+        </Badge>
       </Button>
     </div>
   ),

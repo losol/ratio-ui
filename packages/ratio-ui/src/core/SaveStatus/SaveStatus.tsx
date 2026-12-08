@@ -10,8 +10,7 @@ import { cn } from '../../utils/cn';
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 export type SaveStatusSize = 'sm' | 'md';
 
-export interface SaveStatusProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
+export interface SaveStatusProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
   /**
    * Where the save stands. `idle` means nothing has changed since the last
    * one — not "unsaved": a surface that autosaves has no unsaved state to
@@ -107,7 +106,7 @@ export function SaveStatus({
       {label}
       {/* A real space, not the flex gap: bare text nodes aren't flex items,
           and the gap would leave the accessible text as "Saved12:04". */}
-      {status === 'saved' && savedAt ? <>{' '}{savedAt}</> : null}
+      {status === 'saved' && savedAt ? <> {savedAt}</> : null}
     </Chip>
   );
 }

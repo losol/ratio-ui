@@ -55,7 +55,7 @@ export const Sizes: Story = {
   args: { title: '' },
   render: () => (
     <div className="flex flex-col gap-6">
-      {(['sm', 'md'] as const).map(size => (
+      {(['sm', 'md'] as const).map((size) => (
         <div key={size} className="rounded-lg border border-border-1 bg-card">
           <EmptyState
             size={size}
@@ -85,7 +85,7 @@ export const InAFilteredList: Story = {
       'Hypatia — commentaries on Apollonius',
       'Aristarchus — the Sun at the centre',
       'Callimachus — the Pinakes',
-    ].filter(name => !q || name.toLowerCase().includes(q));
+    ].filter((name) => !q || name.toLowerCase().includes(q));
 
     return (
       <div className="flex max-w-[30rem] flex-col gap-3">
@@ -100,7 +100,7 @@ export const InAFilteredList: Story = {
             <EmptyState size="sm" role="status" title="No scholar matches the filter." />
           ) : (
             <ul className="divide-y divide-border-1">
-              {scholars.map(name => (
+              {scholars.map((name) => (
                 <li key={name} className="px-4 py-2.5 text-sm text-(--text-muted)">
                   {name}
                 </li>

@@ -35,7 +35,11 @@ export function tierPalette(tier: BadgeTier): string[] {
   const base = parseColor(BADGE_TIER_COLORS[tier]);
   const white = { r: 255, g: 255, b: 255, a: 1 };
   const black = { r: 0, g: 0, b: 0, a: 1 };
-  return [formatColor(base), formatColor(mixRgba(base, white, 0.45)), formatColor(mixRgba(base, black, 0.25))];
+  return [
+    formatColor(base),
+    formatColor(mixRgba(base, white, 0.45)),
+    formatColor(mixRgba(base, black, 0.25)),
+  ];
 }
 
 /** The colours to draw with: the tier's shades, the list given, or the default. */

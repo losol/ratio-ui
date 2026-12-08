@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config';
 
 // Pure functions only — tests run in plain node, no DOM needed.
 export default defineConfig({
@@ -6,4 +6,4 @@ export default defineConfig({
     environment: 'node',
     globals: true,
   },
-})
+});

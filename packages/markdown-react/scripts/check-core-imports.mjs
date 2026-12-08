@@ -15,10 +15,7 @@ const srcDir = join(pkgRoot, 'src');
 // Import-shaped lines only (static, re-export, dynamic) — doc comments may
 // mention e.g. ratio-ui-shiki as the codeBlock example. `@eventuras/ratio-ui`
 // is a prefix match (subpaths, ratio-ui-shiki, ratio-ui-next).
-const BANNED = [
-  /from\s+['"]@eventuras\/ratio-ui/,
-  /import\(\s*['"]@eventuras\/ratio-ui/,
-];
+const BANNED = [/from\s+['"]@eventuras\/ratio-ui/, /import\(\s*['"]@eventuras\/ratio-ui/];
 
 const files = [];
 (function walk(dir) {
@@ -44,7 +41,7 @@ for (const file of files) {
 
 if (offences.length > 0) {
   console.error(
-    'The engine must stay free of design-system imports (see @eventuras/markdown docs/adr/0001-engine-renderer-split.md):\n'
+    'The engine must stay free of design-system imports (see @eventuras/markdown docs/adr/0001-engine-renderer-split.md):\n',
   );
   for (const offence of offences) console.error(`  ${offence}`);
   process.exit(1);

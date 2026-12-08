@@ -80,9 +80,7 @@ export function Image(props: Readonly<ImageProps>) {
     // wrapper class
     const wrapper = props.wrapperClassName ?? 'max-w-lg py-8';
     // caption class
-    const cap =
-      props.figCaptionClassName ??
-      'mt-2 text-sm text-center text-(--text-subtle)';
+    const cap = props.figCaptionClassName ?? 'mt-2 text-sm text-center text-(--text-subtle)';
 
     return (
       <figure className={wrapper}>

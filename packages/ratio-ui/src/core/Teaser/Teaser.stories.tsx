@@ -18,9 +18,7 @@ const meta: Meta<typeof Teaser> = {
 export default meta;
 type Story = StoryObj<typeof Teaser>;
 
-const picture = (seed: string) => (
-  <img src={`https://picsum.photos/seed/${seed}/960/640`} alt="" />
-);
+const picture = (seed: string) => <img src={`https://picsum.photos/seed/${seed}/960/640`} alt="" />;
 
 const lead = {
   eyebrow: 'Teaching · 21 Oct 2026',
@@ -53,7 +51,7 @@ export const Card: Story = {
     ...lead,
     image: picture(lead.seed),
   },
-  render: args => (
+  render: (args) => (
     <div className="max-w-sm">
       <Teaser {...args} />
     </div>
@@ -63,8 +61,15 @@ export const Card: Story = {
 export const Grid: Story = {
   render: () => (
     <div className="grid gap-8 md:grid-cols-3">
-      {stories.map(s => (
-        <Teaser key={s.seed} href="#" eyebrow={s.eyebrow} title={s.title} lead={s.lead} image={picture(s.seed)} />
+      {stories.map((s) => (
+        <Teaser
+          key={s.seed}
+          href="#"
+          eyebrow={s.eyebrow}
+          title={s.title}
+          lead={s.lead}
+          image={picture(s.seed)}
+        />
       ))}
     </div>
   ),
@@ -78,8 +83,15 @@ export const Featured: Story = {
     <div className="grid gap-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] md:items-start">
       <Teaser href="#" variant="lg" {...lead} image={picture(lead.seed)} />
       <div className="flex flex-col border-t border-border-1">
-        {stories.slice(1).map(s => (
-          <Teaser key={s.seed} href="#" variant="row" eyebrow={s.eyebrow} title={s.title} image={picture(s.seed)} />
+        {stories.slice(1).map((s) => (
+          <Teaser
+            key={s.seed}
+            href="#"
+            variant="row"
+            eyebrow={s.eyebrow}
+            title={s.title}
+            image={picture(s.seed)}
+          />
         ))}
       </div>
     </div>
@@ -88,20 +100,28 @@ export const Featured: Story = {
 
 export const Rows: Story = {
   parameters: {
-    docs: { description: { story: 'A compact list, with or without pictures: the next courses, say.' } },
+    docs: {
+      description: { story: 'A compact list, with or without pictures: the next courses, say.' },
+    },
   },
   render: () => (
     <div className="max-w-lg flex flex-col border-t border-border-1">
       <Teaser href="#" variant="row" eyebrow="9 Nov 2026" title="Writing for readers who skim" />
       <Teaser href="#" variant="row" eyebrow="1 Dec 2026" title="Peer review in the classroom" />
-      <Teaser href="#" variant="row" eyebrow="21 Dec 2026" title="Teaching with worked examples" image={picture('examples')} />
+      <Teaser
+        href="#"
+        variant="row"
+        eyebrow="21 Dec 2026"
+        title="Teaching with worked examples"
+        image={picture('examples')}
+      />
     </div>
   ),
 };
 
 export const WithoutPicture: Story = {
   args: { href: '#', ...opinion },
-  render: args => (
+  render: (args) => (
     <div className="max-w-sm">
       <Teaser {...args} />
     </div>
@@ -134,7 +154,7 @@ export const Numbered: Story = {
     docs: {
       description: {
         story:
-          'Titles behind large italic numerals. Each teaser sits in an `<li>` of an `<ol>`: the number is the list item\'s own.',
+          "Titles behind large italic numerals. Each teaser sits in an `<li>` of an `<ol>`: the number is the list item's own.",
       },
     },
   },
@@ -145,7 +165,7 @@ export const Numbered: Story = {
         'Peer review in the classroom',
         'Teaching with worked examples',
         'What a margin note is for',
-      ].map(title => (
+      ].map((title) => (
         <li key={title}>
           <Teaser href="#" variant="numbered" title={title} />
         </li>

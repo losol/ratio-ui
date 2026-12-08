@@ -4,7 +4,15 @@
 
 // @vitest-environment jsdom
 
-import { act, cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MusicPress } from '../core';
@@ -24,8 +32,11 @@ const isBox = (element: Element) => element.classList.contains('ratio-piano');
 const isStrip = (element: Element) => element.classList.contains('ratio-piano__keys');
 
 function mockLayout() {
-  const define = (name: string, get: (this: HTMLElement) => number, set?: (this: HTMLElement, value: number) => void) =>
-    Object.defineProperty(HTMLElement.prototype, name, { configurable: true, get, set });
+  const define = (
+    name: string,
+    get: (this: HTMLElement) => number,
+    set?: (this: HTMLElement, value: number) => void,
+  ) => Object.defineProperty(HTMLElement.prototype, name, { configurable: true, get, set });
   define('scrollWidth', function () {
     return isBox(this) ? Math.max(sizes.strip + 2 * ROOM, sizes.client) : 0;
   });
@@ -102,12 +113,28 @@ const key = (midi: number) => {
   return element;
 };
 
-type PointerInit = { pointerId?: number; pointerType?: string; button?: number; buttons?: number; timeStamp?: number };
+type PointerInit = {
+  pointerId?: number;
+  pointerType?: string;
+  button?: number;
+  buttons?: number;
+  timeStamp?: number;
+};
 
 /** Fire a pointer event that carries its own time, as a real one does. */
-function pointer(type: 'pointerDown' | 'pointerUp' | 'pointerCancel' | 'pointerOut' | 'pointerOver', midi: number, init: PointerInit = {}) {
+function pointer(
+  type: 'pointerDown' | 'pointerUp' | 'pointerCancel' | 'pointerOut' | 'pointerOver',
+  midi: number,
+  init: PointerInit = {},
+) {
   const { timeStamp, ...rest } = init;
-  const event = createEvent[type](key(midi), { pointerId: 1, pointerType: 'mouse', button: 0, buttons: 1, ...rest });
+  const event = createEvent[type](key(midi), {
+    pointerId: 1,
+    pointerType: 'mouse',
+    button: 0,
+    buttons: 1,
+    ...rest,
+  });
   if (timeStamp !== undefined) Object.defineProperty(event, 'timeStamp', { value: timeStamp });
   fireEvent(key(midi), event);
 }
@@ -119,7 +146,9 @@ describe('PianoKeyboard rendering', () => {
     const buttons = within(group).getAllByRole('button');
     expect(buttons).toHaveLength(13);
     expect(buttons.every((button) => button.getAttribute('type') === 'button')).toBe(true);
-    expect(buttons.map((button) => Number(button.dataset.midi))).toEqual(Array.from({ length: 13 }, (_, i) => C4 + i));
+    expect(buttons.map((button) => Number(button.dataset.midi))).toEqual(
+      Array.from({ length: 13 }, (_, i) => C4 + i),
+    );
   });
 
   it('names the keys in English unless the app names them', () => {
@@ -128,7 +157,15 @@ describe('PianoKeyboard rendering', () => {
     expect(key(61).getAttribute('aria-label')).toBe('C sharp 4');
     expect(key(71).dataset.keyName).toBe('B4');
 
-    rerender(<PianoKeyboard aria-label="Piano" from={C4} to={72} testId="keys" keyName={(midi) => (midi === 71 ? 'H' : `n${midi}`)} />);
+    rerender(
+      <PianoKeyboard
+        aria-label="Piano"
+        from={C4}
+        to={72}
+        testId="keys"
+        keyName={(midi) => (midi === 71 ? 'H' : `n${midi}`)}
+      />,
+    );
     expect(screen.getByRole('button', { name: 'H' })).toBe(key(71));
     expect(key(71).dataset.keyName).toBe('H');
   });
@@ -174,7 +211,12 @@ describe('PianoKeyboard rendering', () => {
     expect(key(60).dataset.down).toBe('moved');
     expect(key(64).dataset.down).toBe('moved');
     expect(key(61).dataset.down).toBeUndefined();
-    expect([62, 63, 65, 67].map((midi) => key(midi).dataset.lit)).toEqual(['right', 'wrong', 'primary', 'accent']);
+    expect([62, 63, 65, 67].map((midi) => key(midi).dataset.lit)).toEqual([
+      'right',
+      'wrong',
+      'primary',
+      'accent',
+    ]);
     expect(key(60).dataset.lit).toBeUndefined();
     expect(box().querySelector('[aria-pressed]')).toBeNull();
   });
@@ -188,11 +230,27 @@ describe('PianoKeyboard rendering', () => {
     const { rerender } = renderKeys({ from: C4, to: 72 });
     expect(screen.queryByTestId('keys-middle-c')).toBeNull();
 
-    rerender(<PianoKeyboard aria-label="Piano" from={C4} to={72} testId="keys" markMiddleC markedRange={{ from: 64, to: 67 }} />);
+    rerender(
+      <PianoKeyboard
+        aria-label="Piano"
+        from={C4}
+        to={72}
+        testId="keys"
+        markMiddleC
+        markedRange={{ from: 64, to: 67 }}
+      />,
+    );
     const dot = screen.getByTestId('keys-middle-c');
     expect(key(60).contains(dot)).toBe(true);
     expect(dot.getAttribute('aria-hidden')).toBe('true');
-    expect([63, 64, 65, 66, 67, 68].map((midi) => key(midi).dataset.marked)).toEqual([undefined, 'true', 'true', 'true', 'true', undefined]);
+    expect([63, 64, 65, 66, 67, 68].map((midi) => key(midi).dataset.marked)).toEqual([
+      undefined,
+      'true',
+      'true',
+      'true',
+      'true',
+      undefined,
+    ]);
   });
 
   it('puts className and testId on the box that scrolls', () => {
@@ -210,14 +268,20 @@ describe('PianoKeyboard rendering', () => {
     expect(box().style.getPropertyValue('--piano-key-min')).toBe('44px');
     expect(box().style.getPropertyValue('--piano-key-max')).toBe('72px');
     expect(box().dataset.layout).toBe('playable');
-    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" keyWidth={{ min: 30 }} />);
+    rerender(
+      <PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" keyWidth={{ min: 30 }} />,
+    );
     expect(box().style.getPropertyValue('--piano-key-min')).toBe('30px');
     expect(box().style.getPropertyValue('--piano-key-max')).toBe('72px');
   });
 
   it('disables every key', () => {
     renderKeys({ from: C4, to: 64, isDisabled: true });
-    expect(within(box()).getAllByRole('button').every((button) => (button as HTMLButtonElement).disabled)).toBe(true);
+    expect(
+      within(box())
+        .getAllByRole('button')
+        .every((button) => (button as HTMLButtonElement).disabled),
+    ).toBe(true);
     expect(box().dataset.disabled).toBe('true');
   });
 });
@@ -309,7 +373,15 @@ describe('PianoKeyboard scrolling', () => {
   it('centres again when the range changes', () => {
     const { rerender } = renderKeys({ focusRange: { from: C4, to: 64 } });
     box().scrollLeft = 0;
-    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" focusRange={{ from: 72, to: 76 }} />);
+    rerender(
+      <PianoKeyboard
+        aria-label="Piano"
+        from={C3}
+        to={C6}
+        testId="keys"
+        focusRange={{ from: 72, to: 76 }}
+      />,
+    );
     // C5 to E5: white keys 14 to 16, 620 px to 752 px, centre 686 px.
     expect(box().scrollLeft).toBeCloseTo(686 - 140);
   });
@@ -317,7 +389,16 @@ describe('PianoKeyboard scrolling', () => {
   it('stays where the player scrolled to when nothing about the range changes', () => {
     const { rerender } = renderKeys({ focusRange: { from: C4, to: 64 } });
     box().scrollLeft = 17;
-    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" focusRange={{ from: C4, to: 64 }} down={[60]} />);
+    rerender(
+      <PianoKeyboard
+        aria-label="Piano"
+        from={C3}
+        to={C6}
+        testId="keys"
+        focusRange={{ from: C4, to: 64 }}
+        down={[60]}
+      />,
+    );
     expect(box().scrollLeft).toBe(17);
   });
 
@@ -349,7 +430,16 @@ describe('PianoKeyboard scrolling', () => {
   it('leaves scrollLeft alone while the keys fit', () => {
     sizes = { strip: 600, client: 800 };
     const { rerender } = renderKeys({ focusRange: { from: C4, to: 64 } });
-    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" focusRange={{ from: 72, to: 76 }} reveal={79} />);
+    rerender(
+      <PianoKeyboard
+        aria-label="Piano"
+        from={C3}
+        to={C6}
+        testId="keys"
+        focusRange={{ from: 72, to: 76 }}
+        reveal={79}
+      />,
+    );
     act(() => key(C6).focus());
     expect(scrollWrites).toBe(0);
   });
@@ -358,13 +448,19 @@ describe('PianoKeyboard scrolling', () => {
 describe('PianoKeyboard keyboard', () => {
   it('is one Tab stop', () => {
     renderKeys({ from: C4, to: 72 });
-    const stops = within(box()).getAllByRole('button').filter((button) => button.tabIndex === 0);
+    const stops = within(box())
+      .getAllByRole('button')
+      .filter((button) => button.tabIndex === 0);
     expect(stops).toEqual([key(60)]);
   });
 
   it('starts the Tab stop on the focus range', () => {
     renderKeys({ focusRange: { from: 64, to: 67 } });
-    expect(within(box()).getAllByRole('button').filter((button) => button.tabIndex === 0)).toEqual([key(64)]);
+    expect(
+      within(box())
+        .getAllByRole('button')
+        .filter((button) => button.tabIndex === 0),
+    ).toEqual([key(64)]);
   });
 
   it('moves through the keys in pitch order with the arrows, and to the ends with Home and End', () => {
@@ -390,7 +486,11 @@ describe('PianoKeyboard keyboard', () => {
     renderKeys({ from: C4, to: 72 });
     act(() => key(60).focus());
     fireEvent.keyDown(key(60), { key: 'End' });
-    expect(within(box()).getAllByRole('button').filter((button) => button.tabIndex === 0)).toEqual([key(72)]);
+    expect(
+      within(box())
+        .getAllByRole('button')
+        .filter((button) => button.tabIndex === 0),
+    ).toEqual([key(72)]);
   });
 
   it('without onDown, presses the focused key on Enter or Space, through the click they make', () => {
@@ -402,7 +502,11 @@ describe('PianoKeyboard keyboard', () => {
     const click = createEvent.click(key(64), { detail: 0 });
     Object.defineProperty(click, 'timeStamp', { value: at });
     fireEvent(key(64), click);
-    expect(onPress).toHaveBeenLastCalledWith(64, { at, source: 'key:Enter', pointerType: 'keyboard' });
+    expect(onPress).toHaveBeenLastCalledWith(64, {
+      at,
+      source: 'key:Enter',
+      pointerType: 'keyboard',
+    });
 
     fireEvent.keyDown(key(65), { key: ' ', code: 'Space' });
     fireEvent.click(key(65), { detail: 0 });
@@ -452,13 +556,17 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     const up = performance.now() - 5;
 
     const keydown = press('keyDown', 64, { ...ENTER, timeStamp: down });
-    expect(on.onDown.mock.calls).toEqual([[64, { at: down, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(on.onDown.mock.calls).toEqual([
+      [64, { at: down, source: 'key:Enter', pointerType: 'keyboard' }],
+    ]);
     expect(on.onUp).not.toHaveBeenCalled();
     // No click follows, so the press is not reported twice.
     expect(keydown.defaultPrevented).toBe(true);
 
     const keyup = press('keyUp', 64, { ...ENTER, timeStamp: up });
-    expect(on.onUp.mock.calls).toEqual([[64, { at: up, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(on.onUp.mock.calls).toEqual([
+      [64, { at: up, source: 'key:Enter', pointerType: 'keyboard' }],
+    ]);
     expect(keyup.defaultPrevented).toBe(true);
     expect(on.onDown).toHaveBeenCalledTimes(1);
     expect(on.onPress).not.toHaveBeenCalled();
@@ -470,8 +578,12 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     act(() => key(62).focus());
     press('keyDown', 62, SPACE);
     press('keyUp', 62, SPACE);
-    expect(on.onDown.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[62, 'key:Space']]);
-    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[62, 'key:Space']]);
+    expect(on.onDown.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [62, 'key:Space'],
+    ]);
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [62, 'key:Space'],
+    ]);
     expect(on.onPress).not.toHaveBeenCalled();
   });
 
@@ -519,7 +631,10 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     expect(key(60).dataset.down).toBe('moved');
     press('keyUp', 60, SPACE);
     expect(key(60).dataset.down).toBeUndefined();
-    expect(on.onDown.mock.calls.map(([, { source }]) => source)).toEqual(['key:Enter', 'key:Space']);
+    expect(on.onDown.mock.calls.map(([, { source }]) => source)).toEqual([
+      'key:Enter',
+      'key:Space',
+    ]);
     expect(on.onUp.mock.calls.map(([, { source }]) => source)).toEqual(['key:Enter', 'key:Space']);
   });
 
@@ -547,7 +662,9 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     vi.spyOn(performance, 'now').mockReturnValue(1234);
     fireEvent.keyDown(key(60), { key: 'ArrowRight' });
     expect(document.activeElement).toBe(key(61));
-    expect(on.onUp.mock.calls).toEqual([[60, { at: 1234, source: 'key:Space', pointerType: 'keyboard' }]]);
+    expect(on.onUp.mock.calls).toEqual([
+      [60, { at: 1234, source: 'key:Space', pointerType: 'keyboard' }],
+    ]);
     expect(key(60).dataset.down).toBeUndefined();
     // Space is still down, now on C sharp 4: it repeats and comes up there.
     press('keyDown', 61, { ...SPACE, repeat: true });
@@ -563,7 +680,9 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     act(() => key(60).focus());
     press('keyDown', 60, ENTER);
     act(() => key(60).blur());
-    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[60, 'key:Enter']]);
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [60, 'key:Enter'],
+    ]);
   });
 
   it('lets go of the held key when the window loses focus or the page is hidden', () => {
@@ -572,7 +691,9 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     press('keyDown', 60, ENTER);
     vi.spyOn(performance, 'now').mockReturnValue(4321);
     fireEvent.blur(window);
-    expect(on.onUp.mock.calls).toEqual([[60, { at: 4321, source: 'key:Enter', pointerType: 'keyboard' }]]);
+    expect(on.onUp.mock.calls).toEqual([
+      [60, { at: 4321, source: 'key:Enter', pointerType: 'keyboard' }],
+    ]);
     expect(key(60).dataset.down).toBeUndefined();
 
     press('keyDown', 62, SPACE);
@@ -593,7 +714,9 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     press('keyDown', 60, SPACE);
     vi.spyOn(performance, 'now').mockReturnValue(99);
     unmount();
-    expect(on.onUp.mock.calls).toEqual([[60, { at: 99, source: 'key:Space', pointerType: 'keyboard' }]]);
+    expect(on.onUp.mock.calls).toEqual([
+      [60, { at: 99, source: 'key:Space', pointerType: 'keyboard' }],
+    ]);
   });
 
   it('lets go of the held key when it leaves the keyboard because the range changed', () => {
@@ -601,7 +724,9 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     const { rerender } = renderKeys({ from: C4, to: 72, ...on });
     press('keyDown', 60, SPACE);
     rerender(<PianoKeyboard aria-label="Piano" from={62} to={72} testId="keys" {...on} />);
-    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[60, 'key:Space']]);
+    expect(on.onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [60, 'key:Space'],
+    ]);
   });
 
   it('lets go of the held key when the keyboard is disabled, and takes no keys while disabled', () => {
@@ -609,8 +734,12 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     const { rerender } = renderKeys({ from: C4, to: 72, ...on });
     press('keyDown', 60, SPACE);
     vi.spyOn(performance, 'now').mockReturnValue(55);
-    rerender(<PianoKeyboard aria-label="Piano" from={C4} to={72} testId="keys" {...on} isDisabled />);
-    expect(on.onUp.mock.calls).toEqual([[60, { at: 55, source: 'key:Space', pointerType: 'keyboard' }]]);
+    rerender(
+      <PianoKeyboard aria-label="Piano" from={C4} to={72} testId="keys" {...on} isDisabled />,
+    );
+    expect(on.onUp.mock.calls).toEqual([
+      [60, { at: 55, source: 'key:Space', pointerType: 'keyboard' }],
+    ]);
     expect(key(60).dataset.down).toBeUndefined();
 
     press('keyDown', 62, ENTER);
@@ -642,10 +771,14 @@ describe('PianoKeyboard keys held with Enter and Space', () => {
     expect(key(64).dataset.down).toBe('moved');
     const keyup = press('keyUp', 64, SPACE);
     expect(keyup.defaultPrevented).toBe(false);
-    expect(onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[64, 'key:Space']]);
+    expect(onUp.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [64, 'key:Space'],
+    ]);
     // The browser's click after the keyup is the press.
     fireEvent.click(key(64), { detail: 0 });
-    expect(onPress.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([[64, 'key:Space']]);
+    expect(onPress.mock.calls.map(([midi, { source }]) => [midi, source])).toEqual([
+      [64, 'key:Space'],
+    ]);
   });
 });
 
@@ -683,7 +816,13 @@ describe('PianoKeyboard presses', () => {
     pointer('pointerDown', 60, { pointerId: 5, pointerType: 'touch' });
     expect(onPress).not.toHaveBeenCalled(); // nothing until the click
     pointer('pointerUp', 60, { pointerId: 5, pointerType: 'touch', buttons: 0 });
-    const click = new PointerEvent('click', { bubbles: true, cancelable: true, detail: 1, pointerId: 5, pointerType: 'touch' });
+    const click = new PointerEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      detail: 1,
+      pointerId: 5,
+      pointerType: 'touch',
+    });
     Object.defineProperty(click, 'timeStamp', { value: at });
     fireEvent(key(60), click);
     expect(onPress.mock.calls).toEqual([[60, { at, source: 'pointer:5', pointerType: 'touch' }]]);
@@ -698,7 +837,10 @@ describe('PianoKeyboard presses', () => {
     expect(onPress.mock.lastCall?.[1]).toMatchObject({ source: 'pointer:8', pointerType: 'pen' });
     // A click with no pointer down before it at all.
     fireEvent(key(62), new MouseEvent('click', { bubbles: true, detail: 1 }));
-    expect(onPress.mock.lastCall).toEqual([62, expect.objectContaining({ source: 'pointer:1', pointerType: 'mouse' })]);
+    expect(onPress.mock.lastCall).toEqual([
+      62,
+      expect.objectContaining({ source: 'pointer:1', pointerType: 'mouse' }),
+    ]);
   });
 
   it('presses nothing when a touch turns into a scroll of the keys', () => {
@@ -740,7 +882,9 @@ describe('PianoKeyboard presses', () => {
     pointer('pointerUp', 60, { pointerId: 2, pointerType: 'touch', buttons: 0 });
     expect(on.onUp).not.toHaveBeenCalled();
     pointer('pointerUp', 64, { pointerId: 2, pointerType: 'touch', buttons: 0 });
-    expect(on.onUp.mock.calls.map(([midi, press]) => [midi, press.source])).toEqual([[64, 'pointer:2']]);
+    expect(on.onUp.mock.calls.map(([midi, press]) => [midi, press.source])).toEqual([
+      [64, 'pointer:2'],
+    ]);
     pointer('pointerUp', 60, { pointerId: 1, pointerType: 'touch', buttons: 0 });
     expect(on.onUp.mock.calls.map(([midi, press]) => [midi, press.source])).toEqual([
       [64, 'pointer:2'],
@@ -825,7 +969,9 @@ describe('PianoKeyboard presses', () => {
     vi.spyOn(performance, 'now').mockReturnValue(777);
     rerender(<PianoKeyboard aria-label="Piano" from={C4} to={C6} testId="keys" {...on} />);
     // D3 is gone and is let go; E4 is still there and still held.
-    expect(on.onUp.mock.calls).toEqual([[50, { at: 777, source: 'pointer:1', pointerType: 'touch' }]]);
+    expect(on.onUp.mock.calls).toEqual([
+      [50, { at: 777, source: 'pointer:1', pointerType: 'touch' }],
+    ]);
     pointer('pointerUp', 64, { pointerId: 2, pointerType: 'touch', buttons: 0 });
     expect(on.onUp.mock.calls.map(([midi]) => midi)).toEqual([50, 64]);
     // Nothing is left to let go.
@@ -874,7 +1020,9 @@ describe('PianoKeyboard presses', () => {
     const { unmount } = renderKeys({ ...on });
     pointer('pointerDown', 60);
     unmount();
-    expect(on.onUp.mock.calls.map(([midi, press]) => [midi, press.source])).toEqual([[60, 'pointer:1']]);
+    expect(on.onUp.mock.calls.map(([midi, press]) => [midi, press.source])).toEqual([
+      [60, 'pointer:1'],
+    ]);
     fireEvent.blur(window);
     expect(on.onUp).toHaveBeenCalledTimes(1);
   });
@@ -940,7 +1088,9 @@ describe('PianoKeyboard presses', () => {
       },
     });
     vi.spyOn(performance, 'now').mockReturnValue(808);
-    rerender(<PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" {...on} isDisabled />);
+    rerender(
+      <PianoKeyboard aria-label="Piano" from={C3} to={C6} testId="keys" {...on} isDisabled />,
+    );
     expect(on.onUp.mock.calls).toEqual([
       [60, { at: 808, source: 'pointer:1', pointerType: 'touch' }],
       [64, { at: 808, source: 'pointer:2', pointerType: 'touch' }],

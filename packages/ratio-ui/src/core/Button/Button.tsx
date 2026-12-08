@@ -134,106 +134,108 @@ export interface ButtonParts {
   hasAvatar: boolean;
 }
 
-export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps & { parts?: ButtonParts }>(function Button(
-  {
-    variant = 'primary',
-    size = 'md',
-    block = false,
-    disabled,
-    isDisabled,
-    loading = false,
-    icon,
-    children,
-    ariaLabel,
-    className = '',
-    type = 'button',
-    onClick,
-    onPress,
-    testId,
-    parts,
-    // remaining native button props (id, name, value, form, aria-*, data-*, …)
-    ...rest
-  },
-  ref,
-) {
-  const sizeClasses = buttonSizes[size];
-  const displayClass = block ? 'w-full' : '';
-  const variantClass = buttonStyles[variant];
+export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps & { parts?: ButtonParts }>(
+  function Button(
+    {
+      variant = 'primary',
+      size = 'md',
+      block = false,
+      disabled,
+      isDisabled,
+      loading = false,
+      icon,
+      children,
+      ariaLabel,
+      className = '',
+      type = 'button',
+      onClick,
+      onPress,
+      testId,
+      parts,
+      // remaining native button props (id, name, value, form, aria-*, data-*, …)
+      ...rest
+    },
+    ref,
+  ) {
+    const sizeClasses = buttonSizes[size];
+    const displayClass = block ? 'w-full' : '';
+    const variantClass = buttonStyles[variant];
 
-  // Transparent variants inherit text color from the surface (--text token,
-  // overridable via .surface-dark / .surface-light on a parent). Filled
-  // variants ship their own text color via buttonStyles.
-  const isTransparent = variant === 'text' || variant === 'outline';
-  const textColorClass = isTransparent ? 'text-(--text)' : '';
+    // Transparent variants inherit text color from the surface (--text token,
+    // overridable via .surface-dark / .surface-light on a parent). Filled
+    // variants ship their own text color via buttonStyles.
+    const isTransparent = variant === 'text' || variant === 'outline';
+    const textColorClass = isTransparent ? 'text-(--text)' : '';
 
-  // Dual props during the RAC migration: the new `isDisabled` wins over the
-  // deprecated `disabled`; `loading` always disables (matches prior behaviour).
-  const resolvedDisabled = (isDisabled ?? disabled ?? false) || loading;
-  const disabledClasses = resolvedDisabled ? 'opacity-75 cursor-not-allowed' : '';
+    // Dual props during the RAC migration: the new `isDisabled` wins over the
+    // deprecated `disabled`; `loading` always disables (matches prior behaviour).
+    const resolvedDisabled = (isDisabled ?? disabled ?? false) || loading;
+    const disabledClasses = resolvedDisabled ? 'opacity-75 cursor-not-allowed' : '';
 
-  // Pull the native `aria-label` out of the rest so it can take precedence
-  // over the deprecated `ariaLabel` prop below.
-  const { 'aria-label': ariaLabelAttr, ...domProps } = rest;
+    // Pull the native `aria-label` out of the rest so it can take precedence
+    // over the deprecated `ariaLabel` prop below.
+    const { 'aria-label': ariaLabelAttr, ...domProps } = rest;
 
-  // With compound parts present (Button.Avatar / Button.Label), render children
-  // flat so each is a real flex item — the avatar can sit flush and the label
-  // can truncate. Without parts, wrap them in one span so interpolated text
-  // like `Delete {n} items` keeps no inter-word gap.
-  const childArray = React.Children.toArray(children);
-  const hasParts =
-    parts?.hasParts ??
-    childArray.some(
-      (c) => React.isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel),
+    // With compound parts present (Button.Avatar / Button.Label), render children
+    // flat so each is a real flex item — the avatar can sit flush and the label
+    // can truncate. Without parts, wrap them in one span so interpolated text
+    // like `Delete {n} items` keeps no inter-word gap.
+    const childArray = React.Children.toArray(children);
+    const hasParts =
+      parts?.hasParts ??
+      childArray.some(
+        (c) => React.isValidElement(c) && (c.type === ButtonAvatar || c.type === ButtonLabel),
+      );
+    const hasAvatar =
+      parts?.hasAvatar ??
+      childArray.some((c) => React.isValidElement(c) && c.type === ButtonAvatar);
+
+    const classes = cn(
+      // `.ratio-button` comes in via variantClass (see ANIMATION_CLASSES)
+      // so Link/SplitButton share it too.
+      sizeClasses,
+      // Tighten the pill vertically when it carries a flush avatar, so the
+      // avatar (the tallest child) fills the height instead of floating.
+      hasAvatar && AVATAR_PILL[size].py,
+      displayClass,
+      variantClass,
+      textColorClass,
+      disabledClasses,
+      className,
     );
-  const hasAvatar =
-    parts?.hasAvatar ?? childArray.some((c) => React.isValidElement(c) && c.type === ButtonAvatar);
 
-  const classes = cn(
-    // `.ratio-button` comes in via variantClass (see ANIMATION_CLASSES)
-    // so Link/SplitButton share it too.
-    sizeClasses,
-    // Tighten the pill vertically when it carries a flush avatar, so the
-    // avatar (the tallest child) fills the height instead of floating.
-    hasAvatar && AVATAR_PILL[size].py,
-    displayClass,
-    variantClass,
-    textColorClass,
-    disabledClasses,
-    className,
-  );
-
-  return (
-    <AriaButton
-      ref={ref}
-      type={type}
-      isDisabled={resolvedDisabled}
-      // The native `aria-label` (the preferred form) wins over the deprecated
-      // `ariaLabel` prop when both are supplied.
-      aria-label={ariaLabelAttr ?? ariaLabel}
-      onPress={onPress}
-      // Public `onClick` is typed for HTMLButtonElement (consumer-friendly);
-      // RAC types it against FocusableElement. The element is a real button,
-      // so bridging the two at this boundary is sound.
-      onClick={onClick as AriaButtonProps['onClick']}
-      className={classes}
-      data-testid={testId}
-      // Remaining native button attributes, forwarded to the underlying
-      // <button>. React types a few (e.g. `value`, some DOM handlers) more
-      // broadly than RAC; the element is a real button, so forward as-is.
-      {...(domProps as AriaButtonProps)}
-    >
-      <ButtonSizeContext.Provider value={size}>
-        <span className="flex items-center justify-center gap-2">
-          {loading && (
-            <LoaderCircle className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
-          )}
-          {!loading && !hasAvatar && icon && <span className="shrink-0">{icon}</span>}
-          {hasParts ? children : childArray.length > 0 && <span>{children}</span>}
-        </span>
-      </ButtonSizeContext.Provider>
-    </AriaButton>
-  );
-});
+    return (
+      <AriaButton
+        ref={ref}
+        type={type}
+        isDisabled={resolvedDisabled}
+        // The native `aria-label` (the preferred form) wins over the deprecated
+        // `ariaLabel` prop when both are supplied.
+        aria-label={ariaLabelAttr ?? ariaLabel}
+        onPress={onPress}
+        // Public `onClick` is typed for HTMLButtonElement (consumer-friendly);
+        // RAC types it against FocusableElement. The element is a real button,
+        // so bridging the two at this boundary is sound.
+        onClick={onClick as AriaButtonProps['onClick']}
+        className={classes}
+        data-testid={testId}
+        // Remaining native button attributes, forwarded to the underlying
+        // <button>. React types a few (e.g. `value`, some DOM handlers) more
+        // broadly than RAC; the element is a real button, so forward as-is.
+        {...(domProps as AriaButtonProps)}
+      >
+        <ButtonSizeContext.Provider value={size}>
+          <span className="flex items-center justify-center gap-2">
+            {loading && (
+              <LoaderCircle className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+            )}
+            {!loading && !hasAvatar && icon && <span className="shrink-0">{icon}</span>}
+            {hasParts ? children : childArray.length > 0 && <span>{children}</span>}
+          </span>
+        </ButtonSizeContext.Provider>
+      </AriaButton>
+    );
+  },
+);
 
 ButtonRoot.displayName = 'Button';
-

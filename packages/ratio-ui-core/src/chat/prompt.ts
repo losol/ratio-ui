@@ -45,7 +45,7 @@ export const describePromptResponse = (
     case 'choice': {
       const options = prompt.kind === 'choice' ? prompt.options : [];
       return response.values
-        .map(value => options.find(option => option.value === value)?.label ?? value)
+        .map((value) => options.find((option) => option.value === value)?.label ?? value)
         .join(', ');
     }
     default:

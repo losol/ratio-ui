@@ -78,7 +78,9 @@ const OutlineGroup = ({
         group · {count}
       </Text>
     </Stack>
-    <Stack rail gap="none">{children}</Stack>
+    <Stack rail gap="none">
+      {children}
+    </Stack>
   </Stack>
 );
 

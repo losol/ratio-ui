@@ -7,8 +7,7 @@ const DEMO = {
   email: 'jane.doe@example.com',
   orderRef: 'ORDER-2026-0042',
   shareLink: 'https://example.com/share/abc123',
-  longToken:
-    'demo_token_0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz',
+  longToken: 'demo_token_0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz',
 };
 
 const meta: Meta<typeof CopyLabel> = {

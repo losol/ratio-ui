@@ -42,8 +42,22 @@ const longDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { da
 // gives: Lucide's "calculator", drawn in `currentColor`.
 const calculator = (
   <>
-    <Path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-    <Path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    <Path
+      d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <Path
+      d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </>
 );
 
@@ -54,12 +68,12 @@ const meta: Meta<typeof AchievementBadge> = {
     docs: {
       description: {
         component:
-          'An Open Badges achievement as a medallion with its name, criteria and date — the web\'s `AchievementBadge` for the app, drawn through `react-native-svg` from the same `BadgeDisplay` and the same outline geometry in `@eventuras/ratio-ui-core/badges`. Import it from `@eventuras/ratio-ui-native/badges`.',
+          "An Open Badges achievement as a medallion with its name, criteria and date — the web's `AchievementBadge` for the app, drawn through `react-native-svg` from the same `BadgeDisplay` and the same outline geometry in `@eventuras/ratio-ui-core/badges`. Import it from `@eventuras/ratio-ui-native/badges`.",
       },
     },
   },
   decorators: [
-    Story => (
+    (Story) => (
       <BothModes>
         <Story />
       </BothModes>
@@ -87,9 +101,9 @@ export const Default: Story = {
 
 /** The four outlines, from the geometry the web draws with. */
 export const Shapes: Story = {
-  render: args => (
+  render: (args) => (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-      {(['circle', 'shield', 'hexagon', 'rosette'] as const).map(shape => (
+      {(['circle', 'shield', 'hexagon', 'rosette'] as const).map((shape) => (
         <AchievementBadge key={shape} {...args} display={{ shape, tier: 'gold', symbol: '×' }} />
       ))}
     </View>
@@ -98,7 +112,7 @@ export const Shapes: Story = {
 
 /** Where the learner stands: earned, locked (the dashed outline in the subtle ink), and in progress with the way there around the rim. */
 export const States: Story = {
-  render: args => (
+  render: (args) => (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
       <AchievementBadge {...args} />
       <AchievementBadge {...args} credential={undefined} />
@@ -114,24 +128,55 @@ export const States: Story = {
 
 /** What goes in the middle: a glyph in 24 units (react-native-svg elements, as a Lucide icon gives), a symbol, a caption. */
 export const Emblems: Story = {
-  render: args => (
+  render: (args) => (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-      <AchievementBadge {...args} emblem={calculator} display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }} />
-      <AchievementBadge {...args} achievement={reader} display={{ shape: 'circle', tier: 'silver', symbol: '10', caption: 'books' }} />
-      <AchievementBadge {...args} achievement={navigator} display={{ shape: 'shield', symbol: 'N', caption: '2026' }} />
+      <AchievementBadge
+        {...args}
+        emblem={calculator}
+        display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={reader}
+        display={{ shape: 'circle', tier: 'silver', symbol: '10', caption: 'books' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={navigator}
+        display={{ shape: 'shield', symbol: 'N', caption: '2026' }}
+      />
     </View>
   ),
 };
 
 /** A list of what there is to earn, in rows on a card, with the criteria beside each medallion. */
 export const InAList: Story = {
-  render: args => (
+  render: (args) => (
     <Card>
       <View style={{ gap: 12 }}>
         <Heading level={3}>Mathematics, year 4</Heading>
-        <AchievementBadge {...args} layout="row" emblem={calculator} display={{ shape: 'rosette', tier: 'gold' }} />
-        <AchievementBadge {...args} layout="row" achievement={reader} credential={undefined} state="in-progress" progress={0.4} display={{ shape: 'circle', tier: 'silver', symbol: '10' }} />
-        <AchievementBadge {...args} layout="row" achievement={navigator} credential={undefined} display={{ shape: 'shield', symbol: 'N' }} />
+        <AchievementBadge
+          {...args}
+          layout="row"
+          emblem={calculator}
+          display={{ shape: 'rosette', tier: 'gold' }}
+        />
+        <AchievementBadge
+          {...args}
+          layout="row"
+          achievement={reader}
+          credential={undefined}
+          state="in-progress"
+          progress={0.4}
+          display={{ shape: 'circle', tier: 'silver', symbol: '10' }}
+        />
+        <AchievementBadge
+          {...args}
+          layout="row"
+          achievement={navigator}
+          credential={undefined}
+          display={{ shape: 'shield', symbol: 'N' }}
+        />
       </View>
     </Card>
   ),

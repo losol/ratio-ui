@@ -50,7 +50,8 @@ const styles = {
     'data-[entering]:opacity-0 data-[entering]:-translate-y-1 data-[entering]:scale-[0.98]',
     'data-[exiting]:opacity-0 data-[exiting]:-translate-y-1 data-[exiting]:scale-[0.98]',
   ),
-  menuItemsList: 'bg-card focus:outline-hidden p-1.5 min-h-0 flex-1 overflow-y-auto overscroll-contain',
+  menuItemsList:
+    'bg-card focus:outline-hidden p-1.5 min-h-0 flex-1 overflow-y-auto overscroll-contain',
   // Rounded, icon-friendly rows (no per-row borders). `data-current` draws the
   // accent bar + tint for the active row; `group` lets the icon slot follow
   // hover/current color.
@@ -142,7 +143,14 @@ export type MenuLinkProps = {
   testId?: string;
 };
 
-const MenuLink = ({ icon, isCurrent, variant, children, testId, ...rest }: MenuLinkProps & MenuItemProps) => (
+const MenuLink = ({
+  icon,
+  isCurrent,
+  variant,
+  children,
+  testId,
+  ...rest
+}: MenuLinkProps & MenuItemProps) => (
   <MenuItem
     data-testid={testId}
     {...rest}
@@ -151,7 +159,10 @@ const MenuLink = ({ icon, isCurrent, variant, children, testId, ...rest }: MenuL
     className={cn(styles.menuItem, variant === 'danger' && styles.menuItemDanger)}
   >
     {icon && (
-      <span aria-hidden className={cn(styles.itemIcon, variant === 'danger' && styles.itemIconDanger)}>
+      <span
+        aria-hidden
+        className={cn(styles.itemIcon, variant === 'danger' && styles.itemIconDanger)}
+      >
         {icon}
       </span>
     )}
@@ -295,7 +306,11 @@ const Menu = ({
         maxHeight={maxHeight}
         className={styles.popover}
       >
-        {header && <div id={headerLabelId} className="shrink-0 bg-card">{header}</div>}
+        {header && (
+          <div id={headerLabelId} className="shrink-0 bg-card">
+            {header}
+          </div>
+        )}
         <MenuActionsContext.Provider value={api}>
           <AriaMenu
             className={styles.menuItemsList}
@@ -304,7 +319,7 @@ const Menu = ({
             // when arrow-keying into the first item, instead of jumping
             // straight past the visually-rendered header.
             aria-labelledby={header ? headerLabelId : undefined}
-            onAction={key => {
+            onAction={(key) => {
               const fn = actionsRef.current.get(key.toString());
               if (fn) fn();
             }}
@@ -336,7 +351,10 @@ const MenuButton = (props: MenuButtonProps & MenuItemProps) => {
       className={cn(styles.menuItem, variant === 'danger' && styles.menuItemDanger)}
     >
       {icon && (
-        <span aria-hidden className={cn(styles.itemIcon, variant === 'danger' && styles.itemIconDanger)}>
+        <span
+          aria-hidden
+          className={cn(styles.itemIcon, variant === 'danger' && styles.itemIconDanger)}
+        >
           {icon}
         </span>
       )}
@@ -368,7 +386,11 @@ const MenuThemeToggle = ({
   return (
     <MenuItem id={id} className={styles.menuItem}>
       <span className="flex items-center gap-2">
-        {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+        {isDark ? (
+          <Sun className="w-5 h-5" aria-hidden="true" />
+        ) : (
+          <Moon className="w-5 h-5" aria-hidden="true" />
+        )}
         {isDark ? light : dark}
       </span>
     </MenuItem>

@@ -67,7 +67,11 @@ function hideBelowOf<T>(column: RowTableColumn<T>, index: number): RowTableBreak
 }
 
 /** The grid template at a breakpoint: the tracks of the columns visible there, plus the chevron's. */
-function templateAt<T>(columns: RowTableColumn<T>[], at: RowTableBreakpoint, withChevron: boolean): string {
+function templateAt<T>(
+  columns: RowTableColumn<T>[],
+  at: RowTableBreakpoint,
+  withChevron: boolean,
+): string {
   const tracks = columns
     .filter((c, i) => {
       const hide = hideBelowOf(c, i);
@@ -173,7 +177,10 @@ export function RowTable<T>({
                 <div
                   key={rowKey(row)}
                   role="row"
-                  className={cn('ratio-row-table__row', href != null && 'ratio-row-table__row--link')}
+                  className={cn(
+                    'ratio-row-table__row',
+                    href != null && 'ratio-row-table__row--link',
+                  )}
                 >
                   {columns.map((column, index) => {
                     const content = column.render(row);

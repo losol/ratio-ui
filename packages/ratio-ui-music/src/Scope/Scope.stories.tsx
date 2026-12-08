@@ -40,7 +40,8 @@ function makeSine(amplitude = 0.6) {
   let phase = 0;
   return (into: Float32Array<ArrayBuffer>) => {
     phase += 0.37;
-    for (let i = 0; i < into.length; i += 1) into[i] = amplitude * Math.sin(phase + (2 * Math.PI * i * 2.5) / 128);
+    for (let i = 0; i < into.length; i += 1)
+      into[i] = amplitude * Math.sin(phase + (2 * Math.PI * i * 2.5) / 128);
     return true;
   };
 }
@@ -54,7 +55,9 @@ const panel: CSSProperties = {
 };
 
 /** The same scope on a light surface and in a `.surface-dark` scope. */
-function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+function OnBothSurfaces({
+  children,
+}: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <div className="surface-light" style={panel}>
@@ -67,7 +70,8 @@ function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | '
   );
 }
 
-const canvasOf = (root: HTMLElement, testId: string) => within(root).getByTestId(testId) as HTMLCanvasElement;
+const canvasOf = (root: HTMLElement, testId: string) =>
+  within(root).getByTestId(testId) as HTMLCanvasElement;
 
 /** Counts the pixels in a canvas that are not transparent. */
 function inked(canvas: HTMLCanvasElement): number {
@@ -97,7 +101,13 @@ export const Rising: Story = {
   args: { trigger: 'rising', read: makeSine() },
   render: (args) => (
     <OnBothSurfaces>
-      {(surface) => <Scope {...args} aria-label={`Waveform on a ${surface} surface`} testId={`scope-${surface}`} />}
+      {(surface) => (
+        <Scope
+          {...args}
+          aria-label={`Waveform on a ${surface} surface`}
+          testId={`scope-${surface}`}
+        />
+      )}
     </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
@@ -107,7 +117,9 @@ export const Rising: Story = {
       await expect(canvas.getAttribute('role')).toBe('img');
       // The box is 8rem tall and the bitmap follows it at the device's pixel ratio.
       const box = canvas.getBoundingClientRect();
-      await expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1)));
+      await expect(canvas.height).toBe(
+        Math.round(canvas.clientHeight * (window.devicePixelRatio || 1)),
+      );
       await expect(box.height).toBeGreaterThanOrEqual(128);
       // Face and border come from the tokens.
       await expect(getComputedStyle(canvas).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
@@ -117,7 +129,9 @@ export const Rising: Story = {
       getComputedStyle(canvasOf(canvasElement, 'scope-light')).backgroundColor,
     );
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -126,12 +140,20 @@ export const Free: Story = {
   args: { trigger: 'free', read: makeSine() },
   render: (args) => (
     <OnBothSurfaces>
-      {(surface) => <Scope {...args} aria-label={`Free-running waveform, ${surface}`} testId={`scope-${surface}`} />}
+      {(surface) => (
+        <Scope
+          {...args}
+          aria-label={`Free-running waveform, ${surface}`}
+          testId={`scope-${surface}`}
+        />
+      )}
     </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     for (const surface of ['light', 'dark']) {
-      await waitFor(() => expect(inked(canvasOf(canvasElement, `scope-${surface}`))).toBeGreaterThan(0));
+      await waitFor(() =>
+        expect(inked(canvasOf(canvasElement, `scope-${surface}`))).toBeGreaterThan(0),
+      );
     }
   },
 };
@@ -168,7 +190,9 @@ export const Gain: Story = {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Gain 10' }));
     await waitFor(() => expect(extent(canvas)).toBeGreaterThan(quiet * 2));
     // Clamped to 90% of the half-height: never beyond the screen.
-    await expect(extent(canvas)).toBeLessThanOrEqual(canvas.height * 0.9 + 4 * (window.devicePixelRatio || 1));
+    await expect(extent(canvas)).toBeLessThanOrEqual(
+      canvas.height * 0.9 + 4 * (window.devicePixelRatio || 1),
+    );
   },
 };
 
@@ -194,7 +218,9 @@ export const Tall: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = canvasOf(canvasElement, 'scope');
-    await waitFor(() => expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))));
+    await waitFor(() =>
+      expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))),
+    );
     await expect(canvas.clientHeight).toBeGreaterThanOrEqual(224 - 2);
   },
 };
@@ -210,6 +236,8 @@ export const UtilityClass: Story = {
     const canvas = canvasOf(canvasElement, 'scope');
     const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     await expect(canvas.getBoundingClientRect().height).toBeCloseTo(12 * rem, 1);
-    await waitFor(() => expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))));
+    await waitFor(() =>
+      expect(canvas.height).toBe(Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))),
+    );
   },
 };

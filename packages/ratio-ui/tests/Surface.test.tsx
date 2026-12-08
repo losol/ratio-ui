@@ -23,8 +23,27 @@ function drawAt(id: string, box: { left: number; top: number; width: number; hei
   boxes[id] = box;
 }
 
-function rect({ left, top, width, height }: { left: number; top: number; width: number; height: number }): DOMRect {
-  const r = { left, top, width, height, x: left, y: top, right: left + width, bottom: top + height };
+function rect({
+  left,
+  top,
+  width,
+  height,
+}: {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}): DOMRect {
+  const r = {
+    left,
+    top,
+    width,
+    height,
+    x: left,
+    y: top,
+    right: left + width,
+    bottom: top + height,
+  };
   return { ...r, toJSON: () => r } as DOMRect;
 }
 
@@ -85,7 +104,9 @@ function ColumnDemo({
   });
   return (
     <>
-      <Tiles onAdd={(tile) => setItems((prev) => [...prev, { id: `${tile.id}-tap`, kind: tile.id }])} />
+      <Tiles
+        onAdd={(tile) => setItems((prev) => [...prev, { id: `${tile.id}-tap`, kind: tile.id }])}
+      />
       <Surface.Column
         aria-label="Form"
         items={items}
@@ -113,7 +134,9 @@ describe('Surface', () => {
     render(<ColumnDemo />);
     const list = screen.getByRole('listbox', { name: 'Form' });
     expect(list.getAttribute('tabindex')).toBe('0');
-    expect(list.getAttribute('aria-describedby')).toContain(screen.getByText('Drag a field here').id);
+    expect(list.getAttribute('aria-describedby')).toContain(
+      screen.getByText('Drag a field here').id,
+    );
   });
 
   it('adds a tile dropped from the shelf and moves focus to it', () => {
@@ -143,7 +166,12 @@ describe('Surface', () => {
     const line = document.querySelector<HTMLElement>('.surface-insert');
     expect(line?.style.top).toBe(`${(60 + 68) / 2}px`);
     fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 170 });
-    expect(spy.mock.calls[0]![0].map((item: SurfaceItem) => item.id)).toEqual(['a', 'text-1', 'b', 'c']);
+    expect(spy.mock.calls[0]![0].map((item: SurfaceItem) => item.id)).toEqual([
+      'a',
+      'text-1',
+      'b',
+      'c',
+    ]);
   });
 
   it('reorders by keyboard: Enter picks up, arrows move, Enter drops', () => {
@@ -171,11 +199,11 @@ describe('Surface', () => {
     fireEvent.keyDown(option('a'), { key: 'ArrowDown' });
     fireEvent.keyDown(option('a'), { key: 'Escape' });
     expect(spy).not.toHaveBeenCalled();
-    expect([...document.querySelectorAll('[role="option"]')].map((el) => (el as HTMLElement).dataset.surfaceId)).toEqual([
-      'a',
-      'b',
-      'c',
-    ]);
+    expect(
+      [...document.querySelectorAll('[role="option"]')].map(
+        (el) => (el as HTMLElement).dataset.surfaceId,
+      ),
+    ).toEqual(['a', 'b', 'c']);
     expect(said()).toBe('text put back, position 1.');
   });
 
@@ -232,7 +260,13 @@ describe('Surface', () => {
         <Shelf aria-label="Parts" onAdd={onAdd}>
           <Shelf.Tile id="text" name="Text" />
         </Shelf>
-        <Surface.Column aria-label="Form" items={[]} renderItem={() => null} onChange={onChange} onDrop={() => false} />
+        <Surface.Column
+          aria-label="Form"
+          items={[]}
+          renderItem={() => null}
+          onChange={onChange}
+          onDrop={() => false}
+        />
       </>,
     );
     dragTile('Text', 200, 150);
@@ -244,7 +278,13 @@ describe('Surface', () => {
 
 // --- Rows ------------------------------------------------------------------
 
-function RowsDemo({ start, spy }: { start: SurfaceRowsItem[]; spy: (items: SurfaceRowsItem[]) => void }) {
+function RowsDemo({
+  start,
+  spy,
+}: {
+  start: SurfaceRowsItem[];
+  spy: (items: SurfaceRowsItem[]) => void;
+}) {
   const [items, setItems] = useState(start);
   // Rows 48px tall, 8px apart; a row's 376px split by twelfths.
   let row = -1;
@@ -280,7 +320,8 @@ const names: SurfaceRowsItem[] = [
   { id: 'email', kind: 'text', row: 1, width: 12 },
 ];
 
-const shape = (items: SurfaceRowsItem[]) => items.map((item) => `${item.row}:${item.id}:${item.width}`);
+const shape = (items: SurfaceRowsItem[]) =>
+  items.map((item) => `${item.row}:${item.id}:${item.width}`);
 
 describe('Surface.Rows', () => {
   it('makes a new row for a drop between rows', () => {
@@ -288,7 +329,12 @@ describe('Surface.Rows', () => {
     render(<RowsDemo start={names} spy={spy} />);
     // Row 0 ends at 160, row 1 starts at 168.
     dragTile('Text', 300, 164);
-    expect(shape(spy.mock.calls[0]![0])).toEqual(['0:first:6', '0:last:6', '1:text-1:12', '2:email:12']);
+    expect(shape(spy.mock.calls[0]![0])).toEqual([
+      '0:first:6',
+      '0:last:6',
+      '1:text-1:12',
+      '2:email:12',
+    ]);
     expect(focusedId()).toBe('text-1');
   });
 
@@ -297,7 +343,12 @@ describe('Surface.Rows', () => {
     render(<RowsDemo start={names} spy={spy} />);
     // The right half of e-mail, in the middle of its row.
     dragTile('Text', 400, 192);
-    expect(shape(spy.mock.calls[0]![0])).toEqual(['0:first:6', '0:last:6', '1:email:6', '1:text-1:6']);
+    expect(shape(spy.mock.calls[0]![0])).toEqual([
+      '0:first:6',
+      '0:last:6',
+      '1:email:6',
+      '1:text-1:6',
+    ]);
   });
 
   it('splits a row of two into thirds', () => {
@@ -305,7 +356,12 @@ describe('Surface.Rows', () => {
     render(<RowsDemo start={names} spy={spy} />);
     // The left half of first.
     dragTile('Text', 130, 136);
-    expect(shape(spy.mock.calls[0]![0])).toEqual(['0:text-1:4', '0:first:4', '0:last:4', '1:email:12']);
+    expect(shape(spy.mock.calls[0]![0])).toEqual([
+      '0:text-1:4',
+      '0:first:4',
+      '0:last:4',
+      '1:email:12',
+    ]);
   });
 
   it('moves an item out to a row of its own, and back, by keyboard', () => {
@@ -391,7 +447,12 @@ function GridDemo({
   );
 }
 
-const battery: SurfaceGridItem = { id: 'battery', kind: 'battery', at: { col: 0, row: 0 }, size: { w: 2, h: 1 } };
+const battery: SurfaceGridItem = {
+  id: 'battery',
+  kind: 'battery',
+  at: { col: 0, row: 0 },
+  size: { w: 2, h: 1 },
+};
 
 describe('Surface.Grid', () => {
   it('snaps a drop to cells, centred on the pointer, with the tile’s size', () => {
@@ -399,7 +460,12 @@ describe('Surface.Grid', () => {
     render(<GridDemo start={[battery]} spy={spy} />);
     // 70,70 in the grid: a 2×2 footprint centred there starts at cell 3,3 (2.5 rounded).
     dragTile('Lamp', 170, 170);
-    expect(spy.mock.calls[0]![0][1]).toEqual({ id: 'lamp-1', kind: 'lamp', at: { col: 3, row: 3 }, size: { w: 2, h: 2 } });
+    expect(spy.mock.calls[0]![0][1]).toEqual({
+      id: 'lamp-1',
+      kind: 'lamp',
+      at: { col: 3, row: 3 },
+      size: { w: 2, h: 2 },
+    });
     expect(focusedId()).toBe('lamp-1');
     expect(said()).toBe('lamp added, column 4, row 4.');
   });

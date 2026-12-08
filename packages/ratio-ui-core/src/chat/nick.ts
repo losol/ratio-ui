@@ -36,4 +36,4 @@ export const nickInitial = (nick?: string): string => {
  * @beta May change before release.
  */
 export const mentionsNick = (segments: readonly ChatTextSegment[], nick?: string): boolean =>
-  segments.some(s => s.kind === 'mention' && sameNick(s.value.slice(1), nick));
+  segments.some((s) => s.kind === 'mention' && sameNick(s.value.slice(1), nick));

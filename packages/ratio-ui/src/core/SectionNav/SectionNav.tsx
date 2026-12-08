@@ -100,7 +100,8 @@ export function SectionNav({
       setOffset(Math.round(stuckTop + el.offsetHeight));
     };
     measure();
-    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    const observer =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
     observer?.observe(el);
     window.addEventListener('resize', measure);
     return () => {

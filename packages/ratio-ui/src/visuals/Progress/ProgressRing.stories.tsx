@@ -105,8 +105,17 @@ export const ScoreCard: Story = {
       <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
         {scoreData.map(({ label, value, max, color }) => (
           <div key={label} className="flex flex-col items-center gap-3">
-            <ProgressRing value={value} max={max} color={color} size={130} strokeWidth={9} label={label}>
-              <span className="text-2xl font-bold" style={{ color }}>{value}</span>
+            <ProgressRing
+              value={value}
+              max={max}
+              color={color}
+              size={130}
+              strokeWidth={9}
+              label={label}
+            >
+              <span className="text-2xl font-bold" style={{ color }}>
+                {value}
+              </span>
               <span className="text-xs text-gray-400">of {max}</span>
             </ProgressRing>
             <span className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</span>

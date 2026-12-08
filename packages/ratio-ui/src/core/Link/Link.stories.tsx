@@ -21,7 +21,14 @@ const meta: Meta<typeof Link> = {
     children: { control: 'text' },
     variant: {
       control: { type: 'select' },
-      options: [undefined, 'button-primary', 'button-secondary', 'button-light', 'button-outline', 'button-text'],
+      options: [
+        undefined,
+        'button-primary',
+        'button-secondary',
+        'button-light',
+        'button-outline',
+        'button-text',
+      ],
       description: 'Style the link as a button',
     },
     block: { control: 'boolean' },
@@ -197,9 +204,15 @@ export const LinkTest = {
 export const NextToButton: LinkStory = () => (
   <div className="flex items-center gap-2">
     <Button variant="secondary">Cancel</Button>
-    <Link href="#" variant="button-primary">Continue</Link>
-    <Link href="#" variant="button-outline" size="sm">Small link</Link>
-    <Button variant="outline" size="sm">Small button</Button>
+    <Link href="#" variant="button-primary">
+      Continue
+    </Link>
+    <Link href="#" variant="button-outline" size="sm">
+      Small link
+    </Link>
+    <Button variant="outline" size="sm">
+      Small button
+    </Button>
   </div>
 );
 NextToButton.play = async ({ canvasElement }) => {

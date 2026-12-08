@@ -15,9 +15,5 @@ export interface InlineCodeProps {
  * snippets in running text match `CodeBlock` and stay legible in every theme.
  */
 export const InlineCode: React.FC<InlineCodeProps> = ({ children, className = '' }) => {
-  return (
-    <code className={`inline-code${className ? ` ${className}` : ''}`}>
-      {children}
-    </code>
-  );
+  return <code className={`inline-code${className ? ` ${className}` : ''}`}>{children}</code>;
 };

@@ -102,7 +102,6 @@ export interface HeadingSlotProps {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
-
 // Lets Header render the close button in the header row instead of the
 // Drawer absolutely positioning one over the content.
 const DrawerContext = createContext<{ onClose?: () => void; closeLabel?: string }>({});
@@ -110,7 +109,7 @@ const DrawerContext = createContext<{ onClose?: () => void; closeLabel?: string 
 /** Whether `children` holds a `Drawer.Header` at the top level. */
 function hasDrawerHeader(children: ReactNode): boolean {
   return React.Children.toArray(children).some(
-    child => React.isValidElement(child) && child.type === DrawerHeader,
+    (child) => React.isValidElement(child) && child.type === DrawerHeader,
   );
 }
 
@@ -191,7 +190,7 @@ export const DrawerRoot: React.FC<DrawerRootProps> = ({
   return (
     <ModalOverlay
       isOpen={isOpen}
-      onOpenChange={open => {
+      onOpenChange={(open) => {
         if (!open) onClose?.();
       }}
       isDismissable={isDismissable}
@@ -228,8 +227,7 @@ export const DrawerRoot: React.FC<DrawerRootProps> = ({
           // Vertical drawers (sheets): centered in a column on wide screens —
           // a sheet spanning a 2560px display is a strip, not a sheet.
           !isHorizontal && 'inset-x-2.5 mx-auto md:inset-x-5',
-          !isHorizontal &&
-            (size === 'responsive' ? 'max-w-[38.75rem]' : sizeClasses[size]),
+          !isHorizontal && (size === 'responsive' ? 'max-w-[38.75rem]' : sizeClasses[size]),
           side === 'top' &&
             'top-2.5 max-h-[70dvh] md:top-5 md:max-h-[76dvh] data-[entering]:translate-y-[calc(-100%_-_24px)] data-[exiting]:translate-y-[calc(-100%_-_24px)]',
           side === 'bottom' &&

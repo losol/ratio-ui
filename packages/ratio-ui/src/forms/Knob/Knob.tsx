@@ -70,7 +70,8 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 /** Position of `value` on the turn, 0–1. */
 export function knobToNormal(value: number, min: number, max: number, scale: KnobScale): number {
   if (max === min) return 0;
-  const n = scale === 'log' ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min);
+  const n =
+    scale === 'log' ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min);
   return clamp01(Number.isFinite(n) ? n : 0);
 }
 
@@ -168,7 +169,8 @@ export function Knob({
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return;
     drag.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -239,7 +241,10 @@ export function Knob({
           style={{ transform: `rotate(${-SWEEP / 2 + degrees}deg)` }}
         >
           <span
-            className={cn('absolute left-1/2 -ml-0.5 w-1 rounded-sm bg-(--knob-pointer)', s.pointer)}
+            className={cn(
+              'absolute left-1/2 -ml-0.5 w-1 rounded-sm bg-(--knob-pointer)',
+              s.pointer,
+            )}
           />
         </div>
       </div>

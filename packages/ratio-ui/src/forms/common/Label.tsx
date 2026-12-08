@@ -53,10 +53,7 @@ export function Label({ children, className, unstyled = false, ...props }: Label
   if (!children) return null;
 
   return (
-    <AriaLabel
-      className={cn(!unstyled && labelClassName, className)}
-      {...props}
-    >
+    <AriaLabel className={cn(!unstyled && labelClassName, className)} {...props}>
       {children}
     </AriaLabel>
   );

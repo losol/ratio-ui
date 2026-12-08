@@ -3,7 +3,21 @@ import { useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../core/Button';
 import { Card } from '../core/Card';
-import { snow, rain, winter, nationalDay, newYear, type FxPlayback, confetti, fireworks, lightning, play as playFx, sparkles, useFx, type FxMotion } from './index';
+import {
+  snow,
+  rain,
+  winter,
+  nationalDay,
+  newYear,
+  type FxPlayback,
+  confetti,
+  fireworks,
+  lightning,
+  play as playFx,
+  sparkles,
+  useFx,
+  type FxMotion,
+} from './index';
 
 const meta: Meta = {
   title: 'Visuals/Fx (beta)',
@@ -24,13 +38,17 @@ type Story = StoryObj;
 /** The overlay canvas, if an effect is playing. */
 const overlay = () => document.querySelector<HTMLCanvasElement>('canvas[data-ratio-fx]');
 
-const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Runs `body` as if the reader had asked for reduced motion. */
 async function withReducedMotion(body: () => Promise<void>) {
   const original = window.matchMedia;
   window.matchMedia = (query: string) =>
-    ({ ...original.call(window, query), matches: query.includes('reduce'), media: query }) as MediaQueryList;
+    ({
+      ...original.call(window, query),
+      matches: query.includes('reduce'),
+      media: query,
+    }) as MediaQueryList;
   try {
     await body();
   } finally {
@@ -43,7 +61,7 @@ export const Confetti: Story = {
   render: function ConfettiStory() {
     const fx = useFx();
     return (
-      <Button variant="primary" onPress={e => fx(confetti, { origin: e.target })}>
+      <Button variant="primary" onPress={(e) => fx(confetti, { origin: e.target })}>
         Course passed
       </Button>
     );
@@ -64,7 +82,10 @@ export const GoldMedal: Story = {
   render: function GoldMedalStory() {
     const fx = useFx();
     return (
-      <Button variant="secondary" onPress={e => fx(confetti, { origin: e.target, colors: 'tier:gold', count: 140 })}>
+      <Button
+        variant="secondary"
+        onPress={(e) => fx(confetti, { origin: e.target, colors: 'tier:gold', count: 140 })}
+      >
         Gold earned
       </Button>
     );
@@ -100,7 +121,10 @@ export const Fireworks: Story = {
     const fx = useFx();
     return (
       <div className="pt-80">
-        <Button variant="primary" onPress={e => fx(fireworks, { origin: e.target, rockets: 4, height: 320 })}>
+        <Button
+          variant="primary"
+          onPress={(e) => fx(fireworks, { origin: e.target, rockets: 4, height: 320 })}
+        >
           Happy New Year
         </Button>
       </div>
@@ -128,7 +152,10 @@ export const Lightning: Story = {
         <div ref={card} data-testid="target">
           <Card padding="md">Streak: 0 days</Card>
         </div>
-        <Button variant="secondary" onPress={() => fx(lightning, { origin: card.current, shake: 8 })}>
+        <Button
+          variant="secondary"
+          onPress={() => fx(lightning, { origin: card.current, shake: 8 })}
+        >
           Streak broken
         </Button>
       </div>
@@ -154,13 +181,18 @@ function recordFlashes() {
   const proto = CanvasRenderingContext2D.prototype;
   const { clearRect, fillRect } = proto;
   const frames: { canvas: HTMLCanvasElement; lit: boolean; at: number }[] = [];
-  proto.clearRect = function (this: CanvasRenderingContext2D, ...args: Parameters<typeof clearRect>) {
-    if (this.canvas.dataset.ratioFx !== undefined) frames.push({ canvas: this.canvas, lit: false, at: performance.now() });
+  proto.clearRect = function (
+    this: CanvasRenderingContext2D,
+    ...args: Parameters<typeof clearRect>
+  ) {
+    if (this.canvas.dataset.ratioFx !== undefined)
+      frames.push({ canvas: this.canvas, lit: false, at: performance.now() });
     return clearRect.apply(this, args);
   };
   proto.fillRect = function (this: CanvasRenderingContext2D, ...args: Parameters<typeof fillRect>) {
     const frame = frames.at(-1);
-    if (frame?.canvas === this.canvas && String(this.fillStyle).startsWith('rgba(235, 242, 255')) frame.lit = true;
+    if (frame?.canvas === this.canvas && String(this.fillStyle).startsWith('rgba(235, 242, 255'))
+      frame.lit = true;
     return fillRect.apply(this, args);
   };
   return {
@@ -170,7 +202,7 @@ function recordFlashes() {
           const before = frames[i - 1];
           return frame.lit && !(before?.lit && before.canvas === frame.canvas);
         })
-        .map(frame => frame.at),
+        .map((frame) => frame.at),
     restore: () => {
       proto.clearRect = clearRect;
       proto.fillRect = fillRect;
@@ -178,7 +210,7 @@ function recordFlashes() {
   };
 }
 
-const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
 /**
  * The flash cap holds even when strikes are stopped as soon as they start:
@@ -210,7 +242,9 @@ export const FlashCap: Story = {
       }
       await wait(200);
       const onsets = flashes.onsets();
-      const worst = Math.max(...onsets.map(t => onsets.filter(u => u >= t && u < t + 1000).length));
+      const worst = Math.max(
+        ...onsets.map((t) => onsets.filter((u) => u >= t && u < t + 1000).length),
+      );
       await expect(worst).toBeLessThanOrEqual(3);
     } finally {
       flashes.restore();
@@ -275,7 +309,10 @@ export const Thunder: Story = {
     const fx = useFx();
     return (
       <div className="pt-60">
-        <Button variant="secondary" onPress={e => fx(lightning, { origin: e.target, sound: true })}>
+        <Button
+          variant="secondary"
+          onPress={(e) => fx(lightning, { origin: e.target, sound: true })}
+        >
           Reveal
         </Button>
       </div>
@@ -298,7 +335,7 @@ export const InDialog: Story = {
         </Button>
         <dialog ref={dialog} className="m-auto rounded-xl border border-border-1 bg-card p-6">
           <p className="mt-0">Badge earned: Times tables master.</p>
-          <Button variant="primary" onPress={e => fx(confetti, { origin: e.target })}>
+          <Button variant="primary" onPress={(e) => fx(confetti, { origin: e.target })}>
             Claim badge
           </Button>
         </dialog>
@@ -366,7 +403,10 @@ export const StillPage: Story = {
     const [motion, setMotion] = useState<FxMotion | null>(null);
     return (
       <div data-motion="none" className="flex flex-col items-center gap-3">
-        <Button variant="primary" onPress={e => setMotion(fx(confetti, { origin: e.target }).motion)}>
+        <Button
+          variant="primary"
+          onPress={(e) => setMotion(fx(confetti, { origin: e.target }).motion)}
+        >
           Course passed
         </Button>
         <p className="m-0 text-sm text-(--text-muted)" data-testid="motion">
@@ -380,7 +420,9 @@ export const StillPage: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Course passed' }));
     await expect(canvas.getByTestId('motion')).toHaveTextContent('motion: none');
     await expect(overlay()).toBeNull();
-    await expect(canvas.getByRole('button', { name: 'Course passed' })).not.toHaveAttribute('data-fx-ack');
+    await expect(canvas.getByRole('button', { name: 'Course passed' })).not.toHaveAttribute(
+      'data-fx-ack',
+    );
   },
 };
 
@@ -392,15 +434,25 @@ function Weather({ effect }: { effect: typeof snow }) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-xl bg-slate-800 p-8 text-white">
       <p>Decorative weather over the page. Stop it whenever you like.</p>
-      <Button variant="primary" onPress={() => {
-        playing.current?.stop();
-        playing.current = fx(effect, { intensity: 0.4, seed: 17 });
-        setActive(true);
-      }}>Start weather</Button>
-      <Button variant="secondary" onPress={() => {
-        playing.current?.stop();
-        setActive(false);
-      }}>Stop weather</Button>
+      <Button
+        variant="primary"
+        onPress={() => {
+          playing.current?.stop();
+          playing.current = fx(effect, { intensity: 0.4, seed: 17 });
+          setActive(true);
+        }}
+      >
+        Start weather
+      </Button>
+      <Button
+        variant="secondary"
+        onPress={() => {
+          playing.current?.stop();
+          setActive(false);
+        }}
+      >
+        Stop weather
+      </Button>
       <p role="status">{active ? 'Weather enabled' : 'Weather stopped'}</p>
     </div>
   );
@@ -433,10 +485,24 @@ export const Occasions: Story = {
     const flurry = useRef<FxPlayback | null>(null);
     return (
       <div className="flex gap-4 pt-80">
-        <Button variant="primary" onPress={e => fx(nationalDay, { origin: e.target })}>17 May</Button>
-        <Button variant="secondary" onPress={e => fx(newYear, { origin: e.target })}>New Year</Button>
-        <Button variant="secondary" onPress={() => { flurry.current?.stop(); flurry.current = fx(winter); }}>Winter</Button>
-        <Button variant="secondary" onPress={() => flurry.current?.stop()}>Stop winter</Button>
+        <Button variant="primary" onPress={(e) => fx(nationalDay, { origin: e.target })}>
+          17 May
+        </Button>
+        <Button variant="secondary" onPress={(e) => fx(newYear, { origin: e.target })}>
+          New Year
+        </Button>
+        <Button
+          variant="secondary"
+          onPress={() => {
+            flurry.current?.stop();
+            flurry.current = fx(winter);
+          }}
+        >
+          Winter
+        </Button>
+        <Button variant="secondary" onPress={() => flurry.current?.stop()}>
+          Stop winter
+        </Button>
       </div>
     );
   },

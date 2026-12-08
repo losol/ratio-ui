@@ -18,7 +18,14 @@ import React, {
 
 import { Redo2, Undo2 } from '../icons';
 import { cn } from '../utils/cn';
-import { claimPointer, pointIn, releasePointer, subscribeShelfAdds, type ShelfItem, type ShelfPoint } from './shelfDrag';
+import {
+  claimPointer,
+  pointIn,
+  releasePointer,
+  subscribeShelfAdds,
+  type ShelfItem,
+  type ShelfPoint,
+} from './shelfDrag';
 import {
   columnPlace,
   columnStep,
@@ -149,7 +156,13 @@ interface Engine<T extends SurfaceItem, P, B, G> {
   /** Where a tile from the shelf would land, dropped at `point`. */
   dropTarget: (point: ShelfPoint, shelf: ShelfItem, items: readonly T[], geo: Geometry) => G | null;
   /** Where item `id` would land, the pointer at `point`, held `grab` from its top-left corner. */
-  moveTarget: (point: ShelfPoint, grab: ShelfPoint, id: string, items: readonly T[], geo: Geometry) => G | null;
+  moveTarget: (
+    point: ShelfPoint,
+    grab: ShelfPoint,
+    id: string,
+    items: readonly T[],
+    geo: Geometry,
+  ) => G | null;
   /** Whether there is room at the target. */
   fits: (target: G, items: readonly T[]) => boolean;
   /** The target as a place, for `onDrop`. */
@@ -177,7 +190,10 @@ interface FrameProps<T extends SurfaceItem, P, B, G> extends SurfaceBaseProps<T,
   layout: Layout;
   engine: Engine<T, P, B, G>;
   /** Draws the items: `option` wraps one item in its focusable box. */
-  body: (items: readonly T[], option: (item: T, look?: { style?: CSSProperties; className?: string }) => ReactElement) => ReactNode;
+  body: (
+    items: readonly T[],
+    option: (item: T, look?: { style?: CSSProperties; className?: string }) => ReactElement,
+  ) => ReactNode;
   listClassName?: string;
   listStyle?: CSSProperties;
   listData?: Record<string, string | undefined>;
@@ -197,11 +213,14 @@ const TOUCH_HOLD = 300;
 /** A tap or key add from a shelf counts for the next new item within this. */
 const ADD_WINDOW = 1000;
 
-const NO_DRAG = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [data-surface-nodrag]';
+const NO_DRAG =
+  'input, textarea, select, [contenteditable=""], [contenteditable="true"], [data-surface-nodrag]';
 
 const nameOf = (item: SurfaceItem | ShelfItem) => ('name' in item ? item.name : item.kind);
 
-function defaultLabels<T extends SurfaceItem, P>(describe: (place: P) => string): Required<SurfaceLabels<T, P>> {
+function defaultLabels<T extends SurfaceItem, P>(
+  describe: (place: P) => string,
+): Required<SurfaceLabels<T, P>> {
   return {
     added: (item, place) => `${item.kind} added, ${describe(place)}.`,
     moved: (item, place) => `${item.kind} moved, ${describe(place)}.`,
@@ -250,9 +269,13 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
   // A keyboard pick-up: the list it started from, and the list as moved so far.
   const [grab, setGrab] = useState<{ id: string; from: readonly T[]; draft: T[] } | null>(null);
   // A pointer drag of an item already on the surface.
-  const [drag, setDrag] = useState<{ id: string; dx: number; dy: number; target: G | null; geo: Geometry } | null>(
-    null,
-  );
+  const [drag, setDrag] = useState<{
+    id: string;
+    dx: number;
+    dy: number;
+    target: G | null;
+    geo: Geometry;
+  } | null>(null);
   const [said, setSaid] = useState('');
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -292,7 +315,14 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
     itemEls.current.forEach((el, id) => {
       const box = el.getBoundingClientRect();
       const p = pointIn(zone, box.left, box.top);
-      geo.set(id, { left: p.x, top: p.y, right: p.x + box.width, bottom: p.y + box.height, width: box.width, height: box.height });
+      geo.set(id, {
+        left: p.x,
+        top: p.y,
+        right: p.x + box.width,
+        bottom: p.y + box.height,
+        width: box.width,
+        height: box.height,
+      });
     });
     return geo;
   }, []);
@@ -301,9 +331,20 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
 
   const { surfaceProps, over } = useShelfSurface({
     onDrop: (shelf, point) => {
-      const { items: now, onChange: change, onDrop: ask, create: make, engine: rules, text: words } = latest.current;
+      const {
+        items: now,
+        onChange: change,
+        onDrop: ask,
+        create: make,
+        engine: rules,
+        text: words,
+      } = latest.current;
       const target = rules.dropTarget(point, shelf, now, measure());
-      if (target === null || !rules.fits(target, now) || ask?.(shelf, rules.placeOf(target, now)) === false) {
+      if (
+        target === null ||
+        !rules.fits(target, now) ||
+        ask?.(shelf, rules.placeOf(target, now)) === false
+      ) {
         announce(words.refused(shelf));
         return false;
       }
@@ -367,7 +408,11 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
         if (document.activeElement !== el) el.focus();
         focusInside.current = true;
       }
-    } else if (focusInside.current && rootRef.current && !rootRef.current.contains(document.activeElement)) {
+    } else if (
+      focusInside.current &&
+      rootRef.current &&
+      !rootRef.current.contains(document.activeElement)
+    ) {
       // The focused item went (an undo, a re-render that moved it): stay on the surface.
       (tabStop ? itemEls.current.get(tabStop) : listRef.current)?.focus();
     }
@@ -375,7 +420,6 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
 
   // An unmount mid-drag ends the drag quietly.
   useEffect(() => () => session.current?.(), []);
-
 
   // --- Keyboard -------------------------------------------------------------
 
@@ -414,7 +458,8 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
         if (!next) return announce(text.refused(item));
         setGrab({ ...grab, draft: next });
         const place = engine.where(next, grab.id);
-        if (place !== null) announce(text.moved(next.find((other) => other.id === grab.id)!, place));
+        if (place !== null)
+          announce(text.moved(next.find((other) => other.id === grab.id)!, place));
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (e.repeat) return;
@@ -526,7 +571,13 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
     const hold = touch ? setTimeout(() => (armed = true), TOUCH_HOLD) : null;
 
     const targetAt = (x: number, y: number) =>
-      latest.current.engine.moveTarget(pointIn(zone, x, y), grabAt, item.id, latest.current.items, geo);
+      latest.current.engine.moveTarget(
+        pointIn(zone, x, y),
+        grabAt,
+        item.id,
+        latest.current.items,
+        geo,
+      );
 
     const inside = (x: number, y: number) => {
       const box = zone.getBoundingClientRect();
@@ -576,12 +627,14 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
       const { items: now, engine: rules, onChange: change, text: words } = latest.current;
       const target = targetAt(ev.clientX, ev.clientY);
       end();
-      const next = target !== null && rules.fits(target, now) ? rules.move(now, item.id, target) : null;
+      const next =
+        target !== null && rules.fits(target, now) ? rules.move(now, item.id, target) : null;
       if (!next) return announce(words.refused(item));
       change(next);
       wantFocus.current = item.id;
       const place = rules.where(next, item.id);
-      if (place !== null) announce(words.moved(next.find((other) => other.id === item.id) ?? item, place));
+      if (place !== null)
+        announce(words.moved(next.find((other) => other.id === item.id) ?? item, place));
     }
 
     function onCancel(ev: PointerEvent) {
@@ -660,9 +713,18 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
   };
 
   return (
-    <div ref={rootRef} className={cn('surface', className)} data-layout={layout} data-testid={testId}>
+    <div
+      ref={rootRef}
+      className={cn('surface', className)}
+      data-layout={layout}
+      data-testid={testId}
+    >
       {history && (
-        <div role="toolbar" aria-label={ariaLabel ? `${ariaLabel}: history` : 'History'} className="surface-toolbar">
+        <div
+          role="toolbar"
+          aria-label={ariaLabel ? `${ariaLabel}: history` : 'History'}
+          className="surface-toolbar"
+        >
           <button
             type="button"
             className="surface-tool"
@@ -736,7 +798,11 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
 /** What `Surface.Column` hands `createItem`. */
 export type SurfaceColumnBase = SurfaceItem;
 
-export type SurfaceColumnProps<T extends SurfaceItem = SurfaceItem> = SurfaceBaseProps<T, SurfaceColumnPlace, SurfaceColumnBase>;
+export type SurfaceColumnProps<T extends SurfaceItem = SurfaceItem> = SurfaceBaseProps<
+  T,
+  SurfaceColumnPlace,
+  SurfaceColumnBase
+>;
 
 interface ColumnTarget {
   /** The index the item ends at. */
@@ -757,11 +823,25 @@ function gapAt<T extends SurfaceItem>(y: number, items: readonly T[], geo: Geome
 
 /** A line across the zone at `y`, from `left` to `right`. */
 function lineAcross(y: number, left: number, right: number): ReactElement {
-  return <span aria-hidden className="surface-insert" data-axis="across" style={{ top: y, left, width: right - left }} />;
+  return (
+    <span
+      aria-hidden
+      className="surface-insert"
+      data-axis="across"
+      style={{ top: y, left, width: right - left }}
+    />
+  );
 }
 
 function lineDown(x: number, top: number, bottom: number): ReactElement {
-  return <span aria-hidden className="surface-insert" data-axis="down" style={{ left: x, top, height: bottom - top }} />;
+  return (
+    <span
+      aria-hidden
+      className="surface-insert"
+      data-axis="down"
+      style={{ left: x, top, height: bottom - top }}
+    />
+  );
 }
 
 /** The middle of the gap before item `i` of `boxes` (or after the last). */
@@ -772,7 +852,12 @@ function gapY(boxes: Rect[], i: number): number {
   return (boxes[i - 1]!.bottom + boxes[i]!.top) / 2;
 }
 
-function columnEngine<T extends SurfaceItem>(): Engine<T, SurfaceColumnPlace, SurfaceColumnBase, ColumnTarget> {
+function columnEngine<T extends SurfaceItem>(): Engine<
+  T,
+  SurfaceColumnPlace,
+  SurfaceColumnBase,
+  ColumnTarget
+> {
   return {
     order: (items) => [...items],
     dropTarget: (point, _shelf, items, geo) => {
@@ -823,7 +908,9 @@ function columnEngine<T extends SurfaceItem>(): Engine<T, SurfaceColumnPlace, Su
  *
  * @beta This component is experimental — prop shape may change before release.
  */
-export function SurfaceColumn<T extends SurfaceItem = SurfaceItem>(props: Readonly<SurfaceColumnProps<T>>) {
+export function SurfaceColumn<T extends SurfaceItem = SurfaceItem>(
+  props: Readonly<SurfaceColumnProps<T>>,
+) {
   const engine = columnEngine<T>();
   return (
     <SurfaceFrame
@@ -844,7 +931,11 @@ export interface SurfaceRowsBase extends SurfaceItem {
   width: number;
 }
 
-export type SurfaceRowsProps<T extends SurfaceRowsItem = SurfaceRowsItem> = SurfaceBaseProps<T, SurfaceRowsPlace, SurfaceRowsBase>;
+export type SurfaceRowsProps<T extends SurfaceRowsItem = SurfaceRowsItem> = SurfaceBaseProps<
+  T,
+  SurfaceRowsPlace,
+  SurfaceRowsBase
+>;
 
 interface Band {
   top: number;
@@ -856,16 +947,23 @@ interface Band {
 
 function bandsOf<T extends SurfaceRowsItem>(items: readonly T[], geo: Geometry): Band[] {
   return rowsOf(items).map((row) => {
-    const boxes = row.map((item) => ({ id: item.id, box: geo.get(item.id) })).filter((b): b is { id: string; box: Rect } => !!b.box);
+    const boxes = row
+      .map((item) => ({ id: item.id, box: geo.get(item.id) }))
+      .filter((b): b is { id: string; box: Rect } => !!b.box);
     const top = Math.min(...boxes.map((b) => b.box.top));
     const bottom = Math.max(...boxes.map((b) => b.box.bottom));
-    const across = boxes.length < 2 || boxes.every((b) => Math.abs(b.box.top - boxes[0]!.box.top) < 4);
+    const across =
+      boxes.length < 2 || boxes.every((b) => Math.abs(b.box.top - boxes[0]!.box.top) < 4);
     return { top, bottom, boxes, across };
   });
 }
 
 /** Where a drop at `point` goes: a new row in a gap between rows, or beside an item in one. */
-function rowsTarget<T extends SurfaceRowsItem>(point: ShelfPoint, items: readonly T[], geo: Geometry): SurfaceRowsPlace {
+function rowsTarget<T extends SurfaceRowsItem>(
+  point: ShelfPoint,
+  items: readonly T[],
+  geo: Geometry,
+): SurfaceRowsPlace {
   const bands = bandsOf(items, geo).filter((band) => band.boxes.length > 0);
   for (let r = 0; r < bands.length; r++) {
     const band = bands[r]!;
@@ -877,7 +975,9 @@ function rowsTarget<T extends SurfaceRowsItem>(point: ShelfPoint, items: readonl
     if (band.across && point.y > band.bottom - edge) return { row: r + 1, index: 0, newRow: true };
     let index = 0;
     for (const { box } of band.boxes) {
-      const before = band.across ? point.x < box.left + box.width / 2 : point.y < box.top + box.height / 2;
+      const before = band.across
+        ? point.x < box.left + box.width / 2
+        : point.y < box.top + box.height / 2;
       if (before) break;
       index += 1;
     }
@@ -912,7 +1012,12 @@ function rowsMarker(place: SurfaceRowsPlace, bands: Band[]): ReactNode {
 /** A place in the rows, and the item moving there when it is one already on the surface. */
 type RowsTarget = SurfaceRowsPlace & { id?: string };
 
-function rowsEngine<T extends SurfaceRowsItem>(): Engine<T, SurfaceRowsPlace, SurfaceRowsBase, RowsTarget> {
+function rowsEngine<T extends SurfaceRowsItem>(): Engine<
+  T,
+  SurfaceRowsPlace,
+  SurfaceRowsBase,
+  RowsTarget
+> {
   return {
     order: (items) => rowsOf(items).flat(),
     dropTarget: (point, _shelf, items, geo) => rowsTarget(point, items, geo),
@@ -926,13 +1031,20 @@ function rowsEngine<T extends SurfaceRowsItem>(): Engine<T, SurfaceRowsPlace, Su
     add: (items, shelf, place, create) => {
       const row = rowsOf(items)[place.row];
       const width = place.newRow || !row ? TWELVE : shareOf(row.length);
-      const item = create(shelf, { id: freshId(shelf.id, items), kind: shelf.id, row: place.row, width });
+      const item = create(shelf, {
+        id: freshId(shelf.id, items),
+        kind: shelf.id,
+        row: place.row,
+        width,
+      });
       const next = rowsPlace(items, item, place);
       return next ? { items: next, item: next.find((other) => other.id === item.id)! } : null;
     },
     move: (items, id, place) => {
       const item = items.find((other) => other.id === id);
-      return item ? rowsPlace(items, item, { row: place.row, index: place.index, newRow: place.newRow }) : null;
+      return item
+        ? rowsPlace(items, item, { row: place.row, index: place.index, newRow: place.newRow })
+        : null;
     },
     step: rowsStep,
     where: rowsPlaceOf,
@@ -977,7 +1089,9 @@ function rowsEngine<T extends SurfaceRowsItem>(): Engine<T, SurfaceRowsPlace, Su
  *
  * @beta This component is experimental — prop shape may change before release.
  */
-export function SurfaceRows<T extends SurfaceRowsItem = SurfaceRowsItem>(props: Readonly<SurfaceRowsProps<T>>) {
+export function SurfaceRows<T extends SurfaceRowsItem = SurfaceRowsItem>(
+  props: Readonly<SurfaceRowsProps<T>>,
+) {
   const engine = rowsEngine<T>();
   return (
     <SurfaceFrame
@@ -988,7 +1102,11 @@ export function SurfaceRows<T extends SurfaceRowsItem = SurfaceRowsItem>(props: 
         rowsOf(items).map((row) => (
           <div key={row[0]!.id} role="none" className="surface-row">
             {row.map((item) =>
-              option(item, { style: { '--surface-span': Math.max(1, Math.min(TWELVE, item.width)) } as CSSProperties }),
+              option(item, {
+                style: {
+                  '--surface-span': Math.max(1, Math.min(TWELVE, item.width)),
+                } as CSSProperties,
+              }),
             )}
           </div>
         ))
@@ -1033,7 +1151,11 @@ function gridEngine<T extends SurfaceGridItem>(
   cell: number,
   itemSize: SurfaceSize,
 ): Engine<T, SurfaceCell, SurfaceGridBase, GridTarget> {
-  const centre = (item: T) => ({ id: item.id, x: item.at.col + item.size.w / 2, y: item.at.row + item.size.h / 2 });
+  const centre = (item: T) => ({
+    id: item.id,
+    x: item.at.col + item.size.w / 2,
+    y: item.at.row + item.size.h / 2,
+  });
   return {
     order: (items) => [...items].sort((a, b) => a.at.row - b.at.row || a.at.col - b.at.col),
     dropTarget: (point, shelf) => {
@@ -1082,11 +1204,8 @@ function gridEngine<T extends SurfaceGridItem>(
       const item = items.find((other) => other.id === id);
       if (!item) return null;
       return (
-        nearestIn(
-          centre(item),
-          dir,
-          items.filter((other) => other.id !== id).map(centre),
-        )?.id ?? null
+        nearestIn(centre(item), dir, items.filter((other) => other.id !== id).map(centre))?.id ??
+        null
       );
     },
     marker: (target, ok) => (
@@ -1133,7 +1252,13 @@ export function SurfaceGrid<T extends SurfaceGridItem = SurfaceGridItem>({
       layout="grid"
       engine={engine}
       listClassName="surface-grid"
-      listStyle={{ width: columns * cell, height: rows * cell, '--surface-cell': `${cell}px` } as CSSProperties}
+      listStyle={
+        {
+          width: columns * cell,
+          height: rows * cell,
+          '--surface-cell': `${cell}px`,
+        } as CSSProperties
+      }
       listData={{ 'data-cells': showCells ? '' : undefined }}
       body={(items, option) =>
         items.map((item) =>

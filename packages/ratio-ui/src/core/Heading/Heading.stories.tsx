@@ -60,11 +60,10 @@ export const Sizes = () => (
         Readers scan before they read
       </Heading>
       <p className="mt-2">
-        Eye-tracking studies consistently show readers skimming headings,
-        first lines, and highlighted facts before committing to a text. An h1
-        at <code>size="lg"</code> is quieter than the 6xl prose default —
-        suited to detail pages where a facts strip or aside competes for that
-        first scan.
+        Eye-tracking studies consistently show readers skimming headings, first lines, and
+        highlighted facts before committing to a text. An h1 at <code>size="lg"</code> is quieter
+        than the 6xl prose default — suited to detail pages where a facts strip or aside competes
+        for that first scan.
       </p>
     </div>
     <div>
@@ -72,10 +71,9 @@ export const Sizes = () => (
         Hierarchy is wayfinding
       </Heading>
       <p className="mt-2">
-        Clear visual steps between heading levels act like signposts in a
-        long text: they let a reader predict where an answer lives without
-        reading everything. An h2 at <code>size="md"</code> steps down
-        visually without giving up its semantic level.
+        Clear visual steps between heading levels act like signposts in a long text: they let a
+        reader predict where an answer lives without reading everything. An h2 at{' '}
+        <code>size="md"</code> steps down visually without giving up its semantic level.
       </p>
     </div>
     <div>
@@ -83,9 +81,9 @@ export const Sizes = () => (
         Semantics outrank size
       </Heading>
       <p className="mt-2">
-        Screen readers navigate by heading level, not font size — so a card
-        heading can shrink to <code>size="sm"</code> and remain an h2 in the
-        document outline. Scale is presentation; structure is meaning.
+        Screen readers navigate by heading level, not font size — so a card heading can shrink to{' '}
+        <code>size="sm"</code> and remain an h2 in the document outline. Scale is presentation;
+        structure is meaning.
       </p>
     </div>
   </div>

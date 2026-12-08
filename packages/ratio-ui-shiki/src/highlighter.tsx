@@ -64,7 +64,9 @@ export interface RatioHighlighterOptions {
  * these grammars, not Shiki's full bundled registry. The call is async and
  * relatively heavy — create one and share it (the `<CodeBlock>` wrapper does).
  */
-export function createRatioHighlighter(options: RatioHighlighterOptions = {}): Promise<HighlighterCore> {
+export function createRatioHighlighter(
+  options: RatioHighlighterOptions = {},
+): Promise<HighlighterCore> {
   return createHighlighterCore({
     engine: createJavaScriptRegexEngine(),
     langs: options.langs ?? [
@@ -154,9 +156,7 @@ export function codeToDualTokens(
       content: token.content,
       // Copied into a fresh plain object so the result is JSON-clean no
       // matter what Shiki hands back.
-      ...(token.htmlStyle
-        ? { htmlStyle: { ...(token.htmlStyle as Record<string, string>) } }
-        : {}),
+      ...(token.htmlStyle ? { htmlStyle: { ...(token.htmlStyle as Record<string, string>) } } : {}),
     })),
   );
 }

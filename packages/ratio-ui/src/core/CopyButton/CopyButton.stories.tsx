@@ -25,7 +25,9 @@ export const Default: Story = {
     'aria-label': 'Copy API key',
   },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('button', { name: 'Copy API key' })).toBeInTheDocument();
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Copy API key' }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -35,4 +37,4 @@ export const WithLabel: Story = {
     value: 'https://example.com/share/abc123',
     showLabel: true,
   },
-}; 
+};

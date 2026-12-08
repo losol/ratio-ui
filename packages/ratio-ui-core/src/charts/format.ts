@@ -22,7 +22,9 @@ export function numberFormatter(
   const explicit =
     options.minimumFractionDigits !== undefined || options.maximumFractionDigits !== undefined;
   const decimals =
-    step !== undefined && step > 0 ? Math.min(6, (String(step).split('.')[1] ?? '').length) : undefined;
+    step !== undefined && step > 0
+      ? Math.min(6, (String(step).split('.')[1] ?? '').length)
+      : undefined;
   const digits: Intl.NumberFormatOptions = explicit
     ? {}
     : decimals === undefined

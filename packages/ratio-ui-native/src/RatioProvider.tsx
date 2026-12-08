@@ -39,9 +39,11 @@ const toRatioTheme = (resolved: ResolvedTheme, scheme: ColorScheme): RatioTheme 
     scheme,
     colors: scheme === 'dark' ? dark : light,
     components: components[scheme],
-    shadow: layers =>
+    shadow: (layers) =>
       layers?.length
-        ? layers.map(({ x, y, blur, spread, color }) => `${x}px ${y}px ${blur}px ${spread}px ${color}`).join(', ')
+        ? layers
+            .map(({ x, y, blur, spread, color }) => `${x}px ${y}px ${blur}px ${spread}px ${color}`)
+            .join(', ')
         : undefined,
   };
 };

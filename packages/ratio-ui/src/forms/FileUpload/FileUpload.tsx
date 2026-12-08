@@ -184,7 +184,7 @@ const FilePreview: React.FC<{ file: File; thumbClassName: string; iconClassName:
  */
 const collectDroppedFiles = async (
   items: Iterable<DropItem> | AsyncIterable<DropItem>,
-  includeDirectories: boolean
+  includeDirectories: boolean,
 ): Promise<File[]> => {
   const files: File[] = [];
   for await (const item of items) {
@@ -290,7 +290,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           cn(
             styles.dropzone.base,
             isDropTarget && styles.dropzone.active,
-            isDisabled && styles.dropzone.disabled
+            isDisabled && styles.dropzone.disabled,
           )
         }
         onDrop={async (e) => {

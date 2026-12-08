@@ -38,7 +38,14 @@ export interface ThreeColumnLayoutLabels {
  * The `<main>` element gets `id="main"` (see `mainId`), so a `SkipLink`
  * with its default `href` works without extra wiring.
  */
-export function ThreeColumnLayout({ left, right, children, mainId = 'main', className = '', labels }: Readonly<ThreeColumnLayoutProps>) {
+export function ThreeColumnLayout({
+  left,
+  right,
+  children,
+  mainId = 'main',
+  className = '',
+  labels,
+}: Readonly<ThreeColumnLayoutProps>) {
   return (
     <div className={`mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="lg:grid lg:grid-cols-[16rem_1fr_14rem] lg:gap-8">

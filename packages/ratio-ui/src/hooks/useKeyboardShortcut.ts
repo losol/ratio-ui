@@ -101,7 +101,11 @@ export function shortcutLabel(combo: string): string {
 export function useKeyboardShortcut(
   combo: string,
   handler: (event: KeyboardEvent) => void,
-  { enabled = true, preventDefault = true, allowInEditable = false }: UseKeyboardShortcutOptions = {},
+  {
+    enabled = true,
+    preventDefault = true,
+    allowInEditable = false,
+  }: UseKeyboardShortcutOptions = {},
 ): void {
   const handlerRef = useRef(handler);
   // Keep the latest handler without re-binding the listener — updated in an
@@ -113,7 +117,10 @@ export function useKeyboardShortcut(
   useEffect(() => {
     if (!enabled || typeof document === 'undefined') return;
 
-    const parts = combo.toLowerCase().split('+').map((p) => p.trim());
+    const parts = combo
+      .toLowerCase()
+      .split('+')
+      .map((p) => p.trim());
     const key = parts[parts.length - 1] ?? '';
     const wantsMod = parts.includes('mod');
     const wantsMeta = parts.includes('meta') || parts.includes('cmd');

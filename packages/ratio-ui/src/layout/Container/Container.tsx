@@ -62,18 +62,34 @@ export const Container: React.FC<ContainerProps> = ({
   ...spacingAndBorder
 }) => {
   const {
-    padding, paddingX, paddingY, paddingTop, paddingBottom,
-    margin, marginX, marginY, marginTop, marginBottom,
+    padding,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
     gap,
-    border, borderColor, radius,
+    border,
+    borderColor,
+    radius,
     ...rest
   } = spacingAndBorder;
 
   const spacingClasses = buildSpacingClasses({
     padding,
     paddingX,
-    paddingY, paddingTop, paddingBottom,
-    margin, marginX, marginY, marginTop, marginBottom,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
     gap,
   });
   const borderClasses = buildBorderClasses({ border, borderColor, radius });

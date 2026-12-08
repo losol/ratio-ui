@@ -17,7 +17,7 @@ const meta: Meta<typeof ChatPrompt> = {
     },
   },
   decorators: [
-    Story => (
+    (Story) => (
       <div data-testid="prompts" className="max-w-xl text-[0.875rem] leading-normal">
         <Story />
       </div>
@@ -188,7 +188,7 @@ export const Dismissible: Story = {
   },
 };
 
-const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * The whole life, as an app drives it: `onRespond` reports the answer,
@@ -201,9 +201,9 @@ export const Lifecycle: Story = {
   render: function LifecycleStory(args) {
     const [prompt, setPrompt] = useState(args.prompt);
     const respond = async (response: ChatPromptResponse) => {
-      setPrompt(current => ({ ...current, status: 'sending', response }));
+      setPrompt((current) => ({ ...current, status: 'sending', response }));
       await wait(400);
-      setPrompt(current => ({ ...current, status: 'answered' }));
+      setPrompt((current) => ({ ...current, status: 'answered' }));
     };
     return <ChatPrompt {...args} prompt={prompt} onRespond={respond} />;
   },
@@ -237,7 +237,7 @@ export const Lifecycle: Story = {
 
 /** `sending`: every control is held, and the one that was pressed spins. */
 export const Sending: Story = {
-  render: args => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
       <ChatPrompt
         {...args}
@@ -251,7 +251,11 @@ export const Sending: Story = {
       />
       <ChatPrompt
         {...args}
-        prompt={{ ...shifts, status: 'sending', response: { kind: 'choice', values: ['doors', 'teardown'] } }}
+        prompt={{
+          ...shifts,
+          status: 'sending',
+          response: { kind: 'choice', values: ['doors', 'teardown'] },
+        }}
       />
     </div>
   ),
@@ -273,7 +277,7 @@ export const Sending: Story = {
  * offer is shown as it is.
  */
 export const Answered: Story = {
-  render: args => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
       <ChatPrompt
         {...args}
@@ -289,15 +293,27 @@ export const Answered: Story = {
       <ChatPrompt
         {...args}
         testId="declined"
-        prompt={{ kind: 'confirm', title: 'Book room B for 14:00?', response: { kind: 'confirm', accepted: false } }}
+        prompt={{
+          kind: 'confirm',
+          title: 'Book room B for 14:00?',
+          response: { kind: 'confirm', accepted: false },
+        }}
       />
       <ChatPrompt
         {...args}
         testId="shifts"
         prompt={{ ...shifts, response: { kind: 'choice', values: ['doors', 'teardown'] } }}
       />
-      <ChatPrompt {...args} testId="gone" prompt={{ ...rooms, response: { kind: 'choice', values: ['d'] } }} />
-      <ChatPrompt {...args} testId="skipped" prompt={{ ...rooms, response: { kind: 'dismissed' } }} />
+      <ChatPrompt
+        {...args}
+        testId="gone"
+        prompt={{ ...rooms, response: { kind: 'choice', values: ['d'] } }}
+      />
+      <ChatPrompt
+        {...args}
+        testId="skipped"
+        prompt={{ ...rooms, response: { kind: 'dismissed' } }}
+      />
       <ChatPrompt {...args} testId="bare" prompt={{ ...rooms, status: 'answered' }} />
     </div>
   ),
@@ -319,9 +335,13 @@ export const Answered: Story = {
 
 /** `closed`: it no longer takes an answer. `closedNote` says why, as given. */
 export const Closed: Story = {
-  render: args => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
-      <ChatPrompt {...args} testId="note" prompt={{ ...rooms, status: 'closed', closedNote: 'Expired at 12:00' }} />
+      <ChatPrompt
+        {...args}
+        testId="note"
+        prompt={{ ...rooms, status: 'closed', closedNote: 'Expired at 12:00' }}
+      />
       <ChatPrompt
         {...args}
         testId="plain"
@@ -391,16 +411,23 @@ export const UnknownKind: Story = {
  * language. A prompt with no title is named by `labels.question`.
  */
 export const Labels: Story = {
-  render: args => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
       <ChatPrompt {...args} prompt={{ kind: 'confirm', dismissible: true }} />
-      <ChatPrompt {...args} prompt={{ kind: 'confirm', title: 'Slette utkastet?', confirmLabel: 'Slett' }} />
+      <ChatPrompt
+        {...args}
+        prompt={{ kind: 'confirm', title: 'Slette utkastet?', confirmLabel: 'Slett' }}
+      />
       <ChatPrompt
         {...args}
         testId="receipt"
         prompt={{ ...rooms, title: 'Hvilket rom?', response: { kind: 'dismissed' } }}
       />
-      <ChatPrompt {...args} testId="closed" prompt={{ ...rooms, title: 'Hvilket rom?', status: 'closed' }} />
+      <ChatPrompt
+        {...args}
+        testId="closed"
+        prompt={{ ...rooms, title: 'Hvilket rom?', status: 'closed' }}
+      />
     </div>
   ),
   args: {
@@ -435,13 +462,23 @@ export const Narrow: Story = {
       dismissible: true,
       title: 'Which of the rooms on the second floor should I book for the volunteer briefing?',
       options: [
-        { value: 'a', label: 'Room 2.04, the long one beside the stairs', description: 'Seats 24, with a projector' },
+        {
+          value: 'a',
+          label: 'Room 2.04, the long one beside the stairs',
+          description: 'Seats 24, with a projector',
+        },
         { value: 'b', label: 'Room 2.11' },
       ],
     },
     onRespond: fn(),
   },
-  decorators: [Story => <div className="w-[220px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[220px]">
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvasElement }) => {
     const group = within(canvasElement).getByRole('group');
     await expect(group.scrollWidth).toBeLessThanOrEqual(group.clientWidth);
@@ -450,9 +487,18 @@ export const Narrow: Story = {
 
 /** On a dark surface, with the same tokens. */
 export const Dark: Story = {
-  render: args => (
+  render: (args) => (
     <div className="surface-dark flex flex-col gap-3 rounded-lg bg-surface p-4">
-      <ChatPrompt {...args} prompt={{ kind: 'confirm', tone: 'danger', title: 'Delete the draft programme?', confirmLabel: 'Delete', declineLabel: 'Keep it' }} />
+      <ChatPrompt
+        {...args}
+        prompt={{
+          kind: 'confirm',
+          tone: 'danger',
+          title: 'Delete the draft programme?',
+          confirmLabel: 'Delete',
+          declineLabel: 'Keep it',
+        }}
+      />
       <ChatPrompt {...args} prompt={shifts} />
       <ChatPrompt {...args} prompt={{ ...rooms, response: { kind: 'choice', values: ['b'] } }} />
     </div>

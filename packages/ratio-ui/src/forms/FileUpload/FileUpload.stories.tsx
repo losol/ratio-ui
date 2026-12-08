@@ -62,7 +62,7 @@ const UploadExample = (props: Partial<React.ComponentProps<typeof FileUpload>>) 
             return { ...item, progress: 100, status: 'success' };
           }
           return { ...item, progress, status: 'uploading' };
-        })
+        }),
       );
     }, 400);
   };
@@ -86,14 +86,7 @@ const UploadExample = (props: Partial<React.ComponentProps<typeof FileUpload>>) 
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  return (
-    <FileUpload
-      items={items}
-      onSelect={handleSelect}
-      onRemove={handleRemove}
-      {...props}
-    />
-  );
+  return <FileUpload items={items} onSelect={handleSelect} onRemove={handleRemove} {...props} />;
 };
 
 /** Single file, any type. */

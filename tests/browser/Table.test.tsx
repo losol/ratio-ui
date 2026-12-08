@@ -23,23 +23,27 @@ afterEach(() => {
 });
 
 function renderTable(positionedContent = false) {
-  flushSync(() => root.render(
-    <Card>
-      <Table aria-label="Availability">
-        <Table.Header>
-          <Table.Row>
-            {Array.from({ length: 6 }, (_, i) => (
-              <Table.HeadCell key={i}>
-                <span className="sr-only">lørdag 31. oktober kl. 19:00</span>
-                <span aria-hidden="true">19:00</span>
-                {positionedContent && <span style={{ position: 'absolute', width: 100 }}>Details</span>}
-              </Table.HeadCell>
-            ))}
-          </Table.Row>
-        </Table.Header>
-      </Table>
-    </Card>,
-  ));
+  flushSync(() =>
+    root.render(
+      <Card>
+        <Table aria-label="Availability">
+          <Table.Header>
+            <Table.Row>
+              {Array.from({ length: 6 }, (_, i) => (
+                <Table.HeadCell key={i}>
+                  <span className="sr-only">lørdag 31. oktober kl. 19:00</span>
+                  <span aria-hidden="true">19:00</span>
+                  {positionedContent && (
+                    <span style={{ position: 'absolute', width: 100 }}>Details</span>
+                  )}
+                </Table.HeadCell>
+              ))}
+            </Table.Row>
+          </Table.Header>
+        </Table>
+      </Card>,
+    ),
+  );
   return host.querySelector('table')!.parentElement!;
 }
 
@@ -61,9 +65,13 @@ for (const positionedContent of [false, true]) {
 
     // The hidden dates still provide the accessible names of the headers.
     for (const header of host.querySelectorAll('th')) {
-      await expect.element(header).toHaveAccessibleName(
-        positionedContent ? 'lørdag 31. oktober kl. 19:00 Details' : 'lørdag 31. oktober kl. 19:00',
-      );
+      await expect
+        .element(header)
+        .toHaveAccessibleName(
+          positionedContent
+            ? 'lørdag 31. oktober kl. 19:00 Details'
+            : 'lørdag 31. oktober kl. 19:00',
+        );
     }
     const hiddenDate = host.querySelector('.sr-only')!;
     expect(getComputedStyle(hiddenDate).position).toBe('absolute');
@@ -79,15 +87,25 @@ for (const positionedContent of [false, true]) {
 }
 
 test('a normal compact table still fills its Card without horizontal scrolling', () => {
-  flushSync(() => root.render(
-    <Card>
-      <Table aria-label="People" className="custom-table" id="people">
-        <Table.Caption>People</Table.Caption>
-        <Table.Header><Table.Row><Table.HeadCell scope="col">Name</Table.HeadCell></Table.Row></Table.Header>
-        <Table.Body><Table.Row><Table.Cell>Ada</Table.Cell></Table.Row></Table.Body>
-      </Table>
-    </Card>,
-  ));
+  flushSync(() =>
+    root.render(
+      <Card>
+        <Table aria-label="People" className="custom-table" id="people">
+          <Table.Caption>People</Table.Caption>
+          <Table.Header>
+            <Table.Row>
+              <Table.HeadCell scope="col">Name</Table.HeadCell>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Ada</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+      </Card>,
+    ),
+  );
   const table = host.querySelector('table')!;
   const wrapper = table.parentElement!;
   expect(page.getByRole('table', { name: 'People' }).elements()).toHaveLength(1);

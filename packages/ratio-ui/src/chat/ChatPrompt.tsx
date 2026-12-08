@@ -154,17 +154,19 @@ const ChoiceControls: React.FC<ControlsProps<ChatChoicePrompt>> = ({
     prompt.response?.kind === 'choice' ? prompt.response.values : [],
   );
   // In the options' order, and without a value the prompt no longer offers.
-  const values = options.filter(option => picked.includes(option.value)).map(option => option.value);
+  const values = options
+    .filter((option) => picked.includes(option.value))
+    .map((option) => option.value);
 
   const toggle = (value: string, on: boolean) =>
-    setPicked(current =>
-      multiple ? (on ? [...current, value] : current.filter(v => v !== value)) : [value],
+    setPicked((current) =>
+      multiple ? (on ? [...current, value] : current.filter((v) => v !== value)) : [value],
     );
 
   return (
     <form
       className="flex flex-col gap-2"
-      onSubmit={event => {
+      onSubmit={(event) => {
         event.preventDefault();
         if (values.length > 0) respond({ kind: 'choice', values });
       }}
@@ -188,7 +190,7 @@ const ChoiceControls: React.FC<ControlsProps<ChatChoicePrompt>> = ({
                 value={option.value}
                 checked={picked.includes(option.value)}
                 disabled={disabled}
-                onChange={event => toggle(option.value, event.target.checked)}
+                onChange={(event) => toggle(option.value, event.target.checked)}
                 // The label alone is the name; the description is read after it.
                 aria-labelledby={`${id}-${i}-label`}
                 aria-describedby={option.description ? `${id}-${i}-description` : undefined}
@@ -231,7 +233,7 @@ const ChoiceControls: React.FC<ControlsProps<ChatChoicePrompt>> = ({
 /** What was asked, for a reader who cannot answer: the options, as a list. */
 const ChoiceReadOnly: React.FC<{ options: ChatPromptOption[] }> = ({ options }) => (
   <ul className="m-0 flex list-disc flex-col gap-0.5 pl-5">
-    {options.map(option => (
+    {options.map((option) => (
       <li key={option.value} className="break-words">
         {option.label}
         {option.description && (
@@ -287,7 +289,7 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
   const sending = status === 'sending';
   const takesAnswer = status === 'open' || sending;
 
-  const respond: Respond = answer => {
+  const respond: Respond = (answer) => {
     // The pressed control is about to be disabled, then removed, and focus
     // would fall to the page with it. The prompt's root stays, so focus
     // waits there, where the receipt appears. Without a scroll: the reader
@@ -304,11 +306,19 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
     const answer = response ? describePromptResponse(prompt, response, l) : '';
     body = (
       <p className="m-0 flex items-start gap-1.5">
-        <Check aria-hidden className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 text-(--text-muted)" />
+        <Check
+          aria-hidden
+          className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 text-(--text-muted)"
+        />
         {/* Told apart by weight, not punctuation, which differs by language. */}
         <span className="min-w-0 break-words">
           <span className="text-(--text-muted)">{l.answered}</span>
-          {answer && <> <span className="font-semibold">{answer}</span></>}
+          {answer && (
+            <>
+              {' '}
+              <span className="font-semibold">{answer}</span>
+            </>
+          )}
         </span>
       </p>
     );

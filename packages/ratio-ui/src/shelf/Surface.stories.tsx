@@ -43,7 +43,8 @@ type Story = StoryObj;
 /** A list the app keeps, with an undo stack: the surface only shows the buttons. */
 function useHistory<T>(initial: T): [T, (next: T) => void, SurfaceHistory] {
   const [state, setState] = useState({ past: [] as T[], present: initial, future: [] as T[] });
-  const set = (next: T) => setState((s) => ({ past: [...s.past, s.present], present: next, future: [] }));
+  const set = (next: T) =>
+    setState((s) => ({ past: [...s.past, s.present], present: next, future: [] }));
   const history: SurfaceHistory = {
     canUndo: state.past.length > 0,
     canRedo: state.future.length > 0,
@@ -51,11 +52,17 @@ function useHistory<T>(initial: T): [T, (next: T) => void, SurfaceHistory] {
       setState((s) =>
         s.past.length === 0
           ? s
-          : { past: s.past.slice(0, -1), present: s.past[s.past.length - 1]!, future: [s.present, ...s.future] },
+          : {
+              past: s.past.slice(0, -1),
+              present: s.past[s.past.length - 1]!,
+              future: [s.present, ...s.future],
+            },
       ),
     onRedo: () =>
       setState((s) =>
-        s.future.length === 0 ? s : { past: [...s.past, s.present], present: s.future[0]!, future: s.future.slice(1) },
+        s.future.length === 0
+          ? s
+          : { past: [...s.past, s.present], present: s.future[0]!, future: s.future.slice(1) },
       ),
   };
   return [state.present, set, history];
@@ -155,7 +162,8 @@ function FieldCard({ field, state }: { field: Field; state: SurfaceItemState }) 
 
 const fieldLabels = {
   added: (field: Field) => `${field.label} added to the form.`,
-  moved: (field: Field, place: { index: number }) => `${field.label} moved to place ${place.index + 1}.`,
+  moved: (field: Field, place: { index: number }) =>
+    `${field.label} moved to place ${place.index + 1}.`,
   removed: (field: Field) => `${field.label} removed.`,
 };
 
@@ -167,9 +175,7 @@ function ColumnDemo() {
   const make = (item: ShelfItem, id: string): Field => ({ id, kind: item.id, label: item.name });
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
-      <FieldShelf
-        onAdd={(item) => setFields([...fields, make(item, idFor(item.id, fields))])}
-      />
+      <FieldShelf onAdd={(item) => setFields([...fields, make(item, idFor(item.id, fields))])} />
       <div className="min-w-0 flex-1">
         <Surface.Column<Field>
           aria-label="Form"
@@ -221,8 +227,15 @@ export const Column: Story = {
       const options = within(form).getAllByRole('option');
       const first = options[0]!.getBoundingClientRect();
       const zone = form.parentElement!;
-      await dragTo(shelf.getByRole('button', { name: 'Checkbox' }), first.left + 40, first.bottom + 2, zone);
-      await waitFor(() => expect(within(form).getAllByRole('option')[1]).toHaveTextContent('Checkbox'));
+      await dragTo(
+        shelf.getByRole('button', { name: 'Checkbox' }),
+        first.left + 40,
+        first.bottom + 2,
+        zone,
+      );
+      await waitFor(() =>
+        expect(within(form).getAllByRole('option')[1]).toHaveTextContent('Checkbox'),
+      );
       await expect(within(form).getAllByRole('option')[1]).toHaveFocus();
     });
   },
@@ -241,7 +254,13 @@ function RowsDemo() {
         onAdd={(item) =>
           setFields([
             ...fields,
-            { id: idFor(item.id, fields), kind: item.id, label: item.name, row: nextRow(fields), width: 12 },
+            {
+              id: idFor(item.id, fields),
+              kind: item.id,
+              label: item.name,
+              row: nextRow(fields),
+              width: 12,
+            },
           ])
         }
       />
@@ -278,20 +297,29 @@ export const Rows: Story = {
 
     await step('A drop beside a field splits its row into thirds', async () => {
       const last = option('Last name').getBoundingClientRect();
-      await dragTo(shelf.getByRole('button', { name: 'Text' }), last.right - 10, last.top + last.height / 2, zone);
+      await dragTo(
+        shelf.getByRole('button', { name: 'Text' }),
+        last.right - 10,
+        last.top + last.height / 2,
+        zone,
+      );
       await waitFor(() => expect(option('Text')).toHaveFocus());
       await expect(option('Text').parentElement).toBe(option('First name').parentElement);
     });
 
     await step('Down moves it out to a row of its own', async () => {
       await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
-      await waitFor(() => expect(option('Text').parentElement).not.toBe(option('First name').parentElement));
+      await waitFor(() =>
+        expect(option('Text').parentElement).not.toBe(option('First name').parentElement),
+      );
       await expect(option('Text').parentElement?.children).toHaveLength(1);
     });
 
     await step('Undo puts it back', async () => {
       await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
-      await waitFor(() => expect(option('Text').parentElement).toBe(option('First name').parentElement));
+      await waitFor(() =>
+        expect(option('Text').parentElement).toBe(option('First name').parentElement),
+      );
     });
   },
 };
@@ -309,12 +337,13 @@ export const RowsOnPhone: Story = {
 
 // --- A bench: the grid --------------------------------------------------------
 
-const PARTS: Record<string, { name: string; picture: ReactNode; size: { w: number; h: number } }> = {
-  battery: { name: 'Battery', picture: <Battery />, size: { w: 4, h: 2 } },
-  switch: { name: 'Switch', picture: <ToggleLeft />, size: { w: 2, h: 2 } },
-  lamp: { name: 'Lamp', picture: <Lightbulb />, size: { w: 2, h: 2 } },
-  motor: { name: 'Motor', picture: <Fan />, size: { w: 3, h: 3 } },
-};
+const PARTS: Record<string, { name: string; picture: ReactNode; size: { w: number; h: number } }> =
+  {
+    battery: { name: 'Battery', picture: <Battery />, size: { w: 4, h: 2 } },
+    switch: { name: 'Switch', picture: <ToggleLeft />, size: { w: 2, h: 2 } },
+    lamp: { name: 'Lamp', picture: <Lightbulb />, size: { w: 2, h: 2 } },
+    motor: { name: 'Motor', picture: <Fan />, size: { w: 3, h: 3 } },
+  };
 
 const SIZES = {
   '8 × 6': { columns: 8, rows: 6, cell: 48 },
@@ -356,15 +385,31 @@ function BenchDemo() {
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
-      <Shelf aria-label="Parts" onAdd={(item, via) => via !== 'drag' && tap(item)} labels={{ added: () => '' }}>
+      <Shelf
+        aria-label="Parts"
+        onAdd={(item, via) => via !== 'drag' && tap(item)}
+        labels={{ added: () => '' }}
+      >
         <Shelf.Group title="Sources">
           {(['battery', 'switch'] as const).map((id) => (
-            <Shelf.Tile key={id} id={id} name={PARTS[id]!.name} picture={PARTS[id]!.picture} size={PARTS[id]!.size} />
+            <Shelf.Tile
+              key={id}
+              id={id}
+              name={PARTS[id]!.name}
+              picture={PARTS[id]!.picture}
+              size={PARTS[id]!.size}
+            />
           ))}
         </Shelf.Group>
         <Shelf.Group title="Loads">
           {(['lamp', 'motor'] as const).map((id) => (
-            <Shelf.Tile key={id} id={id} name={PARTS[id]!.name} picture={PARTS[id]!.picture} size={PARTS[id]!.size} />
+            <Shelf.Tile
+              key={id}
+              id={id}
+              name={PARTS[id]!.name}
+              picture={PARTS[id]!.picture}
+              size={PARTS[id]!.size}
+            />
           ))}
         </Shelf.Group>
       </Shelf>
@@ -395,7 +440,8 @@ function BenchDemo() {
           history={history}
           empty="Drag a part here from the shelf"
           labels={{
-            added: (part, at) => `${PARTS[part.kind]?.name} put on the bench, column ${at.col + 1}, row ${at.row + 1}.`,
+            added: (part, at) =>
+              `${PARTS[part.kind]?.name} put on the bench, column ${at.col + 1}, row ${at.row + 1}.`,
             refused: () => 'No room there.',
           }}
         />
@@ -425,33 +471,57 @@ export const Grid: Story = {
 
     await step('A tap puts the part in the first free cells', async () => {
       await userEvent.click(shelf.getByRole('button', { name: 'Lamp' }));
-      await waitFor(() => expect(within(bench).getByRole('option', { name: 'Lamp, column 5, row 1' })).toHaveFocus());
+      await waitFor(() =>
+        expect(within(bench).getByRole('option', { name: 'Lamp, column 5, row 1' })).toHaveFocus(),
+      );
     });
 
     await step('Arrow keys move it a cell at a time', async () => {
       await userEvent.keyboard('{Enter}{ArrowDown}{ArrowDown}{Enter}');
-      await waitFor(() => expect(within(bench).getByRole('option', { name: 'Lamp, column 5, row 3' })).toHaveFocus());
+      await waitFor(() =>
+        expect(within(bench).getByRole('option', { name: 'Lamp, column 5, row 3' })).toHaveFocus(),
+      );
     });
 
     await step('A drop onto the battery is refused', async () => {
       const before = within(bench).getAllByRole('option').length;
       const box = bench.getBoundingClientRect();
-      await dragTo(shelf.getByRole('button', { name: 'Switch' }), box.left + 48, box.top + 48, zone);
+      await dragTo(
+        shelf.getByRole('button', { name: 'Switch' }),
+        box.left + 48,
+        box.top + 48,
+        zone,
+      );
       await expect(within(bench).getAllByRole('option')).toHaveLength(before);
     });
 
     await step('A drop on free cells snaps', async () => {
       const box = bench.getBoundingClientRect();
       // Centred on the corner between columns 2 and 3, rows 4 and 5.
-      await dragTo(shelf.getByRole('button', { name: 'Switch' }), box.left + 48 * 2, box.top + 48 * 4, zone);
-      await waitFor(() => expect(within(bench).getByRole('option', { name: 'Switch, column 2, row 4' })).toHaveFocus());
+      await dragTo(
+        shelf.getByRole('button', { name: 'Switch' }),
+        box.left + 48 * 2,
+        box.top + 48 * 4,
+        zone,
+      );
+      await waitFor(() =>
+        expect(
+          within(bench).getByRole('option', { name: 'Switch, column 2, row 4' }),
+        ).toHaveFocus(),
+      );
     });
 
     await step('A larger bench keeps every position', async () => {
       await userEvent.click(canvas.getByRole('radio', { name: '32 × 64' }));
-      await expect(within(bench).getByRole('option', { name: 'Battery, column 1, row 1' })).toBeInTheDocument();
-      await expect(within(bench).getByRole('option', { name: 'Lamp, column 5, row 3' })).toBeInTheDocument();
-      await expect(within(bench).getByRole('option', { name: 'Switch, column 2, row 4' })).toBeInTheDocument();
+      await expect(
+        within(bench).getByRole('option', { name: 'Battery, column 1, row 1' }),
+      ).toBeInTheDocument();
+      await expect(
+        within(bench).getByRole('option', { name: 'Lamp, column 5, row 3' }),
+      ).toBeInTheDocument();
+      await expect(
+        within(bench).getByRole('option', { name: 'Switch, column 2, row 4' }),
+      ).toBeInTheDocument();
       await expect(zone.scrollHeight).toBeGreaterThan(zone.clientHeight);
     });
   },

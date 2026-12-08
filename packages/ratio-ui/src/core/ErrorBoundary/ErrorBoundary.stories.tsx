@@ -62,11 +62,7 @@ export const RenderFunctionFallback: Story = {
       fallback={({ error, reset }) => (
         <Panel accent="flush" status="error">
           <p className="font-bold mb-2">{error.message}</p>
-          <button
-            type="button"
-            onClick={reset}
-            className="underline hover:opacity-80"
-          >
+          <button type="button" onClick={reset} className="underline hover:opacity-80">
             Reset boundary
           </button>
         </Panel>
@@ -83,7 +79,7 @@ function ResetKeysDemo() {
     <div className="space-y-4">
       <button
         type="button"
-        onClick={() => setAttempt(a => a + 1)}
+        onClick={() => setAttempt((a) => a + 1)}
         className="px-4 py-2 rounded bg-primary-600 text-white"
       >
         Retry (attempt #{attempt})

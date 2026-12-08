@@ -152,7 +152,9 @@ describe('confetti', () => {
   });
 
   it('is the same salvo for the same seed', () => {
-    expect(confetti.spawn(origin, {}, fxRandom(9))).toEqual(confetti.spawn(origin, {}, fxRandom(9)));
+    expect(confetti.spawn(origin, {}, fxRandom(9))).toEqual(
+      confetti.spawn(origin, {}, fxRandom(9)),
+    );
   });
 
   it('never asks for more than its budget, and the budget cannot be raised', () => {
@@ -168,7 +170,11 @@ describe('confetti', () => {
   });
 
   it('starts from the middle of an element and throws in its tier colours', () => {
-    const ps = confetti.spawn({ x: 0, y: 0, width: 80, height: 40 }, { colors: 'tier:gold' }, fxRandom(2));
+    const ps = confetti.spawn(
+      { x: 0, y: 0, width: 80, height: 40 },
+      { colors: 'tier:gold' },
+      fxRandom(2),
+    );
     expect(ps[0]).toMatchObject({ x: 40, y: 20 });
     const gold = tierPalette('gold');
     for (const p of ps) expect(gold).toContain(p.color);
@@ -262,13 +268,33 @@ describe('motion', () => {
     const answer = fxAllowance('reduced');
     answer.flash = true;
     answer.particles = true;
-    expect(fxAllowance('reduced')).toEqual({ particles: false, flash: false, shake: false, fallback: true });
+    expect(fxAllowance('reduced')).toEqual({
+      particles: false,
+      flash: false,
+      shake: false,
+      fallback: true,
+    });
   });
 
   it('moves only under full motion, and is fully still under none', () => {
-    expect(fxAllowance('full')).toEqual({ particles: true, flash: true, shake: true, fallback: false });
-    expect(fxAllowance('reduced')).toEqual({ particles: false, flash: false, shake: false, fallback: true });
-    expect(fxAllowance('none')).toEqual({ particles: false, flash: false, shake: false, fallback: false });
+    expect(fxAllowance('full')).toEqual({
+      particles: true,
+      flash: true,
+      shake: true,
+      fallback: false,
+    });
+    expect(fxAllowance('reduced')).toEqual({
+      particles: false,
+      flash: false,
+      shake: false,
+      fallback: true,
+    });
+    expect(fxAllowance('none')).toEqual({
+      particles: false,
+      flash: false,
+      shake: false,
+      fallback: false,
+    });
   });
 });
 
@@ -276,7 +302,7 @@ describe('the flash cap', () => {
   it('allows three flashes in a second and refuses the fourth', () => {
     let history: number[] = [];
     const starts = [0, 100, 200, 300];
-    const allowed = starts.map(t => {
+    const allowed = starts.map((t) => {
       const d = admitFlash(history, t);
       history = d.history;
       return d.allowed;

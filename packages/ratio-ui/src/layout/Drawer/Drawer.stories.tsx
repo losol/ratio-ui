@@ -50,10 +50,9 @@ const OpenDrawerComponent: React.FC = () => {
         </Drawer.Header>
         <Drawer.Body>
           <p>
-            Reach for a drawer when the user needs the page as context while they work —
-            filters beside results, details beside the list they came from. When the task
-            should interrupt and demand an answer before anything else happens, that is a
-            Dialog, not a drawer.
+            Reach for a drawer when the user needs the page as context while they work — filters
+            beside results, details beside the list they came from. When the task should interrupt
+            and demand an answer before anything else happens, that is a Dialog, not a drawer.
           </p>
           <p className="mt-3">
             Direction carries meaning too: navigation conventionally slides from the left,
@@ -90,9 +89,9 @@ const ClosedDrawerComponent: React.FC = () => {
         </Drawer.Header>
         <Drawer.Body>
           <p>
-            The button you clicked set <code>isOpen</code> to true; closing sets it back.
-            Because the drawer never owns the state, opening it from a menu, a keyboard
-            shortcut or a route change is the same one-line change.
+            The button you clicked set <code>isOpen</code> to true; closing sets it back. Because
+            the drawer never owns the state, opening it from a menu, a keyboard shortcut or a route
+            change is the same one-line change.
           </p>
         </Drawer.Body>
       </Drawer>
@@ -114,7 +113,7 @@ const DrawerWithActionsComponent: React.FC = () => {
   const [drafts, setDrafts] = useState(0);
 
   const handleClose = () => {
-    setDrafts(count => count + 1); // stands in for real cleanup: save the draft
+    setDrafts((count) => count + 1); // stands in for real cleanup: save the draft
     setIsOpen(false);
   };
 
@@ -128,8 +127,8 @@ const DrawerWithActionsComponent: React.FC = () => {
         </Drawer.Header>
         <Drawer.Body>
           <p>
-            Try the X, Escape or the backdrop — the counter on the page increments either
-            way, because all of them funnel through the same <code>onClose</code>.
+            Try the X, Escape or the backdrop — the counter on the page increments either way,
+            because all of them funnel through the same <code>onClose</code>.
           </p>
         </Drawer.Body>
       </Drawer>
@@ -167,7 +166,7 @@ const ActivityPanelComponent: React.FC = () => {
         </Drawer.Header>
         <Drawer.Body>
           <ul className="flex flex-col gap-3">
-            {events.map(event => (
+            {events.map((event) => (
               <li key={event.time} className="flex flex-col gap-0.5">
                 <span className="font-mono text-xs text-(--text-subtle)">{event.time}</span>
                 <span className="text-sm text-(--text-muted)">{event.text}</span>
@@ -225,7 +224,7 @@ const BottomSheetComponent: React.FC = () => {
           <Drawer.Heading>Your registration</Drawer.Heading>
         </Drawer.Header>
         <Drawer.Body>
-          {lines.map(line => (
+          {lines.map((line) => (
             <div
               key={line.label}
               className="flex justify-between border-b border-border-1 py-3 text-sm"
@@ -324,8 +323,8 @@ const StackedDrawersComponent: React.FC = () => {
           </div>
           <p className="text-sm text-(--text-muted)">
             Mathematician. Annotated the Analytical Engine — Charles Babbage&apos;s design for a
-            general-purpose computer — and in doing so wrote what is regarded as the first
-            published program, a century before such a machine was built.
+            general-purpose computer — and in doing so wrote what is regarded as the first published
+            program, a century before such a machine was built.
           </p>
           <DrillInButton onClick={() => setNotesOpen(true)}>
             Notes on the Analytical Engine
@@ -360,7 +359,7 @@ const StackedDrawersComponent: React.FC = () => {
               time: '1843',
               text: 'Lovelace translates it — her own notes, signed A.A.L., triple its length',
             },
-          ].map(entry => (
+          ].map((entry) => (
             <div key={entry.time} className="flex flex-col gap-0.5">
               <span className="font-mono text-xs text-(--text-subtle)">{entry.time}</span>
               <span className="text-sm text-(--text-muted)">{entry.text}</span>
@@ -386,13 +385,13 @@ const StackedDrawersComponent: React.FC = () => {
         <Drawer.Body>
           <p className="text-sm text-(--text-muted)">
             Note G walks the engine step by numbered step through computing a Bernoulli number,
-            operations acting on stored variables — a program, published in 1843 for a machine
-            that was never completed. It ran only on paper.
+            operations acting on stored variables — a program, published in 1843 for a machine that
+            was never completed. It ran only on paper.
           </p>
           <p className="mt-3 text-sm text-(--text-muted)">
-            Her notes also saw past arithmetic: the engine &ldquo;weaves algebraic patterns just
-            as the Jacquard-loom weaves flowers and leaves&rdquo;, and given rules of harmony it
-            might compose music. Symbols, not just numbers — the idea that makes it a computer.
+            Her notes also saw past arithmetic: the engine &ldquo;weaves algebraic patterns just as
+            the Jacquard-loom weaves flowers and leaves&rdquo;, and given rules of harmony it might
+            compose music. Symbols, not just numbers — the idea that makes it a computer.
           </p>
         </Drawer.Body>
       </Drawer>

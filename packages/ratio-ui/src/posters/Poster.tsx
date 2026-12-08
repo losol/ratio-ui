@@ -43,15 +43,18 @@ export interface PosterProps {
 }
 
 /** A poster as SVG, sized in its own pixels and scaled to its container on the page. */
-export function Poster({ template, content, label, fonts, typefaces, className, ref }: PosterProps) {
+export function Poster({
+  template,
+  content,
+  label,
+  fonts,
+  typefaces,
+  className,
+  ref,
+}: PosterProps) {
   const layout = layoutPoster(template, content, { fonts, typefaces });
   return (
-    <PosterSvg
-      layout={layout}
-      label={label ?? describe(layout)}
-      className={className}
-      ref={ref}
-    />
+    <PosterSvg layout={layout} label={label ?? describe(layout)} className={className} ref={ref} />
   );
 }
 
@@ -116,7 +119,9 @@ function Layer({ layer }: { layer: PosterLayer }) {
           fontFamily={layer.family}
           fontSize={layer.font.size}
           fontWeight={layer.font.weight === 'bold' ? 700 : 400}
-          letterSpacing={layer.font.letterSpacing ? layer.font.letterSpacing * layer.font.size : undefined}
+          letterSpacing={
+            layer.font.letterSpacing ? layer.font.letterSpacing * layer.font.size : undefined
+          }
           fill={layer.color}
           textAnchor={layer.anchor}
           // Measured at each face's default optical size.
@@ -136,10 +141,14 @@ function Layer({ layer }: { layer: PosterLayer }) {
 /** The poster's words, in drawing order: a label when the app gives none. */
 function describe(layout: PosterLayout): string {
   return layout.layers
-    .flatMap(layer =>
-      layer.kind === 'text' ? [layer.source] : layer.kind === 'image' && layer.alt ? [layer.alt] : [],
+    .flatMap((layer) =>
+      layer.kind === 'text'
+        ? [layer.source]
+        : layer.kind === 'image' && layer.alt
+          ? [layer.alt]
+          : [],
     )
-    .map(part => part.replace(/\s+/g, ' ').trim())
-    .map(part => (/[.!?:…]$/.test(part) ? part : `${part}.`))
+    .map((part) => part.replace(/\s+/g, ' ').trim())
+    .map((part) => (/[.!?:…]$/.test(part) ? part : `${part}.`))
     .join(' ');
 }

@@ -5,10 +5,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  SearchField as AriaSearchField,
-  Input,
-} from 'react-aria-components';
+import { SearchField as AriaSearchField, Input } from 'react-aria-components';
 import { ActionButton } from '../../core/ActionButton';
 import { Kbd } from '../../core/Kbd';
 import { useKeyboardShortcut, shortcutLabel } from '../../hooks';
@@ -129,7 +126,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
       testId,
       labels,
     },
-    ref
+    ref,
   ) => {
     const [internalValue, setInternalValue] = useState(externalValue);
     const s = SIZES[size];
@@ -142,11 +139,9 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
       if (typeof ref === 'function') ref(node);
       else if (ref) ref.current = node;
     };
-    useKeyboardShortcut(
-      shortcut ?? '',
-      () => rootRef.current?.querySelector('input')?.focus(),
-      { enabled: !!shortcut && !isDisabled },
-    );
+    useKeyboardShortcut(shortcut ?? '', () => rootRef.current?.querySelector('input')?.focus(), {
+      enabled: !!shortcut && !isDisabled,
+    });
 
     // Sync external value to internal
     useEffect(() => {
@@ -216,10 +211,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
           {/* React Aria wires this button to clear the field (ButtonContext).
               Hidden while the field is empty. */}
           <div
-            className={cn(
-              'absolute top-1/2 -translate-y-1/2 group-data-empty:hidden',
-              s.clearWrap,
-            )}
+            className={cn('absolute top-1/2 -translate-y-1/2 group-data-empty:hidden', s.clearWrap)}
           >
             <ActionButton
               round
@@ -234,7 +226,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
         </div>
       </AriaSearchField>
     );
-  }
+  },
 );
 
 SearchField.displayName = 'SearchField';

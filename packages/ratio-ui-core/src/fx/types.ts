@@ -148,4 +148,3 @@ export interface FxAmbient<Options> {
 
 /** Any effect a renderer can play. */
 export type FxEffect<Options> = FxBurst<Options> | FxStrike<Options> | FxAmbient<Options>;
-

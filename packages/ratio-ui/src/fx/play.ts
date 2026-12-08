@@ -318,12 +318,16 @@ function shake(element: Element, plan: FxStrikePlan): Animation | null {
     const { x, y } = shakeOffset(t, plan.shakeDuration, plan.shake, plan.seed);
     frames.push({ transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)` });
   }
-  return (element as HTMLElement).animate(frames, { duration: plan.shakeDuration, composite: 'add' });
+  return (element as HTMLElement).animate(frames, {
+    duration: plan.shakeDuration,
+    composite: 'add',
+  });
 }
 
 /** Has the reader interacted with the page? Browsers block sound until then. */
 const activated = () =>
-  (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? false;
+  (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation
+    ?.hasBeenActive ?? false;
 
 /** Thunder that is playing: stop it, or wait for it to end. */
 interface Rumble {
@@ -337,7 +341,9 @@ interface Rumble {
  * if the browser keeps the audio suspended — when it would have been over.
  */
 function thunder(delaySeconds: number): Rumble | null {
-  const Audio = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const Audio =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Audio) return null;
   let audio: AudioContext;
   try {
@@ -349,7 +355,7 @@ function thunder(delaySeconds: number): Rumble | null {
   let source: AudioBufferSourceNode | null = null;
   let done = false;
   let resolve = () => {};
-  const ended = new Promise<void>(r => {
+  const ended = new Promise<void>((r) => {
     resolve = r;
   });
   const finish = () => {
@@ -408,7 +414,7 @@ function originOf(origin: PlayOptions['origin']): { element: Element | null; at:
 
 function themeColors(scope: Element): string[] {
   const style = getComputedStyle(scope);
-  return THEME_COLORS.map(name => style.getPropertyValue(name).trim()).filter(Boolean);
+  return THEME_COLORS.map((name) => style.getPropertyValue(name).trim()).filter(Boolean);
 }
 
 /** Rings showing per element, so overlapping acknowledgements end in turn. */
@@ -420,7 +426,7 @@ function acknowledge(element: Element, motion: FxMotion): FxPlayback {
   element.setAttribute('data-fx-ack', '');
   let ended = false;
   let resolve = () => {};
-  const finished = new Promise<void>(r => {
+  const finished = new Promise<void>((r) => {
     resolve = r;
   });
   const end = () => {
@@ -479,7 +485,7 @@ export function play<Options>(
 
   const random = fxRandom(seed ?? Math.floor(Math.random() * 2 ** 32));
   let resolve = () => {};
-  const drawn = new Promise<void>(r => {
+  const drawn = new Promise<void>((r) => {
     resolve = r;
   });
   let shaking: Animation | null = null;
@@ -497,14 +503,18 @@ export function play<Options>(
     if (sound && activated()) rumble = thunder(0.35);
   } else if (effect.kind === 'ambient') {
     const viewport = () => ({ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight });
-    const particles = effect.spawn(viewport(), { ...rest, ...(colors ? { colors } : {}) } as Partial<Options>, random)
+    const particles = effect
+      .spawn(viewport(), { ...rest, ...(colors ? { colors } : {}) } as Partial<Options>, random)
       .slice(0, effect.budget);
     run = {
-      particles, done: resolve,
-      permitted: () => fxMotion({
-        prefersReducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-        motionNone: scope.closest('[data-motion="none"]') !== null,
-      }) === 'full',
+      particles,
+      done: resolve,
+      permitted: () =>
+        fxMotion({
+          prefersReducedMotion:
+            window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+          motionNone: scope.closest('[data-motion="none"]') !== null,
+        }) === 'full',
       ambient: (current, dt) => stepAmbient(effect, current, viewport(), random, dt),
     };
     if (particles.length === 0 || !start(run)) {

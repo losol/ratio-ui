@@ -61,15 +61,9 @@ export interface SectionLinkProps extends React.ComponentPropsWithoutRef<'a'> {
   as?: React.ElementType;
 }
 
-const SectionRoot: React.FC<SectionProps> = props => {
-  const [spacing, {
-    color,
-    dark,
-    className,
-    children,
-    testId,
-    ...rest
-  }] = extractSpacingProps(props);
+const SectionRoot: React.FC<SectionProps> = (props) => {
+  const [spacing, { color, dark, className, children, testId, ...rest }] =
+    extractSpacingProps(props);
 
   return (
     <section
@@ -119,12 +113,10 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({ children, className }) =>
 
   const links = childArray.filter(isLink);
   const headingPair = childArray.filter(isHeadingPair);
-  const freeMarkup = childArray.filter(child => !isLink(child) && !isHeadingPair(child));
+  const freeMarkup = childArray.filter((child) => !isLink(child) && !isHeadingPair(child));
 
   return (
-    <div
-      className={cn('flex justify-between items-baseline gap-6 flex-wrap mb-9', className)}
-    >
+    <div className={cn('flex justify-between items-baseline gap-6 flex-wrap mb-9', className)}>
       <div className="flex flex-col">
         {headingPair.length > 0 && <Heading.Group>{headingPair}</Heading.Group>}
         {freeMarkup}
@@ -154,12 +146,7 @@ const SectionEyebrow: React.FC<SectionEyebrowProps> = ({ children, className }) 
  *
  * Delegates to `Heading` with section-tier serif styling.
  */
-const SectionTitle: React.FC<SectionTitleProps> = ({
-  children,
-  className,
-  as = 'h2',
-  display,
-}) => (
+const SectionTitle: React.FC<SectionTitleProps> = ({ children, className, as = 'h2', display }) => (
   <Heading
     as={as}
     className={cn(

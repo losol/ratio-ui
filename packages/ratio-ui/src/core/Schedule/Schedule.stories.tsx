@@ -26,11 +26,7 @@ export const SingleDay: StoryObj = {
         speaker="Dr. Maria Chen, CTO, Acme Corp"
         description="An overview of architectural patterns for distributed systems that gracefully handle failure."
       />
-      <ScheduleItem
-        time="11:00–11:30"
-        title="Q&A and discussion"
-        speaker="All participants"
-      />
+      <ScheduleItem time="11:00–11:30" title="Q&A and discussion" speaker="All participants" />
       <ScheduleItem time="12:00" title="Lunch" />
     </Schedule>
   ),
@@ -103,11 +99,7 @@ export const MultiDay: StoryObj = {
           title="Accessibility as a first-class requirement"
           speaker="Solveig Olsen, design systems lead"
         />
-        <ScheduleItem
-          time="18:00–18:30"
-          title="Lightning talks"
-          speaker="Community speakers"
-        />
+        <ScheduleItem time="18:00–18:30" title="Lightning talks" speaker="Community speakers" />
         <ScheduleItem time="19:30" title="Conference dinner" />
       </Schedule>
 

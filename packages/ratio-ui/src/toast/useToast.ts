@@ -20,15 +20,11 @@ export interface AddToastArgs extends ToastOptions {
 
 const addToast = (toast: AddToastArgs) => {
   const { message, status = 'info', description, expiresAfter = 10_000 } = toast;
-  return toastQueue.add(
-    { message, status, description },
-    { timeout: expiresAfter }
-  );
+  return toastQueue.add({ message, status, description }, { timeout: expiresAfter });
 };
 
-const withStatus = (status: Status) =>
-  (message: string, options?: ToastOptions) =>
-    addToast({ status, message, ...options });
+const withStatus = (status: Status) => (message: string, options?: ToastOptions) =>
+  addToast({ status, message, ...options });
 
 export const useToast = () => ({
   success: withStatus('success'),

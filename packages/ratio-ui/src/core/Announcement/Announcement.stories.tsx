@@ -56,8 +56,8 @@ const pageBody = (
   <div className="container mx-auto px-4 py-8">
     <h2 className="mt-0 font-serif text-2xl">Upcoming lectures</h2>
     <p className="text-(--text-muted)">
-      Twelve evenings on the history of astronomy, from Eratosthenes to the first
-      photographic plates.
+      Twelve evenings on the history of astronomy, from Eratosthenes to the first photographic
+      plates.
     </p>
   </div>
 );
@@ -79,7 +79,7 @@ const PORTRAIT =
  */
 export const Default: Story = {
   args: { onDismiss: fn() },
-  render: args => (
+  render: (args) => (
     <Announcement {...args}>
       <Info size={17} aria-hidden className="shrink-0" />
       <Announcement.Body>
@@ -98,7 +98,7 @@ export const Default: Story = {
  */
 export const Banner: Story = {
   args: { tone: 'ink', variant: 'banner' },
-  render: args => (
+  render: (args) => (
     <div className="min-h-80 bg-surface">
       <Announcement {...args}>
         <Announcement.Rule />
@@ -122,7 +122,7 @@ export const Banner: Story = {
  */
 export const BannerWithImage: Story = {
   args: { tone: 'ink', variant: 'banner' },
-  render: args => (
+  render: (args) => (
     <div className="min-h-80 bg-surface">
       <Announcement {...args}>
         <Announcement.Image src={PORTRAIT} alt="Ingrid Solheim" />
@@ -231,8 +231,8 @@ export const OperationalNotices: Story = {
     <div className="flex flex-col gap-4 py-6">
       <Announcement tone="warning" onDismiss={() => {}}>
         <Announcement.Body>
-          <Announcement.Title>Maintenance</Announcement.Title> · The catalogue is
-          read-only on Sunday 6 September, 02:00–04:00, while it moves to new servers.
+          <Announcement.Title>Maintenance</Announcement.Title> · The catalogue is read-only on
+          Sunday 6 September, 02:00–04:00, while it moves to new servers.
         </Announcement.Body>
       </Announcement>
       <Announcement tone="error" onDismiss={() => {}}>
@@ -324,8 +324,8 @@ export const RememberedAcrossVisits: Story = {
     return seen ? (
       <div className="container mx-auto px-5 py-4">
         <p className="mt-0 text-sm text-(--text-muted)">
-          Dismissed — the flag lives in <code>localStorage</code> under <code>{KEY}</code>,
-          so this stays hidden on reload.
+          Dismissed — the flag lives in <code>localStorage</code> under <code>{KEY}</code>, so this
+          stays hidden on reload.
         </p>
         <Button size="sm" variant="secondary" onPress={() => remember(false)}>
           Forget the dismissal
@@ -398,8 +398,8 @@ export const InsideACard: Story = {
         <div className="p-6">
           <h3 className="mt-0 font-serif text-xl">Eratosthenes — measured the Earth</h3>
           <p className="mb-0 text-sm text-(--text-muted)">
-            Third-century librarian of Alexandria, who used the noon shadow at Syene and a
-            surveyed distance to estimate the Earth's circumference to within a few percent.
+            Third-century librarian of Alexandria, who used the noon shadow at Syene and a surveyed
+            distance to estimate the Earth's circumference to within a few percent.
           </p>
         </div>
       </Card>
