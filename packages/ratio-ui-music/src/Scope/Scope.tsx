@@ -140,7 +140,9 @@ export function Scope({
       ctx.beginPath();
       for (let i = 0; i < points; i += 1) {
         const along = i / (points - 1);
-        const value = live ? clamp((samples[start + Math.floor(along * (span - 1))] ?? 0) * gainNow) : 0;
+        const value = live
+          ? clamp((samples[start + Math.floor(along * (span - 1))] ?? 0) * gainNow)
+          : 0;
         const y = mid - value * HEADROOM * mid;
         if (i === 0) ctx.moveTo(along * width, y);
         else ctx.lineTo(along * width, y);
@@ -152,7 +154,8 @@ export function Scope({
       raf = 0;
       if (!isRunning()) return;
       const now = latest.current;
-      if (last.samples.length !== now.bufferSize) last = { samples: new Float32Array(now.bufferSize), live: false };
+      if (last.samples.length !== now.bufferSize)
+        last = { samples: new Float32Array(now.bufferSize), live: false };
       try {
         last.live = now.read(last.samples);
       } catch {

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { Spinner } from "../Spinner/Spinner";
+import { Spinner } from '../Spinner/Spinner';
 
 /** Built-in text of `Loading`. Each entry falls back to English. */
 export interface LoadingLabels {

@@ -31,7 +31,7 @@ export function fxRandom(seed: number): FxRandom {
   return {
     next,
     range: (min, max) => min + (max - min) * next(),
-    pick: items => {
+    pick: (items) => {
       if (items.length === 0) throw new Error('fxRandom.pick: no items to pick from');
       return items[Math.floor(next() * items.length)]!;
     },

@@ -19,7 +19,7 @@ const DemoCard = ({ children }: { children: React.ReactNode }) => (
   <div className="bg-blue-100 dark:bg-blue-900 p-4 rounded text-center">{children}</div>
 );
 
-export const Playground: GridStory = args => (
+export const Playground: GridStory = (args) => (
   <Grid {...args}>
     <DemoCard>Item 1</DemoCard>
     <DemoCard>Item 2</DemoCard>

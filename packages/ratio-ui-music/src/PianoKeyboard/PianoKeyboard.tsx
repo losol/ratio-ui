@@ -154,7 +154,20 @@ const DEFAULT_LABELS: Required<PianoKeyboardLabels> = {
 };
 
 const MIDDLE_C = 60;
-const NOTE_NAMES = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
+const NOTE_NAMES = [
+  'C',
+  'C sharp',
+  'D',
+  'D sharp',
+  'E',
+  'F',
+  'F sharp',
+  'G',
+  'G sharp',
+  'A',
+  'A sharp',
+  'B',
+];
 
 /** `C4`, `F sharp 3`: the name a key has when the app gives none. */
 function defaultKeyName(midi: number): string {
@@ -177,7 +190,8 @@ function pointerTypeOf(event: PointerEvent): MusicPress['pointerType'] {
 const isActivationKey = (event: KeyboardEvent) => event.key === 'Enter' || event.key === ' ';
 
 /** The key's `code`, or its name where the browser gives none. */
-const activationCode = (event: KeyboardEvent) => event.code || (event.key === ' ' ? 'Space' : 'Enter');
+const activationCode = (event: KeyboardEvent) =>
+  event.code || (event.key === ' ' ? 'Space' : 'Enter');
 
 /** Whether the keys are wider than the box. One px of slack, for widths that round. */
 function isOverflowing(box: HTMLElement): boolean {
@@ -188,7 +202,12 @@ function isOverflowing(box: HTMLElement): boolean {
  * A stretch of the keys (shares 0–1 of the strip of keys) as shares of the
  * box's whole scroll width, which also holds the box's padding.
  */
-function sharesOfBox(box: HTMLElement, strip: HTMLElement, start: number, end: number): [number, number] | null {
+function sharesOfBox(
+  box: HTMLElement,
+  strip: HTMLElement,
+  start: number,
+  end: number,
+): [number, number] | null {
   const total = box.scrollWidth;
   if (!(total > 0)) return null;
   // A stretch that reaches an end of the keys reaches that end of the box,
@@ -290,7 +309,8 @@ export function PianoKeyboard({
       const inside = keys.filter((key) => key.midi >= low && key.midi <= high);
       if (inside.length === 0 || whites === 0) return null;
       const start = Math.min(...inside.map((key) => key.x)) - room;
-      const end = Math.max(...inside.map((key) => key.x + (key.black ? BLACK_KEY_WIDTH : 1))) + room;
+      const end =
+        Math.max(...inside.map((key) => key.x + (key.black ? BLACK_KEY_WIDTH : 1))) + room;
       return [Math.max(0, start) / whites, Math.min(whites, end) / whites];
     },
     [keys, whites],
@@ -319,18 +339,24 @@ export function PianoKeyboard({
   }, [measured]);
 
   // --- Scrolling. `scrollLeft` is set directly, and only while the keys overflow.
-  const scrollTo = useCallback((stretch: [number, number] | 'start' | null, how: 'centre' | 'reveal') => {
-    const box = boxRef.current;
-    const strip = stripRef.current;
-    if (!box || !strip || !stretch || !isOverflowing(box)) return;
-    if (stretch === 'start') {
-      box.scrollLeft = 0;
-      return;
-    }
-    const shares = sharesOfBox(box, strip, stretch[0], stretch[1]);
-    if (!shares) return;
-    box.scrollLeft = how === 'centre' ? centredScroll(box, shares[0], shares[1]) : scrollIntoBox(box, shares[0], shares[1]);
-  }, []);
+  const scrollTo = useCallback(
+    (stretch: [number, number] | 'start' | null, how: 'centre' | 'reveal') => {
+      const box = boxRef.current;
+      const strip = stripRef.current;
+      if (!box || !strip || !stretch || !isOverflowing(box)) return;
+      if (stretch === 'start') {
+        box.scrollLeft = 0;
+        return;
+      }
+      const shares = sharesOfBox(box, strip, stretch[0], stretch[1]);
+      if (!shares) return;
+      box.scrollLeft =
+        how === 'centre'
+          ? centredScroll(box, shares[0], shares[1])
+          : scrollIntoBox(box, shares[0], shares[1]);
+    },
+    [],
+  );
 
   const focusFrom = focusRange?.from;
   const focusTo = focusRange?.to;
@@ -338,7 +364,10 @@ export function PianoKeyboard({
   // lowest keys when there is none.
   // biome-ignore lint/correctness/useExhaustiveDependencies: layout and key widths move the focus range on screen, so it is scrolled to again when they change
   useLayoutEffect(() => {
-    const stretch = focusFrom === undefined || focusTo === undefined ? null : stretchOf({ from: focusFrom, to: focusTo });
+    const stretch =
+      focusFrom === undefined || focusTo === undefined
+        ? null
+        : stretchOf({ from: focusFrom, to: focusTo });
     scrollTo(stretch ?? 'start', 'centre');
   }, [focusFrom, focusTo, stretchOf, scrollTo, layout, minKeyWidth, maxKeyWidth]);
 
@@ -351,14 +380,19 @@ export function PianoKeyboard({
   // --- Pointers: which pointer holds which key.
   const held = useRef(new Map<number, HeldKey>());
   /** The last pointer that went down on each key, for a click that does not say which pointer made it. */
-  const lastPointer = useRef(new Map<number, { pointerId: number; pointerType: MusicPress['pointerType'] }>());
+  const lastPointer = useRef(
+    new Map<number, { pointerId: number; pointerType: MusicPress['pointerType'] }>(),
+  );
 
   // --- Enter and Space: which key (`KeyboardEvent.code`) holds which key of
   // the piano. A ref, because a second keydown can come before the next
   // render; the state shows the held keys as `data-down`.
   const keyboardHeld = useRef(new Map<string, number>());
   const [keyboardDown, setKeyboardDown] = useState<ReadonlySet<number>>(() => new Set());
-  const syncKeyboardDown = useCallback(() => setKeyboardDown(new Set(keyboardHeld.current.values())), []);
+  const syncKeyboardDown = useCallback(
+    () => setKeyboardDown(new Set(keyboardHeld.current.values())),
+    [],
+  );
 
   /** Let go of the keys Enter and Space hold that `which` picks. No keyup will come for them here. */
   const releaseKeyboard = useCallback(
@@ -384,7 +418,11 @@ export function PianoKeyboard({
     const pointerType = pointerTypeOf(event);
     held.current.set(event.pointerId, { midi, pointerType });
     lastPointer.current.set(midi, { pointerId: event.pointerId, pointerType });
-    onDown?.(midi, { at: pressTime(event.nativeEvent), source: `pointer:${event.pointerId}`, pointerType });
+    onDown?.(midi, {
+      at: pressTime(event.nativeEvent),
+      source: `pointer:${event.pointerId}`,
+      pointerType,
+    });
   };
 
   /** Let go of the key this pointer holds, if it is `midi`. */
@@ -407,7 +445,11 @@ export function PianoKeyboard({
       const at = performance.now();
       for (const [pointerId, key] of [...keysHeld]) {
         keysHeld.delete(pointerId);
-        callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
+        callbacks.current.onUp?.(key.midi, {
+          at,
+          source: `pointer:${pointerId}`,
+          pointerType: key.pointerType,
+        });
       }
       releaseKeyboard(() => true, at);
     };
@@ -431,7 +473,11 @@ export function PianoKeyboard({
     for (const [pointerId, key] of [...held.current]) {
       if (!gone(key.midi)) continue;
       held.current.delete(pointerId);
-      callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
+      callbacks.current.onUp?.(key.midi, {
+        at,
+        source: `pointer:${pointerId}`,
+        pointerType: key.pointerType,
+      });
     }
     releaseKeyboard(gone, at);
   }, [keys, releaseKeyboard]);
@@ -449,7 +495,11 @@ export function PianoKeyboard({
       } catch {
         // Not every DOM has pointer capture, and a pointer may be gone already.
       }
-      callbacks.current.onUp?.(key.midi, { at, source: `pointer:${pointerId}`, pointerType: key.pointerType });
+      callbacks.current.onUp?.(key.midi, {
+        at,
+        source: `pointer:${pointerId}`,
+        pointerType: key.pointerType,
+      });
     }
     releaseKeyboard(() => true, at);
   }, [isDisabled, releaseKeyboard]);
@@ -503,7 +553,11 @@ export function PianoKeyboard({
       const midi = midiOf(event.currentTarget);
       keyboardHeld.current.set(code, midi);
       syncKeyboardDown();
-      onDown?.(midi, { at: pressTime(event.nativeEvent), source: `key:${code}`, pointerType: 'keyboard' });
+      onDown?.(midi, {
+        at: pressTime(event.nativeEvent),
+        source: `key:${code}`,
+        pointerType: 'keyboard',
+      });
       return;
     }
     const index = keys.findIndex((key) => key.midi === midiOf(event.currentTarget));
@@ -531,7 +585,11 @@ export function PianoKeyboard({
     if (midi === undefined) return;
     keyboardHeld.current.delete(code);
     syncKeyboardDown();
-    onUp?.(midi, { at: pressTime(event.nativeEvent), source: `key:${code}`, pointerType: 'keyboard' });
+    onUp?.(midi, {
+      at: pressTime(event.nativeEvent),
+      source: `key:${code}`,
+      pointerType: 'keyboard',
+    });
   };
 
   // Focus that leaves a key Enter or Space holds (the arrows move on, Tab
@@ -576,9 +634,14 @@ export function PianoKeyboard({
     if (onDown) return;
     const native = event.nativeEvent as Partial<globalThis.PointerEvent>;
     const last = lastPointer.current.get(midi);
-    const pointerId = typeof native.pointerId === 'number' && native.pointerId >= 0 ? native.pointerId : (last?.pointerId ?? 1);
+    const pointerId =
+      typeof native.pointerId === 'number' && native.pointerId >= 0
+        ? native.pointerId
+        : (last?.pointerId ?? 1);
     const pointerType =
-      native.pointerType === 'mouse' || native.pointerType === 'pen' || native.pointerType === 'touch'
+      native.pointerType === 'mouse' ||
+      native.pointerType === 'pen' ||
+      native.pointerType === 'touch'
         ? native.pointerType
         : (last?.pointerType ?? 'mouse');
     onPress?.(midi, { at, source: `pointer:${pointerId}`, pointerType });
@@ -626,7 +689,13 @@ export function PianoKeyboard({
               data-key-name={name}
               data-black={key.black ? 'true' : undefined}
               data-lit={litKeys.get(key.midi)}
-              data-down={downKeys.has(key.midi) || keyboardDown.has(key.midi) ? (still ? 'still' : 'moved') : undefined}
+              data-down={
+                downKeys.has(key.midi) || keyboardDown.has(key.midi)
+                  ? still
+                    ? 'still'
+                    : 'moved'
+                  : undefined
+              }
               data-marked={marked(key) ? 'true' : undefined}
               style={{
                 left: `${(key.x / whites) * 100}%`,
@@ -660,7 +729,10 @@ export function PianoKeyboard({
         })}
       </div>
       {overflowing && (
-        <span className="ratio-piano__hint" data-testid={testId ? `${testId}-scroll-hint` : undefined}>
+        <span
+          className="ratio-piano__hint"
+          data-testid={testId ? `${testId}-scroll-hint` : undefined}
+        >
           {text.scrollHint}
         </span>
       )}

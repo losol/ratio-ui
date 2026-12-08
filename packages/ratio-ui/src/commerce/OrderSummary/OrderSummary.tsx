@@ -82,11 +82,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
       </Heading>
 
       {/* Items */}
-      {children && (
-        <div className="space-y-4 mb-6 pb-6 border-b border-border-1">
-          {children}
-        </div>
-      )}
+      {children && <div className="space-y-4 mb-6 pb-6 border-b border-border-1">{children}</div>}
 
       {/* Summary */}
       <div className="space-y-2">

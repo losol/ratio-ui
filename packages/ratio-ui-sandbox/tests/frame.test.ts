@@ -56,10 +56,9 @@ describe('buildFrameDocument', () => {
     const scripts = [...doc.querySelectorAll('script')];
     expect(scripts[0].type).toBe('importmap');
     expect(scripts[1].getAttribute('src')).toBe('./frame.js');
-    expect([...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href'))).toEqual([
-      './fonts.css',
-      './ratio-ui.css',
-    ]);
+    expect(
+      [...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href')),
+    ).toEqual(['./fonts.css', './ratio-ui.css']);
   });
 });
 

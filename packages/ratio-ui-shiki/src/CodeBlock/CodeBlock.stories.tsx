@@ -138,7 +138,9 @@ export const SurfaceContexts: Story = {
     const firstToken = (band: HTMLElement) =>
       band.querySelector<HTMLElement>(':scope > * .ratio-shiki-token[style*="--shiki-dark"]');
     const reads = (token: HTMLElement, side: 'light' | 'dark') =>
-      expect(getComputedStyle(token).color).toBe(rgb(token.style.getPropertyValue(`--shiki-${side}`).trim()));
+      expect(getComputedStyle(token).color).toBe(
+        rgb(token.style.getPropertyValue(`--shiki-${side}`).trim()),
+      );
 
     // The highlighter loads asynchronously; raw code shows until then.
     const dark = canvas.getByTestId('dark-band');

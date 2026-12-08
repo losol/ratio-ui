@@ -27,7 +27,9 @@ export interface SettingProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 }
 
 const namesItself = (props: Record<string, unknown>) =>
-  props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined || props.label !== undefined;
+  props['aria-label'] !== undefined ||
+  props['aria-labelledby'] !== undefined ||
+  props.label !== undefined;
 
 /**
  * Setting — a setting's name over its control, for the controls that are
@@ -45,7 +47,14 @@ const namesItself = (props: Record<string, unknown>) =>
  * </Setting>
  * ```
  */
-export function Setting({ label, description, inline = false, children, className, ...rest }: SettingProps) {
+export function Setting({
+  label,
+  description,
+  inline = false,
+  children,
+  className,
+  ...rest
+}: SettingProps) {
   const id = useId();
   const labelId = `${id}-label`;
   const descriptionId = description ? `${id}-description` : undefined;

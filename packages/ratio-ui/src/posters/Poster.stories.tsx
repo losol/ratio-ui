@@ -122,9 +122,14 @@ const notice: PosterContent = {
 
 /** Waits for the faces the poster uses, as the page loads them. */
 async function fontsLoaded(svg: Element) {
-  const families = new Set([...svg.querySelectorAll('text')].map(text => text.getAttribute('font-family')!));
+  const families = new Set(
+    [...svg.querySelectorAll('text')].map((text) => text.getAttribute('font-family')!),
+  );
   await Promise.all(
-    [...families].flatMap(family => [document.fonts.load(`400 40px ${family}`), document.fonts.load(`700 40px ${family}`)]),
+    [...families].flatMap((family) => [
+      document.fonts.load(`400 40px ${family}`),
+      document.fonts.load(`700 40px ${family}`),
+    ]),
   );
 }
 
@@ -174,7 +179,10 @@ export const Notice: Story = {
     await expect(poster.getAttribute('aria-label')).toContain('Secret Santa');
     await expect(poster).toHaveAttribute('width', '1080');
     await expect(poster).not.toHaveAttribute('data-overflow');
-    await expectLinesMeasured(poster as unknown as SVGSVGElement, noticeTemplate(POSTER_SIZES.square));
+    await expectLinesMeasured(
+      poster as unknown as SVGSVGElement,
+      noticeTemplate(POSTER_SIZES.square),
+    );
   },
 };
 
@@ -187,8 +195,17 @@ export const TextFitsTheBox: Story = {
   render: () => {
     const template = noticeTemplate(POSTER_SIZES.square);
     return (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-        <Poster template={template} content={{ ...notice, body: 'Coffee in the canteen at ten.' }} />
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: 16,
+        }}
+      >
+        <Poster
+          template={template}
+          content={{ ...notice, body: 'Coffee in the canteen at ten.' }}
+        />
         <Poster template={template} content={notice} />
         <Poster
           template={template}
@@ -218,7 +235,7 @@ export const TextFitsTheBox: Story = {
 export const Formats: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-      {(['square', 'portrait', 'story'] as const).map(format => (
+      {(['square', 'portrait', 'story'] as const).map((format) => (
         <figure key={format} style={{ margin: 0, width: 220 }}>
           <Poster template={noticeTemplate(POSTER_SIZES[format])} content={notice} />
           <figcaption>
@@ -255,8 +272,14 @@ function themedTemplate(): PosterTemplate {
  */
 export const ThemeFonts: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-      {themes.map(theme => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        gap: 16,
+      }}
+    >
+      {themes.map((theme) => (
         <figure key={theme.name} style={{ margin: 0 }}>
           <Poster template={themedTemplate()} content={notice} fonts={theme.fonts} />
           <figcaption>
@@ -272,7 +295,7 @@ export const ThemeFonts: Story = {
     const posters = within(canvasElement).getAllByRole('img');
     const family = (poster: HTMLElement, slot: string) =>
       poster.querySelector(`text[data-slot="${slot}"]`)!.getAttribute('font-family');
-    await expect(posters.map(poster => family(poster, 'body'))).toEqual([
+    await expect(posters.map((poster) => family(poster, 'body'))).toEqual([
       '"Source Sans 3", sans-serif',
       '"Fira Sans", sans-serif',
       '"Fira Sans", sans-serif',
@@ -280,7 +303,11 @@ export const ThemeFonts: Story = {
     await expect(family(posters[0]!, 'series')).toBe('"Source Serif 4", serif');
     await expect(family(posters[2]!, 'series')).toBe('"Fira Sans Condensed", sans-serif');
     for (const [i, theme] of themes.entries()) {
-      await expectLinesMeasured(posters[i] as unknown as SVGSVGElement, themedTemplate(), theme.fonts);
+      await expectLinesMeasured(
+        posters[i] as unknown as SVGSVGElement,
+        themedTemplate(),
+        theme.fonts,
+      );
     }
   },
 };
@@ -380,15 +407,23 @@ function fromPosterFile(json: unknown): Draft | null {
   if (typeof json !== 'object' || json === null) return null;
   const file = json as Record<string, unknown>;
   if (file.version !== 1 || file.template !== 'notice') return null;
-  const format = FORMATS.find(name => name === file.format);
+  const format = FORMATS.find((name) => name === file.format);
   if (!format) return null;
   const content =
-    typeof file.content === 'object' && file.content !== null ? (file.content as Record<string, unknown>) : {};
+    typeof file.content === 'object' && file.content !== null
+      ? (file.content as Record<string, unknown>)
+      : {};
   const text = (key: keyof PosterFile['content']) => {
     const value = content[key];
     return typeof value === 'string' ? value : '';
   };
-  return { code: text('code'), series: text('series'), body: text('body'), signature: text('signature'), format };
+  return {
+    code: text('code'),
+    series: text('series'),
+    body: text('body'),
+    signature: text('signature'),
+    format,
+  };
 }
 
 /** Hands the reader a file to save. */
@@ -435,7 +470,7 @@ function Generator() {
       rows={multiline ? 7 : undefined}
       value={draft[name]}
       onChange={(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-        setDraft(current => ({ ...current, [name]: event.target.value }))
+        setDraft((current) => ({ ...current, [name]: event.target.value }))
       }
     />
   );
@@ -469,20 +504,26 @@ function Generator() {
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 360px) minmax(260px, 480px)', gap: 24 }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(260px, 360px) minmax(260px, 480px)',
+        gap: 24,
+      }}
+    >
       <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
         {field('code', 'Episode')}
         {field('series', 'Series')}
         {field('body', 'Message', true)}
         {field('signature', 'Signed')}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {FORMATS.map(format => (
+          {FORMATS.map((format) => (
             <Button
               key={format}
               variant={draft.format === format ? 'primary' : 'outline'}
               size="sm"
               aria-pressed={draft.format === format}
-              onPress={() => setDraft(current => ({ ...current, format }))}
+              onPress={() => setDraft((current) => ({ ...current, format }))}
             >
               {format}
             </Button>
@@ -544,7 +585,9 @@ export const GeneratorExample: Story = {
     await userEvent.type(message, 'Lunch is moved to noon.');
     const poster = canvas.getByRole('img');
     await waitFor(() =>
-      expect(poster.querySelector('text[data-slot="body"]')?.textContent).toBe('Lunch is moved to noon.'),
+      expect(poster.querySelector('text[data-slot="body"]')?.textContent).toBe(
+        'Lunch is moved to noon.',
+      ),
     );
     await expect(canvas.queryByRole('status')).toBeNull();
 
@@ -553,7 +596,9 @@ export const GeneratorExample: Story = {
 
     // The file carries the theme's face, so it draws the same anywhere.
     const file = await embedPosterFonts(posterMarkup(poster as unknown as SVGSVGElement));
-    await expect(file).toMatch(/<style>@font-face\{font-family:\s*"Source Sans 3";[^}]*src:url\("data:/);
+    await expect(file).toMatch(
+      /<style>@font-face\{font-family:\s*"Source Sans 3";[^}]*src:url\("data:/,
+    );
 
     const blob = await posterToBlob(poster as unknown as SVGSVGElement);
     await expect(blob.type).toBe('image/png');
@@ -586,21 +631,38 @@ export const GeneratorExample: Story = {
       new File([JSON.stringify(value)], name, { type: 'application/json' });
     await userEvent.upload(
       input,
-      json({ version: 1, template: 'notice', format: 'square', content: { code: 'SE10EP6', body: 'Snow clearing starts at six.' } }),
+      json({
+        version: 1,
+        template: 'notice',
+        format: 'square',
+        content: { code: 'SE10EP6', body: 'Snow clearing starts at six.' },
+      }),
     );
     // The file is read in the background.
     await waitFor(() => expect(canvas.getByLabelText('Episode')).toHaveValue('SE10EP6'));
     await expect(canvas.getByLabelText('Signed')).toHaveValue('');
     await expect(poster).toHaveAttribute('height', '1080');
-    await expect(poster.querySelector('text[data-slot="body"]')?.textContent).toBe('Snow clearing starts at six.');
+    await expect(poster.querySelector('text[data-slot="body"]')?.textContent).toBe(
+      'Snow clearing starts at six.',
+    );
     await expect(canvas.queryByRole('alert')).toBeNull();
 
     // Anything else is refused, and the draft stays as it was.
-    await userEvent.upload(input, json({ version: 2, template: 'notice', format: 'square', content: {} }, 'later.json'));
-    await expect(await canvas.findByRole('alert')).toHaveTextContent('later.json is not a poster from this generator.');
-    await userEvent.upload(input, new File(['not json'], 'notes.json', { type: 'application/json' }));
+    await userEvent.upload(
+      input,
+      json({ version: 2, template: 'notice', format: 'square', content: {} }, 'later.json'),
+    );
+    await expect(await canvas.findByRole('alert')).toHaveTextContent(
+      'later.json is not a poster from this generator.',
+    );
+    await userEvent.upload(
+      input,
+      new File(['not json'], 'notes.json', { type: 'application/json' }),
+    );
     await waitFor(() =>
-      expect(canvas.getByRole('alert')).toHaveTextContent('notes.json is not a poster from this generator.'),
+      expect(canvas.getByRole('alert')).toHaveTextContent(
+        'notes.json is not a poster from this generator.',
+      ),
     );
     await expect(canvas.getByLabelText('Episode')).toHaveValue('SE10EP6');
   },

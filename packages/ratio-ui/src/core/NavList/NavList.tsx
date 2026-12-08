@@ -26,14 +26,10 @@ export interface NavListProps {
  */
 export const NavList: React.FC<NavListProps> = ({ items, LinkComponent, sticky = false }) => {
   return (
-    <nav
-      className={`bg-card z-10 py-2 shadow-xs${
-        sticky ? ' sticky top-0' : ''
-      }`}
-    >
+    <nav className={`bg-card z-10 py-2 shadow-xs${sticky ? ' sticky top-0' : ''}`}>
       <ul className="container mx-auto flex space-x-6 overflow-x-auto px-4">
-        {items.map(item => (
-          <li key={item.href} className='whitespace-nowrap'>
+        {items.map((item) => (
+          <li key={item.href} className="whitespace-nowrap">
             <LinkComponent href={item.href}>{item.title}</LinkComponent>
           </li>
         ))}

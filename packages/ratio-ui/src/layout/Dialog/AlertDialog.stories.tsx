@@ -40,9 +40,7 @@ const StatefulAlertDialog = (args: StatefulAlertDialogProps) => {
         isOpen={open}
         onClose={() => setOpen(false)}
         onPrimaryAction={() => setLastAction('primary')}
-        onSecondaryAction={
-          args.secondaryActionLabel ? () => setLastAction('secondary') : undefined
-        }
+        onSecondaryAction={args.secondaryActionLabel ? () => setLastAction('secondary') : undefined}
         onCancel={() => setLastAction('cancel')}
       />
     </div>
@@ -50,15 +48,16 @@ const StatefulAlertDialog = (args: StatefulAlertDialogProps) => {
 };
 
 export const Confirmation: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
 };
 
 export const Destructive: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     variant: 'destructive',
     title: 'Delete event?',
-    children: 'This will permanently remove the event and all registrations. This cannot be undone.',
+    children:
+      'This will permanently remove the event and all registrations. This cannot be undone.',
     primaryActionLabel: 'Delete',
     secondaryActionLabel: undefined,
     cancelLabel: 'Cancel',
@@ -66,7 +65,7 @@ export const Destructive: Story = {
 };
 
 export const Information: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     variant: 'information',
     title: 'Heads up',
@@ -78,7 +77,7 @@ export const Information: Story = {
 };
 
 export const Warning: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     variant: 'warning',
     title: 'Unsaved changes',
@@ -99,7 +98,7 @@ const VariantsDemo = () => {
   ];
   return (
     <div className="flex flex-wrap gap-3">
-      {variants.map(v => (
+      {variants.map((v) => (
         <StatefulAlertDialog
           key={v}
           variant={v}
@@ -119,7 +118,7 @@ export const Variants: Story = {
 };
 
 export const ThreeButtons: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     title: 'Publish Document',
     children: 'Would you like to publish this document?',
@@ -130,7 +129,7 @@ export const ThreeButtons: Story = {
 };
 
 export const PrimaryDisabled: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     title: 'Confirm action',
     children: 'The primary action is disabled in this story.',
@@ -142,7 +141,7 @@ export const PrimaryDisabled: Story = {
 };
 
 export const AutoFocusCancel: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     variant: 'confirmation',
     title: 'Are you sure?',
@@ -161,11 +160,12 @@ export const AutoFocusCancel: Story = {
  * too easy.
  */
 export const TypeToConfirm: Story = {
-  render: args => <StatefulAlertDialog {...args} />,
+  render: (args) => <StatefulAlertDialog {...args} />,
   args: {
     variant: 'destructive',
     title: 'Delete event?',
-    children: 'This will permanently remove the event and all registrations. This cannot be undone.',
+    children:
+      'This will permanently remove the event and all registrations. This cannot be undone.',
     primaryActionLabel: 'Delete event',
     cancelLabel: 'Cancel',
     secondaryActionLabel: undefined,

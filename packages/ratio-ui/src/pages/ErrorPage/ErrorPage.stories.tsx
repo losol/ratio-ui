@@ -7,7 +7,10 @@ const meta: Meta<typeof ErrorPage> = {
   title: 'Pages/ErrorPage',
   component: ErrorPage,
   argTypes: {
-    status: { control: 'inline-radio', options: ['neutral', 'info', 'success', 'warning', 'error'] },
+    status: {
+      control: 'inline-radio',
+      options: ['neutral', 'info', 'success', 'warning', 'error'],
+    },
     fullScreen: { control: 'boolean' },
     className: { control: 'text' },
   },

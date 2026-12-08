@@ -26,16 +26,34 @@ export const Box: React.FC<BoxProps> = ({
   style,
   children,
   // Spacing
-  padding, paddingX, paddingY, paddingTop, paddingBottom,
-  margin, marginX, marginY, marginTop, marginBottom,
+  padding,
+  paddingX,
+  paddingY,
+  paddingTop,
+  paddingBottom,
+  margin,
+  marginX,
+  marginY,
+  marginTop,
+  marginBottom,
   gap,
   // Borders
-  border, borderColor, radius,
+  border,
+  borderColor,
+  radius,
   ...rest
 }) => {
   const spacingClasses = buildSpacingClasses({
-    padding, paddingX, paddingY, paddingTop, paddingBottom,
-    margin, marginX, marginY, marginTop, marginBottom,
+    padding,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
     gap,
   });
   const borderClasses = buildBorderClasses({ border, borderColor, radius });

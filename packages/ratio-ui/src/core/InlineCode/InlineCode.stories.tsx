@@ -25,8 +25,8 @@ export const InProse: Story = {
   },
   render: () => (
     <p>
-      Run <InlineCode>pnpm test</InlineCode> before you push, then tag the
-      release with <InlineCode>git tag</InlineCode> and let CI publish it.
+      Run <InlineCode>pnpm test</InlineCode> before you push, then tag the release with{' '}
+      <InlineCode>git tag</InlineCode> and let CI publish it.
     </p>
   ),
 };

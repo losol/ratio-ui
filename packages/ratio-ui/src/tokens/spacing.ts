@@ -30,8 +30,16 @@ const spaceValue: Record<Space, string> = {
 };
 
 const spacingKeys: readonly (keyof SpacingProps)[] = [
-  'padding', 'paddingX', 'paddingY', 'paddingTop', 'paddingBottom',
-  'margin', 'marginX', 'marginY', 'marginTop', 'marginBottom',
+  'padding',
+  'paddingX',
+  'paddingY',
+  'paddingTop',
+  'paddingBottom',
+  'margin',
+  'marginX',
+  'marginY',
+  'marginTop',
+  'marginBottom',
   'gap',
 ];
 

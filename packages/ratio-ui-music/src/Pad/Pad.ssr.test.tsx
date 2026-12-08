@@ -16,7 +16,16 @@ describe('Pad on the server', () => {
 
   it('renders to a string', () => {
     const html = renderToString(
-      <Pad aria-label="Pad 1: Ferry horn" corner="1" held selected dimmed shape="wide" focusable={false} testId="pad">
+      <Pad
+        aria-label="Pad 1: Ferry horn"
+        corner="1"
+        held
+        selected
+        dimmed
+        shape="wide"
+        focusable={false}
+        testId="pad"
+      >
         Ferry horn
       </Pad>,
     );

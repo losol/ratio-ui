@@ -34,8 +34,12 @@ export const ChatReactions: React.FC<ChatReactionsProps> = ({
 }) => {
   const theme = useTheme();
   return (
-    <View role="group" aria-label={ariaLabel} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-      {reactions.map(reaction => {
+    <View
+      role="group"
+      aria-label={ariaLabel}
+      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}
+    >
+      {reactions.map((reaction) => {
         const chip = {
           flexDirection: 'row' as const,
           alignItems: 'center' as const,

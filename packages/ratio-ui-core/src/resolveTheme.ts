@@ -65,12 +65,16 @@ const REM = 16;
 
 const atSmallEnd = <K extends string>(sizes: Record<K, FluidSize>) =>
   Object.fromEntries(
-    (Object.entries(sizes) as [K, FluidSize][]).map(([step, [min]]) => [step, Math.round(min * REM * 100) / 100]),
+    (Object.entries(sizes) as [K, FluidSize][]).map(([step, [min]]) => [
+      step,
+      Math.round(min * REM * 100) / 100,
+    ]),
   ) as Record<K, number>;
 
 function resolveRgba(spec: ColorSpec, mode: ThemeMode, seen: ColorKey[] = []): Rgba {
   if (typeof spec === 'string') return parseColor(spec);
-  if (seen.includes(spec.ref)) throw new Error(`Colour reference loops: ${[...seen, spec.ref].join(' → ')}`);
+  if (seen.includes(spec.ref))
+    throw new Error(`Colour reference loops: ${[...seen, spec.ref].join(' → ')}`);
   const base = resolveRgba(mode[spec.ref], mode, [...seen, spec.ref]);
   return { ...base, a: base.a * spec.alpha };
 }
@@ -102,7 +106,11 @@ function resolveComponents(components: Components, mode: ThemeMode): ResolvedCom
       pressedScale: button.pressedScale,
     },
     card: {
-      shadow: { xs: layers(card.shadow.xs), sm: layers(card.shadow.sm), md: layers(card.shadow.md) },
+      shadow: {
+        xs: layers(card.shadow.xs),
+        sm: layers(card.shadow.sm),
+        md: layers(card.shadow.md),
+      },
       hoverShadow: layers(card.hoverShadow),
       featured: { ...card.featured, shadow: layers(card.featured.shadow) },
     },

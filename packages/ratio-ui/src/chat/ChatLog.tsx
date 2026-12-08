@@ -215,7 +215,8 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
     const row = log.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(highlightedId)}"]`);
     if (!row) return;
     scrolledTo.current = highlightedId;
-    const rowTop = row.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop;
+    const rowTop =
+      row.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     log.scrollTo({
       top: rowTop - (log.clientHeight - row.offsetHeight) / 2,
@@ -259,7 +260,7 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
     voice: labels?.voice ?? 'voice',
     reactionBar: labels?.reactionBar ?? 'React to message',
     moreReactions: labels?.moreReactions ?? 'More reactions',
-    reactWith: labels?.reactWith ?? (emoji => `React with ${emoji}`),
+    reactWith: labels?.reactWith ?? ((emoji) => `React with ${emoji}`),
     opensInNewTab: labels?.opensInNewTab ?? 'opens in a new tab',
     messageLink: labels?.messageLink ?? ((nick, time) => `Message from ${nick} at ${time}`),
     copyLink: labels?.copyLink ?? 'Copy link',
@@ -406,7 +407,9 @@ type NickProps = Pick<ChatLogRowProps, 'message' | 'me' | 'labels'> & { classNam
 
 /** The nick, its role glyph and your own nick's tint. */
 const Nick: React.FC<NickProps> = ({ message: { nick, role }, me, labels, className }) => (
-  <span className={cn(className, sameNick(nick, me) ? NICK_COLOR.voice : NICK_COLOR[role ?? 'none'])}>
+  <span
+    className={cn(className, sameNick(nick, me) ? NICK_COLOR.voice : NICK_COLOR[role ?? 'none'])}
+  >
     {/* The glyph is read as "at" or "plus", so screen readers get the role's name instead. */}
     {role && <span aria-hidden>{ROLE_GLYPH[role]}</span>}
     {nick}
@@ -591,7 +594,10 @@ const REVEAL = cn(
 );
 
 /** The avatar of a group's first message: the caller's, or the nick's initial. */
-const CardAvatar: React.FC<Pick<ChatCardRowProps, 'message' | 'avatar'>> = ({ message, avatar }) => {
+const CardAvatar: React.FC<Pick<ChatCardRowProps, 'message' | 'avatar'>> = ({
+  message,
+  avatar,
+}) => {
   // `cond && <img />` gives false or '' when there is no picture.
   const own = avatar?.(message) || undefined;
   return (
@@ -714,7 +720,11 @@ const ChatCardRow: React.FC<ChatCardRowProps> = ({
             linkTag={linkTag}
             labels={labels}
             // The pointed-at message shows its time without a hover.
-            className={cn(TIME, 'justify-self-end text-[0.6875rem] whitespace-nowrap', !highlighted && REVEAL)}
+            className={cn(
+              TIME,
+              'justify-self-end text-[0.6875rem] whitespace-nowrap',
+              !highlighted && REVEAL,
+            )}
           />
         </>
       ) : (
@@ -722,7 +732,12 @@ const ChatCardRow: React.FC<ChatCardRowProps> = ({
           <CardAvatar message={message} avatar={avatar} />
           <span className="flex min-w-0 items-baseline gap-2">
             <Nick message={message} me={me} labels={labels} className="truncate font-bold" />
-            <MessageTime message={message} linkTag={linkTag} labels={labels} className={cn(TIME, 'shrink-0')} />
+            <MessageTime
+              message={message}
+              linkTag={linkTag}
+              labels={labels}
+              className={cn(TIME, 'shrink-0')}
+            />
           </span>
         </>
       )}

@@ -170,7 +170,11 @@ export function Tree<T extends TreeNode>(props: TreeProps<T>): ReactElement {
             data-drop-target={isDropTarget || undefined}
           >
             {sortable && dragHandle && (
-              <Button slot="drag" className="tree__handle" aria-label={labels?.dragHandle ?? 'Drag to reorder'}>
+              <Button
+                slot="drag"
+                className="tree__handle"
+                aria-label={labels?.dragHandle ?? 'Drag to reorder'}
+              >
                 <GripVertical size={15} aria-hidden />
               </Button>
             )}
@@ -202,7 +206,9 @@ export function Tree<T extends TreeNode>(props: TreeProps<T>): ReactElement {
                 slot="chevron"
                 className="tree__chevron"
                 data-open={isExpanded || undefined}
-                aria-label={isExpanded ? (labels?.collapse ?? 'Collapse') : (labels?.expand ?? 'Expand')}
+                aria-label={
+                  isExpanded ? (labels?.collapse ?? 'Collapse') : (labels?.expand ?? 'Expand')
+                }
               >
                 <ChevronRight size={16} />
               </Button>

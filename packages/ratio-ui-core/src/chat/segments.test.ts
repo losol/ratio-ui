@@ -7,8 +7,8 @@ import { segmentChatText } from './segments';
 
 const links = (text: string) =>
   segmentChatText(text)
-    .filter(s => s.kind === 'link')
-    .map(s => s.value);
+    .filter((s) => s.kind === 'link')
+    .map((s) => s.value);
 
 describe('segmentChatText', () => {
   it('keeps plain text as one run', () => {
@@ -42,21 +42,28 @@ describe('segmentChatText', () => {
     ]);
   });
 
-  it.each(['www.example.org', 'javascript:alert(1)', 'mailto:desk@example.org', 'data:text/html,hi', 'https://'])(
-    'does not link %s',
-    text => {
-      expect(links(text)).toEqual([]);
-    },
-  );
+  it.each([
+    'www.example.org',
+    'javascript:alert(1)',
+    'mailto:desk@example.org',
+    'data:text/html,hi',
+    'https://',
+  ])('does not link %s', (text) => {
+    expect(links(text)).toEqual([]);
+  });
 
   it('never finds a mention inside a URL', () => {
     const segments = segmentChatText('@aisha — https://example.org/@aisha/schedule');
-    expect(segments.filter(s => s.kind === 'mention')).toEqual([{ kind: 'mention', value: '@aisha' }]);
-    expect(links('https://example.org/@aisha/schedule')).toEqual(['https://example.org/@aisha/schedule']);
+    expect(segments.filter((s) => s.kind === 'mention')).toEqual([
+      { kind: 'mention', value: '@aisha' },
+    ]);
+    expect(links('https://example.org/@aisha/schedule')).toEqual([
+      'https://example.org/@aisha/schedule',
+    ]);
   });
 
   it('does not read an address as a mention', () => {
-    expect(segmentChatText('desk@example.org').some(s => s.kind === 'mention')).toBe(false);
+    expect(segmentChatText('desk@example.org').some((s) => s.kind === 'mention')).toBe(false);
   });
 
   it('reads mentions in any script, composed or decomposed', () => {

@@ -194,7 +194,9 @@ const Changelog = () => {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
       <div>
-        <Heading as="h1" className="text-2xl">Upgrade notes</Heading>
+        <Heading as="h1" className="text-2xl">
+          Upgrade notes
+        </Heading>
         <p className="m-0 text-sm text-(--text-muted)">
           Everything between your version and the latest release. Tick a change off once you have
           handled it.

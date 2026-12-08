@@ -44,11 +44,7 @@ const ConsoleRoot: React.FC<ConsoleProps> = ({
   testId,
   ...rest
 }) => (
-  <section
-    data-testid={testId}
-    {...rest}
-    className={cn('console', `--theme-${theme}`, className)}
-  >
+  <section data-testid={testId} {...rest} className={cn('console', `--theme-${theme}`, className)}>
     {children}
   </section>
 );
@@ -89,9 +85,7 @@ Title.displayName = 'Console.Title';
 const CHIP_SIZE = 'px-[8px] py-[2px] text-[10px] leading-none font-bold';
 
 const Tag: React.FC<ConsoleTitleProps> = ({ children, className }) => (
-  <Chip className={cn('console-tag', CHIP_SIZE, className)}>
-    {children}
-  </Chip>
+  <Chip className={cn('console-tag', CHIP_SIZE, className)}>{children}</Chip>
 );
 Tag.displayName = 'Console.Tag';
 
@@ -131,13 +125,11 @@ export interface ConsoleBodyProps {
  * Scrollable container holding the rows. Forwarded ref lets consumers
  * implement their own auto-scroll-to-bottom behavior.
  */
-const Body = React.forwardRef<HTMLDivElement, ConsoleBodyProps>(
-  ({ children, className }, ref) => (
-    <div ref={ref} className={cn('console-body', className)} role="log">
-      {children}
-    </div>
-  ),
-);
+const Body = React.forwardRef<HTMLDivElement, ConsoleBodyProps>(({ children, className }, ref) => (
+  <div ref={ref} className={cn('console-body', className)} role="log">
+    {children}
+  </div>
+));
 Body.displayName = 'Console.Body';
 
 export interface ConsoleGroupProps {
@@ -160,13 +152,7 @@ export interface ConsoleGroupLabels {
 
 const defaultEventCount = (n: number) => `${n} event${n === 1 ? '' : 's'}`;
 
-const Group: React.FC<ConsoleGroupProps> = ({
-  label,
-  count,
-  countLabel,
-  className,
-  labels,
-}) => {
+const Group: React.FC<ConsoleGroupProps> = ({ label, count, countLabel, className, labels }) => {
   const countText =
     count !== undefined && labels?.count
       ? labels.count(count)
@@ -240,10 +226,7 @@ const Entry: React.FC<ConsoleEntryProps> = ({
   const inner = (
     <>
       <div className="console-entry-time">{timestamp}</div>
-      <Chip
-        variant="outline"
-        className={cn('console-entry-level', `--${level}`, CHIP_SIZE)}
-      >
+      <Chip variant="outline" className={cn('console-entry-level', `--${level}`, CHIP_SIZE)}>
         {levelLabel ?? LEVEL_LABELS[level]}
       </Chip>
       {source !== undefined ? (
@@ -282,17 +265,11 @@ const Entry: React.FC<ConsoleEntryProps> = ({
           {inner}
         </button>
       ) : (
-        <div
-          className={rowClassName}
-          data-static="true"
-          data-testid={testId}
-        >
+        <div className={rowClassName} data-static="true" data-testid={testId}>
           {inner}
         </div>
       )}
-      {interactive && expanded && (
-        <div className="console-entry-expand">{children}</div>
-      )}
+      {interactive && expanded && <div className="console-entry-expand">{children}</div>}
     </>
   );
 };

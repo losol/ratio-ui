@@ -35,7 +35,9 @@ const panel: CSSProperties = {
 };
 
 /** The same indicator on a light surface and in a `.surface-dark` scope. */
-function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+function OnBothSurfaces({
+  children,
+}: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <div className="surface-light" style={panel}>
@@ -62,7 +64,9 @@ function tokenColour(scope: HTMLElement, token: string): string {
 export const Playing: Story = {
   args: { testId: 'beat' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -72,11 +76,15 @@ export const Playing: Story = {
       await expect(root.querySelector('.ratio-beat__sr')?.textContent).toBe('Beat 2');
       const dot = root.querySelector<HTMLElement>('.ratio-beat__dot');
       await expect(dot).not.toBeNull();
-      await expect(getComputedStyle(dot as HTMLElement).backgroundColor).toBe(tokenColour(root, '--beat-on'));
+      await expect(getComputedStyle(dot as HTMLElement).backgroundColor).toBe(
+        tokenColour(root, '--beat-on'),
+      );
     }
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -84,7 +92,9 @@ export const Playing: Story = {
 export const Accent: Story = {
   args: { current: 1, onBeat: true, testId: 'beat' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -104,7 +114,9 @@ export const Accent: Story = {
 export const Still: Story = {
   args: { current: 3, onBeat: true, still: true, testId: 'beat' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -121,7 +133,9 @@ export const Still: Story = {
 export const WaltzCountIn: Story = {
   args: { beats: 3, current: 1, countIn: true, testId: 'beat' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -130,7 +144,9 @@ export const WaltzCountIn: Story = {
       await expect(root).toHaveAttribute('data-count-in', 'true');
       await expect(root.querySelectorAll('.ratio-beat__number')).toHaveLength(3);
       const dot = root.querySelector<HTMLElement>('.ratio-beat__dot') as HTMLElement;
-      await expect(getComputedStyle(dot).backgroundColor).toBe(tokenColour(root, '--beat-count-in'));
+      await expect(getComputedStyle(dot).backgroundColor).toBe(
+        tokenColour(root, '--beat-count-in'),
+      );
     }
   },
 };
@@ -139,7 +155,9 @@ export const WaltzCountIn: Story = {
 export const Stopped: Story = {
   args: { current: null, testId: 'beat' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <BeatIndicator {...args} testId={`beat-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -153,6 +171,8 @@ export const Stopped: Story = {
     }
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };

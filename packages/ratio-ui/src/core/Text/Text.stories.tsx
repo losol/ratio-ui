@@ -41,7 +41,7 @@ export default meta;
 
 type TextStory = StoryFn<TextProps>;
 
-const Template: TextStory = args => <Text {...args} />;
+const Template: TextStory = (args) => <Text {...args} />;
 
 export const Playground = Template.bind({});
 Playground.args = {

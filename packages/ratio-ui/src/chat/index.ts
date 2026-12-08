@@ -3,7 +3,13 @@
 // SPDX-License-Identifier: MPL-2.0
 
 export { ChatLog } from './ChatLog';
-export type { ChatLogLabels, ChatLogLayout, ChatLogProps, ChatLogMessage, ChatRole } from './ChatLog';
+export type {
+  ChatLogLabels,
+  ChatLogLayout,
+  ChatLogProps,
+  ChatLogMessage,
+  ChatRole,
+} from './ChatLog';
 export type { ChatLinkPreview } from './ChatLinkPreview';
 export { ChatPrompt } from './ChatPrompt';
 export type {

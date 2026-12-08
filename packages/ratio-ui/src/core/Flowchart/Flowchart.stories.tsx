@@ -36,11 +36,21 @@ export const Decision: Story = {
   },
   render: (args) => (
     <Flowchart {...args} className="max-w-md">
-      <Flowchart.Node id="q" span={2}>Is the form signed?</Flowchart.Node>
-      <Flowchart.Node id="yes" from="q">Yes</Flowchart.Node>
-      <Flowchart.Node id="no" from="q">No</Flowchart.Node>
-      <Flowchart.Node id="filed" from="yes" align="center">Filed</Flowchart.Node>
-      <Flowchart.Node id="back" from="no" align="center">Returned</Flowchart.Node>
+      <Flowchart.Node id="q" span={2}>
+        Is the form signed?
+      </Flowchart.Node>
+      <Flowchart.Node id="yes" from="q">
+        Yes
+      </Flowchart.Node>
+      <Flowchart.Node id="no" from="q">
+        No
+      </Flowchart.Node>
+      <Flowchart.Node id="filed" from="yes" align="center">
+        Filed
+      </Flowchart.Node>
+      <Flowchart.Node id="back" from="no" align="center">
+        Returned
+      </Flowchart.Node>
     </Flowchart>
   ),
   play: async ({ canvasElement }) => {
@@ -48,7 +58,9 @@ export const Decision: Story = {
     await expect(canvas.getByRole('group', { name: /Is the form signed/ })).toBeInTheDocument();
     // Four `from`s, four lines, once the board has measured its boxes.
     await waitFor(() => expect(lines(canvasElement)).toBe(4));
-    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(/V.*H.*V/);
+    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(
+      /V.*H.*V/,
+    );
   },
 };
 
@@ -59,10 +71,18 @@ export const Decision: Story = {
 export const SameOutcome: Story = {
   render: () => (
     <Flowchart aria-label="Have you sent the form? Yes or no, it is declined." className="max-w-md">
-      <Flowchart.Node id="q" span={2}>Have you sent the form?</Flowchart.Node>
-      <Flowchart.Node id="yes" from="q">Yes</Flowchart.Node>
-      <Flowchart.Node id="no" from="q">No</Flowchart.Node>
-      <Flowchart.Node id="out" from={['yes', 'no']} span={2} align="center">Declined</Flowchart.Node>
+      <Flowchart.Node id="q" span={2}>
+        Have you sent the form?
+      </Flowchart.Node>
+      <Flowchart.Node id="yes" from="q">
+        Yes
+      </Flowchart.Node>
+      <Flowchart.Node id="no" from="q">
+        No
+      </Flowchart.Node>
+      <Flowchart.Node id="out" from={['yes', 'no']} span={2} align="center">
+        Declined
+      </Flowchart.Node>
     </Flowchart>
   ),
 };
@@ -70,29 +90,59 @@ export const SameOutcome: Story = {
 /** `connector="straight"`: one line from box to box, no corners. */
 export const Straight: Story = {
   render: () => (
-    <Flowchart connector="straight" aria-label="Is the form signed? If yes, it is filed. If no, it is returned." className="max-w-md">
-      <Flowchart.Node id="q" span={2}>Is the form signed?</Flowchart.Node>
-      <Flowchart.Node id="yes" from="q">Yes</Flowchart.Node>
-      <Flowchart.Node id="no" from="q">No</Flowchart.Node>
-      <Flowchart.Node id="filed" from="yes" align="center">Filed</Flowchart.Node>
-      <Flowchart.Node id="back" from="no" align="center">Returned</Flowchart.Node>
+    <Flowchart
+      connector="straight"
+      aria-label="Is the form signed? If yes, it is filed. If no, it is returned."
+      className="max-w-md"
+    >
+      <Flowchart.Node id="q" span={2}>
+        Is the form signed?
+      </Flowchart.Node>
+      <Flowchart.Node id="yes" from="q">
+        Yes
+      </Flowchart.Node>
+      <Flowchart.Node id="no" from="q">
+        No
+      </Flowchart.Node>
+      <Flowchart.Node id="filed" from="yes" align="center">
+        Filed
+      </Flowchart.Node>
+      <Flowchart.Node id="back" from="no" align="center">
+        Returned
+      </Flowchart.Node>
     </Flowchart>
   ),
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(lines(canvasElement)).toBe(4));
-    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(/^M[^VH]*L[^VH]*$/);
+    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(
+      /^M[^VH]*L[^VH]*$/,
+    );
   },
 };
 
 /** Three columns, and a box that follows several. */
 export const ThreeColumns: Story = {
   render: () => (
-    <Flowchart columns={3} aria-label="A request is small, medium or large; all three are reviewed." className="max-w-lg">
-      <Flowchart.Node id="req" span={3} align="center" className="w-56">A request comes in</Flowchart.Node>
-      <Flowchart.Node id="s" from="req">Small</Flowchart.Node>
-      <Flowchart.Node id="m" from="req">Medium</Flowchart.Node>
-      <Flowchart.Node id="l" from="req">Large</Flowchart.Node>
-      <Flowchart.Node id="rev" from={['s', 'm', 'l']} span={3} align="center" className="w-56">Reviewed</Flowchart.Node>
+    <Flowchart
+      columns={3}
+      aria-label="A request is small, medium or large; all three are reviewed."
+      className="max-w-lg"
+    >
+      <Flowchart.Node id="req" span={3} align="center" className="w-56">
+        A request comes in
+      </Flowchart.Node>
+      <Flowchart.Node id="s" from="req">
+        Small
+      </Flowchart.Node>
+      <Flowchart.Node id="m" from="req">
+        Medium
+      </Flowchart.Node>
+      <Flowchart.Node id="l" from="req">
+        Large
+      </Flowchart.Node>
+      <Flowchart.Node id="rev" from={['s', 'm', 'l']} span={3} align="center" className="w-56">
+        Reviewed
+      </Flowchart.Node>
     </Flowchart>
   ),
 };
@@ -110,18 +160,42 @@ export const OnASheet: Story = {
         <span>Case handling</span>
         <span>Front desk</span>
       </Card.Meta>
-      <Heading as="h2" size="md" className="text-center text-(--primary)">We keep it simple.</Heading>
+      <Heading as="h2" size="md" className="text-center text-(--primary)">
+        We keep it simple.
+      </Heading>
       <Flowchart aria-label="Have you sent the form? Yes or no, it is declined." className="px-6">
-        <Flowchart.Node id="q" span={2} className="uppercase">Have you sent the form?</Flowchart.Node>
-        <Flowchart.Node id="yes" from="q" className="uppercase">Yes</Flowchart.Node>
-        <Flowchart.Node id="no" from="q" className="uppercase">No</Flowchart.Node>
-        <Flowchart.Node id="out" from={['yes', 'no']} span={2} align="center" className="w-40">Declined</Flowchart.Node>
+        <Flowchart.Node id="q" span={2} className="uppercase">
+          Have you sent the form?
+        </Flowchart.Node>
+        <Flowchart.Node id="yes" from="q" className="uppercase">
+          Yes
+        </Flowchart.Node>
+        <Flowchart.Node id="no" from="q" className="uppercase">
+          No
+        </Flowchart.Node>
+        <Flowchart.Node id="out" from={['yes', 'no']} span={2} align="center" className="w-40">
+          Declined
+        </Flowchart.Node>
       </Flowchart>
       <Card.Footer>
         <BrandMark>
           <BrandMark.Logo>
-            <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden className="text-(--primary)">
-              <rect x="3" y="3" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="3" />
+            <svg
+              viewBox="0 0 36 36"
+              width="32"
+              height="32"
+              aria-hidden
+              className="text-(--primary)"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="30"
+                height="30"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
               <path d="M10 12h16M10 18h16M10 24h10" stroke="currentColor" strokeWidth="3" />
             </svg>
           </BrandMark.Logo>

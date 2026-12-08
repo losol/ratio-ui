@@ -27,7 +27,10 @@ describe('scopeTrigger', () => {
   it('starts every frame of a steady tone at the same point of its cycle', () => {
     const first = sine(100, 0.255);
     const later = sine(100, 0.6);
-    expect(later[scopeTrigger(later, WINDOW)]).toBeCloseTo(first[scopeTrigger(first, WINDOW)] ?? Number.NaN, 1);
+    expect(later[scopeTrigger(later, WINDOW)]).toBeCloseTo(
+      first[scopeTrigger(first, WINDOW)] ?? Number.NaN,
+      1,
+    );
   });
 
   it('returns 0 for silence', () => {

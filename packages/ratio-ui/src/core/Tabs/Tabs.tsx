@@ -88,7 +88,7 @@ function collectItems(children: React.ReactNode): ReactElement<TabItemProps>[] {
   return React.Children.toArray(children).flatMap((child) => {
     if (!React.isValidElement(child)) return [];
     if (child.type === React.Fragment) {
-      return collectItems((child.props as { children?: React.ReactNode; }).children);
+      return collectItems((child.props as { children?: React.ReactNode }).children);
     }
     return [child as ReactElement<TabItemProps>];
   });
@@ -139,7 +139,7 @@ export const TabsRoot: React.FC<TabsProps> = ({
                   sized.tab,
                   isSelected ? styles.tab.selected : styles.tab.notSelected,
                   isDisabled &&
-                  'opacity-50 cursor-not-allowed hover:bg-transparent hover:text-(--text-muted)',
+                    'opacity-50 cursor-not-allowed hover:bg-transparent hover:text-(--text-muted)',
                 )
               }
             >

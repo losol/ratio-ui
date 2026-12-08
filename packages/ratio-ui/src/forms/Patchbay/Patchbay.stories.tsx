@@ -38,12 +38,58 @@ type Module = {
 };
 
 const MODULES: Module[] = [
-  { id: 'osc1', name: 'Oscillator 1', knobs: [{ label: 'Fine', value: 50, fmt: (v) => `${Math.round(v - 50)} c` }], ins: [{ id: 'mod', label: 'Mod', kind: 'control' }], outs: [{ id: 'out', label: 'Out', kind: 'audio' }] },
-  { id: 'osc2', name: 'Oscillator 2', knobs: [{ label: 'Fine', value: 57, fmt: (v) => `${Math.round(v - 50)} c` }], ins: [{ id: 'mod', label: 'Mod', kind: 'control' }], outs: [{ id: 'out', label: 'Out', kind: 'audio' }] },
-  { id: 'lfo', name: 'LFO', knobs: [{ label: 'Rate', value: 30, fmt: (v) => `${(v / 10).toFixed(1)} Hz` }], ins: [], outs: [{ id: 'out', label: 'Out', kind: 'control' }] },
-  { id: 'mix', name: 'Mixer', knobs: [{ label: 'In 1', value: 80, fmt: (v) => `${Math.round(v)} %` }, { label: 'In 2', value: 60, fmt: (v) => `${Math.round(v)} %` }], ins: [{ id: 'in1', label: '1', kind: 'audio' }, { id: 'in2', label: '2', kind: 'audio' }, { id: 'in3', label: '3', kind: 'audio' }], outs: [{ id: 'out', label: 'Out', kind: 'audio' }] },
-  { id: 'filter', name: 'Filter', knobs: [{ label: 'Cutoff', value: 45, fmt: (v) => `${(v * 0.2).toFixed(1)} kHz` }], ins: [{ id: 'in', label: 'In', kind: 'audio' }, { id: 'mod', label: 'Mod', kind: 'control' }], outs: [{ id: 'out', label: 'Out', kind: 'audio' }] },
-  { id: 'out', name: 'Output', knobs: [{ label: 'Volume', value: 70, fmt: (v) => `${Math.round(v)} %` }], ins: [{ id: 'in', label: 'In', kind: 'audio' }], outs: [] },
+  {
+    id: 'osc1',
+    name: 'Oscillator 1',
+    knobs: [{ label: 'Fine', value: 50, fmt: (v) => `${Math.round(v - 50)} c` }],
+    ins: [{ id: 'mod', label: 'Mod', kind: 'control' }],
+    outs: [{ id: 'out', label: 'Out', kind: 'audio' }],
+  },
+  {
+    id: 'osc2',
+    name: 'Oscillator 2',
+    knobs: [{ label: 'Fine', value: 57, fmt: (v) => `${Math.round(v - 50)} c` }],
+    ins: [{ id: 'mod', label: 'Mod', kind: 'control' }],
+    outs: [{ id: 'out', label: 'Out', kind: 'audio' }],
+  },
+  {
+    id: 'lfo',
+    name: 'LFO',
+    knobs: [{ label: 'Rate', value: 30, fmt: (v) => `${(v / 10).toFixed(1)} Hz` }],
+    ins: [],
+    outs: [{ id: 'out', label: 'Out', kind: 'control' }],
+  },
+  {
+    id: 'mix',
+    name: 'Mixer',
+    knobs: [
+      { label: 'In 1', value: 80, fmt: (v) => `${Math.round(v)} %` },
+      { label: 'In 2', value: 60, fmt: (v) => `${Math.round(v)} %` },
+    ],
+    ins: [
+      { id: 'in1', label: '1', kind: 'audio' },
+      { id: 'in2', label: '2', kind: 'audio' },
+      { id: 'in3', label: '3', kind: 'audio' },
+    ],
+    outs: [{ id: 'out', label: 'Out', kind: 'audio' }],
+  },
+  {
+    id: 'filter',
+    name: 'Filter',
+    knobs: [{ label: 'Cutoff', value: 45, fmt: (v) => `${(v * 0.2).toFixed(1)} kHz` }],
+    ins: [
+      { id: 'in', label: 'In', kind: 'audio' },
+      { id: 'mod', label: 'Mod', kind: 'control' },
+    ],
+    outs: [{ id: 'out', label: 'Out', kind: 'audio' }],
+  },
+  {
+    id: 'out',
+    name: 'Output',
+    knobs: [{ label: 'Volume', value: 70, fmt: (v) => `${Math.round(v)} %` }],
+    ins: [{ id: 'in', label: 'In', kind: 'audio' }],
+    outs: [],
+  },
 ];
 
 const PATCHES: Record<'standard' | 'split' | 'empty', PatchbayConnection[]> = {
@@ -65,7 +111,13 @@ const PATCHES: Record<'standard' | 'split' | 'empty', PatchbayConnection[]> = {
   empty: [],
 };
 
-function Rack({ connections, onChange }: { connections: PatchbayConnection[]; onChange: (c: PatchbayConnection[]) => void }) {
+function Rack({
+  connections,
+  onChange,
+}: {
+  connections: PatchbayConnection[];
+  onChange: (c: PatchbayConnection[]) => void;
+}) {
   return (
     <Patchbay
       aria-label="Rack"
@@ -79,24 +131,48 @@ function Rack({ connections, onChange }: { connections: PatchbayConnection[]; on
         {MODULES.map((m) => (
           <Card key={m.id} className="bg-primary-900">
             <Card.Header>
-              <Heading as="h3" size="sm">{m.name}</Heading>
+              <Heading as="h3" size="sm">
+                {m.name}
+              </Heading>
             </Card.Header>
             <Card.Body>
               <div className="flex flex-wrap justify-around gap-2">
                 {m.knobs.map((k) => (
-                  <Knob key={k.label} size="sm" label={k.label} defaultValue={k.value} formatValue={k.fmt} />
+                  <Knob
+                    key={k.label}
+                    size="sm"
+                    label={k.label}
+                    defaultValue={k.value}
+                    formatValue={k.fmt}
+                  />
                 ))}
               </div>
             </Card.Body>
             <Card.Footer>
               <span className="flex gap-1">
                 {m.ins.map((p) => (
-                  <Patchbay.Port key={p.id} id={`${m.id}.${p.id}`} direction="in" kind={p.kind} label={p.label} name={`${m.name} ${p.label} in`} color={p.kind === 'control' ? CONTROL : AUDIO} />
+                  <Patchbay.Port
+                    key={p.id}
+                    id={`${m.id}.${p.id}`}
+                    direction="in"
+                    kind={p.kind}
+                    label={p.label}
+                    name={`${m.name} ${p.label} in`}
+                    color={p.kind === 'control' ? CONTROL : AUDIO}
+                  />
                 ))}
               </span>
               <span className="flex gap-1">
                 {m.outs.map((p) => (
-                  <Patchbay.Port key={p.id} id={`${m.id}.${p.id}`} direction="out" kind={p.kind} label={p.label} name={`${m.name} ${p.label}`} color={p.kind === 'control' ? CONTROL : AUDIO} />
+                  <Patchbay.Port
+                    key={p.id}
+                    id={`${m.id}.${p.id}`}
+                    direction="out"
+                    kind={p.kind}
+                    label={p.label}
+                    name={`${m.name} ${p.label}`}
+                    color={p.kind === 'control' ? CONTROL : AUDIO}
+                  />
                 ))}
               </span>
             </Card.Footer>
@@ -154,10 +230,22 @@ export const SynthRack: Story = {
 // Each row shows one question and one answer; the answers are shuffled, so
 // the right one is usually on another row.
 const ROWS = [
-  { question: { id: 'q1', text: 'Who put the Sun at the centre?', answer: 'a2' }, answer: { id: 'a1', text: 'Hipparchus' } },
-  { question: { id: 'q2', text: 'Who measured the Earth around?', answer: 'a4' }, answer: { id: 'a2', text: 'Copernicus' } },
-  { question: { id: 'q3', text: 'Who ranked the stars by brightness?', answer: 'a1' }, answer: { id: 'a3', text: 'Euclid' } },
-  { question: { id: 'q4', text: 'Who wrote the Elements?', answer: 'a3' }, answer: { id: 'a4', text: 'Eratosthenes' } },
+  {
+    question: { id: 'q1', text: 'Who put the Sun at the centre?', answer: 'a2' },
+    answer: { id: 'a1', text: 'Hipparchus' },
+  },
+  {
+    question: { id: 'q2', text: 'Who measured the Earth around?', answer: 'a4' },
+    answer: { id: 'a2', text: 'Copernicus' },
+  },
+  {
+    question: { id: 'q3', text: 'Who ranked the stars by brightness?', answer: 'a1' },
+    answer: { id: 'a3', text: 'Euclid' },
+  },
+  {
+    question: { id: 'q4', text: 'Who wrote the Elements?', answer: 'a3' },
+    answer: { id: 'a4', text: 'Eratosthenes' },
+  },
 ];
 const QUESTIONS = ROWS.map((r) => r.question);
 
@@ -169,7 +257,9 @@ const QUESTIONS = ROWS.map((r) => r.question);
 export const QuizMatching: Story = {
   render: function QuizMatchingStory() {
     const [connections, setConnections] = useState<PatchbayConnection[]>([]);
-    const correct = connections.filter((c) => QUESTIONS.find((q) => q.id === c.from)?.answer === c.to).length;
+    const correct = connections.filter(
+      (c) => QUESTIONS.find((q) => q.id === c.from)?.answer === c.to,
+    ).length;
     return (
       <div className="flex max-w-[44rem] flex-col gap-3">
         <Patchbay
@@ -182,7 +272,11 @@ export const QuizMatching: Story = {
           {ROWS.map(({ question, answer }, i) => (
             <div key={question.id} className="contents">
               <span className="text-(--text)">{question.text}</span>
-              <Patchbay.Port id={question.id} direction="out" name={`Question ${i + 1}: ${question.text}`} />
+              <Patchbay.Port
+                id={question.id}
+                direction="out"
+                name={`Question ${i + 1}: ${question.text}`}
+              />
               <Patchbay.Port id={answer.id} direction="in" name={`Answer: ${answer.text}`} />
               <span className="text-(--text)">{answer.text}</span>
             </div>
@@ -250,7 +344,13 @@ export const Circuit: Story = {
             <span className="text-xl font-bold text-(--text)">+</span>
             <span className="text-xl font-bold text-(--text-muted)">−</span>
           </div>
-          <Patchbay.Port id="battery.out" direction="out" label="Power" name="Battery, power out" color="var(--accent)" />
+          <Patchbay.Port
+            id="battery.out"
+            direction="out"
+            label="Power"
+            name="Battery, power out"
+            color="var(--accent)"
+          />
         </div>
         <div className="flex flex-col items-center gap-3">
           <span
@@ -258,13 +358,21 @@ export const Circuit: Story = {
             className="block h-16 w-16 rounded-full border-2 border-border-2 transition-all duration-300"
             style={{
               background: lit ? 'var(--accent)' : 'var(--card)',
-              boxShadow: lit ? '0 0 32px 8px color-mix(in oklch, var(--accent) 50%, transparent)' : 'none',
+              boxShadow: lit
+                ? '0 0 32px 8px color-mix(in oklch, var(--accent) 50%, transparent)'
+                : 'none',
             }}
           />
           <span className="text-sm text-(--text-muted)" role="status">
             {lit ? 'The lamp is on' : 'The lamp is off'}
           </span>
-          <Patchbay.Port id="lamp.in" direction="in" label="Lamp" name="Lamp, power in" color="var(--accent)" />
+          <Patchbay.Port
+            id="lamp.in"
+            direction="in"
+            label="Lamp"
+            name="Lamp, power in"
+            color="var(--accent)"
+          />
         </div>
       </Patchbay>
     );
@@ -290,11 +398,26 @@ export const Diagram: Story = {
       ].map((n) => (
         <Card key={n.id} className="w-40">
           <Card.Header>
-            <Heading as="h3" size="sm">{n.name}</Heading>
+            <Heading as="h3" size="sm">
+              {n.name}
+            </Heading>
           </Card.Header>
           <Card.Footer>
-            <span>{n.ins && <Patchbay.Port id={`${n.id}.in`} direction="in" label="In" name={`${n.name} in`} />}</span>
-            <span>{n.outs && <Patchbay.Port id={`${n.id}.out`} direction="out" label="Out" name={`${n.name} out`} />}</span>
+            <span>
+              {n.ins && (
+                <Patchbay.Port id={`${n.id}.in`} direction="in" label="In" name={`${n.name} in`} />
+              )}
+            </span>
+            <span>
+              {n.outs && (
+                <Patchbay.Port
+                  id={`${n.id}.out`}
+                  direction="out"
+                  label="Out"
+                  name={`${n.name} out`}
+                />
+              )}
+            </span>
           </Card.Footer>
         </Card>
       ))}
@@ -323,7 +446,11 @@ export const StraightLines: Story = {
       {ROWS.map(({ question, answer }, i) => (
         <div key={question.id} className="contents">
           <span className="text-(--text)">{question.text}</span>
-          <Patchbay.Port id={question.id} direction="out" name={`Question ${i + 1}: ${question.text}`} />
+          <Patchbay.Port
+            id={question.id}
+            direction="out"
+            name={`Question ${i + 1}: ${question.text}`}
+          />
           <Patchbay.Port id={answer.id} direction="in" name={`Answer: ${answer.text}`} />
           <span className="text-(--text)">{answer.text}</span>
         </div>
@@ -331,7 +458,9 @@ export const StraightLines: Story = {
     </Patchbay>
   ),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    await waitFor(() => expect(canvasElement.querySelectorAll('.patchbay-cable-line').length).toBe(3));
+    await waitFor(() =>
+      expect(canvasElement.querySelectorAll('.patchbay-cable-line').length).toBe(3),
+    );
     const d = canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d') ?? '';
     await expect(d).toMatch(/^M[-\d. ]+L[-\d. ]+$/);
   },
@@ -356,19 +485,35 @@ export const Elbows: Story = {
     >
       <Card featured padding="sm" className="relative col-span-2 text-center font-bold">
         Source
-        <Patchbay.Port anchor id="a.out" direction="out" name="Source out" className="bottom-[-2px] left-1/2" />
+        <Patchbay.Port
+          anchor
+          id="a.out"
+          direction="out"
+          name="Source out"
+          className="bottom-[-2px] left-1/2"
+        />
       </Card>
       {['b', 'c'].map((id, i) => (
         <Card key={id} featured padding="sm" className="relative text-center font-bold">
-          <Patchbay.Port anchor id={`${id}.in`} direction="in" name={`Sink ${i + 1} in`} className="top-[-2px] left-1/2" />
+          <Patchbay.Port
+            anchor
+            id={`${id}.in`}
+            direction="in"
+            name={`Sink ${i + 1} in`}
+            className="top-[-2px] left-1/2"
+          />
           Sink {i + 1}
         </Card>
       ))}
     </Patchbay>
   ),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    await waitFor(() => expect(canvasElement.querySelectorAll('.patchbay-cable-line').length).toBe(2));
-    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(/V.*H.*V/);
+    await waitFor(() =>
+      expect(canvasElement.querySelectorAll('.patchbay-cable-line').length).toBe(2),
+    );
+    await expect(canvasElement.querySelector('.patchbay-cable-line')?.getAttribute('d')).toMatch(
+      /V.*H.*V/,
+    );
     // Anchors: no plug drawn at either end.
     await expect(canvasElement.querySelectorAll('.patchbay-cable-end').length).toBe(0);
   },
@@ -377,7 +522,9 @@ export const Elbows: Story = {
 /** Removing with the pointer: click a cable, then its remove button. */
 export const RemoveByPointer: Story = {
   render: function RemoveStory() {
-    const [connections, setConnections] = useState<PatchbayConnection[]>([{ from: 'a.out', to: 'b.in' }]);
+    const [connections, setConnections] = useState<PatchbayConnection[]>([
+      { from: 'a.out', to: 'b.in' },
+    ]);
     return (
       <div className="flex flex-col gap-3">
         <Patchbay
@@ -389,9 +536,15 @@ export const RemoveByPointer: Story = {
           <Patchbay.Port id="a.out" direction="out" label="Out" name="A out" />
           <Patchbay.Port id="b.in" direction="in" label="In" name="B in" />
         </Patchbay>
-        <p className="m-0 text-sm text-(--text-muted)" data-testid="count">{connections.length} cable(s)</p>
+        <p className="m-0 text-sm text-(--text-muted)" data-testid="count">
+          {connections.length} cable(s)
+        </p>
         <div>
-          <Button size="sm" variant="outline" onPress={() => setConnections([{ from: 'a.out', to: 'b.in' }])}>
+          <Button
+            size="sm"
+            variant="outline"
+            onPress={() => setConnections([{ from: 'a.out', to: 'b.in' }])}
+          >
             Reset
           </Button>
         </div>

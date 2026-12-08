@@ -101,12 +101,7 @@ MenuHeaderName.displayName = 'Menu.Header.Name';
  * @beta API may evolve before release.
  */
 const MenuHeaderEmail = ({ children, className }: MenuHeaderSlotProps) => (
-  <p
-    className={cn(
-      'text-[12.5px] text-(--text-muted) m-0 truncate mt-0.5',
-      className,
-    )}
-  >
+  <p className={cn('text-[12.5px] text-(--text-muted) m-0 truncate mt-0.5', className)}>
     {children}
   </p>
 );
@@ -171,11 +166,7 @@ const MenuHeader = ({ children, className }: MenuHeaderSlotProps) => {
 
   return (
     <div
-      className={cn(
-        'flex items-center gap-3.5 px-4 py-4',
-        'border-b border-border-1',
-        className,
-      )}
+      className={cn('flex items-center gap-3.5 px-4 py-4', 'border-b border-border-1', className)}
     >
       {lead}
       {meta.length > 0 && <div className="flex flex-col min-w-0 flex-1">{meta}</div>}

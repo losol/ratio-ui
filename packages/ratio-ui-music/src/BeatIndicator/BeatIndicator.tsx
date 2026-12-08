@@ -81,7 +81,8 @@ export function BeatIndicator({
   const text = { ...DEFAULT_LABELS, ...labels };
   const numbers = Array.from({ length: Math.max(0, Math.floor(beats)) }, (_, index) => index + 1);
   // Accent on beat 1. Nothing pulses while stopped, or while `still`.
-  const pulse = onBeat && !still && current !== null ? (current === 1 ? 'accent' : 'beat') : undefined;
+  const pulse =
+    onBeat && !still && current !== null ? (current === 1 ? 'accent' : 'beat') : undefined;
 
   return (
     <div
@@ -91,10 +92,19 @@ export function BeatIndicator({
       data-count-in={countIn ? 'true' : undefined}
     >
       {/* Keyed by beat: a new node on each beat restarts the pulse, even when `data-pulse` stays the same. */}
-      <span key={current ?? 'stopped'} aria-hidden="true" className="ratio-beat__dot" data-pulse={pulse} />
+      <span
+        key={current ?? 'stopped'}
+        aria-hidden="true"
+        className="ratio-beat__dot"
+        data-pulse={pulse}
+      />
       <span aria-hidden="true" className="ratio-beat__numbers">
         {numbers.map((n) => (
-          <span key={n} className="ratio-beat__number" data-lit={n === current ? 'true' : undefined}>
+          <span
+            key={n}
+            className="ratio-beat__number"
+            data-lit={n === current ? 'true' : undefined}
+          >
             {n}
           </span>
         ))}

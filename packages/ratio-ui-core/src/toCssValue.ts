@@ -13,7 +13,7 @@ const px = (n: number) => (n === 0 ? '0' : `${n}px`);
  */
 export function toCssValue(value: ColorSpec | Shadow | ShadowLayers | null | number): string {
   if (value === null) return 'none';
-  if (Array.isArray(value)) return value.map(layer => toCssValue(layer)).join(', ');
+  if (Array.isArray(value)) return value.map((layer) => toCssValue(layer)).join(', ');
   if (typeof value === 'number') return px(value);
   if (typeof value === 'string') return value;
   if (isMix(value)) {

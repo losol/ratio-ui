@@ -21,10 +21,8 @@ export {
   Copy,
   WrapText,
   GripVertical,
-
   // Search
   Search,
-
   // Navigation
   Link,
   ChevronDown,
@@ -36,7 +34,6 @@ export {
   ArrowUpRight,
   MoreHorizontal,
   SmilePlus,
-
   // Content
   FileText,
   File,
@@ -47,7 +44,6 @@ export {
   Calendar,
   MapPin,
   Home,
-
   // Admin / console navigation
   Menu as MenuIcon,
   Bell,
@@ -58,24 +54,19 @@ export {
   ScrollText,
   Settings,
   LogOut,
-
   // Knowledge domains
   Telescope,
   FlaskConical,
   Landmark,
   BookOpen,
-
   // Upload
   Upload,
   CloudUpload,
-
   // E-commerce
   ShoppingCart,
-
   // User
   User,
   Users,
-
   // Status & Alerts
   AlertCircle,
   AlertTriangle,
@@ -84,34 +75,25 @@ export {
   MessageSquareWarning,
   OctagonAlert,
   ShieldX,
-
   // Access
   Lock,
-
   // Theme
   Sun,
   Moon,
-
   // Media
   Pause,
   Play,
-
   // Loading
   LoaderCircle,
-
   // Download
   Download,
-
   // Communication
   Mail,
   Send,
-
   // Add/Create
   Plus,
-
   // Subtract/Remove
   Minus,
-
   // History
   Undo2,
   Redo2,

@@ -144,7 +144,8 @@ function setText(
   const x = align === 'start' ? box.x : align === 'end' ? box.x + box.width : box.x + box.width / 2;
   // The glyphs sit centred in each line box, as CSS places them.
   const lineBox = size * lineHeight;
-  const baseline = (lineBox - (typeface.ascent + typeface.descent) * size) / 2 + typeface.ascent * size;
+  const baseline =
+    (lineBox - (typeface.ascent + typeface.descent) * size) / 2 + typeface.ascent * size;
 
   let y = top;
   const lines = [];

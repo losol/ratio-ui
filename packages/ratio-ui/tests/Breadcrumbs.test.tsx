@@ -11,18 +11,22 @@ function RouterLink(props: React.ComponentProps<'a'>) {
 
 describe('Breadcrumbs SSR and hydration', () => {
   it('keeps every collection item after hydration', async () => {
-    const tree = <Breadcrumbs>
-      <Breadcrumb href="/">Hjem</Breadcrumb>
-      <Breadcrumb href="/school">Skole og utdanning</Breadcrumb>
-      <Breadcrumb href="/numbers">Regning</Breadcrumb>
-    </Breadcrumbs>;
+    const tree = (
+      <Breadcrumbs>
+        <Breadcrumb href="/">Hjem</Breadcrumb>
+        <Breadcrumb href="/school">Skole og utdanning</Breadcrumb>
+        <Breadcrumb href="/numbers">Regning</Breadcrumb>
+      </Breadcrumbs>
+    );
     const container = document.createElement('div');
     document.body.append(container);
     container.innerHTML = renderToString(tree);
     let root: ReturnType<typeof hydrateRoot> | undefined;
     try {
       expect(getAllByRole(container, 'listitem')).toHaveLength(3);
-      await act(async () => { root = hydrateRoot(container, tree); });
+      await act(async () => {
+        root = hydrateRoot(container, tree);
+      });
       expect(getAllByRole(container, 'listitem')).toHaveLength(3);
     } finally {
       await act(async () => root?.unmount());
@@ -36,7 +40,9 @@ describe('Breadcrumbs SSR and hydration', () => {
           <Breadcrumbs LinkComponent={LinkComponent} aria-label="Brødsmuler">
             <Breadcrumb href="/nb">Hjem</Breadcrumb>
             <Breadcrumb href="/nb/tjenester#school">Skole og utdanning</Breadcrumb>
-            <Breadcrumb href={linkedCurrentPage ? '/nb/universitetet#numbers' : undefined}>Regning</Breadcrumb>
+            <Breadcrumb href={linkedCurrentPage ? '/nb/universitetet#numbers' : undefined}>
+              Regning
+            </Breadcrumb>
           </Breadcrumbs>
         );
         const container = document.createElement('div');
@@ -45,10 +51,14 @@ describe('Breadcrumbs SSR and hydration', () => {
         const check = () => {
           const list = getByRole(container, 'list', { name: 'Brødsmuler' });
           const items = getAllByRole(list, 'listitem');
-          expect(items.map(item => item.textContent?.replaceAll('/', '').trim())).toEqual([
-            'Hjem', 'Skole og utdanning', 'Regning',
+          expect(items.map((item) => item.textContent?.replaceAll('/', '').trim())).toEqual([
+            'Hjem',
+            'Skole og utdanning',
+            'Regning',
           ]);
-          expect(getByRole(list, 'link', { name: 'Skole og utdanning' }).getAttribute('href')).toBe('/nb/tjenester#school');
+          expect(getByRole(list, 'link', { name: 'Skole og utdanning' }).getAttribute('href')).toBe(
+            '/nb/tjenester#school',
+          );
           const separators = [...list.querySelectorAll('[aria-hidden="true"]')];
           expect(separators).toHaveLength(2);
           for (const separator of separators) {
@@ -62,14 +72,20 @@ describe('Breadcrumbs SSR and hydration', () => {
           expect(items[2]?.querySelector('[aria-current="page"]')?.textContent).toBe('Regning');
           expect(items[2]?.getAttribute('data-current')).toBe('true');
           if (LinkComponent) {
-            expect(list.querySelectorAll('[data-router-link]')).toHaveLength(linkedCurrentPage ? 3 : 2);
+            expect(list.querySelectorAll('[data-router-link]')).toHaveLength(
+              linkedCurrentPage ? 3 : 2,
+            );
           }
         };
         const hydrationErrors: unknown[] = [];
         let root: ReturnType<typeof hydrateRoot> | undefined;
         try {
           check();
-          await act(async () => { root = hydrateRoot(container, tree, { onRecoverableError: error => hydrationErrors.push(error) }); });
+          await act(async () => {
+            root = hydrateRoot(container, tree, {
+              onRecoverableError: (error) => hydrationErrors.push(error),
+            });
+          });
           check();
           expect(hydrationErrors).toEqual([]);
         } finally {

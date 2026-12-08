@@ -21,21 +21,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 type ContrastState = 'default' | 'mention' | 'highlighted' | 'active' | 'users';
 
-function Matrix({
-  modes = ['light', 'dark'],
-}: {
-  modes?: ('light' | 'dark')[];
-}) {
+function Matrix({ modes = ['light', 'dark'] }: { modes?: ('light' | 'dark')[] }) {
   return (
     <div data-contrast-fixture>
       <h1>Chat nickname contrast</h1>
       <p>Voice and self nicknames · normal text requires 4.5:1</p>
       <div className="grid grid-cols-2 gap-4">
         {modes.map((mode) => (
-          <section
-            key={mode}
-            className={`surface-${mode} bg-surface p-4 text-(--text)`}
-          >
+          <section key={mode} className={`surface-${mode} bg-surface p-4 text-(--text)`}>
             <h2>{mode}</h2>
             <div className="flex flex-col gap-2">
               {['default', 'mention', 'highlighted', 'active'].map((state) => (
@@ -46,9 +39,7 @@ function Matrix({
                       key={identity}
                       me="self"
                       aria-label={`${mode} ${state} ${identity}`}
-                      highlightedId={
-                        state === 'highlighted' ? identity : undefined
-                      }
+                      highlightedId={state === 'highlighted' ? identity : undefined}
                       activeId={state === 'active' ? identity : undefined}
                       onToggleReaction={() => {}}
                       messages={[
@@ -61,10 +52,7 @@ function Matrix({
                               : identity === 'self-op'
                                 ? 'op'
                                 : undefined,
-                          text:
-                            state === 'mention'
-                              ? 'Hello @self'
-                              : `${identity} nickname`,
+                          text: state === 'mention' ? 'Hello @self' : `${identity} nickname`,
                         },
                       ]}
                     />
@@ -124,9 +112,7 @@ const hex = (rgb: number[]) =>
 
 const play: Story['play'] = async ({ canvasElement, parameters }) => {
   const pointer =
-    '__vitest_browser__' in globalThis
-      ? (await import('vitest/browser')).userEvent
-      : undefined;
+    '__vitest_browser__' in globalThis ? (await import('vitest/browser')).userEvent : undefined;
   if (pointer) await pointer.hover(canvasElement.querySelector('h1')!);
   const violations: string[] = [];
   const checkAxe = async (element: Element) => {
@@ -161,19 +147,13 @@ const play: Story['play'] = async ({ canvasElement, parameters }) => {
       ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
     });
   };
-  const targets = canvasElement.querySelectorAll(
-    '[class*="text-(--chat-nick-voice)"]',
-  );
-  await expect(targets).toHaveLength(
-    canvasElement.querySelectorAll('section').length * 14,
-  );
+  const targets = canvasElement.querySelectorAll('[class*="text-(--chat-nick-voice)"]');
+  await expect(targets).toHaveLength(canvasElement.querySelectorAll('section').length * 14);
   const state = parameters.contrastState as ContrastState | undefined;
   const selected = [...targets].filter(
     (element) =>
       !state ||
-      (state === 'users'
-        ? element.closest('li')
-        : element.closest(`[data-state="${state}"]`)),
+      (state === 'users' ? element.closest('li') : element.closest(`[data-state="${state}"]`)),
   );
   if (state) await expect(selected).toHaveLength(state === 'users' ? 2 : 3);
   for (const element of selected) {
@@ -187,24 +167,16 @@ const play: Story['play'] = async ({ canvasElement, parameters }) => {
     await new Promise((resolve) => setTimeout(resolve, 150));
     measure(element, ' hover');
     await checkAxe(element);
-    if (
-      '__vitest_browser__' in globalThis &&
-      element.closest('[data-state=default]')
-    ) {
+    if ('__vitest_browser__' in globalThis && element.closest('[data-state=default]')) {
       await expect(hex(background(element))).not.toBe(before);
     }
     await pointer.unhover(row);
     await new Promise((resolve) => setTimeout(resolve, 150));
   }
   canvasElement.querySelector('[data-ratios]')!.textContent = results
-    .map(
-      (r) =>
-        `${r.state}: ${r.foreground} / ${r.background} = ${r.ratio.toFixed(2)}:1`,
-    )
+    .map((r) => `${r.state}: ${r.foreground} / ${r.background} = ${r.ratio.toFixed(2)}:1`)
     .join('\n');
-  console.info(
-    JSON.stringify({ measurements: results, axeViolations: violations }),
-  );
+  console.info(JSON.stringify({ measurements: results, axeViolations: violations }));
   for (const result of results)
     await expect(result.ratio, result.state).toBeGreaterThanOrEqual(4.5);
   for (const section of canvasElement.querySelectorAll('section')) {
@@ -216,14 +188,10 @@ const play: Story['play'] = async ({ canvasElement, parameters }) => {
   }
   await expect(violations).toEqual([]);
   await expect(
-    canvasElement.querySelector(
-      '[data-message-id="self-op"] > span.font-semibold [aria-hidden]',
-    ),
+    canvasElement.querySelector('[data-message-id="self-op"] > span.font-semibold [aria-hidden]'),
   ).toHaveTextContent('@');
   // Self has no glyph; voiced and operator users retain their role glyphs.
-  await expect(
-    canvasElement.querySelectorAll('li [aria-hidden]')[0],
-  ).toHaveTextContent('@');
+  await expect(canvasElement.querySelectorAll('li [aria-hidden]')[0]).toHaveTextContent('@');
 };
 
 // Keep the paired visual previews used by the evidence screenshots. Automated
@@ -253,87 +221,23 @@ function contrastCase(
   };
 }
 
-export const TabulaLightDefault: Story = contrastCase(
-  'tabula',
-  'light',
-  'default',
-);
-export const TabulaLightMention: Story = contrastCase(
-  'tabula',
-  'light',
-  'mention',
-);
-export const TabulaLightHighlighted: Story = contrastCase(
-  'tabula',
-  'light',
-  'highlighted',
-);
-export const TabulaLightActive: Story = contrastCase(
-  'tabula',
-  'light',
-  'active',
-);
+export const TabulaLightDefault: Story = contrastCase('tabula', 'light', 'default');
+export const TabulaLightMention: Story = contrastCase('tabula', 'light', 'mention');
+export const TabulaLightHighlighted: Story = contrastCase('tabula', 'light', 'highlighted');
+export const TabulaLightActive: Story = contrastCase('tabula', 'light', 'active');
 export const TabulaLightUsers: Story = contrastCase('tabula', 'light', 'users');
-export const TabulaDarkDefault: Story = contrastCase(
-  'tabula',
-  'dark',
-  'default',
-);
-export const TabulaDarkMention: Story = contrastCase(
-  'tabula',
-  'dark',
-  'mention',
-);
-export const TabulaDarkHighlighted: Story = contrastCase(
-  'tabula',
-  'dark',
-  'highlighted',
-);
+export const TabulaDarkDefault: Story = contrastCase('tabula', 'dark', 'default');
+export const TabulaDarkMention: Story = contrastCase('tabula', 'dark', 'mention');
+export const TabulaDarkHighlighted: Story = contrastCase('tabula', 'dark', 'highlighted');
 export const TabulaDarkActive: Story = contrastCase('tabula', 'dark', 'active');
 export const TabulaDarkUsers: Story = contrastCase('tabula', 'dark', 'users');
-export const StandardLightDefault: Story = contrastCase(
-  'light',
-  'light',
-  'default',
-);
-export const StandardLightMention: Story = contrastCase(
-  'light',
-  'light',
-  'mention',
-);
-export const StandardLightHighlighted: Story = contrastCase(
-  'light',
-  'light',
-  'highlighted',
-);
-export const StandardLightActive: Story = contrastCase(
-  'light',
-  'light',
-  'active',
-);
-export const StandardLightUsers: Story = contrastCase(
-  'light',
-  'light',
-  'users',
-);
-export const StandardDarkDefault: Story = contrastCase(
-  'light',
-  'dark',
-  'default',
-);
-export const StandardDarkMention: Story = contrastCase(
-  'light',
-  'dark',
-  'mention',
-);
-export const StandardDarkHighlighted: Story = contrastCase(
-  'light',
-  'dark',
-  'highlighted',
-);
-export const StandardDarkActive: Story = contrastCase(
-  'light',
-  'dark',
-  'active',
-);
+export const StandardLightDefault: Story = contrastCase('light', 'light', 'default');
+export const StandardLightMention: Story = contrastCase('light', 'light', 'mention');
+export const StandardLightHighlighted: Story = contrastCase('light', 'light', 'highlighted');
+export const StandardLightActive: Story = contrastCase('light', 'light', 'active');
+export const StandardLightUsers: Story = contrastCase('light', 'light', 'users');
+export const StandardDarkDefault: Story = contrastCase('light', 'dark', 'default');
+export const StandardDarkMention: Story = contrastCase('light', 'dark', 'mention');
+export const StandardDarkHighlighted: Story = contrastCase('light', 'dark', 'highlighted');
+export const StandardDarkActive: Story = contrastCase('light', 'dark', 'active');
 export const StandardDarkUsers: Story = contrastCase('light', 'dark', 'users');

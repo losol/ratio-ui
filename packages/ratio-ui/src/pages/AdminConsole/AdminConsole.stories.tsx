@@ -19,14 +19,7 @@ import { Header } from '../../layout/Header';
 import { ValueTile } from '../../core/ValueTile';
 import { NavTree } from '../../core/NavTree';
 import { Console } from '../../console';
-import {
-  Database,
-  LayoutGrid,
-  ScrollText,
-  ShieldCheck,
-  Telescope,
-  Upload,
-} from '../../icons';
+import { Database, LayoutGrid, ScrollText, ShieldCheck, Telescope, Upload } from '../../icons';
 
 const meta: Meta = {
   title: 'Pages/Admin Console',
@@ -77,8 +70,8 @@ const opsLog = (
         source="acquisitions"
         message={
           <>
-            Ship docked — scrolls seized for copying under the{' '}
-            <code>books-of-the-ships</code> decree
+            Ship docked — scrolls seized for copying under the <code>books-of-the-ships</code>{' '}
+            decree
           </>
         }
         meta="Zenodotus"
@@ -100,8 +93,7 @@ const opsLog = (
         source="catalogue"
         message={
           <>
-            Registered <b>Measurement of the Earth</b> — circumference ≈ 252,000
-            stadia
+            Registered <b>Measurement of the Earth</b> — circumference ≈ 252,000 stadia
           </>
         }
         meta="Eratosthenes"
@@ -112,8 +104,8 @@ const opsLog = (
         source="imports"
         message={
           <>
-            Duplicate of Aristotle&apos;s <b>Physics</b> skipped — copy already in
-            the Serapeum annex
+            Duplicate of Aristotle&apos;s <b>Physics</b> skipped — copy already in the Serapeum
+            annex
           </>
         }
         meta="system"
@@ -124,8 +116,7 @@ const opsLog = (
         source="lectures"
         message={
           <>
-            Lecture hall booked: <b>On the sizes and distances of the Sun and
-            Moon</b>
+            Lecture hall booked: <b>On the sizes and distances of the Sun and Moon</b>
           </>
         }
         meta="Aristarchus"
@@ -134,7 +125,11 @@ const opsLog = (
         timestamp={<Console.Time hhmmss="11:31:08" />}
         level="success"
         source="catalogue"
-        message={<>Index rebuilt — 120 scroll-cases of the <b>Pinakes</b> in sync</>}
+        message={
+          <>
+            Index rebuilt — 120 scroll-cases of the <b>Pinakes</b> in sync
+          </>
+        }
         meta="Callimachus"
       />
     </Console.Body>
@@ -156,9 +151,7 @@ export const AlexandriaArchive: Story = {
           >
             A
           </span>
-          <span className="font-serif text-xl font-bold tracking-tight">
-            Alexandria
-          </span>
+          <span className="font-serif text-xl font-bold tracking-tight">Alexandria</span>
         </div>
         {nav}
       </aside>

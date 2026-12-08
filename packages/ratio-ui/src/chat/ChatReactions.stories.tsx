@@ -34,8 +34,10 @@ export const Toggle: Story = {
     ]);
 
     const toggle = (emoji: string) =>
-      setReactions(prev =>
-        prev.map(r => (r.emoji === emoji ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r)),
+      setReactions((prev) =>
+        prev.map((r) =>
+          r.emoji === emoji ? { ...r, me: !r.me, count: r.count + (r.me ? -1 : 1) } : r,
+        ),
       );
 
     return <ChatReactions reactions={reactions} onToggle={toggle} aria-label="Reactions" />;

@@ -14,11 +14,7 @@ export interface BlockquoteProps {
 /**
  * Blockquote component with warm, collective styling
  */
-export const Blockquote: React.FC<BlockquoteProps> = ({
-  children,
-  className = '',
-  cite
-}) => {
+export const Blockquote: React.FC<BlockquoteProps> = ({ children, className = '', cite }) => {
   return (
     <blockquote className={className} cite={cite}>
       {children}

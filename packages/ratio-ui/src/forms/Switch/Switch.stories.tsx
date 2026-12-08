@@ -49,11 +49,11 @@ export const ListDensity: Story = {
           </Switch>
         </div>
         <ul className="flex flex-col gap-3 border-t border-border-1 pt-3">
-          {works.map(work => (
+          {works.map((work) => (
             <li key={work.title} className="flex flex-col gap-1">
               <span className="text-(--text)">{work.title}</span>
               {showCopies &&
-                work.copies.map(copy => (
+                work.copies.map((copy) => (
                   <span key={copy} className="pl-4 text-sm text-(--text-muted)">
                     {copy}
                   </span>
@@ -103,7 +103,7 @@ export const SettingsRows: Story = {
           on: true,
         },
         { label: 'Acquisition alerts', description: 'When a ship docks with unlisted works' },
-      ].map(row => (
+      ].map((row) => (
         <Switch
           key={row.label}
           labelPosition="start"

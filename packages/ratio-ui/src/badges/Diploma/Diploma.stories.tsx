@@ -59,9 +59,27 @@ const sheet = (args: React.ComponentProps<typeof Diploma>) => (
     <Diploma.Recipient>Alex Example</Diploma.Recipient>
     <Diploma.Text>for the learning goals reached in year 4, school year 2025–2026</Diploma.Text>
     <Diploma.Achievements>
-      <AchievementBadge achievement={timesTables} credential={awards[0]} emblem={<Calculator />} display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }} formatDate={longDate} />
-      <AchievementBadge achievement={reader} credential={awards[1]} emblem={<BookOpen />} display={{ shape: 'circle', tier: 'silver', caption: '10 books' }} formatDate={longDate} />
-      <AchievementBadge achievement={navigator} credential={awards[2]} emblem={<Compass />} display={{ shape: 'shield', caption: '2026' }} formatDate={longDate} />
+      <AchievementBadge
+        achievement={timesTables}
+        credential={awards[0]}
+        emblem={<Calculator />}
+        display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }}
+        formatDate={longDate}
+      />
+      <AchievementBadge
+        achievement={reader}
+        credential={awards[1]}
+        emblem={<BookOpen />}
+        display={{ shape: 'circle', tier: 'silver', caption: '10 books' }}
+        formatDate={longDate}
+      />
+      <AchievementBadge
+        achievement={navigator}
+        credential={awards[2]}
+        emblem={<Compass />}
+        display={{ shape: 'shield', caption: '2026' }}
+        formatDate={longDate}
+      />
     </Diploma.Achievements>
     <Diploma.Footer>
       <Diploma.Signature name="Sam Teacher" role="Class teacher" />
@@ -108,7 +126,9 @@ export const WithSeal: Story = {
   args: {
     sheet: 'a4',
     children: null,
-    seal: <AchievementBadgeArt display={{ shape: 'rosette', symbol: 'C' }} width={72} height={72} />,
+    seal: (
+      <AchievementBadgeArt display={{ shape: 'rosette', symbol: 'C' }} width={72} height={72} />
+    ),
   },
   render: (args) => sheet(args),
 };

@@ -23,7 +23,9 @@ describe('PlayToggle', () => {
 
   it('swaps its words for the labels it is given', () => {
     const labels = { play: 'Lecture', stop: 'Arrêt' };
-    const { rerender } = render(<PlayToggle playing={false} onPress={() => {}} labels={labels} testId="toggle" />);
+    const { rerender } = render(
+      <PlayToggle playing={false} onPress={() => {}} labels={labels} testId="toggle" />,
+    );
     expect(screen.getByTestId('toggle').textContent).toContain('Lecture');
 
     rerender(<PlayToggle playing onPress={() => {}} labels={labels} testId="toggle" />);

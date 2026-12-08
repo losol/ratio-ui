@@ -46,11 +46,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       style={{ width: size, height: size }}
     >
       {/* biome-ignore lint/a11y/noSvgWithoutTitle: inside the labelled role="meter", whose children are presentational */}
-      <svg
-        width={size}
-        height={size}
-        className="-rotate-90"
-      >
+      <svg width={size} height={size} className="-rotate-90">
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -81,11 +77,8 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
         />
       </svg>
       {children && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          {children}
-        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>
       )}
     </div>
   );
 };
-

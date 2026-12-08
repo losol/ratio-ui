@@ -7,12 +7,7 @@ import { cn } from '../../utils/cn';
 import type { Status } from '../../tokens/colors';
 
 /** Error type for semantic meaning */
-export type ErrorType =
-  | 'not-found'
-  | 'forbidden'
-  | 'server-error'
-  | 'network-error'
-  | 'generic';
+export type ErrorType = 'not-found' | 'forbidden' | 'server-error' | 'network-error' | 'generic';
 
 /** Props for {@link Error} */
 export interface ErrorProps {
@@ -36,7 +31,10 @@ const statusStyles: Record<Status, string> = {
 };
 
 /** Icon for each error type */
-function ErrorIcon({ type = 'generic', status = 'error' }: Readonly<{ type: ErrorType; status: Status; }>) {
+function ErrorIcon({
+  type = 'generic',
+  status = 'error',
+}: Readonly<{ type: ErrorType; status: Status }>) {
   const colorClass = statusStyles[status];
   const baseClass = 'w-12 h-12 mb-4';
 
@@ -136,18 +134,9 @@ function ErrorIcon({ type = 'generic', status = 'error' }: Readonly<{ type: Erro
 }
 
 /** Root component for error display */
-function Root({
-  status = 'error',
-  type = 'generic',
-  className,
-  children
-}: Readonly<ErrorProps>) {
+function Root({ status = 'error', type = 'generic', className, children }: Readonly<ErrorProps>) {
   return (
-    <div
-      className={cn('py-12 text-center', className)}
-      role="alert"
-      aria-live="polite"
-    >
+    <div className={cn('py-12 text-center', className)} role="alert" aria-live="polite">
       <div className="flex flex-col items-center">
         <ErrorIcon type={type} status={status} />
         {children}
@@ -159,60 +148,48 @@ function Root({
 /** Title slot */
 function Title({
   children,
-  className
+  className,
 }: Readonly<{
   children: React.ReactNode;
   className?: string;
 }>) {
-  return (
-    <h1 className={cn('text-2xl font-bold mb-4', className)}>
-      {children}
-    </h1>
-  );
+  return <h1 className={cn('text-2xl font-bold mb-4', className)}>{children}</h1>;
 }
 
 /** Description/message slot */
 function Description({
   children,
-  className
+  className,
 }: Readonly<{
   children: React.ReactNode;
   className?: string;
 }>) {
-  return (
-    <p className={cn('text-base mb-2 max-w-2xl', className)}>
-      {children}
-    </p>
-  );
+  return <p className={cn('text-base mb-2 max-w-2xl', className)}>{children}</p>;
 }
 
 /** Technical details slot (smaller, muted text) */
 function Details({
   children,
-  className
+  className,
 }: Readonly<{
   children: React.ReactNode;
   className?: string;
 }>) {
   return (
-    <div className={cn('text-sm text-(--text-muted) mb-6 max-w-2xl', className)}>
-      {children}
-    </div>
+    <div className={cn('text-sm text-(--text-muted) mb-6 max-w-2xl', className)}>{children}</div>
   );
 }
 
 /** Actions/buttons slot */
 function Actions({
   children,
-  className
+  className,
 }: Readonly<{
   children: React.ReactNode;
   className?: string;
 }>) {
   return (
-    <div className={cn('flex flex-wrap gap-4 justify-center mt-6', className)}>
-      {children}
-    </div>
+    <div className={cn('flex flex-wrap gap-4 justify-center mt-6', className)}>{children}</div>
   );
 }
 

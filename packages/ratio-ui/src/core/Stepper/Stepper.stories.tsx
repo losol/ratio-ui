@@ -47,25 +47,25 @@ const stepsWithDescriptions = [
     number: 1,
     label: 'Account Details',
     description: 'Verify your information',
-    status: 'complete' as const
+    status: 'complete' as const,
   },
   {
     number: 2,
     label: 'Select Products',
     description: 'Choose items to purchase',
-    status: 'current' as const
+    status: 'current' as const,
   },
   {
     number: 3,
     label: 'Payment Info',
     description: 'Enter billing details',
-    status: 'upcoming' as const
+    status: 'upcoming' as const,
   },
   {
     number: 4,
     label: 'Confirmation',
     description: 'Review and submit',
-    status: 'upcoming' as const
+    status: 'upcoming' as const,
   },
 ];
 
@@ -168,10 +168,7 @@ export const Interactive: Story = {
 
     return (
       <div className="space-y-6">
-        <Stepper
-          {...args}
-          currentStep={currentStep}
-        />
+        <Stepper {...args} currentStep={currentStep} />
 
         <div className="flex gap-2 justify-center">
           <button
@@ -206,25 +203,25 @@ export const RegistrationFlow: Story = {
         number: 1,
         label: 'Account',
         description: 'Verify your details',
-        status: 'complete' as const
+        status: 'complete' as const,
       },
       {
         number: 2,
         label: 'Products',
         description: 'Select course materials',
-        status: 'complete' as const
+        status: 'complete' as const,
       },
       {
         number: 3,
         label: 'Payment',
         description: 'Enter billing information',
-        status: 'current' as const
+        status: 'current' as const,
       },
       {
         number: 4,
         label: 'Confirm',
         description: 'Review and register',
-        status: 'upcoming' as const
+        status: 'upcoming' as const,
       },
     ],
     currentStep: 3,

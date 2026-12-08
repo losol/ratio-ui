@@ -72,7 +72,9 @@ export const Sheet: Story = {
           description="As you want it on the course list. 2–40 characters."
           placeholder="e.g. Kari Nordmann"
         />
-        <Button block size="lg">Enrol</Button>
+        <Button block size="lg">
+          Enrol
+        </Button>
       </Card.Body>
       <Card.Footer>
         <Lockup />
@@ -109,8 +111,8 @@ export const Worksheet: Story = {
             </Heading>
           </Heading.Group>
           <p className="m-0 text-(--text-muted)">
-            Ten problems: first the ones you got wrong today, then the ones with the fewest
-            marks. A problem that rusts counts one mark less.
+            Ten problems: first the ones you got wrong today, then the ones with the fewest marks. A
+            problem that rusts counts one mark less.
           </p>
           <Heading.Eyebrow className="mb-0">Or practise one table</Heading.Eyebrow>
           <ToggleButtonGroup

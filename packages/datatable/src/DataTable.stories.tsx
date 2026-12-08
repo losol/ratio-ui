@@ -91,17 +91,17 @@ const column = createColumnHelper<Manuscript>();
 const columns = [
   column.accessor('title', {
     header: 'Work',
-    cell: info => <span className="font-medium text-(--text)">{info.getValue()}</span>,
+    cell: (info) => <span className="font-medium text-(--text)">{info.getValue()}</span>,
   }),
   column.accessor('author', { header: 'Author' }),
   column.accessor('subject', { header: 'Subject' }),
   column.accessor('copies', {
     header: 'Copies',
-    cell: info => <Chip>{info.getValue().length}</Chip>,
+    cell: (info) => <Chip>{info.getValue().length}</Chip>,
   }),
   column.accessor('status', {
     header: 'Status',
-    cell: info => {
+    cell: (info) => {
       const { status, label } = STATUS[info.getValue()];
       return (
         <Badge variant="subtle" status={status}>
@@ -127,7 +127,9 @@ const expander = column.display({
       >
         <ChevronRight
           size={16}
-          className={row.getIsExpanded() ? 'rotate-90 transition-transform' : 'transition-transform'}
+          className={
+            row.getIsExpanded() ? 'rotate-90 transition-transform' : 'transition-transform'
+          }
         />
       </ActionButton>
     ) : null,
@@ -138,7 +140,7 @@ const copyList = (row: { original: Manuscript }) => (
     {row.original.copies.length === 0 ? (
       <span className="text-(--text-subtle)">No copy survives — known only from the Pinakes.</span>
     ) : (
-      row.original.copies.map(copy => (
+      row.original.copies.map((copy) => (
         <div key={`${copy.scriptorium}-${copy.year}`} className="flex gap-4 text-(--text-muted)">
           <span className="min-w-[12rem]">{copy.scriptorium}</span>
           <span>{copy.condition}</span>
@@ -257,11 +259,11 @@ export const ClickableRows: Story = {
           columns={[
             column.accessor('title', {
               header: 'Work',
-              cell: info => (
+              cell: (info) => (
                 <a
                   href={`#/manuscripts/${info.row.original.id}`}
                   className="font-medium text-(--primary) underline-offset-2 hover:underline"
-                  onClick={e => {
+                  onClick={(e) => {
                     e.preventDefault();
                     setOpened(info.getValue());
                   }}
@@ -272,7 +274,7 @@ export const ClickableRows: Story = {
             }),
             ...columns.slice(1),
           ]}
-          onRowClick={row => setOpened(row.original.title)}
+          onRowClick={(row) => setOpened(row.original.title)}
         />
         <p className="text-sm text-(--text-muted)">
           {opened ? `Opened: ${opened}` : 'Click a row, or the work’s link.'}

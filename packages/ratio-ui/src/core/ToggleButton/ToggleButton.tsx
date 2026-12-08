@@ -5,7 +5,10 @@
 'use client';
 
 import type React from 'react';
-import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
+import {
+  ToggleButton as AriaToggleButton,
+  type ToggleButtonProps as AriaToggleButtonProps,
+} from 'react-aria-components';
 import { cn } from '../../utils/cn';
 
 export type ToggleButtonSize = 'sm' | 'md' | 'lg';
@@ -82,7 +85,8 @@ const variantStyles = {
   primary: {
     base: 'border-2 border-border-1 bg-card',
     hover: 'hover:bg-card-hover',
-    selected: 'border-(--primary) bg-(--primary) text-(--text-on-primary) shadow-(--control-shadow-strong)',
+    selected:
+      'border-(--primary) bg-(--primary) text-(--text-on-primary) shadow-(--control-shadow-strong)',
     pressed: 'pressed:scale-95',
   },
   outline: {
@@ -113,8 +117,7 @@ const variantStyles = {
  */
 const PILL_VARIANTS = ['segmented', 'chip', 'tint'] as const;
 type PillVariant = (typeof PILL_VARIANTS)[number];
-const isPill = (v: string): v is PillVariant =>
-  (PILL_VARIANTS as readonly string[]).includes(v);
+const isPill = (v: string): v is PillVariant => (PILL_VARIANTS as readonly string[]).includes(v);
 
 export const ToggleButton: React.FC<ToggleButtonProps> = ({
   variant = 'default',
@@ -138,7 +141,9 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
             variant === 'tint'
               ? cn(
                   'text-(--text)',
-                  isSelected ? 'border-(--toggle-tint-border) bg-(--toggle-tint-bg)' : 'border-border-2',
+                  isSelected
+                    ? 'border-(--toggle-tint-border) bg-(--toggle-tint-bg)'
+                    : 'border-border-2',
                 )
               : cn(
                   isSelected ? 'text-(--text-on-primary) bg-(--primary)' : 'text-(--text-muted)',

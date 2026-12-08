@@ -66,8 +66,6 @@ export const ratioRenderers: MarkdownRenderers = {
   tableHead: ({ children, ...props }) => <Table.Header {...props}>{children}</Table.Header>,
   tableBody: ({ children, ...props }) => <Table.Body {...props}>{children}</Table.Body>,
   tableRow: ({ children, ...props }) => <Table.Row {...props}>{children}</Table.Row>,
-  tableHeadCell: ({ children, ...props }) => (
-    <Table.HeadCell {...props}>{children}</Table.HeadCell>
-  ),
+  tableHeadCell: ({ children, ...props }) => <Table.HeadCell {...props}>{children}</Table.HeadCell>,
   tableCell: ({ children, ...props }) => <Table.Cell {...props}>{children}</Table.Cell>,
 };

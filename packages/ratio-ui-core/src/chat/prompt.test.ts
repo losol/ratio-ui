@@ -23,7 +23,9 @@ describe('promptStatus', () => {
   });
 
   it('is answered once there is a response', () => {
-    expect(promptStatus({ ...confirm, response: { kind: 'confirm', accepted: false } })).toBe('answered');
+    expect(promptStatus({ ...confirm, response: { kind: 'confirm', accepted: false } })).toBe(
+      'answered',
+    );
   });
 
   it('lets a status outrank the response', () => {
@@ -37,11 +39,17 @@ describe('promptStatus', () => {
 describe('describePromptResponse', () => {
   it("uses the renderer's labels for a confirm that brings none", () => {
     expect(describePromptResponse(confirm, { kind: 'confirm', accepted: true }, labels)).toBe('OK');
-    expect(describePromptResponse(confirm, { kind: 'confirm', accepted: false }, labels)).toBe('Cancel');
+    expect(describePromptResponse(confirm, { kind: 'confirm', accepted: false }, labels)).toBe(
+      'Cancel',
+    );
   });
 
   it("prefers the prompt's own labels", () => {
-    const own: ChatConfirmPrompt = { kind: 'confirm', confirmLabel: 'Delete', declineLabel: 'Keep' };
+    const own: ChatConfirmPrompt = {
+      kind: 'confirm',
+      confirmLabel: 'Delete',
+      declineLabel: 'Keep',
+    };
     expect(describePromptResponse(own, { kind: 'confirm', accepted: true }, labels)).toBe('Delete');
     expect(describePromptResponse(own, { kind: 'confirm', accepted: false }, labels)).toBe('Keep');
   });
@@ -53,11 +61,15 @@ describe('describePromptResponse', () => {
 
   it("names a choice by its options' labels", () => {
     expect(describePromptResponse(rooms, { kind: 'choice', values: ['b'] }, labels)).toBe('Room B');
-    expect(describePromptResponse(rooms, { kind: 'choice', values: ['a', 'b'] }, labels)).toBe('Room A, Room B');
+    expect(describePromptResponse(rooms, { kind: 'choice', values: ['a', 'b'] }, labels)).toBe(
+      'Room A, Room B',
+    );
   });
 
   it('shows a value with no option as it is', () => {
-    expect(describePromptResponse(rooms, { kind: 'choice', values: ['a', 'gone'] }, labels)).toBe('Room A, gone');
+    expect(describePromptResponse(rooms, { kind: 'choice', values: ['a', 'gone'] }, labels)).toBe(
+      'Room A, gone',
+    );
   });
 
   it('says a dismissed prompt was skipped, whatever its kind', () => {

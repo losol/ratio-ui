@@ -7,6 +7,6 @@ export default defineReactLibConfig({
     '@eventuras/markdown-react',
     '@eventuras/ratio-ui',
     // for deep imports..:
-    /^@eventuras\/ratio-ui\//
+    /^@eventuras\/ratio-ui\//,
   ],
 });

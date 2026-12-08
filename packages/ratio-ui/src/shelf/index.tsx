@@ -27,7 +27,14 @@ ShelfShell.displayName = 'Shelf';
  */
 export const Shelf = Object.assign(ShelfShell, { Group: ShelfGroup, Tile: ShelfTile });
 
-export type { ShelfProps, ShelfGroupProps, ShelfTileProps, ShelfLabels, ShelfShape, ShelfTileLayout } from './Shelf';
+export type {
+  ShelfProps,
+  ShelfGroupProps,
+  ShelfTileProps,
+  ShelfLabels,
+  ShelfShape,
+  ShelfTileLayout,
+} from './Shelf';
 export type { ShelfItem, ShelfOver, ShelfPoint, ShelfSize, ShelfVia } from './shelfDrag';
 export { useShelfSurface } from './useShelfSurface';
 export type { UseShelfSurfaceOptions, UseShelfSurfaceResult } from './useShelfSurface';

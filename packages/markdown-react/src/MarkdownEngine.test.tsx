@@ -4,11 +4,7 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import rehypeRaw from 'rehype-raw';
-import {
-  MarkdownEngine,
-  type MarkdownRenderers,
-  type MarkdownCodeBlockProps,
-} from './index';
+import { MarkdownEngine, type MarkdownRenderers, type MarkdownCodeBlockProps } from './index';
 
 // A minimal plain-HTML renderer set — the engine must be fully usable
 // without any design system.
@@ -63,7 +59,9 @@ describe('MarkdownEngine', () => {
     expect(container.textContent).toContain('go');
 
     rerender(engine({ markdown: md, allowExternalLinks: true }));
-    expect(screen.getByRole('link', { name: 'go' }).getAttribute('href')).toBe('https://example.com');
+    expect(screen.getByRole('link', { name: 'go' }).getAttribute('href')).toBe(
+      'https://example.com',
+    );
   });
 
   it('runs sanitization after consumer rehype plugins', () => {
@@ -71,7 +69,7 @@ describe('MarkdownEngine', () => {
       engine({
         markdown: '<div onclick="alert(1)">X</div><script>alert(2)</script>',
         rehypePlugins: [rehypeRaw],
-      })
+      }),
     );
     expect(screen.getByText('X')).not.toBeNull();
     expect(container.querySelector('[onclick]')).toBeNull();
@@ -109,9 +107,7 @@ describe('MarkdownEngine', () => {
   });
 
   it('forwards sanitized ids so GFM footnote anchors survive', () => {
-    const { container } = render(
-      engine({ markdown: 'Text[^1]\n\n[^1]: The note.' })
-    );
+    const { container } = render(engine({ markdown: 'Text[^1]\n\n[^1]: The note.' }));
     // Prefix-agnostic: gfm + sanitize each clobber-prefix the id. What matters
     // is that the renderer received and rendered it.
     expect(container.querySelector('a[id*="fnref"]')).not.toBeNull();
@@ -148,15 +144,15 @@ describe('MarkdownEngine', () => {
           tableHeadCell: tagged('tableHeadCell', 'th'),
           tableCell: tagged('tableCell', 'td'),
         }}
-      />
+      />,
     );
     for (const slot of ['table', 'tableHead', 'tableBody', 'tableRow']) {
       expect(container.querySelector(`[data-slot="${slot}"]`)).not.toBeNull();
     }
     const heads = container.querySelectorAll<HTMLElement>('th[data-slot="tableHeadCell"]');
     const cells = container.querySelectorAll<HTMLElement>('td[data-slot="tableCell"]');
-    expect([...heads].map(h => h.style.textAlign)).toEqual(['left', 'center', 'right']);
-    expect([...cells].map(c => c.style.textAlign)).toEqual(['left', 'center', 'right']);
+    expect([...heads].map((h) => h.style.textAlign)).toEqual(['left', 'center', 'right']);
+    expect([...cells].map((c) => c.style.textAlign)).toEqual(['left', 'center', 'right']);
   });
 
   it('keeps rendered elements mounted when the engine renders again', () => {

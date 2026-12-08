@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
-import { type RefObject, useRef } from 'react'
+import { type RefObject, useRef } from 'react';
 
 interface SheetDragOptions {
   /** The sheet panel to move while dragging. */
@@ -78,7 +78,7 @@ export function useSheetDrag({ sheetRef, side, onDismiss }: SheetDragOptions) {
     if (!dragging.current || !sheet) return;
     dragging.current = false;
     const a = along(e.clientY);
-    const recent = samples.current.filter(s => e.timeStamp - s.t <= VELOCITY_WINDOW);
+    const recent = samples.current.filter((s) => e.timeStamp - s.t <= VELOCITY_WINDOW);
     const first = recent[0] ?? { t: e.timeStamp - 1, y: e.clientY };
     const dt = Math.max(1, e.timeStamp - first.t);
     const travelled = side === 'bottom' ? e.clientY - first.y : first.y - e.clientY;

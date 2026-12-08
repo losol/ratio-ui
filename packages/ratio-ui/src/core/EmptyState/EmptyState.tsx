@@ -10,8 +10,7 @@ export type EmptyStateSize = 'sm' | 'md';
 
 // `title` is omitted from the DOM attributes and redefined below: the native
 // one is a tooltip string, and an empty state's title is its headline.
-export interface EmptyStateProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /**
    * Leading icon — pass a sized element, e.g. `<ScrollText size={28} />`
    * (20 suits `sm`). Decorative: the title carries the meaning.

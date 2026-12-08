@@ -94,6 +94,9 @@ export const OnASheet: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Approved', { selector: '.ratio-stamp' })).toHaveAttribute('aria-hidden', 'true');
+    await expect(canvas.getByText('Approved', { selector: '.ratio-stamp' })).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   },
 };

@@ -55,7 +55,8 @@ for (const dir of [join(pkgRoot, 'src'), ...scanDirs]) {
 const blank = (s) => s.replace(/[^\n]/g, ' ');
 const stripComments = (text, isCss) => {
   let out = text.replace(/\/\*[\s\S]*?\*\//g, blank);
-  if (!isCss) out = out.replace(/(^|[^:'"`\\])\/\/.*$/gm, (m, pre) => pre + blank(m.slice(pre.length)));
+  if (!isCss)
+    out = out.replace(/(^|[^:'"`\\])\/\/.*$/gm, (m, pre) => pre + blank(m.slice(pre.length)));
   return out;
 };
 
@@ -70,9 +71,11 @@ for (const { isCss, text } of scanned) {
     for (const m of text.matchAll(/(?:^|[\s;{(])(--[a-zA-Z0-9-]+)\s*:/g)) defined.add(m[1]);
     for (const m of text.matchAll(/@property\s+(--[a-zA-Z0-9-]+)/g)) defined.add(m[1]);
   } else {
-    for (const m of text.matchAll(/['"`](--[a-zA-Z0-9-]+)['"`]\s*(?:as\s+[^\]:]+)?\]?\s*:/g)) defined.add(m[1]);
+    for (const m of text.matchAll(/['"`](--[a-zA-Z0-9-]+)['"`]\s*(?:as\s+[^\]:]+)?\]?\s*:/g))
+      defined.add(m[1]);
     for (const m of text.matchAll(/\[(--[a-zA-Z0-9-]+):/g)) defined.add(m[1]);
-    for (const m of text.matchAll(/setProperty\(\s*['"`](--[a-zA-Z0-9-]+)['"`]/g)) defined.add(m[1]);
+    for (const m of text.matchAll(/setProperty\(\s*['"`](--[a-zA-Z0-9-]+)['"`]/g))
+      defined.add(m[1]);
   }
 }
 
@@ -87,12 +90,15 @@ for (const { file, isCss, text } of scanned) {
     for (const m of line.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*\)/g)) refs.push(m[1]);
     if (!isCss) {
       // Tailwind v4 shorthand: `bg-(--x)`, `text-(length:--x)`.
-      for (const m of line.matchAll(/[a-z0-9\]]-\((?:[a-z-]+:)?(--[a-zA-Z0-9-]+)\)/g)) refs.push(m[1]);
+      for (const m of line.matchAll(/[a-z0-9\]]-\((?:[a-z-]+:)?(--[a-zA-Z0-9-]+)\)/g))
+        refs.push(m[1]);
     }
     for (const name of refs) {
       if (defined.has(name) || ALLOWED.has(name) || isTailwindInternal(name)) continue;
       violations++;
-      console.error(`${relative(process.cwd(), file)}:${i + 1}  ${name} is not defined and has no fallback`);
+      console.error(
+        `${relative(process.cwd(), file)}:${i + 1}  ${name} is not defined and has no fallback`,
+      );
     }
   });
 }

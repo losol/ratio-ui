@@ -50,9 +50,19 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
   vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden);
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
-    setTransform() {}, clearRect: clear, save() {}, restore() {}, rotate() {}, scale() {},
+    setTransform() {},
+    clearRect: clear,
+    save() {},
+    restore() {},
+    rotate() {},
+    scale() {},
     translate: (x: number, y: number) => draws.push([x, y]),
-    beginPath() {}, arc() {}, fill() {}, fillRect() {}, lineTo() {}, closePath() {},
+    beginPath() {},
+    arc() {},
+    fill() {},
+    fillRect() {},
+    lineTo() {},
+    closePath() {},
   } as unknown as CanvasRenderingContext2D);
 });
 
@@ -167,7 +177,7 @@ describe('ambient playback lifecycle', () => {
     expect(overlay()).toBeNull();
   });
 
-  it.each(['reduced', 'none'])('stops a running field when motion becomes %s', async setting => {
+  it.each(['reduced', 'none'])('stops a running field when motion becomes %s', async (setting) => {
     const handle = start(snow);
     advance();
     if (setting === 'reduced') reduced = true;
@@ -182,7 +192,9 @@ describe('ambient playback lifecycle', () => {
   it('cleans up the useFx-owned ambient run on unmount', async () => {
     const { result, unmount } = renderHook(() => useFx());
     let handle!: FxPlayback;
-    act(() => { handle = result.current(snow); });
+    act(() => {
+      handle = result.current(snow);
+    });
     expect(overlay()).not.toBeNull();
     unmount();
     await handle.finished;

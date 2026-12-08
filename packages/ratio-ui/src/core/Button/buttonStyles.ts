@@ -13,12 +13,9 @@
 // SplitButton, …) get token-driven chrome — shadow + press feedback live
 // in --button-* tokens (see Button.css), so there's no active:scale
 // utility here that would compete with them.
-const ANIMATION_CLASSES = [
-  'ratio-button',
-  'transition-all',
-  'duration-200',
-  'ease-in-out',
-].join(' ');
+const ANIMATION_CLASSES = ['ratio-button', 'transition-all', 'duration-200', 'ease-in-out'].join(
+  ' ',
+);
 
 export const buttonStyles = {
   primary: `border border-transparent font-medium bg-(--primary) hover:opacity-90 text-(--text-on-primary) rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
@@ -30,7 +27,8 @@ export const buttonStyles = {
   secondary:
     `border border-border-1 font-medium text-(--text-dark) dark:text-(--text-light) bg-card hover:bg-card-hover hover:border-border-2 ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  light: `font-medium bg-primary-100 text-(--text-dark) dark:text-(--text-light) hover:bg-primary-200 dark:bg-primary-800 dark:hover:bg-primary-700 ` +
+  light:
+    `font-medium bg-primary-100 text-(--text-dark) dark:text-(--text-light) hover:bg-primary-200 dark:bg-primary-800 dark:hover:bg-primary-700 ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
   text: `font-medium bg-transparent hover:bg-primary-200/20 rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
   outline:

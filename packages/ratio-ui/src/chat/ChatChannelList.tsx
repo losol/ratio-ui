@@ -121,9 +121,9 @@ export const ChatChannelList: React.FC<ChatChannelListProps> = ({
     onAction={onSelect}
     currentPath={currentPath}
     LinkComponent={LinkComponent}
-    groups={sections.map(section => ({
+    groups={sections.map((section) => ({
       label: section.label,
-      items: section.rooms.map(room => {
+      items: section.rooms.map((room) => {
         const active = room.href ? samePath(room.href, currentPath) : room.id === activeId;
         return {
           id: room.id,
@@ -146,7 +146,9 @@ function roomGlyph(room: ChatRoom, active: boolean): React.ReactNode {
   if (room.kind === 'dm') return <ChatPresenceDot presence={room.presence ?? 'online'} />;
   if (room.kind === 'group') return <Users size={14} className="text-(--text-subtle)" />;
   return (
-    <span className={active ? `${GLYPH} text-(--primary)` : `${GLYPH} text-(--text-subtle)`}>#</span>
+    <span className={active ? `${GLYPH} text-(--primary)` : `${GLYPH} text-(--text-subtle)`}>
+      #
+    </span>
   );
 }
 
@@ -167,7 +169,9 @@ function roomTrailing(room: ChatRoom, labels: Required<ChatChannelListLabels>): 
           // The badge shows one thing; the label says both.
           label={
             room.unread
-              ? [labels.unread(room.unread), room.mention && labels.mention].filter(Boolean).join(', ')
+              ? [labels.unread(room.unread), room.mention && labels.mention]
+                  .filter(Boolean)
+                  .join(', ')
               : labels.mention
           }
         />

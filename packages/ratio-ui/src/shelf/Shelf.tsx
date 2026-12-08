@@ -4,7 +4,15 @@
 
 'use client';
 
-import React, { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 import { Lock } from '../icons';
@@ -150,7 +158,8 @@ export function ShelfRoot({
   const dragClick = useRef(false);
 
   // The same words twice are still news: a no-break space makes them new text.
-  const announce = (message: string) => setSaid((prev) => (prev === message ? `${message}\u00a0` : message));
+  const announce = (message: string) =>
+    setSaid((prev) => (prev === message ? `${message}\u00a0` : message));
 
   const added = (item: ShelfItem, via: ShelfVia) => {
     notifyShelfAdd(item, via);
@@ -172,7 +181,8 @@ export function ShelfRoot({
     const box = tileEl.getBoundingClientRect();
     const grab = { x: e.clientX - box.left, y: e.clientY - box.top };
     const start = { x: e.clientX, y: e.clientY };
-    const layout: ShelfTileLayout = getComputedStyle(tileEl).flexDirection === 'column' ? 'stacked' : 'inline';
+    const layout: ShelfTileLayout =
+      getComputedStyle(tileEl).flexDirection === 'column' ? 'stacked' : 'inline';
     let dragging = false;
     let target: SurfaceEntry | null = null;
 
@@ -210,7 +220,14 @@ export function ShelfRoot({
         dragging = true;
       }
       ev.preventDefault();
-      setGhost({ visual, layout, width: box.width, height: box.height, x: ev.clientX - grab.x, y: ev.clientY - grab.y });
+      setGhost({
+        visual,
+        layout,
+        width: box.width,
+        height: box.height,
+        x: ev.clientX - grab.x,
+        y: ev.clientY - grab.y,
+      });
       hover(surfaceAt(ev.clientX, ev.clientY), ev.clientX, ev.clientY);
     }
 
@@ -220,7 +237,8 @@ export function ShelfRoot({
       if (!dragging) return end();
       const at = surfaceAt(ev.clientX, ev.clientY);
       end();
-      if (at && at.onDrop(item, pointIn(at.el, ev.clientX, ev.clientY)) !== false) added(item, 'drag');
+      if (at && at.onDrop(item, pointIn(at.el, ev.clientX, ev.clientY)) !== false)
+        added(item, 'drag');
       else announce(latest.current.text.cancelled(item));
     }
 
@@ -309,7 +327,11 @@ export function ShelfRoot({
             aria-hidden
             className="shelf-ghost"
             data-testid={testId ? `${testId}-ghost` : undefined}
-            style={{ width: ghost.width, height: ghost.height, transform: `translate(${ghost.x}px, ${ghost.y}px)` }}
+            style={{
+              width: ghost.width,
+              height: ghost.height,
+              transform: `translate(${ghost.x}px, ${ghost.y}px)`,
+            }}
           >
             <div className="shelf-tile shelf-ghost-tile" data-layout={ghost.layout}>
               {ghost.visual}
@@ -333,7 +355,11 @@ export interface ShelfGroupProps {
 export function ShelfGroup({ title, className, children }: Readonly<ShelfGroupProps>) {
   const titleId = useId();
   return (
-    <div role="group" aria-labelledby={title ? titleId : undefined} className={cn('shelf-group', className)}>
+    <div
+      role="group"
+      aria-labelledby={title ? titleId : undefined}
+      className={cn('shelf-group', className)}
+    >
       {title && (
         <div id={titleId} className="shelf-group-title">
           {title}
@@ -371,7 +397,16 @@ export interface ShelfTileProps {
 }
 
 /** A thing on the shelf. Tap, Enter or drag it onto a surface. */
-export function ShelfTile({ id, name, picture, count, locked, size, children, className }: Readonly<ShelfTileProps>) {
+export function ShelfTile({
+  id,
+  name,
+  picture,
+  count,
+  locked,
+  size,
+  children,
+  className,
+}: Readonly<ShelfTileProps>) {
   const ctx = useContext(ShelfContext);
   if (!ctx) throw new Error('[ratio-ui] Shelf.Tile must be rendered inside a Shelf.');
   const reasonId = useId();

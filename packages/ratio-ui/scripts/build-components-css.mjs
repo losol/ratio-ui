@@ -21,7 +21,12 @@ const src = (file) => join(pkgRoot, 'src', file);
 
 // Optimised but not minified, the way Vite's Tailwind plugin builds ratio-ui.css.
 const compile = async (file) =>
-  (await postcss([tailwindcss({ optimize: { minify: false } })]).process(readFileSync(src(file), 'utf8'), { from: src(file) })).css;
+  (
+    await postcss([tailwindcss({ optimize: { minify: false } })]).process(
+      readFileSync(src(file), 'utf8'),
+      { from: src(file) },
+    )
+  ).css;
 
 const bundled = readFileSync(join(pkgRoot, 'dist/ratio-ui.css'), 'utf8');
 const [full, components] = await Promise.all([compile('ratio-ui.css'), compile('components.css')]);

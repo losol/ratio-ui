@@ -82,7 +82,12 @@ const CLIENT_ONLY_REACT = new Set([
 ]);
 
 /** Packages whose modules import `client-only`. */
-const CLIENT_ONLY_PACKAGES = [/^react-aria-components(\/|$)/, /^react-aria(\/|$)/, /^@react-aria\//, /^@react-stately\//];
+const CLIENT_ONLY_PACKAGES = [
+  /^react-aria-components(\/|$)/,
+  /^react-aria(\/|$)/,
+  /^@react-aria\//,
+  /^@react-stately\//,
+];
 
 /** JSX runtime factories: their first argument is an element type. */
 const JSX_FACTORIES = new Set(['jsx', 'jsxs', 'jsxDEV', 'createElement']);
@@ -165,7 +170,11 @@ function passesThrough(node, parent) {
       return parent.operator === '===' || parent.operator === '!==';
     // Object.assign(Shell, { Item: TabItem }) — a compound static.
     case 'Property':
-      return parent.value === node && !parent.computed && /^[A-Z]/.test(parent.key.name ?? parent.key.value ?? '');
+      return (
+        parent.value === node &&
+        !parent.computed &&
+        /^[A-Z]/.test(parent.key.name ?? parent.key.value ?? '')
+      );
     default:
       return false;
   }
@@ -184,7 +193,9 @@ function check(info) {
     if (stmt.type !== 'ImportDeclaration') continue;
     const spec = stmt.source.value;
     if (CLIENT_ONLY_PACKAGES.some((re) => re.test(spec))) {
-      problems.push(`${where(stmt)}  imports ${spec} without 'use client' (it imports "client-only")`);
+      problems.push(
+        `${where(stmt)}  imports ${spec} without 'use client' (it imports "client-only")`,
+      );
       continue;
     }
     if (spec === 'react') {
@@ -198,15 +209,25 @@ function check(info) {
     const target = resolveSpecifier(info.file, spec);
     if (!target || !load(target).client) continue;
     for (const s of stmt.specifiers) {
-      const imported = s.type === 'ImportSpecifier' ? s.imported.name : s.type === 'ImportDefaultSpecifier' ? 'default' : '*';
+      const imported =
+        s.type === 'ImportSpecifier'
+          ? s.imported.name
+          : s.type === 'ImportDefaultSpecifier'
+            ? 'default'
+            : '*';
       clientBindings.set(s.local.name, `${imported} from ${relative(DIST, target)}`);
     }
   }
   // export { x } from 'react-aria-components' re-exports
   for (const stmt of info.ast.body) {
-    if ((stmt.type === 'ExportNamedDeclaration' || stmt.type === 'ExportAllDeclaration') && stmt.source) {
+    if (
+      (stmt.type === 'ExportNamedDeclaration' || stmt.type === 'ExportAllDeclaration') &&
+      stmt.source
+    ) {
       if (CLIENT_ONLY_PACKAGES.some((re) => re.test(stmt.source.value))) {
-        problems.push(`${where(stmt)}  re-exports ${stmt.source.value} without 'use client' (it imports "client-only")`);
+        problems.push(
+          `${where(stmt)}  re-exports ${stmt.source.value} without 'use client' (it imports "client-only")`,
+        );
       }
     }
   }
@@ -220,7 +241,9 @@ function check(info) {
       /^(React|react|React\d*|import_react\d*)$/.test(node.object.name) &&
       CLIENT_ONLY_REACT.has(node.property.name)
     ) {
-      problems.push(`${where(node)}  uses ${node.object.name}.${node.property.name} without 'use client'`);
+      problems.push(
+        `${where(node)}  uses ${node.object.name}.${node.property.name} without 'use client'`,
+      );
     }
     // jsx('input', { onChange: (e) => … }) — a handler created on the server
     // cannot be serialised, so the prerender fails.
@@ -232,10 +255,22 @@ function check(info) {
       problems.push(`${where(node)}  creates an ${node.key.name} handler without 'use client'`);
     }
     if (node.type !== 'Identifier' || !clientBindings.has(node.name)) return;
-    if (!parent || parent.type === 'ImportSpecifier' || parent.type === 'ImportDefaultSpecifier' || parent.type === 'ImportNamespaceSpecifier') return;
+    if (
+      !parent ||
+      parent.type === 'ImportSpecifier' ||
+      parent.type === 'ImportDefaultSpecifier' ||
+      parent.type === 'ImportNamespaceSpecifier'
+    )
+      return;
     // Property keys and member names are not references.
     if (parent.type === 'MemberExpression' && parent.property === node && !parent.computed) return;
-    if (parent.type === 'Property' && parent.key === node && !parent.computed && parent.value !== node) return;
+    if (
+      parent.type === 'Property' &&
+      parent.key === node &&
+      !parent.computed &&
+      parent.value !== node
+    )
+      return;
     if (passesThrough(node, parent)) return;
     problems.push(
       `${where(node)}  reads ${node.name} (${clientBindings.get(node.name)}) as a value; on the server it is a client reference`,
@@ -268,14 +303,16 @@ for (const entry of entries()) {
 const bad = [...failures.values()].filter((f) => f.problems.length);
 if (bad.length) {
   const count = bad.reduce((n, f) => n + f.problems.length, 0);
-  console.error(`\n✖ ${count} server-graph problem(s) in ${bad.length} module(s) reachable from a Server Component:\n`);
+  console.error(
+    `\n✖ ${count} server-graph problem(s) in ${bad.length} module(s) reachable from a Server Component:\n`,
+  );
   for (const f of bad) {
     for (const p of f.problems) console.error(`    ${p}`);
     console.error(`      reached from: ${[...f.entries].join(', ')}\n`);
   }
   console.error(
     "  Mark the module 'use client', move the client part into a `.client.tsx` leaf,\n" +
-      "  or move shared constants into a module without the directive (see core/Button/buttonStyles.ts).\n",
+      '  or move shared constants into a module without the directive (see core/Button/buttonStyles.ts).\n',
   );
   process.exit(1);
 }

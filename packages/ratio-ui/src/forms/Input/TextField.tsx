@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
-import type {
-  InputHTMLAttributes,
-  TextareaHTMLAttributes,
-} from 'react';
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import type { InputFieldProps } from './InputProps';
 import { formStyles } from '../styles/formStyles';
 import { Label } from '../common/Label';
@@ -143,22 +140,14 @@ export function TextField({
       {...commonProps}
     />
   ) : (
-    <input
-      ref={forwardedRef as React.Ref<HTMLInputElement>}
-      type={type}
-      {...commonProps}
-    />
+    <input ref={forwardedRef as React.Ref<HTMLInputElement>} type={type} {...commonProps} />
   );
 
   const copyValue = rest.value ?? rest.defaultValue ?? '';
   const fieldControl = showCopyToClipboard ? (
     <div className="relative">
       {inputElement}
-      <span
-        className={`absolute right-1 ${
-          multiline ? 'top-1' : 'inset-y-0 flex items-center'
-        }`}
-      >
+      <span className={`absolute right-1 ${multiline ? 'top-1' : 'inset-y-0 flex items-center'}`}>
         <CopyButton
           value={String(copyValue)}
           size="sm"

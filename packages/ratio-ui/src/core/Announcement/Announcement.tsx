@@ -317,11 +317,7 @@ AnnouncementRule.displayName = 'Announcement.Rule';
  * The 4:3 picture slot of a `banner`, 104×78 — a portrait, a flag, a place.
  * Photographic, never an illustration. `alt` is required.
  */
-const AnnouncementImage: React.FC<AnnouncementImageProps> = ({
-  alt,
-  className,
-  ...rest
-}) => (
+const AnnouncementImage: React.FC<AnnouncementImageProps> = ({ alt, className, ...rest }) => (
   <img
     alt={alt}
     className={cn('h-19.5 w-26 shrink-0 rounded-lg object-cover', className)}

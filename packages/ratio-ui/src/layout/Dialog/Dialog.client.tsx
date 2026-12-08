@@ -81,7 +81,7 @@ export const DialogRoot = ({
   return (
     <ModalOverlay
       isOpen={isOpen}
-      onOpenChange={open => {
+      onOpenChange={(open) => {
         if (!open) onClose();
       }}
       isDismissable={isDismissable}
@@ -147,11 +147,7 @@ export function DialogHeading({ children, className }: Readonly<DialogSlotProps>
       level={3}
       // m-0 keeps the global h1-h3 rhythm margins out of the panel; outside a
       // Header the heading pads itself so bare Heading+Content still works.
-      className={cn(
-        'm-0 text-(--text)',
-        !inHeader && 'px-5 pt-4 pb-2 md:px-6 md:pt-5',
-        className,
-      )}
+      className={cn('m-0 text-(--text)', !inHeader && 'px-5 pt-4 pb-2 md:px-6 md:pt-5', className)}
     >
       {children}
     </AriaHeading>

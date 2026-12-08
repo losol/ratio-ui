@@ -24,18 +24,21 @@ export const WithStatPanel: Story = {
       <Hero.Main>
         <Hero.Eyebrow>A knowledge platform</Hero.Eyebrow>
         <Hero.Title>
-          Build something{' '}
-          <em className="font-serif text-(--primary)">considered</em>,{' '}
+          Build something <em className="font-serif text-(--primary)">considered</em>,{' '}
           <em className="font-serif text-(--accent)">curated</em>, and worth coming back to.
         </Hero.Title>
         <Hero.Lead>
-          A place for long-form articles, study guides, and editorial collections — with the
-          tooling to organize them, the typography to make them read, and the design system to
-          keep it all consistent.
+          A place for long-form articles, study guides, and editorial collections — with the tooling
+          to organize them, the typography to make them read, and the design system to keep it all
+          consistent.
         </Hero.Lead>
         <Hero.Actions>
-          <Button variant="primary" size="lg">Browse the library</Button>
-          <Button variant="outline" size="lg">Read the manifesto</Button>
+          <Button variant="primary" size="lg">
+            Browse the library
+          </Button>
+          <Button variant="outline" size="lg">
+            Read the manifesto
+          </Button>
         </Hero.Actions>
       </Hero.Main>
       <Hero.Side>
@@ -74,18 +77,20 @@ export const SingleColumn: Story = {
       <Hero.Main>
         <Hero.Eyebrow>The reading room</Hero.Eyebrow>
         <Hero.Title>
-          Find knowledge —{' '}
-          <em className="font-serif text-(--primary)">considered</em>,{' '}
+          Find knowledge — <em className="font-serif text-(--primary)">considered</em>,{' '}
           <em className="font-serif text-(--accent)">measured</em>, ours.
         </Hero.Title>
         <Hero.Lead>
-          A design system built on clarity, proportion, and composable components. Use it to
-          build editorial surfaces, knowledge bases, and reading-first interfaces that hold up
-          under use.
+          A design system built on clarity, proportion, and composable components. Use it to build
+          editorial surfaces, knowledge bases, and reading-first interfaces that hold up under use.
         </Hero.Lead>
         <Hero.Actions>
-          <Button variant="primary" size="lg">Start reading</Button>
-          <Button variant="outline" size="lg">View the source</Button>
+          <Button variant="primary" size="lg">
+            Start reading
+          </Button>
+          <Button variant="outline" size="lg">
+            View the source
+          </Button>
         </Hero.Actions>
       </Hero.Main>
     </Hero>
@@ -103,16 +108,19 @@ export const DarkSurface: Story = {
       <Hero.Main>
         <Hero.Eyebrow>The winter issue</Hero.Eyebrow>
         <Hero.Title>
-          Slow knowledge for{' '}
-          <em className="font-serif text-(--accent)">long evenings</em>.
+          Slow knowledge for <em className="font-serif text-(--accent)">long evenings</em>.
         </Hero.Title>
         <Hero.Lead>
-          Twelve essays on memory, attention, and the practice of reading — selected for the
-          months when the light fades early and there's time to sit with a thought.
+          Twelve essays on memory, attention, and the practice of reading — selected for the months
+          when the light fades early and there's time to sit with a thought.
         </Hero.Lead>
         <Hero.Actions>
-          <Button variant="primary" size="lg">Open the issue</Button>
-          <Button variant="outline" size="lg">Subscribe</Button>
+          <Button variant="primary" size="lg">
+            Open the issue
+          </Button>
+          <Button variant="outline" size="lg">
+            Subscribe
+          </Button>
         </Hero.Actions>
       </Hero.Main>
     </Hero>
@@ -141,12 +149,11 @@ export const Memorial: Story = {
         <Hero.Main>
           <Hero.Eyebrow className="text-(--text-subtle)">In memoriam</Hero.Eyebrow>
           <Hero.Title className="text-(--text)">
-            Marie Curie{' '}
-            <em className="font-serif text-(--text-muted)">1867–1934</em>
+            Marie Curie <em className="font-serif text-(--text-muted)">1867–1934</em>
           </Hero.Title>
           <Hero.Lead>
-            Her notebooks are still radioactive, and still read. The condolence book is open in
-            the reading room this week.
+            Her notebooks are still radioactive, and still read. The condolence book is open in the
+            reading room this week.
           </Hero.Lead>
         </Hero.Main>
       </Hero>
@@ -222,7 +229,13 @@ export const Motif: Story = {
         </Hero.Lead>
       </Hero.Main>
       <Hero.Motif className="h-40 text-accent-300">
-        <svg viewBox="0 0 240 120" fill="currentColor"><path d="M0 118 C 70 96, 140 70, 196 50 L 200 62 C 150 84, 80 104, 0 118 Z" opacity=".55" /><polygon points="204.0,28.0 209.3,42.7 224.9,43.2 212.6,52.8 216.9,67.8 204.0,59.0 191.1,67.8 195.4,52.8 183.1,43.2 198.7,42.7" /></svg>
+        <svg viewBox="0 0 240 120" fill="currentColor">
+          <path
+            d="M0 118 C 70 96, 140 70, 196 50 L 200 62 C 150 84, 80 104, 0 118 Z"
+            opacity=".55"
+          />
+          <polygon points="204.0,28.0 209.3,42.7 224.9,43.2 212.6,52.8 216.9,67.8 204.0,59.0 191.1,67.8 195.4,52.8 183.1,43.2 198.7,42.7" />
+        </svg>
       </Hero.Motif>
     </Hero>
   ),
@@ -265,8 +278,12 @@ export const DisplayOnAccent: Story = {
         </Hero.Title>
         <Hero.Lead>Forty years of evidence, and a schedule that fits a term.</Hero.Lead>
         <Hero.Actions>
-          <Button variant="primary" size="lg">Read the article</Button>
-          <Button variant="outline" size="lg">All articles</Button>
+          <Button variant="primary" size="lg">
+            Read the article
+          </Button>
+          <Button variant="outline" size="lg">
+            All articles
+          </Button>
         </Hero.Actions>
       </Hero.Main>
     </Hero>

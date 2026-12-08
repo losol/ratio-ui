@@ -99,7 +99,9 @@ const ARC_WIDTH = 30;
 function arcGradient(colors: readonly string[]): string {
   const stops = [...colors]
     .reverse()
-    .map((color, i) => `${color} ${ARC_INNER + i * ARC_WIDTH}px ${ARC_INNER + (i + 1) * ARC_WIDTH}px`);
+    .map(
+      (color, i) => `${color} ${ARC_INNER + i * ARC_WIDTH}px ${ARC_INNER + (i + 1) * ARC_WIDTH}px`,
+    );
   const outer = ARC_INNER + colors.length * ARC_WIDTH;
   return `radial-gradient(circle, transparent 0 ${ARC_INNER}px, ${stops.join(', ')}, transparent ${outer}px)`;
 }
@@ -147,7 +149,7 @@ const HeroRoot: React.FC<HeroProps> = ({
   // <>…</> as a single opaque child (same fix as Navbar and Tabs), which
   // would hide a Hero.Side or a layer grouped conditionally in a fragment.
   const flattenChildren = (nodes: ReactNode): ReturnType<typeof React.Children.toArray> =>
-    React.Children.toArray(nodes).flatMap(child =>
+    React.Children.toArray(nodes).flatMap((child) =>
       React.isValidElement(child) && child.type === React.Fragment
         ? flattenChildren((child.props as { children?: ReactNode }).children)
         : [child],
@@ -158,15 +160,17 @@ const HeroRoot: React.FC<HeroProps> = ({
   // the main content would float in the left half on lg+ with empty
   // space on the right.
   const hasSide = childArray.some(
-    child => React.isValidElement(child) && child.type === HeroSide,
+    (child) => React.isValidElement(child) && child.type === HeroSide,
   );
   // Hero.Motif and Hero.Watermark anchor to the section's corners, not the
   // grid — pull them out of the content and render them as layers.
   const layers = childArray.filter(
-    child =>
+    (child) =>
       React.isValidElement(child) && (child.type === HeroMotif || child.type === HeroWatermark),
   );
-  const content = layers.length ? childArray.filter(child => !layers.includes(child)) : childArray;
+  const content = layers.length
+    ? childArray.filter((child) => !layers.includes(child))
+    : childArray;
   const memorial = variant === 'memorial';
   const fill = memorial ? undefined : surface;
 
@@ -223,12 +227,7 @@ const HeroMain: React.FC<HeroSlotProps> = ({ children, className }) => (
 );
 
 const HeroSide: React.FC<HeroSlotProps> = ({ children, className }) => (
-  <div
-    className={cn(
-      'hidden lg:grid lg:border-l lg:border-border-2 lg:pl-10 gap-7',
-      className,
-    )}
-  >
+  <div className={cn('hidden lg:grid lg:border-l lg:border-border-2 lg:pl-10 gap-7', className)}>
     {children}
   </div>
 );

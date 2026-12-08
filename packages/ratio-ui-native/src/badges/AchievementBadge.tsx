@@ -95,9 +95,12 @@ export const AchievementBadgeArt: React.FC<AchievementBadgeArtProps> = ({
   const theme = useTheme();
   const { shape = 'circle', tier, symbol, caption } = display;
   const locked = state !== 'earned';
-  const ink = locked ? (colors.muted ?? theme.colors.textSubtle) : (colors.ink ?? theme.colors.primary);
+  const ink = locked
+    ? (colors.muted ?? theme.colors.textSubtle)
+    : (colors.ink ?? theme.colors.primary);
   const paper = colors.paper ?? theme.colors.card;
-  const metal = tier === undefined ? undefined : locked ? ink : (colors.metal ?? BADGE_TIER_COLORS[tier]);
+  const metal =
+    tier === undefined ? undefined : locked ? ink : (colors.metal ?? BADGE_TIER_COLORS[tier]);
   const face = fontFamily ?? theme.font.display;
 
   const { ringScale, ringWidth, rimRadius, rimWidth, emblemSize, captionY } = BADGE_LAYOUT;
@@ -114,7 +117,9 @@ export const AchievementBadgeArt: React.FC<AchievementBadgeArtProps> = ({
       width={size}
       height={size}
       viewBox={`0 0 ${BADGE_BOX} ${BADGE_BOX}`}
-      {...(title ? { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel: title } : {})}
+      {...(title
+        ? { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel: title }
+        : {})}
       style={style}
     >
       <Path

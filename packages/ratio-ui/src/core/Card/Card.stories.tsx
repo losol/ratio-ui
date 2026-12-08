@@ -1,5 +1,3 @@
-
-
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Card } from './Card';
@@ -26,7 +24,17 @@ const meta: Meta<typeof Card> = {
     featured: { control: 'boolean' },
     color: {
       control: 'select',
-      options: [undefined, 'neutral', 'primary', 'secondary', 'accent', 'success', 'warning', 'error', 'info'],
+      options: [
+        undefined,
+        'neutral',
+        'primary',
+        'secondary',
+        'accent',
+        'success',
+        'warning',
+        'error',
+        'info',
+      ],
     },
     accent: {
       control: 'select',
@@ -61,7 +69,9 @@ export const Outline: Story = {
     border: true,
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Outline Card</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Outline Card
+        </Heading>
         <p>This card uses `transparent border`.</p>
       </Box>
     ),
@@ -81,7 +91,9 @@ export const Tile: Story = {
     shadow: 'none',
     children: (
       <Box>
-        <Heading as="h4" marginBottom="xs">Tokens</Heading>
+        <Heading as="h4" marginBottom="xs">
+          Tokens
+        </Heading>
         <p className="text-sm text-(--text-muted)">
           Color scales, typography, spacing, borders — all theme-aware via CSS variables.
         </p>
@@ -99,15 +111,23 @@ export const Tile: Story = {
 export const Accent: Story = {
   render: () => (
     <div className="flex max-w-xl flex-col gap-3">
-      {([
-        ['warning', 'Migration', 'Runs automatically on next startup.'],
-        ['info', 'Configuration', 'New optional setting; existing installs keep the old default.'],
-        ['error', 'Breaking change', 'The v1 endpoint is removed. Move to /v2 before upgrading.'],
-        ['success', 'Resolved', 'The duplicate-import bug from 2.3.1 is fixed.'],
-        ['neutral', 'Housekeeping', 'Dependency bumps and internal cleanup.'],
-      ] as const).map(([accent, title, body]) => (
+      {(
+        [
+          ['warning', 'Migration', 'Runs automatically on next startup.'],
+          [
+            'info',
+            'Configuration',
+            'New optional setting; existing installs keep the old default.',
+          ],
+          ['error', 'Breaking change', 'The v1 endpoint is removed. Move to /v2 before upgrading.'],
+          ['success', 'Resolved', 'The duplicate-import bug from 2.3.1 is fixed.'],
+          ['neutral', 'Housekeeping', 'Dependency bumps and internal cleanup.'],
+        ] as const
+      ).map(([accent, title, body]) => (
         <Card key={accent} accent={accent} padding="md" radius="lg" shadow="none">
-          <Heading as="h4" marginBottom="xs">{title}</Heading>
+          <Heading as="h4" marginBottom="xs">
+            {title}
+          </Heading>
           <p className="text-sm text-(--text-muted)">{body}</p>
         </Card>
       ))}
@@ -116,11 +136,19 @@ export const Accent: Story = {
   play: async ({ canvasElement }) => {
     // The stripe takes the status colour, not the border colour of the other
     // three sides.
-    const stripes = { Migration: '--warning-solid', 'Breaking change': '--error-solid', Housekeeping: '--border-2' };
+    const stripes = {
+      Migration: '--warning-solid',
+      'Breaking change': '--error-solid',
+      Housekeeping: '--border-2',
+    };
     for (const [title, token] of Object.entries(stripes)) {
       const card = within(canvasElement).getByText(title).closest<HTMLElement>('.ratio-card')!;
-      await expect(getComputedStyle(card).borderLeftColor).toBe(resolveColor(card, `var(${token})`));
-      await expect(getComputedStyle(card).borderLeftColor).not.toBe(getComputedStyle(card).borderTopColor);
+      await expect(getComputedStyle(card).borderLeftColor).toBe(
+        resolveColor(card, `var(${token})`),
+      );
+      await expect(getComputedStyle(card).borderLeftColor).not.toBe(
+        getComputedStyle(card).borderTopColor,
+      );
     }
   },
 };
@@ -148,7 +176,9 @@ export const AccentWithHover: Story = {
     shadow: 'none',
     children: (
       <Box>
-        <Heading as="h4" marginBottom="xs">Hover me</Heading>
+        <Heading as="h4" marginBottom="xs">
+          Hover me
+        </Heading>
         <p className="text-sm text-(--text-muted)">The left stripe stays warning-colored.</p>
       </Box>
     ),
@@ -160,7 +190,9 @@ export const Transparent: Story = {
     transparent: true,
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Transparent Card</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Transparent Card
+        </Heading>
         <p>This card has no background or border, just structure and padding.</p>
       </Box>
     ),
@@ -178,7 +210,9 @@ export const WithHoverEffect: Story = {
     hoverEffect: true,
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Hover me</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Hover me
+        </Heading>
         <p>Surface lifts, border glows, card nudges upward.</p>
       </Box>
     ),
@@ -198,7 +232,9 @@ export const TileWithHover: Story = {
     hoverEffect: true,
     children: (
       <Box>
-        <Heading as="h4" marginBottom="xs">Editorial tile</Heading>
+        <Heading as="h4" marginBottom="xs">
+          Editorial tile
+        </Heading>
         <p className="text-sm text-(--text-muted)">Quiet by default, comes alive on hover.</p>
       </Box>
     ),
@@ -216,9 +252,13 @@ export const GridWithImage: Story = {
           imgClassName="w-full h-auto object-cover rounded-lg"
         />
         <Box>
-          <Heading as="h3" marginBottom="xs">Grid Layout</Heading>
+          <Heading as="h3" marginBottom="xs">
+            Grid Layout
+          </Heading>
           <p>This card uses grid layout with an image and content side by side on desktop.</p>
-          <p className="mt-2 text-sm text-gray-600">The grid collapses to a single column on mobile.</p>
+          <p className="mt-2 text-sm text-gray-600">
+            The grid collapses to a single column on mobile.
+          </p>
         </Box>
       </>
     ),
@@ -238,7 +278,9 @@ export const GridOutline: Story = {
           imgClassName="w-full h-auto object-cover rounded-lg"
         />
         <Box>
-          <Heading as="h3" marginBottom="xs">Product Card</Heading>
+          <Heading as="h3" marginBottom="xs">
+            Product Card
+          </Heading>
           <p>Outline variant with grid layout.</p>
           <p className="mt-4 text-sm text-gray-600">Perfect for product listings.</p>
         </Box>
@@ -259,7 +301,9 @@ export const GridWithLargeGap: Story = {
           imgClassName="w-full h-auto object-cover rounded-lg"
         />
         <Box padding="xl">
-          <Heading as="h2" marginBottom="sm">Large Gap</Heading>
+          <Heading as="h2" marginBottom="sm">
+            Large Gap
+          </Heading>
           <p>This grid uses a large gap between columns.</p>
           <p className="mt-2 text-sm text-gray-600">gap="lg" provides more breathing room.</p>
         </Box>
@@ -282,7 +326,9 @@ export const GridWithSmallGap: Story = {
           imgClassName="w-full h-auto object-cover rounded-lg"
         />
         <Box>
-          <Heading as="h3" marginBottom="xs">Small Gap</Heading>
+          <Heading as="h3" marginBottom="xs">
+            Small Gap
+          </Heading>
           <p>This grid uses a small gap for a more compact layout.</p>
         </Box>
       </>
@@ -295,7 +341,9 @@ export const Dark: Story = {
     className: 'bg-neutral-900 text-white',
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Dark Card</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Dark Card
+        </Heading>
         <p>This is a dark card with white text.</p>
       </Box>
     ),
@@ -307,7 +355,9 @@ export const WithCustomSpacing: Story = {
     padding: 'xl',
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Custom Spacing</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Custom Spacing
+        </Heading>
         <p>This card uses extra-large padding.</p>
       </Box>
     ),
@@ -319,7 +369,9 @@ export const WithBackgroundImage: Story = {
     backgroundImageUrl: 'https://picsum.photos/800/400?random=4',
     children: (
       <Box className="text-white">
-        <Heading as="h2" marginBottom="xs">Background Image</Heading>
+        <Heading as="h2" marginBottom="xs">
+          Background Image
+        </Heading>
         <p>Card with a background image.</p>
       </Box>
     ),
@@ -332,7 +384,9 @@ export const CustomPaddingAndMargin: Story = {
     margin: 'sm',
     children: (
       <Box>
-        <Heading as="h3" marginBottom="xs">Custom Spacing</Heading>
+        <Heading as="h3" marginBottom="xs">
+          Custom Spacing
+        </Heading>
         <p>Card with custom padding and margin.</p>
       </Box>
     ),
@@ -361,7 +415,9 @@ export const Featured: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const featured = canvas.getByText('The card that should stand out.').closest('.ratio-card')!;
-    const token = getComputedStyle(featured).getPropertyValue('--card-featured-border-width').trim();
+    const token = getComputedStyle(featured)
+      .getPropertyValue('--card-featured-border-width')
+      .trim();
     await expect(getComputedStyle(featured).borderTopWidth).toBe(token);
   },
 };
@@ -392,7 +448,9 @@ export const ClassNameOverridesDefaults: Story = {
     await expect(getComputedStyle(flat).boxShadow).toBe(getComputedStyle(reference).boxShadow);
 
     const featured = canvas.getByText('A dashed featured frame.').closest('.ratio-card')!;
-    const token = getComputedStyle(featured).getPropertyValue('--card-featured-border-width').trim();
+    const token = getComputedStyle(featured)
+      .getPropertyValue('--card-featured-border-width')
+      .trim();
     await expect(getComputedStyle(featured).borderTopStyle).toBe('dashed');
     await expect(getComputedStyle(featured).borderTopWidth).toBe(token);
   },
@@ -409,13 +467,17 @@ export const Collapsible: Story = {
     <div className="flex max-w-[28rem] flex-col gap-3">
       <Card collapsible name="programme">
         <Card.Header summary="Three sessions">
-          <Heading as="h3" size="sm">Programme</Heading>
+          <Heading as="h3" size="sm">
+            Programme
+          </Heading>
         </Card.Header>
         <p className="m-0">Opening at 09:00, workshop at 10:15, close at 13:00.</p>
       </Card>
       <Card collapsible name="programme" defaultOpen={false}>
         <Card.Header summary="Charged in full after 1 June">
-          <Heading as="h3" size="sm">Terms</Heading>
+          <Heading as="h3" size="sm">
+            Terms
+          </Heading>
         </Card.Header>
         <p className="m-0">Cancellations after 1 June are charged in full.</p>
       </Card>
@@ -453,7 +515,9 @@ export const CollapsibleOnNarrowScreens: Story = {
         {modules.map((m, i) => (
           <Card key={m.title} collapsible={narrow} name="modules" defaultOpen={!narrow || i === 0}>
             <Card.Header summary={narrow ? m.summary : undefined}>
-              <Heading as="h3" size="sm">{m.title}</Heading>
+              <Heading as="h3" size="sm">
+                {m.title}
+              </Heading>
             </Card.Header>
             <p className="m-0">The controls of the {m.title.toLowerCase()} go here.</p>
           </Card>
@@ -474,13 +538,21 @@ export const Slots: Story = {
   render: () => {
     const Socket = ({ label }: { label: string }) => (
       <span className="flex flex-col items-center gap-1 text-xs text-(--text-muted)">
-        <span aria-hidden className="h-6 w-6 rounded-full border-[3px] border-(--primary) bg-card" />
+        <span
+          aria-hidden
+          className="h-6 w-6 rounded-full border-[3px] border-(--primary) bg-card"
+        />
         {label}
       </span>
     );
     const modules = [
       { title: 'Oscillator', body: 'Waveform and octave.', ins: ['Mod'], outs: ['Out'] },
-      { title: 'Mixer', body: 'Three inputs, one level each, summed.', ins: ['1', '2', '3'], outs: ['Out'] },
+      {
+        title: 'Mixer',
+        body: 'Three inputs, one level each, summed.',
+        ins: ['1', '2', '3'],
+        outs: ['Out'],
+      },
       { title: 'Filter', body: 'Cutoff and resonance.', ins: ['In', 'Mod'], outs: ['Out'] },
     ];
     return (
@@ -488,14 +560,24 @@ export const Slots: Story = {
         {modules.map((m) => (
           <Card key={m.title}>
             <Card.Header>
-              <Heading as="h3" size="sm">{m.title}</Heading>
+              <Heading as="h3" size="sm">
+                {m.title}
+              </Heading>
             </Card.Header>
             <Card.Body>
               <p className="m-0">{m.body}</p>
             </Card.Body>
             <Card.Footer>
-              <span className="flex gap-2">{m.ins.map((i) => <Socket key={i} label={i} />)}</span>
-              <span className="flex gap-2">{m.outs.map((o) => <Socket key={o} label={o} />)}</span>
+              <span className="flex gap-2">
+                {m.ins.map((i) => (
+                  <Socket key={i} label={i} />
+                ))}
+              </span>
+              <span className="flex gap-2">
+                {m.outs.map((o) => (
+                  <Socket key={o} label={o} />
+                ))}
+              </span>
             </Card.Footer>
           </Card>
         ))}
@@ -525,13 +607,29 @@ export const FourCorners: Story = {
           description="As you want it on the course list."
           placeholder="e.g. Kari Nordmann"
         />
-        <Button block size="lg">Enrol</Button>
+        <Button block size="lg">
+          Enrol
+        </Button>
       </Card.Body>
       <Card.Footer>
         <BrandMark>
           <BrandMark.Logo>
-            <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden className="text-(--primary)">
-              <rect x="3" y="3" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="3" />
+            <svg
+              viewBox="0 0 36 36"
+              width="32"
+              height="32"
+              aria-hidden
+              className="text-(--primary)"
+            >
+              <rect
+                x="3"
+                y="3"
+                width="30"
+                height="30"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
               <path d="M10 12h16M10 18h16M10 24h10" stroke="currentColor" strokeWidth="3" />
             </svg>
           </BrandMark.Logo>

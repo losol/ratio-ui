@@ -65,7 +65,15 @@ const openUrl = (url: string) => {
  * @beta This component is experimental — prop shape may change before release.
  */
 export const ChatLog = React.forwardRef<FlatList<ChatLogMessage>, ChatLogProps>(function ChatLog(
-  { messages, me, onToggleReaction, onOpenLink = openUrl, labels, contentContainerStyle, ...listProps },
+  {
+    messages,
+    me,
+    onToggleReaction,
+    onOpenLink = openUrl,
+    labels,
+    contentContainerStyle,
+    ...listProps
+  },
   ref,
 ) {
   const theme = useTheme();
@@ -97,7 +105,7 @@ export const ChatLog = React.forwardRef<FlatList<ChatLogMessage>, ChatLogProps>(
     <FlatList
       ref={ref}
       data={messages}
-      keyExtractor={message => message.id}
+      keyExtractor={(message) => message.id}
       renderItem={renderItem}
       contentContainerStyle={[{ paddingVertical: theme.space.xs, gap: 2 }, contentContainerStyle]}
       style={{ backgroundColor: theme.colors.surface }}
@@ -117,7 +125,13 @@ interface ChatLogRowProps {
 
 const PX = 16;
 
-const ChatLogRow: React.FC<ChatLogRowProps> = ({ message, me, onToggleReaction, onOpenLink, labels }) => {
+const ChatLogRow: React.FC<ChatLogRowProps> = ({
+  message,
+  me,
+  onToggleReaction,
+  onOpenLink,
+  labels,
+}) => {
   const theme = useTheme();
   const { colors } = theme;
   const { id, type = 'msg', time, nick, role, text, preview, reactions } = message;
@@ -125,9 +139,22 @@ const ChatLogRow: React.FC<ChatLogRowProps> = ({ message, me, onToggleReaction, 
   if (type === 'divider') {
     const rule = { flex: 1, height: 1, backgroundColor: colors.border2, opacity: 0.5 };
     return (
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: PX, marginVertical: 8 }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 12,
+          paddingHorizontal: PX,
+          marginVertical: 8,
+        }}
+      >
         <View style={rule} />
-        <Text size="xs" tone="subtle" weight="semibold" style={{ textTransform: 'uppercase', letterSpacing: 1.2 }}>
+        <Text
+          size="xs"
+          tone="subtle"
+          weight="semibold"
+          style={{ textTransform: 'uppercase', letterSpacing: 1.2 }}
+        >
           {text}
         </Text>
         <View style={rule} />
@@ -142,13 +169,20 @@ const ChatLogRow: React.FC<ChatLogRowProps> = ({ message, me, onToggleReaction, 
         <Text size="xs" family="mono" tone="subtle" style={{ lineHeight: theme.fontSize.sm * 1.5 }}>
           {time}
         </Text>
-        <Text size="sm" tone={type === 'event' ? 'subtle' : 'muted'} style={{ flex: 1, fontStyle: 'italic' }}>
+        <Text
+          size="sm"
+          tone={type === 'event' ? 'subtle' : 'muted'}
+          style={{ flex: 1, fontStyle: 'italic' }}
+        >
           {type === 'event' ? (
             `— ${text}`
           ) : (
             <>
               {['*', nick].filter(Boolean).join(' ')}{' '}
-              <ChatText segments={segmentChatText(text, { mentions: false })} onOpenLink={onOpenLink} />
+              <ChatText
+                segments={segmentChatText(text, { mentions: false })}
+                onOpenLink={onOpenLink}
+              />
             </>
           )}
         </Text>
@@ -188,7 +222,11 @@ const ChatLogRow: React.FC<ChatLogRowProps> = ({ message, me, onToggleReaction, 
         backgroundColor: mentionsMe ? colors.chatMentionBg : 'transparent',
       }}
     >
-      <View accessible aria-label={spoken} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+      <View
+        accessible
+        aria-label={spoken}
+        style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}
+      >
         <Text weight="semibold" numberOfLines={1} style={{ color: nickColor, flexShrink: 1 }}>
           {role ? ROLE_GLYPH[role] : ''}
           {nick}
@@ -200,11 +238,13 @@ const ChatLogRow: React.FC<ChatLogRowProps> = ({ message, me, onToggleReaction, 
       <Text>
         <ChatText segments={segments} onOpenLink={onOpenLink} />
       </Text>
-      {preview && hasPreviewContent(preview) && <ChatLinkPreviewCard preview={preview} onOpenLink={onOpenLink} />}
+      {preview && hasPreviewContent(preview) && (
+        <ChatLinkPreviewCard preview={preview} onOpenLink={onOpenLink} />
+      )}
       {reactions && reactions.length > 0 && (
         <ChatReactions
           reactions={reactions}
-          onToggle={onToggleReaction ? emoji => onToggleReaction(id, emoji) : undefined}
+          onToggle={onToggleReaction ? (emoji) => onToggleReaction(id, emoji) : undefined}
           aria-label={labels.reactions}
         />
       )}

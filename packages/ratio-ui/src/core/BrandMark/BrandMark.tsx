@@ -111,8 +111,10 @@ const BrandMarkRoot: React.FC<BrandMarkProps> = ({
 }) => {
   // The logo stands apart; everything else stacks in the text column.
   const items = React.Children.toArray(children);
-  const logo = items.filter(child => React.isValidElement(child) && child.type === BrandMarkLogo);
-  const text = items.filter(child => !(React.isValidElement(child) && child.type === BrandMarkLogo));
+  const logo = items.filter((child) => React.isValidElement(child) && child.type === BrandMarkLogo);
+  const text = items.filter(
+    (child) => !(React.isValidElement(child) && child.type === BrandMarkLogo),
+  );
   return (
     <Component
       className={cn('ratio-brand-mark', className)}

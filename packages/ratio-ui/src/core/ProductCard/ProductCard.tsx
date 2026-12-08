@@ -64,17 +64,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {title}
         </h3>
 
-        {lead && (
-          <p className="mb-4 text-sm text-(--text-muted) line-clamp-2">
-            {lead}
-          </p>
-        )}
+        {lead && <p className="mb-4 text-sm text-(--text-muted) line-clamp-2">{lead}</p>}
 
         {price && (
           <div className="mb-4">
-            <span className="text-2xl font-bold text-(--text)">
-              {price}
-            </span>
+            <span className="text-2xl font-bold text-(--text)">{price}</span>
           </div>
         )}
       </Link>
@@ -82,11 +76,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Action Button */}
       {onAddToCart && (
         <div className="border-t border-border-1 p-4">
-          <Button
-            onPress={onAddToCart}
-            variant="primary"
-            block
-          >
+          <Button onPress={onAddToCart} variant="primary" block>
             {finalButtonText}
           </Button>
         </div>

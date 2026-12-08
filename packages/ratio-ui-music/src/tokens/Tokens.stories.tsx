@@ -54,7 +54,10 @@ const GROUPS: { name: string; tokens: string[] }[] = [
     ],
   },
   { name: 'Scope', tokens: ['--scope-line', '--scope-grid', '--scope-face', '--scope-border'] },
-  { name: 'Beat', tokens: ['--beat-accent', '--beat-count-in', '--beat-on', '--beat-off', '--beat-lit-text'] },
+  {
+    name: 'Beat',
+    tokens: ['--beat-accent', '--beat-count-in', '--beat-on', '--beat-off', '--beat-lit-text'],
+  },
 ];
 
 const panel: CSSProperties = {
@@ -68,7 +71,10 @@ const panel: CSSProperties = {
 
 function Swatch({ token }: Readonly<{ token: string }>) {
   return (
-    <li data-token={token} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}>
+    <li
+      data-token={token}
+      style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}
+    >
       <span
         aria-hidden="true"
         style={{
@@ -136,7 +142,8 @@ export const Colours: Story = {
     const canvas = within(canvasElement);
     const page = canvas.getByTestId('page-surface');
     const dark = canvas.getByTestId('dark-surface');
-    const read = (scope: HTMLElement, token: string) => getComputedStyle(scope).getPropertyValue(token).trim();
+    const read = (scope: HTMLElement, token: string) =>
+      getComputedStyle(scope).getPropertyValue(token).trim();
 
     // music.css is loaded: every token has a value in both scopes.
     for (const token of GROUPS.flatMap((group) => group.tokens)) {
@@ -145,7 +152,8 @@ export const Colours: Story = {
     }
     // An alias follows the scope it is read in: the dark scope has its own card.
     const face = (scope: HTMLElement) =>
-      getComputedStyle(scope.querySelector<HTMLElement>('[data-token="--pad-face"] span')!).backgroundColor;
+      getComputedStyle(scope.querySelector<HTMLElement>('[data-token="--pad-face"] span')!)
+        .backgroundColor;
     await expect(face(dark)).not.toBe(face(canvas.getByTestId('light-probe')));
   },
   decorators: [
@@ -167,12 +175,20 @@ const KEY_WIDTH = 28;
 const KEY_HEIGHT = 96;
 
 /** A drawing of `pianoLayout`: enough to see the maths, not a keyboard to play. */
-function KeysSketch({ from, to, lit }: Readonly<{ from: number; to: number; lit?: Record<number, string> }>) {
+function KeysSketch({
+  from,
+  to,
+  lit,
+}: Readonly<{ from: number; to: number; lit?: Record<number, string> }>) {
   return (
     <div
       role="img"
       aria-label={`Keys ${from} to ${to}`}
-      style={{ position: 'relative', width: whiteKeyCount(from, to) * KEY_WIDTH, height: KEY_HEIGHT }}
+      style={{
+        position: 'relative',
+        width: whiteKeyCount(from, to) * KEY_WIDTH,
+        height: KEY_HEIGHT,
+      }}
     >
       {pianoLayout(from, to).map((key) => (
         <div
@@ -188,7 +204,8 @@ function KeysSketch({ from, to, lit }: Readonly<{ from: number; to: number; lit?
             zIndex: key.black ? 1 : 0,
             border: '1px solid var(--piano-border)',
             borderRadius: '0 0 4px 4px',
-            background: lit?.[key.midi] ?? (key.black ? 'var(--piano-black)' : 'var(--piano-white)'),
+            background:
+              lit?.[key.midi] ?? (key.black ? 'var(--piano-black)' : 'var(--piano-white)'),
           }}
         />
       ))}
@@ -209,7 +226,12 @@ export const PianoLayout: Story = {
         <KeysSketch
           from={60}
           to={84}
-          lit={{ 64: 'var(--piano-right)', 66: 'var(--piano-wrong)', 72: 'var(--piano-primary)', 76: 'var(--piano-down)' }}
+          lit={{
+            64: 'var(--piano-right)',
+            66: 'var(--piano-wrong)',
+            72: 'var(--piano-primary)',
+            76: 'var(--piano-down)',
+          }}
         />
         <KeysSketch from={61} to={70} />
       </div>

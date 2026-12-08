@@ -55,7 +55,11 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   const theme = useTheme();
   const { card } = theme.components;
-  const resting = featured ? card.featured.shadow : elevation === 'none' ? null : card.shadow[elevation];
+  const resting = featured
+    ? card.featured.shadow
+    : elevation === 'none'
+      ? null
+      : card.shadow[elevation];
   const edge = featured ? theme.colors[card.featured.borderColor] : theme.colors.border1;
 
   const base: ViewStyle = {

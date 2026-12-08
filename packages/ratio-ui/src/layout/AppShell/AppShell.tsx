@@ -60,7 +60,11 @@ export interface AppShellMainProps extends React.HTMLAttributes<HTMLElement> {
  * `Navbar` and anything else at the top of every page.
  */
 const AppShellHeader = ({ sticky = false, className, children, ...rest }: AppShellHeaderProps) => (
-  <header data-sticky={sticky || undefined} className={cn('ratio-app-shell__header', className)} {...rest}>
+  <header
+    data-sticky={sticky || undefined}
+    className={cn('ratio-app-shell__header', className)}
+    {...rest}
+  >
     {children}
   </header>
 );
@@ -70,7 +74,13 @@ AppShellHeader.displayName = 'AppShell.Header';
  * The main content: grows to fill the shell, so the footer stays at the
  * bottom. A `<main id="main">` by default — what `SkipLink` jumps to.
  */
-const AppShellMain = ({ as: Component = 'main', id = 'main', className, children, ...rest }: AppShellMainProps) => (
+const AppShellMain = ({
+  as: Component = 'main',
+  id = 'main',
+  className,
+  children,
+  ...rest
+}: AppShellMainProps) => (
   <Component id={id} className={cn('ratio-app-shell__main', className)} {...rest}>
     {children}
   </Component>
@@ -119,7 +129,11 @@ const AppShellRoot: React.FC<AppShellProps> = ({
   );
   const mainId = main?.props.id ?? 'main';
   return (
-    <Component className={cn('ratio-app-shell', className)} data-frame={frame || undefined} {...rest}>
+    <Component
+      className={cn('ratio-app-shell', className)}
+      data-frame={frame || undefined}
+      {...rest}
+    >
       {skipLink ? <SkipLink href={`#${mainId}`}>{labels?.skipLink}</SkipLink> : null}
       {children}
     </Component>

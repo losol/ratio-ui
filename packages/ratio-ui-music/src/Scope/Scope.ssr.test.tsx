@@ -21,7 +21,9 @@ describe('Scope on the server', () => {
 
   it('renders an image-like canvas to a string without reading anything', () => {
     const read = vi.fn(() => true);
-    const html = renderToString(<Scope read={read} aria-label="Output" className="h-24" testId="scope" />);
+    const html = renderToString(
+      <Scope read={read} aria-label="Output" className="h-24" testId="scope" />,
+    );
     expect(html).toContain('<canvas');
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-label="Output"');

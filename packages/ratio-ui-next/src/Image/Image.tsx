@@ -25,7 +25,6 @@ export const NextImageRenderer = (p: ImageRendererProps) => {
   const shouldSkipOptimization =
     typeof src === 'string' && (src.startsWith('http://') || src.startsWith('https://'));
 
-
   return (
     <NextImage
       alt={alt}

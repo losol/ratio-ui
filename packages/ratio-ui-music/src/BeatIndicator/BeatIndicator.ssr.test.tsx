@@ -15,7 +15,9 @@ describe('BeatIndicator on the server', () => {
   });
 
   it('renders the bar, the pulse and the spoken beat to a string', () => {
-    const html = renderToString(<BeatIndicator beats={4} current={1} countIn={false} onBeat testId="beat" />);
+    const html = renderToString(
+      <BeatIndicator beats={4} current={1} countIn={false} onBeat testId="beat" />,
+    );
     expect(html.match(/class="ratio-beat__number"/g)).toHaveLength(4);
     expect(html).toContain('data-lit="true"');
     expect(html).toContain('data-pulse="accent"');

@@ -105,7 +105,12 @@ Annotations.args = {
 };
 
 export const Collapsed = Template.bind({});
-Collapsed.args = { code: ts, language: 'TypeScript', filename: 'create-event.ts', startCollapsed: true };
+Collapsed.args = {
+  code: ts,
+  language: 'TypeScript',
+  filename: 'create-event.ts',
+  startCollapsed: true,
+};
 
 export const Wrapped = Template.bind({});
 Wrapped.args = {
@@ -116,7 +121,9 @@ Wrapped.args = {
 
 export const ShowMore = Template.bind({});
 ShowMore.args = {
-  code: Array.from({ length: 24 }, (_, i) => `line ${i + 1}: const value${i} = ${i} * 2;`).join('\n'),
+  code: Array.from({ length: 24 }, (_, i) => `line ${i + 1}: const value${i} = ${i} * 2;`).join(
+    '\n',
+  ),
   language: 'TypeScript',
   filename: 'long.ts',
   showMore: true,
@@ -161,7 +168,7 @@ export const WithLanguageToggle: StoryFn<typeof CodeBlock> = () => {
   } as const;
   type Lang = keyof typeof samples;
   const [selected, setSelected] = useState<Set<Key>>(() => new Set<Key>(['json']));
-  const current = (([...selected][0] ?? 'json') as Lang);
+  const current = ([...selected][0] ?? 'json') as Lang;
   const active = samples[current];
 
   return (

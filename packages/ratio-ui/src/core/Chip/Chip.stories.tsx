@@ -148,7 +148,9 @@ export const Outline: Story = {
           } as React.CSSProperties
         }
       >
-        <Chip variant="outline" className={TAG_CLASS}>info</Chip>
+        <Chip variant="outline" className={TAG_CLASS}>
+          info
+        </Chip>
       </div>
       <div
         style={
@@ -158,7 +160,9 @@ export const Outline: Story = {
           } as React.CSSProperties
         }
       >
-        <Chip variant="outline" className={TAG_CLASS}>success</Chip>
+        <Chip variant="outline" className={TAG_CLASS}>
+          success
+        </Chip>
       </div>
       <div
         style={
@@ -168,7 +172,9 @@ export const Outline: Story = {
           } as React.CSSProperties
         }
       >
-        <Chip variant="outline" className={TAG_CLASS}>warn</Chip>
+        <Chip variant="outline" className={TAG_CLASS}>
+          warn
+        </Chip>
       </div>
       <div
         style={
@@ -178,7 +184,9 @@ export const Outline: Story = {
           } as React.CSSProperties
         }
       >
-        <Chip variant="outline" className={TAG_CLASS}>error</Chip>
+        <Chip variant="outline" className={TAG_CLASS}>
+          error
+        </Chip>
       </div>
     </div>
   ),
@@ -222,10 +230,7 @@ export const SquareCorners: Story = {
     },
   },
   render: () => (
-    <div
-      style={{ '--chip-radius': '0' } as React.CSSProperties}
-      className="flex gap-2"
-    >
+    <div style={{ '--chip-radius': '0' } as React.CSSProperties} className="flex gap-2">
       <Chip className={TAG_CLASS}>prod</Chip>
       <Chip>v2.4</Chip>
     </div>

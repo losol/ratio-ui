@@ -28,7 +28,9 @@ describe('Progress components render their value on the server', () => {
   });
 
   it('ProgressRing', () => {
-    const html = renderToStaticMarkup(<ProgressRing value={25} max={100} size={120} strokeWidth={8} />);
+    const html = renderToStaticMarkup(
+      <ProgressRing value={25} max={100} size={120} strokeWidth={8} />,
+    );
     const C = 2 * Math.PI * 56;
     expect(html).toContain('class="ratio-progress-ring-fill"');
     expect(html).toContain(`stroke-dashoffset="${C - 0.25 * C}"`);
@@ -54,16 +56,25 @@ describe('TextField from a Server Component', () => {
 
   it('sets no ref on the control when the caller gives none', () => {
     expect(control(TextField({ name: 'email', noWrapper: true }))?.props.ref).toBeUndefined();
-    expect(control(TextField({ name: 'bio', multiline: true, noWrapper: true }))?.props.ref).toBeUndefined();
+    expect(
+      control(TextField({ name: 'bio', multiline: true, noWrapper: true }))?.props.ref,
+    ).toBeUndefined();
   });
 
-  it('still hands the caller\'s ref the element, as an object or a callback', () => {
+  it("still hands the caller's ref the element, as an object or a callback", () => {
     const object = React.createRef<HTMLElement>();
     let viaCallback: HTMLElement | null = null;
     render(
       <>
         <TextField name="a" label="A" ref={object} />
-        <TextField name="b" label="B" multiline ref={(el) => { viaCallback = el; }} />
+        <TextField
+          name="b"
+          label="B"
+          multiline
+          ref={(el) => {
+            viaCallback = el;
+          }}
+        />
       </>,
     );
     expect(object.current).toBe(screen.getByLabelText('A'));
@@ -103,7 +114,13 @@ describe('compound children sorted in the server-safe shell', () => {
     const error = console.error;
     console.error = () => {};
     try {
-      expect(() => render(<Menu><Menu.Link href="/x">X</Menu.Link></Menu>)).toThrow(/requires a <Menu.Trigger>/);
+      expect(() =>
+        render(
+          <Menu>
+            <Menu.Link href="/x">X</Menu.Link>
+          </Menu>,
+        ),
+      ).toThrow(/requires a <Menu.Trigger>/);
     } finally {
       console.error = error;
     }

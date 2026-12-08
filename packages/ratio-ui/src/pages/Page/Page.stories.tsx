@@ -26,8 +26,12 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
           </a>
         </Navbar.Brand>
         <Navbar.Content className="justify-end">
-          <a href="#about" className="hover:underline">About</a>
-          <a href="#features" className="hover:underline">Features</a>
+          <a href="#about" className="hover:underline">
+            About
+          </a>
+          <a href="#features" className="hover:underline">
+            Features
+          </a>
           <Button variant="primary">Sign in</Button>
         </Navbar.Content>
       </Navbar>
@@ -38,17 +42,20 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
         <Hero.Main>
           <Hero.Eyebrow>Knowledge platform · Sentence case is the norm</Hero.Eyebrow>
           <Hero.Title>
-            Find knowledge —{' '}
-            <em className="font-serif text-(--primary)">considered</em>,{' '}
+            Find knowledge — <em className="font-serif text-(--primary)">considered</em>,{' '}
             <em className="font-serif text-(--accent)">measured</em>, ours.
           </Hero.Title>
           <Hero.Lead>
-            A design system built on clarity, proportion, and composable components. Use it to
-            build event sites, knowledge bases, and editorial surfaces that hold up under use.
+            A design system built on clarity, proportion, and composable components. Use it to build
+            event sites, knowledge bases, and editorial surfaces that hold up under use.
           </Hero.Lead>
           <Hero.Actions>
-            <Button variant="primary" size="lg">Get started</Button>
-            <Button variant="outline" size="lg">Read the source</Button>
+            <Button variant="primary" size="lg">
+              Get started
+            </Button>
+            <Button variant="outline" size="lg">
+              Read the source
+            </Button>
           </Hero.Actions>
         </Hero.Main>
         <Hero.Side>
@@ -56,7 +63,9 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
             <ValueTile.Value>
               <em className="text-(--accent)">11</em>-step scales
             </ValueTile.Value>
-            <ValueTile.Caption>Linseed, Linen, Ochre — three voices, eleven stops each</ValueTile.Caption>
+            <ValueTile.Caption>
+              Linseed, Linen, Ochre — three voices, eleven stops each
+            </ValueTile.Caption>
           </ValueTile>
           <ValueTile>
             <ValueTile.Value>
@@ -89,24 +98,30 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">Tokens</Heading>
+              <Heading as="h4" marginBottom="xs">
+                Tokens
+              </Heading>
               <p className="text-sm text-(--text-muted)">
                 Color scales, typography, spacing, borders, status — all theme-aware via CSS
                 variables.
               </p>
             </Card>
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">Primitives</Heading>
+              <Heading as="h4" marginBottom="xs">
+                Primitives
+              </Heading>
               <p className="text-sm text-(--text-muted)">
-                Dialog, Drawer, Navbar, Footer — built on React Aria for keyboard and screen
-                reader support.
+                Dialog, Drawer, Navbar, Footer — built on React Aria for keyboard and screen reader
+                support.
               </p>
             </Card>
             <Card padding="lg" radius="lg" shadow="none">
-              <Heading as="h4" marginBottom="xs">Patterns</Heading>
+              <Heading as="h4" marginBottom="xs">
+                Patterns
+              </Heading>
               <p className="text-sm text-(--text-muted)">
-                Compound APIs (Heading, Content, Footer slots) for the shapes that show up over
-                and over.
+                Compound APIs (Heading, Content, Footer slots) for the shapes that show up over and
+                over.
               </p>
             </Card>
           </div>
@@ -120,18 +135,27 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
             Built for content that <em className="font-serif text-(--accent)">lasts</em>
           </Heading>
           <p className="max-w-[56ch] mx-auto mb-8 text-(--text-muted)">
-            The system is open source, MPL-2.0 licensed. No build step required, just install and import.
+            The system is open source, MPL-2.0 licensed. No build step required, just install and
+            import.
           </p>
-          <Button variant="primary" size="lg">View on GitHub</Button>
+          <Button variant="primary" size="lg">
+            View on GitHub
+          </Button>
         </Container>
       </Section>
     </AppShell.Main>
 
     <Footer.Classic siteTitle={title}>
       <List>
-        <List.Item className="mb-2"><a href="#/">Home</a></List.Item>
-        <List.Item className="mb-2"><a href="#/docs">Documentation</a></List.Item>
-        <List.Item className="mb-2"><a href="#/privacy">Privacy</a></List.Item>
+        <List.Item className="mb-2">
+          <a href="#/">Home</a>
+        </List.Item>
+        <List.Item className="mb-2">
+          <a href="#/docs">Documentation</a>
+        </List.Item>
+        <List.Item className="mb-2">
+          <a href="#/privacy">Privacy</a>
+        </List.Item>
       </List>
     </Footer.Classic>
   </AppShell>
@@ -161,7 +185,7 @@ const programme = [
     title: 'Lectures',
     body: [
       'Four evenings on how a finding becomes common knowledge. Each one takes a single case and follows it from the notebook to the classroom.',
-      'I — Ada Lovelace annotates Menabrea\'s paper on the Analytical Engine and, in note G, writes a method for computing Bernoulli numbers. The notes run three times longer than the paper they explain: the explanation was the contribution.',
+      "I — Ada Lovelace annotates Menabrea's paper on the Analytical Engine and, in note G, writes a method for computing Bernoulli numbers. The notes run three times longer than the paper they explain: the explanation was the contribution.",
       'II — Michael Faraday, who left school at thirteen, starts the Christmas Lectures in 1825 so that anyone could follow the science of the day. They have run almost every year since.',
     ],
   },
@@ -205,7 +229,10 @@ const SignedInPageDemo: React.FC<{ title: string }> = ({ title }) => (
       <Navbar.Spacer />
       <Navbar.Actions>
         <Menu>
-          <Menu.Trigger unstyled className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5">
+          <Menu.Trigger
+            unstyled
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-1 bg-card py-1 pl-1 pr-2.5"
+          >
             <Avatar name="Ada Lovelace" size="sm" />
             <span className="text-sm font-semibold">Ada</span>
             <Menu.Chevron className="h-5 w-5" />
@@ -218,7 +245,9 @@ const SignedInPageDemo: React.FC<{ title: string }> = ({ title }) => (
           <Menu.Link href="#profile">Your profile</Menu.Link>
           <Menu.Link href="#bookings">Your seats</Menu.Link>
           <Menu.Separator />
-          <Menu.Button id="logout" onClick={() => {}}>Log out</Menu.Button>
+          <Menu.Button id="logout" onClick={() => {}}>
+            Log out
+          </Menu.Button>
         </Menu>
       </Navbar.Actions>
     </Navbar>
@@ -231,7 +260,9 @@ const SignedInPageDemo: React.FC<{ title: string }> = ({ title }) => (
       items={programme.map(({ id, title: label }) => ({ id, title: label }))}
     />
 
-    <AppShell.Main style={{ '--scroll-margin-top': 'calc(var(--spacing) * 12)' } as React.CSSProperties}>
+    <AppShell.Main
+      style={{ '--scroll-margin-top': 'calc(var(--spacing) * 12)' } as React.CSSProperties}
+    >
       <Container className="py-10">
         <Heading.Group>
           <Heading.Eyebrow>Autumn series</Heading.Eyebrow>
@@ -250,8 +281,12 @@ const SignedInPageDemo: React.FC<{ title: string }> = ({ title }) => (
 
     <Footer.Classic siteTitle={title}>
       <List>
-        <List.Item className="mb-2"><a href="#/">Home</a></List.Item>
-        <List.Item className="mb-2"><a href="#/programme">Programme</a></List.Item>
+        <List.Item className="mb-2">
+          <a href="#/">Home</a>
+        </List.Item>
+        <List.Item className="mb-2">
+          <a href="#/programme">Programme</a>
+        </List.Item>
       </List>
     </Footer.Classic>
   </AppShell>

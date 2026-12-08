@@ -5,13 +5,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import {
-  Button,
-  Input,
-  type Key,
-  type Selection,
-  useAsyncList,
-} from 'react-aria-components';
+import { Button, Input, type Key, type Selection, useAsyncList } from 'react-aria-components';
 
 import { AutoComplete } from '../../forms/Autocomplete/AutoComplete';
 import { ListBox, ListBoxItem, SearchField } from '../../forms/Autocomplete/StyledComponents';
@@ -158,7 +152,7 @@ export function Lookup<T>({
     if (keys === 'all') return;
     const key = keys.values().next().value;
     if (key === undefined) return;
-    const item = list.items.find(i => getItemKey(i) === key);
+    const item = list.items.find((i) => getItemKey(i) === key);
     if (!item) return;
 
     onItemSelected(item);
@@ -199,7 +193,7 @@ export function Lookup<T>({
   return (
     <AutoComplete
       inputValue={list.filterText}
-      onInputChange={value => {
+      onInputChange={(value) => {
         if (selectedLabel && value !== selectedLabel) {
           setSelectedLabel(null);
         }
@@ -242,7 +236,7 @@ export function Lookup<T>({
       </SearchField>
       {shouldShowList && (
         <ListBox
-          items={list.items as Iterable<T & { id?: Key; }>}
+          items={list.items as Iterable<T & { id?: Key }>}
           unstyled
           className={
             listClassName ??
@@ -256,13 +250,10 @@ export function Lookup<T>({
             </div>
           )}
         >
-          {item => {
+          {(item) => {
             const typed = item as T;
             return (
-              <ListBoxItem
-                id={getItemKey(typed)}
-                textValue={textValueOf(typed)}
-              >
+              <ListBoxItem id={getItemKey(typed)} textValue={textValueOf(typed)}>
                 {renderItem(typed)}
               </ListBoxItem>
             );

@@ -121,7 +121,9 @@ export const Locked: Story = {
     await expect(motor).toHaveAccessibleDescription('Unlocks in «Two lamps»');
     await userEvent.click(motor);
     await expect(args.onAdd).not.toHaveBeenCalled();
-    await waitFor(() => expect(canvas.getByText('Motor is locked. Unlocks in «Two lamps»')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(canvas.getByText('Motor is locked. Unlocks in «Two lamps»')).toBeInTheDocument(),
+    );
   },
 };
 
@@ -194,7 +196,9 @@ function BenchDemo({ onAdd }: { onAdd?: (item: ShelfItem, via: ShelfVia) => void
   };
 
   const lampsLeft = 2 - placed.filter((p) => p.item.id === 'lamp').length;
-  const hover = over ? { col: Math.floor(over.point.x / CELL), row: Math.floor(over.point.y / CELL) } : null;
+  const hover = over
+    ? { col: Math.floor(over.point.x / CELL), row: Math.floor(over.point.y / CELL) }
+    : null;
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row">
@@ -215,7 +219,13 @@ function BenchDemo({ onAdd }: { onAdd?: (item: ShelfItem, via: ShelfVia) => void
           {lampsLeft > 0 ? (
             <Shelf.Tile id="lamp" name="Lamp" picture={<Lightbulb />} count={lampsLeft} />
           ) : (
-            <Shelf.Tile id="lamp" name="Lamp" picture={<Lightbulb />} count={0} locked="No lamps left" />
+            <Shelf.Tile
+              id="lamp"
+              name="Lamp"
+              picture={<Lightbulb />}
+              count={0}
+              locked="No lamps left"
+            />
           )}
           <Shelf.Tile id="motor" name="Motor" picture={<Fan />} locked="Unlocks in «Two lamps»" />
         </Shelf.Group>
@@ -253,7 +263,12 @@ function BenchDemo({ onAdd }: { onAdd?: (item: ShelfItem, via: ShelfVia) => void
               }}
               aria-label={`${p.item.name}, column ${p.col + 1}, row ${p.row + 1}`}
               className="absolute flex items-center justify-center rounded-md border border-border-2 bg-card text-(--primary)"
-              style={{ left: p.col * CELL + 6, top: p.row * CELL + 6, width: CELL - 12, height: CELL - 12 }}
+              style={{
+                left: p.col * CELL + 6,
+                top: p.row * CELL + 6,
+                width: CELL - 12,
+                height: CELL - 12,
+              }}
             >
               {PICTURES[p.item.id]}
             </button>
@@ -303,14 +318,21 @@ export const Bench: Story = {
     await step('Tap adds', async () => {
       await userEvent.click(shelf.getByRole('button', { name: /Battery/ }));
       await expect(args.onAdd).toHaveBeenLastCalledWith({ id: 'battery', name: 'Battery' }, 'tap');
-      await waitFor(() => expect(canvas.getByRole('button', { name: 'Battery, column 1, row 1' })).toHaveFocus());
+      await waitFor(() =>
+        expect(canvas.getByRole('button', { name: 'Battery, column 1, row 1' })).toHaveFocus(),
+      );
     });
 
     await step('Enter adds', async () => {
       shelf.getByRole('button', { name: /Switch/ }).focus();
       await userEvent.keyboard('{Enter}');
-      await expect(args.onAdd).toHaveBeenLastCalledWith({ id: 'switch', name: 'Switch' }, 'keyboard');
-      await waitFor(() => expect(canvas.getByRole('button', { name: 'Switch, column 2, row 1' })).toBeInTheDocument());
+      await expect(args.onAdd).toHaveBeenLastCalledWith(
+        { id: 'switch', name: 'Switch' },
+        'keyboard',
+      );
+      await waitFor(() =>
+        expect(canvas.getByRole('button', { name: 'Switch, column 2, row 1' })).toBeInTheDocument(),
+      );
     });
 
     await step('Dragging onto the bench drops at the pointer', async () => {
@@ -328,7 +350,9 @@ export const Bench: Story = {
       await waitFor(() => expect(canvas.getByTestId('bench')).toHaveAttribute('data-shelf-over'));
       pointer(window, 'pointerup', x, y);
       await expect(args.onAdd).toHaveBeenLastCalledWith({ id: 'lamp', name: 'Lamp' }, 'drag');
-      await waitFor(() => expect(canvas.getByRole('button', { name: 'Lamp, column 4, row 3' })).toBeInTheDocument());
+      await waitFor(() =>
+        expect(canvas.getByRole('button', { name: 'Lamp, column 4, row 3' })).toBeInTheDocument(),
+      );
       await expect(log()).toHaveTextContent('Lamp via drag');
     });
 

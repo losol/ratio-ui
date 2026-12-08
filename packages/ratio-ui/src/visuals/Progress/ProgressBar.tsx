@@ -39,7 +39,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       {(label || showValue) && (
         <div className="flex justify-between mb-1 text-sm">
           {label && (
-            <span id={labelId} className="font-medium text-(--text-muted)">{label}</span>
+            <span id={labelId} className="font-medium text-(--text-muted)">
+              {label}
+            </span>
           )}
           {showValue && (
             <span className="text-(--text-subtle)">
@@ -78,4 +80,3 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     </div>
   );
 };
-

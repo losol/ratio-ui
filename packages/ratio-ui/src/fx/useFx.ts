@@ -28,7 +28,7 @@ export function useFx() {
   }, []);
 
   return useCallback(
-    <Options,>(effect: FxEffect<Options>, options?: Partial<Options> & PlayOptions): FxPlayback => {
+    <Options>(effect: FxEffect<Options>, options?: Partial<Options> & PlayOptions): FxPlayback => {
       const playback = play(effect, options);
       playing.current.add(playback);
       void playback.finished.then(() => playing.current.delete(playback));

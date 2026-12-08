@@ -26,12 +26,7 @@ const listBoxItemDefault =
  * ListBox with ratio-ui defaults
  */
 export function ListBox({ className, unstyled = false, ...props }: ListBoxProps) {
-  return (
-    <AriaListBox
-      className={mergeClassName(listBoxDefault, className, unstyled)}
-      {...props}
-    />
-  );
+  return <AriaListBox className={mergeClassName(listBoxDefault, className, unstyled)} {...props} />;
 }
 
 /**

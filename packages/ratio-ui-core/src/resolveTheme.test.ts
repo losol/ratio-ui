@@ -77,16 +77,40 @@ const theme = defineTheme({
   font: { display: 'Pixelify Sans', body: 'Archivo', mono: 'Space Mono' },
   scale: {
     primary: {
-      50: 'oklch(1 0 0)', 100: '#111', 200: '#222', 300: '#333', 400: '#444', 500: '#555',
-      600: '#666', 700: '#777', 800: '#888', 900: '#999', 950: 'oklch(0 0 0)',
+      50: 'oklch(1 0 0)',
+      100: '#111',
+      200: '#222',
+      300: '#333',
+      400: '#444',
+      500: '#555',
+      600: '#666',
+      700: '#777',
+      800: '#888',
+      900: '#999',
+      950: 'oklch(0 0 0)',
     },
     accent: {
-      50: '#fff', 100: '#eee', 200: '#ddd', 300: '#ccc', 400: '#bbb', 500: '#aaa',
-      600: '#999', 700: '#888', 800: '#777', 900: '#666', 950: '#555',
+      50: '#fff',
+      100: '#eee',
+      200: '#ddd',
+      300: '#ccc',
+      400: '#bbb',
+      500: '#aaa',
+      600: '#999',
+      700: '#888',
+      800: '#777',
+      900: '#666',
+      950: '#555',
     },
   },
   components: {
-    button: { radius: 'md', shadow: hard, pressedShadow: null, pressedOffset: { x: 2, y: 2 }, pressedScale: 1 },
+    button: {
+      radius: 'md',
+      shadow: hard,
+      pressedShadow: null,
+      pressedOffset: { x: 2, y: 2 },
+      pressedScale: 1,
+    },
     card: {
       shadow: { xs: null, sm: hard, md: soft },
       hoverShadow: hard,
@@ -161,7 +185,11 @@ describe('resolveTheme', () => {
   });
 
   it('refuses a reference that loops', () => {
-    const looped = defineTheme({ ...theme, light: { ...light, text: mix('textMuted', 1), textMuted: mix('text', 1) }, dark: {} });
+    const looped = defineTheme({
+      ...theme,
+      light: { ...light, text: mix('textMuted', 1), textMuted: mix('text', 1) },
+      dark: {},
+    });
     expect(() => resolveTheme(looped)).toThrow(/loops: textMuted → text → textMuted/);
   });
 });

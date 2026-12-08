@@ -33,7 +33,7 @@ const StatefulDialog = (args: Omit<DialogProps, 'isOpen' | 'onClose' | 'children
 };
 
 export const Default: Story = {
-  render: args => (
+  render: (args) => (
     <Dialog {...args}>
       <Dialog.Heading>Default Dialog</Dialog.Heading>
       <Dialog.Content>
@@ -44,7 +44,7 @@ export const Default: Story = {
 };
 
 export const WithTriggerButton: Story = {
-  render: args => <StatefulDialog {...args} />,
+  render: (args) => <StatefulDialog {...args} />,
 };
 
 const FamilyHeaderDemo = () => {
@@ -134,7 +134,7 @@ export const Sizes: Story = {
     };
     return (
       <div className="flex gap-3">
-        {sizes.map(s => (
+        {sizes.map((s) => (
           <Trigger key={s} size={s} />
         ))}
       </div>
@@ -162,7 +162,7 @@ const LongContentDemo = (args: Omit<DialogProps, 'isOpen' | 'onClose' | 'childre
 };
 
 export const LongContent: Story = {
-  render: args => <LongContentDemo {...args} />,
+  render: (args) => <LongContentDemo {...args} />,
 };
 
 const NonDismissableDemo = () => {

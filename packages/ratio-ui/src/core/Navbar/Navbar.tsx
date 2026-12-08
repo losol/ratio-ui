@@ -185,9 +185,7 @@ export function NavbarBrand({ children, className }: Readonly<NavbarBrandProps>)
 
 export function NavbarContent({ children, className }: Readonly<NavbarContentProps>) {
   return (
-    <div className={cn('flex grow items-center gap-3 text-(--text)', className)}>
-      {children}
-    </div>
+    <div className={cn('flex grow items-center gap-3 text-(--text)', className)}>{children}</div>
   );
 }
 
@@ -253,7 +251,9 @@ export function NavbarLink({
 /** Right-hand cluster — bell, theme toggle, user menu. */
 export function NavbarActions({ children, className }: Readonly<NavbarActionsProps>) {
   return (
-    <div className={cn('ratio-navbar__actions flex shrink-0 items-center gap-2', className)}>{children}</div>
+    <div className={cn('ratio-navbar__actions flex shrink-0 items-center gap-2', className)}>
+      {children}
+    </div>
   );
 }
 
@@ -324,7 +324,11 @@ export function NavbarToggle({
  * The disclosure panel that folds out under the bar — search, vertical nav,
  * actions. Paired with {@link NavbarToggle} via `id`; typically `md:hidden`.
  */
-export function NavbarCollapse({ id = 'menu', children, className }: Readonly<NavbarCollapseProps>) {
+export function NavbarCollapse({
+  id = 'menu',
+  children,
+  className,
+}: Readonly<NavbarCollapseProps>) {
   const ctx = useContext(NavbarDisclosureContext);
   if (ctx?.openPanel !== id) return null;
   return (
@@ -406,7 +410,8 @@ export const NavbarRoot = ({
   const childArray = slots ? [] : flattenChildren(children);
   // With Navbar.Row children the rows own their layout — the inner wrapper
   // just stacks them full-bleed (width still follows container/fluid).
-  const hasRows = slots?.hasRows ?? childArray.some((c) => isValidElement(c) && c.type === NavbarRow);
+  const hasRows =
+    slots?.hasRows ?? childArray.some((c) => isValidElement(c) && c.type === NavbarRow);
   // Navbar.Collapse panels render BELOW the bar row; each pairs with a
   // Navbar.Toggle through the disclosure context (one open at a time).
   const collapses: ReactNode[] =
@@ -439,8 +444,7 @@ export const NavbarRoot = ({
         dark && 'surface-dark',
         // Elevation, never lines. Fluid bars stay flat (app header); centered
         // bars become a floating card from md (full-bleed below).
-        elevated &&
-          'bg-card overflow-hidden shadow-(--navbar-shadow)',
+        elevated && 'bg-card overflow-hidden shadow-(--navbar-shadow)',
         elevated && !fluid && 'rounded-none md:rounded-xl',
         // With rows, the width constraint sits on the bar itself so the rows
         // (and their background tones) always span the full card.

@@ -8,8 +8,7 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 import './SkipLink.css';
 
-export interface SkipLinkProps
-  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
+export interface SkipLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   /** Fragment of the element to skip to. Defaults to `#main`. */
   href?: `#${string}`;
   /** Link text. Defaults to "Skip to main content". */

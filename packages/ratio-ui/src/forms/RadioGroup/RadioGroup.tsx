@@ -89,7 +89,9 @@ export function RadioGroup<T extends string = string>({
           const describedBy = [
             option.description && `${optionId}-description`,
             option.price && `${optionId}-price`,
-          ].filter(Boolean).join(' ');
+          ]
+            .filter(Boolean)
+            .join(' ');
 
           return (
             // biome-ignore lint/a11y/noLabelWithoutControl: wraps RadioGroupInput, which renders the <input type="radio">
@@ -101,9 +103,7 @@ export function RadioGroup<T extends string = string>({
                 isSelected
                   ? 'border-(--primary) bg-(--primary) text-(--text-on-primary)'
                   : 'border-(--choice-border-color) hover:border-(--choice-border-color-hover) hover:bg-card-hover'
-              } ${
-                isDisabled ? 'opacity-50 cursor-not-allowed' : ''
-              }`}
+              } ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <div className="flex-1 flex items-start gap-3">
                 <RadioGroupInput
@@ -129,9 +129,7 @@ export function RadioGroup<T extends string = string>({
                     <span
                       id={`${optionId}-description`}
                       className={`block text-xs mt-1 ${
-                        isSelected
-                          ? 'text-(--text-on-primary) opacity-80'
-                          : 'text-(--text-subtle)'
+                        isSelected ? 'text-(--text-on-primary) opacity-80' : 'text-(--text-subtle)'
                       }`}
                     >
                       {option.description}
@@ -156,7 +154,9 @@ export function RadioGroup<T extends string = string>({
       </div>
 
       {error && (
-        <p id={errorId} className="mt-2 text-sm text-error-text">{error}</p>
+        <p id={errorId} className="mt-2 text-sm text-error-text">
+          {error}
+        </p>
       )}
     </div>
   );

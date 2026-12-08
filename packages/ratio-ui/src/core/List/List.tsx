@@ -13,11 +13,7 @@ export interface ListItemProps {
   variant?: ListItemVariant;
 }
 
-export const ListItem: React.FC<ListItemProps> = ({
-  className,
-  children,
-  variant = 'default',
-}) => {
+export const ListItem: React.FC<ListItemProps> = ({ className, children, variant = 'default' }) => {
   if (variant === 'check') {
     return (
       <li className={`flex items-start gap-3 ${className || ''}`}>
@@ -69,9 +65,7 @@ export const List: React.FC<ListProps> & { Item: typeof ListItem } = ({
   const variantStyle = variantStyles[variant];
 
   // Determine list-specific marker styles
-  const markerStyles = Component === 'ol' && variant !== 'unstyled'
-    ? 'marker:font-semibold'
-    : '';
+  const markerStyles = Component === 'ol' && variant !== 'unstyled' ? 'marker:font-semibold' : '';
 
   // Determine list type styles
   let listTypeStyles = '';
@@ -90,10 +84,7 @@ export const List: React.FC<ListProps> & { Item: typeof ListItem } = ({
     .filter(Boolean)
     .join(' ');
 
-  const finalItemClassName = [
-    itemSpacing || variantStyle.item,
-    itemClassName,
-  ]
+  const finalItemClassName = [itemSpacing || variantStyle.item, itemClassName]
     .filter(Boolean)
     .join(' ');
 
@@ -107,10 +98,7 @@ export const List: React.FC<ListProps> & { Item: typeof ListItem } = ({
     return (
       <Component className={finalListClassName}>
         {items.map((item, idx) => (
-          <ListItem
-            key={item.key ?? idx}
-            className={finalItemClassName}
-          >
+          <ListItem key={item.key ?? idx} className={finalItemClassName}>
             {item.text}
           </ListItem>
         ))}

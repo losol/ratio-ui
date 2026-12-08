@@ -46,7 +46,11 @@ export function CartLineItemRemove({
   productId,
   onRemove,
   children,
-}: Readonly<{ productId: string; onRemove: (productId: string) => void; children: React.ReactNode }>) {
+}: Readonly<{
+  productId: string;
+  onRemove: (productId: string) => void;
+  children: React.ReactNode;
+}>) {
   return (
     <button
       type="button"

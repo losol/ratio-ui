@@ -23,10 +23,15 @@ export const styles = {
   legendClassName: 'text-lg border-b-2 pt-4 pb-2',
 };
 
-export const Fieldset: React.FC<FieldsetProps> = props => (
-  <fieldset disabled={props.disabled} className={cn(!props.unstyled && styles.fieldsetClassName, props.className)}>
+export const Fieldset: React.FC<FieldsetProps> = (props) => (
+  <fieldset
+    disabled={props.disabled}
+    className={cn(!props.unstyled && styles.fieldsetClassName, props.className)}
+  >
     {props.label && (
-      <legend className={cn(!props.unstyled && styles.legendClassName, props.legendClassName)}>{props.label}</legend>
+      <legend className={cn(!props.unstyled && styles.legendClassName, props.legendClassName)}>
+        {props.label}
+      </legend>
     )}
     {props.children}
   </fieldset>

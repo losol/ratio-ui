@@ -18,13 +18,48 @@ type EventRow = {
 };
 
 const EVENTS: EventRow[] = [
-  { id: 1, title: 'Autumn seminar on open badges', starts: '12 Nov 2026', place: 'Oslo', registrations: 24, capacity: 60, status: 'open' },
-  { id: 2, title: 'Leadership course, module 3', starts: '19 Nov 2026', place: 'Bergen', registrations: 52, capacity: 60, status: 'open' },
-  { id: 3, title: 'Annual conference', starts: '3 Dec 2026', place: 'Trondheim', registrations: 60, capacity: 60, status: 'full' },
-  { id: 4, title: 'Winter workshop (draft)', starts: '14 Jan 2027', place: 'Online', registrations: 0, capacity: 40, status: 'draft' },
+  {
+    id: 1,
+    title: 'Autumn seminar on open badges',
+    starts: '12 Nov 2026',
+    place: 'Oslo',
+    registrations: 24,
+    capacity: 60,
+    status: 'open',
+  },
+  {
+    id: 2,
+    title: 'Leadership course, module 3',
+    starts: '19 Nov 2026',
+    place: 'Bergen',
+    registrations: 52,
+    capacity: 60,
+    status: 'open',
+  },
+  {
+    id: 3,
+    title: 'Annual conference',
+    starts: '3 Dec 2026',
+    place: 'Trondheim',
+    registrations: 60,
+    capacity: 60,
+    status: 'full',
+  },
+  {
+    id: 4,
+    title: 'Winter workshop (draft)',
+    starts: '14 Jan 2027',
+    place: 'Online',
+    registrations: 0,
+    capacity: 40,
+    status: 'draft',
+  },
 ];
 
-const STATUS: Record<EventRow['status'], { label: string; status: 'neutral' | 'success' | 'warning' }> = {
+const STATUS: Record<
+  EventRow['status'],
+  { label: string; status: 'neutral' | 'success' | 'warning' }
+> = {
   draft: { label: 'Draft', status: 'neutral' },
   open: { label: 'Open', status: 'success' },
   full: { label: 'Full', status: 'warning' },
@@ -97,10 +132,9 @@ export const Default: Story = {
     // the decorative chevron) are included whatever the viewport width.
     await expect(table.querySelectorAll('[role="columnheader"]')).toHaveLength(columns.length + 1);
     await expect(table.querySelectorAll('[role="row"]')).toHaveLength(EVENTS.length + 1);
-    await expect(table.querySelector('.ratio-row-table__cell--decor[role="columnheader"]')).toHaveAttribute(
-      'aria-hidden',
-      'true',
-    );
+    await expect(
+      table.querySelector('.ratio-row-table__cell--decor[role="columnheader"]'),
+    ).toHaveAttribute('aria-hidden', 'true');
     const link = canvas.getByRole('link', { name: 'Annual conference' });
     await expect(link).toHaveAttribute('href', '#/admin/events/3');
     await expect(link.closest('[role="row"]')).toHaveClass('ratio-row-table__row--link');
@@ -160,7 +194,12 @@ export const WithRowAction: Story = {
         header: 'Actions',
         width: 'auto',
         render: (e) => (
-          <Button size="sm" variant="secondary" className="ratio-row-table__action" onPress={() => alert(e.title)}>
+          <Button
+            size="sm"
+            variant="secondary"
+            className="ratio-row-table__action"
+            onPress={() => alert(e.title)}
+          >
             Duplicate
           </Button>
         ),

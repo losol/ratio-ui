@@ -100,6 +100,8 @@ export const KeyboardFlow: Story = {
     await expect(canvasElement.querySelector('#main')).toHaveFocus();
 
     await userEvent.tab();
-    await expect(canvas.getByRole('link', { name: 'First link in the main content' })).toHaveFocus();
+    await expect(
+      canvas.getByRole('link', { name: 'First link in the main content' }),
+    ).toHaveFocus();
   },
 };

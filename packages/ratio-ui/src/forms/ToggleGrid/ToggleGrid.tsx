@@ -121,7 +121,12 @@ export interface ToggleGridProps<T extends ToggleGridCellData = ToggleGridCellDa
    * length and its last column.
    * @default `${row}, ${column}` — or `${row}, ${column} to ${last column}`
    */
-  cellName?: (row: ToggleGridRow, column: ToggleGridColumn, span: number, last: ToggleGridColumn) => string;
+  cellName?: (
+    row: ToggleGridRow,
+    column: ToggleGridColumn,
+    span: number,
+    last: ToggleGridColumn,
+  ) => string;
   /** Cell height. @default 'md' */
   size?: ToggleGridSize;
   isDisabled?: boolean;
@@ -243,7 +248,9 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
     if (cellName) return cellName(row, column, span, last);
     const rowName = row.name ?? textOf(row.label) ?? row.id;
     const colName = (c: ToggleGridColumn) => c.name ?? textOf(c.label) ?? c.id;
-    return span > 1 ? `${rowName}, ${colName(column)} to ${colName(last)}` : `${rowName}, ${colName(column)}`;
+    return span > 1
+      ? `${rowName}, ${colName(column)} to ${colName(last)}`
+      : `${rowName}, ${colName(column)}`;
   };
 
   const toggle = (row: ToggleGridRow, column: ToggleGridColumn) => {
@@ -289,7 +296,11 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
         sel.delete(k);
       });
       const lastCovered = coveredOn[coveredOn.length - 1]!;
-      commitSelection(sel, { row: row.id, column: lastCovered.slice(row.id.length + 1), selected: false });
+      commitSelection(sel, {
+        row: row.id,
+        column: lastCovered.slice(row.id.length + 1),
+        selected: false,
+      });
     }
     setStatus(text.length(nameOf(row, column, clamped), clamped));
   };
@@ -380,13 +391,17 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
     const rect = cell.getBoundingClientRect();
     // One column of a cell that covers several: the cell's width less the gaps, shared.
     const columnWidthPx = (rect.width - gap * (span - 1)) / span;
-    const left = rect.left - boxRect.left + box.scrollLeft + (activeIndex - from) * (columnWidthPx + gap);
+    const left =
+      rect.left - boxRect.left + box.scrollLeft + (activeIndex - from) * (columnWidthPx + gap);
     const headerWidth = header ? header.getBoundingClientRect().width : 0;
     const visibleFrom = box.scrollLeft + headerWidth;
     const visibleTo = box.scrollLeft + box.clientWidth;
     if (left >= visibleFrom && left + columnWidthPx <= visibleTo) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    box.scrollTo({ left: Math.max(0, left - headerWidth - gap), behavior: reduce ? 'auto' : 'smooth' });
+    box.scrollTo({
+      left: Math.max(0, left - headerWidth - gap),
+      behavior: reduce ? 'auto' : 'smooth',
+    });
   }, [followActive, activeIndex]);
 
   return (
@@ -402,7 +417,9 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
         // scroll and the sticky row headers can stay in it; wider boxes share
         // the room among the columns.
         className="grid min-w-max gap-1"
-        style={{ gridTemplateColumns: `auto repeat(${columns.length}, minmax(${columnWidth ?? s.column}, 1fr))` }}
+        style={{
+          gridTemplateColumns: `auto repeat(${columns.length}, minmax(${columnWidth ?? s.column}, 1fr))`,
+        }}
       >
         {rows.map((row) => {
           const headerClass = cn(
@@ -420,8 +437,7 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
             const key = toggleGridKey(row.id, column.id);
             const on = selected.has(key);
             const span = on && spansEnabled ? Math.min(spanOf(key), columns.length - i) : 1;
-            const active =
-              activeIndex !== undefined && activeIndex >= i && activeIndex < i + span;
+            const active = activeIndex !== undefined && activeIndex >= i && activeIndex < i + span;
             const isPending = pending?.key === key;
             const name = nameOf(row, column, span);
             const cellClass = cn(

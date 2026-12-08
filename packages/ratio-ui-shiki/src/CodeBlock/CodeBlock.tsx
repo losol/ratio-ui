@@ -77,7 +77,12 @@ export function CodeBlock({
     <>
       {/* Injection-safe theme switch; React hoists + dedupes by href. */}
       <DualThemeStyles />
-      <CoreCodeBlock code={code} language={language} highlightedLines={highlightedLines} {...rest} />
+      <CoreCodeBlock
+        code={code}
+        language={language}
+        highlightedLines={highlightedLines}
+        {...rest}
+      />
     </>
   );
 }

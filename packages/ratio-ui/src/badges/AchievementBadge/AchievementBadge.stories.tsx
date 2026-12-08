@@ -89,7 +89,10 @@ export const Default: Story = {
     await expect(canvas.getByText('Times Tables Master')).toBeInTheDocument();
     const time = canvasElement.querySelector('time');
     await expect(time).toHaveAttribute('datetime', '2026-10-23T00:00:00Z');
-    await expect(canvasElement.querySelector('.ratio-achievement')).toHaveAttribute('data-state', 'earned');
+    await expect(canvasElement.querySelector('.ratio-achievement')).toHaveAttribute(
+      'data-state',
+      'earned',
+    );
   },
 };
 
@@ -109,10 +112,26 @@ export const Shapes: Story = {
 export const Tiers: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-start gap-8">
-      <AchievementBadge {...args} achievement={{ ...timesTables, name: 'No tier' }} display={{ shape: 'circle', symbol: '×' }} />
-      <AchievementBadge {...args} achievement={{ ...timesTables, name: 'Bronze' }} display={{ shape: 'circle', tier: 'bronze', symbol: '×' }} />
-      <AchievementBadge {...args} achievement={{ ...timesTables, name: 'Silver' }} display={{ shape: 'circle', tier: 'silver', symbol: '×' }} />
-      <AchievementBadge {...args} achievement={{ ...timesTables, name: 'Gold' }} display={{ shape: 'circle', tier: 'gold', symbol: '×' }} />
+      <AchievementBadge
+        {...args}
+        achievement={{ ...timesTables, name: 'No tier' }}
+        display={{ shape: 'circle', symbol: '×' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={{ ...timesTables, name: 'Bronze' }}
+        display={{ shape: 'circle', tier: 'bronze', symbol: '×' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={{ ...timesTables, name: 'Silver' }}
+        display={{ shape: 'circle', tier: 'silver', symbol: '×' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={{ ...timesTables, name: 'Gold' }}
+        display={{ shape: 'circle', tier: 'gold', symbol: '×' }}
+      />
     </div>
   ),
 };
@@ -149,10 +168,27 @@ export const States: Story = {
 export const Emblems: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-start gap-8">
-      <AchievementBadge {...args} emblem={<Calculator />} display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }} />
-      <AchievementBadge {...args} achievement={reader} emblem={<BookOpen />} display={{ shape: 'circle', tier: 'silver', caption: '10 books' }} />
-      <AchievementBadge {...args} achievement={navigator} emblem={<Compass />} display={{ shape: 'shield', caption: '2026' }} />
-      <AchievementBadge {...args} display={{ shape: 'hexagon', tier: 'bronze', symbol: '7', caption: 'Level' }} />
+      <AchievementBadge
+        {...args}
+        emblem={<Calculator />}
+        display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={reader}
+        emblem={<BookOpen />}
+        display={{ shape: 'circle', tier: 'silver', caption: '10 books' }}
+      />
+      <AchievementBadge
+        {...args}
+        achievement={navigator}
+        emblem={<Compass />}
+        display={{ shape: 'shield', caption: '2026' }}
+      />
+      <AchievementBadge
+        {...args}
+        display={{ shape: 'hexagon', tier: 'bronze', symbol: '7', caption: 'Level' }}
+      />
       <AchievementBadge {...args} display={{ shape: 'circle', symbol: 'ABC' }} />
     </div>
   ),
@@ -192,13 +228,37 @@ export const InAList: Story = {
       </Heading>
       <ul className="flex flex-col gap-4 p-0 list-none">
         <li>
-          <AchievementBadge {...args} layout="row" nameAs="h3" emblem={<Calculator />} display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }} />
+          <AchievementBadge
+            {...args}
+            layout="row"
+            nameAs="h3"
+            emblem={<Calculator />}
+            display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }}
+          />
         </li>
         <li>
-          <AchievementBadge {...args} layout="row" nameAs="h3" achievement={reader} credential={undefined} state="in-progress" progress={0.4} emblem={<BookOpen />} display={{ shape: 'circle', tier: 'silver' }} />
+          <AchievementBadge
+            {...args}
+            layout="row"
+            nameAs="h3"
+            achievement={reader}
+            credential={undefined}
+            state="in-progress"
+            progress={0.4}
+            emblem={<BookOpen />}
+            display={{ shape: 'circle', tier: 'silver' }}
+          />
         </li>
         <li>
-          <AchievementBadge {...args} layout="row" nameAs="h3" achievement={navigator} credential={undefined} emblem={<Compass />} display={{ shape: 'shield' }} />
+          <AchievementBadge
+            {...args}
+            layout="row"
+            nameAs="h3"
+            achievement={navigator}
+            credential={undefined}
+            emblem={<Compass />}
+            display={{ shape: 'shield' }}
+          />
         </li>
       </ul>
     </Card>
@@ -221,7 +281,11 @@ export const FromACredential: Story = {
     if (!isOpenBadgeCredential(json)) return <p>Not an Open Badge.</p>;
     const achievement = achievementOf(json);
     const looks: Record<string, React.ComponentProps<typeof AchievementBadge>['display']> = {
-      'https://school.example/achievements/times-tables': { shape: 'rosette', tier: 'gold', symbol: '×' },
+      'https://school.example/achievements/times-tables': {
+        shape: 'rosette',
+        tier: 'gold',
+        symbol: '×',
+      },
     };
     return (
       <AchievementBadge
@@ -262,7 +326,12 @@ export const InAnotherLanguage: Story = {
     return (
       <div className="flex flex-wrap items-start gap-8">
         <AchievementBadge {...args} achievement={gangemester} labels={labels} formatDate={nb} />
-        <AchievementBadge {...args} achievement={gangemester} labels={labels} credential={undefined} />
+        <AchievementBadge
+          {...args}
+          achievement={gangemester}
+          labels={labels}
+          credential={undefined}
+        />
       </div>
     );
   },
@@ -281,8 +350,17 @@ export const OnTabula: Story = {
   render: (args) => (
     <Card>
       <div className="flex flex-wrap items-start gap-8">
-        <AchievementBadge {...args} emblem={<Calculator />} display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }} />
-        <AchievementBadge {...args} achievement={reader} credential={undefined} display={{ shape: 'shield', symbol: '10' }} />
+        <AchievementBadge
+          {...args}
+          emblem={<Calculator />}
+          display={{ shape: 'rosette', tier: 'gold', caption: 'Times' }}
+        />
+        <AchievementBadge
+          {...args}
+          achievement={reader}
+          credential={undefined}
+          display={{ shape: 'shield', symbol: '10' }}
+        />
       </div>
     </Card>
   ),
@@ -354,12 +432,25 @@ export const Celebrate: Story = {
     const [quiet, setQuiet] = React.useState(false);
     return (
       <div data-motion={quiet ? 'none' : undefined} className="flex flex-col items-start gap-4">
-        <AchievementBadge {...args} credential={earned ? award : undefined} state={earned ? 'earned' : 'locked'} display={{ ...args.display }} celebrate />
+        <AchievementBadge
+          {...args}
+          credential={earned ? award : undefined}
+          state={earned ? 'earned' : 'locked'}
+          display={{ ...args.display }}
+          celebrate
+        />
         <p role="status">{earned ? 'You earned Times Tables Master.' : 'Ready to earn.'}</p>
         <button onClick={() => setEarned(true)}>Earn badge</button>
         <button onClick={() => setEarned(false)}>Reset badge</button>
         <button onClick={() => setRenders(renders + 1)}>Rerender ({renders})</button>
-        <label><input type="checkbox" checked={quiet} onChange={event => setQuiet(event.target.checked)} /> Suppress motion for the next award</label>
+        <label>
+          <input
+            type="checkbox"
+            checked={quiet}
+            onChange={(event) => setQuiet(event.target.checked)}
+          />{' '}
+          Suppress motion for the next award
+        </label>
       </div>
     );
   },
@@ -377,10 +468,13 @@ export const Celebrate: Story = {
     }
     // Let the burst (or reduced-motion still ring) finish naturally, then
     // prove a normal rerender does not launch another celebration.
-    await waitFor(() => {
-      expect(doc.querySelector('[data-ratio-fx]')).toBeNull();
-      expect(canvasElement.querySelector('[data-fx-ack]')).toBeNull();
-    }, { timeout: 5000 });
+    await waitFor(
+      () => {
+        expect(doc.querySelector('[data-ratio-fx]')).toBeNull();
+        expect(canvasElement.querySelector('[data-fx-ack]')).toBeNull();
+      },
+      { timeout: 5000 },
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Rerender (0)' }));
     await expect(doc.querySelector('[data-ratio-fx]')).toBeNull();
     await expect(canvasElement.querySelector('[data-fx-ack]')).toBeNull();

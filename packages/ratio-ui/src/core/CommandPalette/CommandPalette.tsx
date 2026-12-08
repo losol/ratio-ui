@@ -85,10 +85,7 @@ function renderHighlighted(
     if (start < cursor) return; // overlaps a previous mark — skip
     if (start > cursor) nodes.push(text.slice(cursor, start));
     nodes.push(
-      <mark
-        key={start}
-        className="rounded-sm bg-primary-100 text-(--text) dark:bg-primary-900/50"
-      >
+      <mark key={start} className="rounded-sm bg-primary-100 text-(--text) dark:bg-primary-900/50">
         {text.slice(start, end)}
       </mark>,
     );
@@ -269,7 +266,9 @@ export function CommandPalette({
               <SearchIcon aria-hidden="true" className="mr-3 h-5 w-5 text-(--text-subtle)" />
               <input
                 ref={inputRef}
-                aria-activedescendant={items.length > 0 ? `command-palette-option-${activeIndex}` : undefined}
+                aria-activedescendant={
+                  items.length > 0 ? `command-palette-option-${activeIndex}` : undefined
+                }
                 aria-autocomplete="list"
                 aria-controls="command-palette-results"
                 aria-expanded={items.length > 0}
@@ -307,9 +306,7 @@ export function CommandPalette({
                     // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: option of the aria-activedescendant listbox above
                     role="option"
                   >
-                    <div className="text-sm font-medium text-(--text)">
-                      {item.title}
-                    </div>
+                    <div className="text-sm font-medium text-(--text)">{item.title}</div>
                     {item.description ? (
                       <div className="mt-1 line-clamp-2 text-xs text-(--text-subtle)">
                         {renderHighlighted(item.description, item.highlights)}

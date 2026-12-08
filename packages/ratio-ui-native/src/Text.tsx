@@ -88,7 +88,13 @@ const HEADING_SIZE: Record<HeadingLevel, FontSizeStep> = {
  *
  * @beta This component is experimental — prop shape may change before release.
  */
-export const Heading: React.FC<HeadingProps> = ({ level = 2, size, weight = 'bold', style, ...rest }) => {
+export const Heading: React.FC<HeadingProps> = ({
+  level = 2,
+  size,
+  weight = 'bold',
+  style,
+  ...rest
+}) => {
   const theme = useTheme();
   const fontSize = theme.fontSize[size ?? HEADING_SIZE[level]];
   return (

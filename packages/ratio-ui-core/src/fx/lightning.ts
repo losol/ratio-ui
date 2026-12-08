@@ -43,7 +43,13 @@ const RESTRIKE_AT = 140;
 const SHAKE_DURATION = 420;
 
 /** A jagged line from `a` to `b`: each segment halved and its midpoint pushed aside. */
-function channel(a: FxPoint, b: FxPoint, roughness: number, depth: number, random: FxRandom): FxPoint[] {
+function channel(
+  a: FxPoint,
+  b: FxPoint,
+  roughness: number,
+  depth: number,
+  random: FxRandom,
+): FxPoint[] {
   let points: FxPoint[] = [a, b];
   let spread = Math.hypot(b.x - a.x, b.y - a.y) * 0.25 * roughness;
   for (let level = 0; level < depth; level++) {
@@ -103,7 +109,11 @@ export const lightning: FxStrike<LightningOptions> = Object.freeze<FxStrike<Ligh
         x: start.x + side * rest * random.range(0.2, 0.45),
         y: start.y + rest * random.range(0.25, 0.5),
       };
-      bolts.push({ points: channel(start, end, roughness, DEPTH - 2, random), width: 1.5, branch: true });
+      bolts.push({
+        points: channel(start, end, roughness, DEPTH - 2, random),
+        width: 1.5,
+        branch: true,
+      });
     }
 
     return {

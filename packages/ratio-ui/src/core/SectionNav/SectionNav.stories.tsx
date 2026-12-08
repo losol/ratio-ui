@@ -90,7 +90,13 @@ export const DetailPage: Story = {
           <Navbar.Link href="#">Archive</Navbar.Link>
         </Navbar.Links>
       </Navbar>
-      <SectionNav aria-label="Contents" glass size="sm" top="calc(var(--spacing) * 16)" items={items} />
+      <SectionNav
+        aria-label="Contents"
+        glass
+        size="sm"
+        top="calc(var(--spacing) * 16)"
+        items={items}
+      />
       <div className="container mx-auto px-3 py-8">
         <AsideLayout>
           <AsideLayout.Main>

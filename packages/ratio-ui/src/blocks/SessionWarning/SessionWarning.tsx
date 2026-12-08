@@ -75,14 +75,12 @@ export function SessionWarning({
   return (
     <PageOverlay status="warning" fullScreen aria-labelledby={titleId}>
       <div className="space-y-4">
-        <h1 id={titleId} className="text-2xl font-bold">{messages.title}</h1>
+        <h1 id={titleId} className="text-2xl font-bold">
+          {messages.title}
+        </h1>
         <p className="text-lg">{messages.description}</p>
 
-        {messages.tip && (
-          <p className="text-sm text-(--text-muted)">
-            {messages.tip}
-          </p>
-        )}
+        {messages.tip && <p className="text-sm text-(--text-muted)">{messages.tip}</p>}
 
         <div className="flex gap-3 pt-4">
           <Button variant="primary" onPress={onLoginNow} loading={isLoading}>

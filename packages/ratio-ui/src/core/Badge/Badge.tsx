@@ -152,9 +152,7 @@ export const Badge: React.FC<BadgeProps> = ({
   }
 
   return (
-    <span
-      className={cn(base, isSubtle ? 'px-2 py-1' : isSoft ? 'px-2 py-1' : 'p-2', className)}
-    >
+    <span className={cn(base, isSubtle ? 'px-2 py-1' : isSoft ? 'px-2 py-1' : 'p-2', className)}>
       {children}
     </span>
   );

@@ -21,11 +21,7 @@ export interface CopyStateIconProps {
  */
 export const CopyStateIcon: React.FC<CopyStateIconProps> = ({ copied, size = 18 }) =>
   copied ? (
-    <Check
-      size={size}
-      strokeWidth={2.4}
-      className="text-(--primary) animate-pop"
-    />
+    <Check size={size} strokeWidth={2.4} className="text-(--primary) animate-pop" />
   ) : (
     <Copy size={size} strokeWidth={2} className="text-(--text-muted)" />
   );

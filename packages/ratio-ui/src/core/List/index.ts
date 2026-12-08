@@ -2,5 +2,5 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-export {List} from './List';
-export type {ListProps, ListItemProps, ListVariant} from './List';
+export { List } from './List';
+export type { ListProps, ListItemProps, ListVariant } from './List';

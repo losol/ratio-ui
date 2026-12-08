@@ -72,7 +72,10 @@ export const Default: Story = {
     expect(cell).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(cell);
     expect(cell).toHaveAttribute('aria-pressed', 'true');
-    expect(canvas.getByRole('button', { name: 'G, beat 1' })).toHaveAttribute('aria-pressed', 'true');
+    expect(canvas.getByRole('button', { name: 'G, beat 1' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   },
 };
 
@@ -144,18 +147,30 @@ export const FollowsThePlayhead: Story = {
     followActive: true,
   },
   render: function FollowsStory(args) {
-    const [cells, setCells] = useState(() => melody('C D E C C D E C E F G - E F G - G A G F E - - - G A G F E - - -'));
+    const [cells, setCells] = useState(() =>
+      melody('C D E C C D E C E F G - E F G - G A G F E - - - G A G F E - - -'),
+    );
     const [step, setStep] = useState(0);
     return (
       <div className="flex max-w-md flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {[1, 12, 24, 32].map((n) => (
-            <Button key={n} variant={step === n - 1 ? 'primary' : 'outline'} size="sm" onPress={() => setStep(n - 1)}>
+            <Button
+              key={n}
+              variant={step === n - 1 ? 'primary' : 'outline'}
+              size="sm"
+              onPress={() => setStep(n - 1)}
+            >
               Step {n}
             </Button>
           ))}
         </div>
-        <ToggleGrid {...args} selectedKeys={cells} onSelectionChange={setCells} activeColumn={String(step)} />
+        <ToggleGrid
+          {...args}
+          selectedKeys={cells}
+          onSelectionChange={setCells}
+          activeColumn={String(step)}
+        />
       </div>
     );
   },
@@ -167,7 +182,11 @@ export const FollowsThePlayhead: Story = {
     // The grid scrolls on until step 24 is the first in view after the row headers.
     await waitFor(() => expect(box.scrollLeft).toBeGreaterThan(0));
     const beat24 = canvas.getAllByRole('button', { name: /beat 24$/ })[0]!;
-    await waitFor(() => expect(beat24.getBoundingClientRect().left).toBeGreaterThanOrEqual(box.getBoundingClientRect().left));
+    await waitFor(() =>
+      expect(beat24.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+        box.getBoundingClientRect().left,
+      ),
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Step 1' }));
     await waitFor(() => expect(box.scrollLeft).toBe(0));
   },
@@ -195,7 +214,12 @@ export const FollowsIntoAHeldNote: Story = {
       <div className="flex max-w-md flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {[1, 24].map((n) => (
-            <Button key={n} variant={step === n - 1 ? 'primary' : 'outline'} size="sm" onPress={() => setStep(n - 1)}>
+            <Button
+              key={n}
+              variant={step === n - 1 ? 'primary' : 'outline'}
+              size="sm"
+              onPress={() => setStep(n - 1)}
+            >
               Step {n}
             </Button>
           ))}
@@ -262,8 +286,16 @@ export const HeldNotes: Story = {
     });
     return (
       <div className="flex flex-col gap-3">
-        <ToggleGrid {...args} selectedKeys={cells} onSelectionChange={setCells} cellData={notes} onCellDataChange={setNotes} />
-        <pre className="m-0 text-xs text-(--text-muted)" data-testid="spans">{JSON.stringify(notes)}</pre>
+        <ToggleGrid
+          {...args}
+          selectedKeys={cells}
+          onSelectionChange={setCells}
+          cellData={notes}
+          onCellDataChange={setNotes}
+        />
+        <pre className="m-0 text-xs text-(--text-muted)" data-testid="spans">
+          {JSON.stringify(notes)}
+        </pre>
       </div>
     );
   },
@@ -287,7 +319,10 @@ export const HeldNotes: Story = {
     expect(shortC).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(shortC);
     await userEvent.click(shortC);
-    expect(canvas.getByRole('button', { name: 'C, beat 9' })).toHaveAttribute('aria-pressed', 'false');
+    expect(canvas.getByRole('button', { name: 'C, beat 9' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
 
     // Shift+ArrowRight lengthens from the keyboard.
     const g1 = canvas.getByRole('button', { name: 'G, beat 1' });
@@ -312,7 +347,10 @@ export const HeldNotes: Story = {
     await userEvent.click(longE);
     await userEvent.click(longE);
     await userEvent.click(canvas.getByRole('button', { name: 'E, beat 3' }));
-    expect(canvas.getByRole('button', { name: 'E, beat 3' })).toHaveAttribute('aria-pressed', 'true');
+    expect(canvas.getByRole('button', { name: 'E, beat 3' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     expect(canvas.queryByRole('button', { name: /^E, beat 3 to/ })).toBeNull();
   },
 };

@@ -24,7 +24,11 @@ type Story = StoryObj<typeof Tree>;
  */
 function iconLabel(label: ReactNode, state: TreeNodeState, leaf: ReactNode) {
   const icon = state.hasChildren ? (
-    state.isExpanded ? <FolderOpen size={16} /> : <Folder size={16} />
+    state.isExpanded ? (
+      <FolderOpen size={16} />
+    ) : (
+      <Folder size={16} />
+    )
   ) : (
     leaf
   );

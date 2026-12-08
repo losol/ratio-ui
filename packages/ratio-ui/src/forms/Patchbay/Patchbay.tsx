@@ -161,7 +161,11 @@ const elbow = (a: Point, b: Point) => {
   const my = (a.y + b.y) / 2;
   return `M${a.x} ${a.y} V${my} H${b.x} V${b.y}`;
 };
-const PATHS: Record<PatchbayConnector, (a: Point, b: Point) => string> = { cable: curve, straight, elbow };
+const PATHS: Record<PatchbayConnector, (a: Point, b: Point) => string> = {
+  cable: curve,
+  straight,
+  elbow,
+};
 /** Where the remove button sits: on the line, at its middle. */
 const midpoint = (connector: PatchbayConnector, a: Point, b: Point): Point => ({
   x: (a.x + b.x) / 2,
@@ -373,13 +377,16 @@ export function PatchbayRoot({
     const d = dragRef.current;
     if (!d) return;
     dragRef.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
     setDrag(null);
     if (!d.moved) {
       press(id);
       return;
     }
-    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-patchbay-port]');
+    const el = document
+      .elementFromPoint(e.clientX, e.clientY)
+      ?.closest<HTMLElement>('[data-patchbay-port]');
     const target = el?.dataset.patchbayPort;
     if (el?.dataset.patchbay === boardId && target && toggle(d.id, target)) setPending(null);
   };
@@ -449,7 +456,8 @@ export function PatchbayRoot({
     ];
   });
   const dragFrom = drag ? positions[drag.from] : undefined;
-  const dragLine = drag && dragFrom ? { a: dragFrom, b: drag.to, color: info(drag.from)?.color } : null;
+  const dragLine =
+    drag && dragFrom ? { a: dragFrom, b: drag.to, color: info(drag.from)?.color } : null;
 
   return (
     <PatchbayContext.Provider value={ctx}>
@@ -468,13 +476,22 @@ export function PatchbayRoot({
         <svg className="patchbay-cables" aria-hidden={readOnly || undefined}>
           {cables.map(({ key, c, a, b, color, name, endA, endB }) => {
             const d = path(a, b);
-            const style = color ? ({ '--patchbay-cable-color': color } as React.CSSProperties) : undefined;
+            const style = color
+              ? ({ '--patchbay-cable-color': color } as React.CSSProperties)
+              : undefined;
             const isSelected = selected === key;
             const mid = midpoint(connector, a, b);
             return (
-              <g key={key} className={cn('patchbay-cable', isSelected && 'is-selected')} style={style}>
+              <g
+                key={key}
+                className={cn('patchbay-cable', isSelected && 'is-selected')}
+                style={style}
+              >
                 <path className="patchbay-cable-shadow" d={d} />
-                <path className={cn('patchbay-cable-line', flow && 'patchbay-cable-line--flow')} d={d} />
+                <path
+                  className={cn('patchbay-cable-line', flow && 'patchbay-cable-line--flow')}
+                  d={d}
+                />
                 {endA && <circle className="patchbay-cable-end" cx={a.x} cy={a.y} r={7} />}
                 {endB && <circle className="patchbay-cable-end" cx={b.x} cy={b.y} r={7} />}
                 {!readOnly && (
@@ -525,7 +542,11 @@ export function PatchbayRoot({
           {dragLine && (
             <g
               className="patchbay-cable patchbay-cable--drag"
-              style={dragLine.color ? ({ '--patchbay-cable-color': dragLine.color } as React.CSSProperties) : undefined}
+              style={
+                dragLine.color
+                  ? ({ '--patchbay-cable-color': dragLine.color } as React.CSSProperties)
+                  : undefined
+              }
             >
               <path className="patchbay-cable-shadow" d={path(dragLine.a, dragLine.b)} />
               <path className="patchbay-cable-line" d={path(dragLine.a, dragLine.b)} />

@@ -33,7 +33,8 @@ for (const file of files) {
       if (/^\s*(\*|\/\/|\/\*)/.test(line)) return;
       const specifier = line.match(SPECIFIER)?.[1];
       if (!specifier) return;
-      const inside = specifier.startsWith('.') && resolve(dirname(file), specifier).startsWith(coreDir);
+      const inside =
+        specifier.startsWith('.') && resolve(dirname(file), specifier).startsWith(coreDir);
       if (!inside) offences.push(`${relative(pkgRoot, file)}:${i + 1}  ${line.trim()}`);
     });
 }

@@ -80,19 +80,25 @@ export const ChatUsers: React.FC<ChatUsersProps> = ({
   'aria-label': ariaLabel,
   className,
 }) => {
-  const online = users.filter(u => !u.away).sort(byRankThenName);
-  const away = users.filter(u => u.away).sort((a, b) => a.nick.localeCompare(b.nick));
-  const onlineHeading = labels?.online ? labels.online(online.length) : (onlineLabel ?? `${online.length} online`);
-  const awayHeading = labels?.away ? labels.away(away.length) : (awayLabel ?? `Away · ${away.length}`);
+  const online = users.filter((u) => !u.away).sort(byRankThenName);
+  const away = users.filter((u) => u.away).sort((a, b) => a.nick.localeCompare(b.nick));
+  const onlineHeading = labels?.online
+    ? labels.online(online.length)
+    : (onlineLabel ?? `${online.length} online`);
+  const awayHeading = labels?.away
+    ? labels.away(away.length)
+    : (awayLabel ?? `Away · ${away.length}`);
   const you = labels?.you ?? youLabel ?? 'you';
   const op = labels?.op ?? opLabel ?? 'op';
   const voice = labels?.voice ?? 'voice';
 
   return (
-    <div className={cn('flex h-full flex-col gap-0.5 overflow-auto p-4 text-[0.8125rem]', className)}>
+    <div
+      className={cn('flex h-full flex-col gap-0.5 overflow-auto p-4 text-[0.8125rem]', className)}
+    >
       {onlineHeading != null && <div className={cn(EYEBROW, 'px-1.5 pb-2')}>{onlineHeading}</div>}
       <ul aria-label={ariaLabel} className="m-0 flex list-none flex-col gap-0.5 p-0">
-        {online.map(user => (
+        {online.map((user) => (
           <li
             key={user.nick}
             className={cn(
@@ -100,10 +106,7 @@ export const ChatUsers: React.FC<ChatUsersProps> = ({
               user.you && 'bg-(--chat-active-bg) text-(--chat-active-fg)',
             )}
           >
-            <span
-              aria-hidden
-              className={cn('w-2.5 font-mono', user.role && ROLE_COLOR[user.role])}
-            >
+            <span aria-hidden className={cn('w-2.5 font-mono', user.role && ROLE_COLOR[user.role])}>
               {user.role ? ROLE_GLYPH[user.role] : ''}
             </span>
             <span className="min-w-0 truncate">
@@ -121,7 +124,7 @@ export const ChatUsers: React.FC<ChatUsersProps> = ({
       {away.length > 0 && (
         <div className="mt-auto flex flex-col gap-1.5 border-t border-border-1 pt-3 text-[11px] text-(--text-subtle)">
           {awayHeading != null && <span className={EYEBROW}>{awayHeading}</span>}
-          <span>{away.map(u => u.nick).join(', ')}</span>
+          <span>{away.map((u) => u.nick).join(', ')}</span>
         </div>
       )}
     </div>

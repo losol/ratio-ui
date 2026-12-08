@@ -72,11 +72,7 @@ export function tokensToLines(lines: DualTokenLine[]): React.ReactNode[] {
   return lines.map((line, i) => (
     <Fragment key={i}>
       {line.map((token, j) => (
-        <span
-          key={j}
-          className={SHIKI_TOKEN_CLASS}
-          style={token.htmlStyle as React.CSSProperties}
-        >
+        <span key={j} className={SHIKI_TOKEN_CLASS} style={token.htmlStyle as React.CSSProperties}>
           {token.content}
         </span>
       ))}

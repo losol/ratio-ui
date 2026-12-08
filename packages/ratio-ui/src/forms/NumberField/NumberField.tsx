@@ -4,7 +4,6 @@
 
 'use client';
 
-
 import { cn } from '../../utils/cn';
 import {
   Button,
@@ -22,8 +21,7 @@ import { Label } from '../common/Label';
 export type NumberFieldVariant = 'separated' | 'segmented';
 export type NumberFieldSize = 'sm' | 'md' | 'lg';
 
-export interface NumberFieldProps
-  extends Omit<AriaNumberFieldProps, 'children' | 'className'> {
+export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className'> {
   label?: string;
   description?: string;
   errorMessage?: string;
@@ -124,19 +122,12 @@ export function NumberField({
   testId,
   ...props
 }: Readonly<NumberFieldProps>) {
-  const groupClassName =
-    variant === 'segmented' ? styles.segmentedGroup : styles.separatedGroup;
-  const buttonClassName =
-    variant === 'segmented' ? styles.segmentedButton : styles.separatedButton;
-  const inputClassName =
-    variant === 'segmented' ? styles.segmentedInput : styles.separatedInput;
+  const groupClassName = variant === 'segmented' ? styles.segmentedGroup : styles.separatedGroup;
+  const buttonClassName = variant === 'segmented' ? styles.segmentedButton : styles.separatedButton;
+  const inputClassName = variant === 'segmented' ? styles.segmentedInput : styles.separatedInput;
 
   return (
-    <AriaNumberField
-      data-testid={testId}
-      {...props}
-      className={cn(styles.wrapper, className)}
-    >
+    <AriaNumberField data-testid={testId} {...props} className={cn(styles.wrapper, className)}>
       {label && <Label>{label}</Label>}
 
       <Group className={groupClassName}>
@@ -146,7 +137,7 @@ export function NumberField({
             buttonClassName,
             variant === 'segmented'
               ? sizeConfig[size].segmentedButton
-              : sizeConfig[size].separatedButton
+              : sizeConfig[size].separatedButton,
           )}
           data-testid={testId ? `${testId}-decrement` : undefined}
         >
@@ -158,7 +149,7 @@ export function NumberField({
             inputClassName,
             variant === 'segmented'
               ? sizeConfig[size].segmentedInput
-              : sizeConfig[size].separatedInput
+              : sizeConfig[size].separatedInput,
           )}
           data-testid={testId ? `${testId}-input` : undefined}
         />
@@ -169,7 +160,7 @@ export function NumberField({
             buttonClassName,
             variant === 'segmented'
               ? sizeConfig[size].segmentedButton
-              : sizeConfig[size].separatedButton
+              : sizeConfig[size].separatedButton,
           )}
           data-testid={testId ? `${testId}-increment` : undefined}
         >
@@ -183,9 +174,7 @@ export function NumberField({
         </Text>
       )}
 
-      {errorMessage && (
-        <FieldError className={styles.error}>{errorMessage}</FieldError>
-      )}
+      {errorMessage && <FieldError className={styles.error}>{errorMessage}</FieldError>}
     </AriaNumberField>
   );
 }

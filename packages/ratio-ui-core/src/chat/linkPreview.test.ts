@@ -28,7 +28,9 @@ describe('link previews', () => {
   });
 
   it('labels the card with the site, or the host', () => {
-    expect(previewLabel({ url: 'https://example.org/a', siteName: 'Example Venue' })).toBe('Example Venue');
+    expect(previewLabel({ url: 'https://example.org/a', siteName: 'Example Venue' })).toBe(
+      'Example Venue',
+    );
     expect(previewLabel({ url: 'https://www.example.org/a' })).toBe('example.org');
   });
 });

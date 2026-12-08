@@ -21,19 +21,24 @@ type Story = StoryObj<typeof Chart>;
 
 /** The zero line and the bars must meet: the drawing's one promise. */
 async function expectBarsOnZero(canvasElement: HTMLElement) {
-  const zero = canvasElement.querySelector('.ratio-chart__gridline[data-zero]')!.getBoundingClientRect();
+  const zero = canvasElement
+    .querySelector('.ratio-chart__gridline[data-zero]')!
+    .getBoundingClientRect();
   const bars = [...canvasElement.querySelectorAll<HTMLElement>('.ratio-chart__bar')];
   const resting = bars.filter((bar) => !bar.dataset.joined);
   for (const bar of resting) {
     const box = bar.getBoundingClientRect();
-    const edge = Math.abs(box.bottom - zero.top) < Math.abs(box.top - zero.top) ? box.bottom : box.top;
+    const edge =
+      Math.abs(box.bottom - zero.top) < Math.abs(box.top - zero.top) ? box.bottom : box.top;
     await expect(Math.abs(edge - zero.top)).toBeLessThan(1.5);
   }
 }
 
 /** The value axis's labels as written, bottom up. */
 const yTicks = (canvasElement: HTMLElement): string[] =>
-  [...canvasElement.querySelectorAll('.ratio-chart__yaxis > .ratio-chart__tick')].map((el) => el.textContent ?? '');
+  [...canvasElement.querySelectorAll('.ratio-chart__yaxis > .ratio-chart__tick')].map(
+    (el) => el.textContent ?? '',
+  );
 
 const months = [
   { month: 'Jan', registrations: 42 },
@@ -73,7 +78,9 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('img', { name: 'Registrations per month, 2026' })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('img', { name: 'Registrations per month, 2026' }),
+    ).toBeInTheDocument();
     await expect(canvasElement.querySelectorAll('.ratio-chart__bar')).toHaveLength(12);
     // 93 at most: the axis goes to a nice 100, in steps of 25.
     await expect(yTicks(canvasElement)).toEqual(['0', '25', '50', '75', '100']);
@@ -114,7 +121,9 @@ export const Stacked: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelectorAll('.ratio-chart__legend-item')).toHaveLength(3);
     // One rounded top per bar, on its highest segment.
-    await expect(canvasElement.querySelectorAll('.ratio-chart__bar[data-cap="top"][data-series="hybrid"]')).toHaveLength(4);
+    await expect(
+      canvasElement.querySelectorAll('.ratio-chart__bar[data-cap="top"][data-series="hybrid"]'),
+    ).toHaveLength(4);
     await expectBarsOnZero(canvasElement);
   },
 };
@@ -189,13 +198,37 @@ export const LinesAndNegatives: Story = {
 };
 
 const hours = [
-  [0.10, 0.20, 0, 0.30], [0.10, 0.20, 0, 0.28], [0.15, 0.20, 0, 0.27], [0.20, 0.15, 0, 0.27],
-  [0.20, 0.15, 0, 0.27], [0.20, 0.15, 0, 0.28], [0.25, 0.15, 0, 0.35], [0.25, 0.15, 0, 0.45],
-  [0.20, 0.20, 0, 0.42], [0.20, 0.15, 0.02, 0.38], [0.30, 0.15, 0.06, 0.36], [0.40, 0.15, 0.10, 0.36],
-  [0.50, 0.15, 0.12, 0.40], [0.60, 0.15, 0.10, 0.38], [0.70, 0.15, 0.06, 0.37], [0.75, 0.15, 0, 0.40],
-  [0.70, 0.20, 0, 0.50], [0.60, 0.20, 0, 0.62], [0.50, 0.20, 0, 0.66], [0.45, 0.20, 0, 0.60],
-  [0.40, 0.20, 0, 0.52], [0.35, 0.20, 0, 0.45], [0.30, 0.20, 0, 0.38], [0.25, 0.20, 0, 0.33],
-].map(([wind, water, sun, use], h) => ({ hour: String(h).padStart(2, '0'), wind, water, sun, use }));
+  [0.1, 0.2, 0, 0.3],
+  [0.1, 0.2, 0, 0.28],
+  [0.15, 0.2, 0, 0.27],
+  [0.2, 0.15, 0, 0.27],
+  [0.2, 0.15, 0, 0.27],
+  [0.2, 0.15, 0, 0.28],
+  [0.25, 0.15, 0, 0.35],
+  [0.25, 0.15, 0, 0.45],
+  [0.2, 0.2, 0, 0.42],
+  [0.2, 0.15, 0.02, 0.38],
+  [0.3, 0.15, 0.06, 0.36],
+  [0.4, 0.15, 0.1, 0.36],
+  [0.5, 0.15, 0.12, 0.4],
+  [0.6, 0.15, 0.1, 0.38],
+  [0.7, 0.15, 0.06, 0.37],
+  [0.75, 0.15, 0, 0.4],
+  [0.7, 0.2, 0, 0.5],
+  [0.6, 0.2, 0, 0.62],
+  [0.5, 0.2, 0, 0.66],
+  [0.45, 0.2, 0, 0.6],
+  [0.4, 0.2, 0, 0.52],
+  [0.35, 0.2, 0, 0.45],
+  [0.3, 0.2, 0, 0.38],
+  [0.25, 0.2, 0, 0.33],
+].map(([wind, water, sun, use], h) => ({
+  hour: String(h).padStart(2, '0'),
+  wind,
+  water,
+  sun,
+  use,
+}));
 
 const energySeries = [
   { key: 'wind', label: 'Wind, the turbine on the ridge', stack: 'production' },
@@ -213,7 +246,14 @@ const energySeries = [
 export const HourByHour: Story = {
   render: () => (
     <Card>
-      <Chart data={hours} x="hour" xLabel="Hour" unit="kW" series={energySeries} label="Production and consumption, hour by hour">
+      <Chart
+        data={hours}
+        x="hour"
+        xLabel="Hour"
+        unit="kW"
+        series={energySeries}
+        label="Production and consumption, hour by hour"
+      >
         <Heading as="h2" size="md">
           Hour by hour
         </Heading>
@@ -237,12 +277,16 @@ export const HourByHour: Story = {
     // The unit rides on the top tick.
     await expect(yTicks(canvasElement).at(-1)).toBe('1.00 kW');
     // 24 hours, three stacked series, sun only in daylight.
-    await expect(canvasElement.querySelectorAll('.ratio-chart__bar[data-series="sun"]')).toHaveLength(6);
+    await expect(
+      canvasElement.querySelectorAll('.ratio-chart__bar[data-series="sun"]'),
+    ).toHaveLength(6);
     await expectBarsOnZero(canvasElement);
     await userEvent.click(canvas.getByText('Show as table'));
     const table = canvas.getByRole('table', { name: 'Production and consumption, hour by hour' });
     await expect(within(table).getAllByRole('row')).toHaveLength(25);
-    await expect(within(table).getByRole('columnheader', { name: 'Consumption (kW)' })).toBeInTheDocument();
+    await expect(
+      within(table).getByRole('columnheader', { name: 'Consumption (kW)' }),
+    ).toBeInTheDocument();
   },
 };
 
@@ -257,7 +301,14 @@ export const HourByHour: Story = {
 export const Interactive: Story = {
   render: () => (
     <Card>
-      <Chart data={hours} x="hour" xLabel="Hour" unit="kW" series={energySeries} label="Production and consumption, hour by hour">
+      <Chart
+        data={hours}
+        x="hour"
+        xLabel="Hour"
+        unit="kW"
+        series={energySeries}
+        label="Production and consumption, hour by hour"
+      >
         <Chart.Legend interactive />
         <Chart.Plot height={240}>
           <Chart.Grid />
@@ -342,7 +393,14 @@ export const InALayoutOfYourOwn: Story = {
       series={[{ key: 'registrations', label: 'Registrations' }]}
       label="Registrations per month, first half of 2026"
     >
-      <div style={{ display: 'grid', gridTemplateColumns: '10rem 1fr', gap: '1.5rem', alignItems: 'start' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '10rem 1fr',
+          gap: '1.5rem',
+          alignItems: 'start',
+        }}
+      >
         <aside>
           <Text variant="muted" size="sm">
             First half of 2026
@@ -371,7 +429,13 @@ export const OnTabula: Story = {
   parameters: { theme: 'tabula' },
   render: () => (
     <Card>
-      <Chart data={hours} x="hour" unit="kW" series={energySeries} label="Production and consumption, hour by hour">
+      <Chart
+        data={hours}
+        x="hour"
+        unit="kW"
+        series={energySeries}
+        label="Production and consumption, hour by hour"
+      >
         <Chart.Legend />
         <Chart.Plot>
           <Chart.Grid />

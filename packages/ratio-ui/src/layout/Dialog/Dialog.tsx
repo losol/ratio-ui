@@ -23,7 +23,9 @@ export type { DialogLabels, DialogProps, DialogSize } from './Dialog.client';
 
 function DialogContent({ children, className }: Readonly<DialogSlotProps>) {
   return (
-    <div className={cn('min-h-0 grow overflow-y-auto overscroll-contain px-5 pb-4 md:px-6', className)}>
+    <div
+      className={cn('min-h-0 grow overflow-y-auto overscroll-contain px-5 pb-4 md:px-6', className)}
+    >
       {children}
     </div>
   );

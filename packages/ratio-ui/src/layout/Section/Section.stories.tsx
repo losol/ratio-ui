@@ -13,7 +13,17 @@ const meta: Meta<typeof Section> = {
   argTypes: {
     color: {
       control: 'select',
-      options: [undefined, 'neutral', 'primary', 'secondary', 'accent', 'success', 'warning', 'error', 'info'],
+      options: [
+        undefined,
+        'neutral',
+        'primary',
+        'secondary',
+        'accent',
+        'success',
+        'warning',
+        'error',
+        'info',
+      ],
     },
     padding: { control: 'select', options: ['none', 'xs', 'sm', 'md', 'lg', 'xl'] },
     paddingX: { control: 'select', options: ['none', 'xs', 'sm', 'md', 'lg', 'xl'] },
@@ -64,7 +74,18 @@ export const WithBackgroundImage: Story = {
 export const AllColors: Story = {
   render: () => (
     <>
-      {(['neutral', 'primary', 'secondary', 'accent', 'success', 'warning', 'error', 'info'] as const).map(c => (
+      {(
+        [
+          'neutral',
+          'primary',
+          'secondary',
+          'accent',
+          'success',
+          'warning',
+          'error',
+          'info',
+        ] as const
+      ).map((c) => (
         <Section key={c} color={c} paddingY="sm">
           <Container>{c}</Container>
         </Section>
@@ -75,11 +96,7 @@ export const AllColors: Story = {
 
 export const FullWidthHero: Story = {
   render: () => (
-    <Section
-      dark
-      className="bg-linear-to-r from-blue-600 to-purple-600"
-      paddingY="xl"
-    >
+    <Section dark className="bg-linear-to-r from-blue-600 to-purple-600" paddingY="xl">
       <Container>
         <Heading as="h1" marginBottom="sm">
           Welcome to Eventuras
@@ -104,8 +121,8 @@ export const DarkSurface: Story = {
           Dark surface section
         </Heading>
         <p className="mb-4">
-          The Heading and this paragraph both inherit `var(--text)`, which is
-          pinned to a light value inside <code>{'<Section dark>'}</code>.
+          The Heading and this paragraph both inherit `var(--text)`, which is pinned to a light
+          value inside <code>{'<Section dark>'}</code>.
         </p>
         <Button variant="outline">Outline button</Button>
       </Container>
@@ -129,8 +146,8 @@ export const WithHeader: Story = {
           </Section.Title>
         </Section.Header>
         <p className="text-(--text-muted) max-w-prose">
-          Each track is a curated reading list with notes and exercises — go through them in
-          order, or jump in wherever your curiosity takes you.
+          Each track is a curated reading list with notes and exercises — go through them in order,
+          or jump in wherever your curiosity takes you.
         </p>
       </Container>
     </Section>
@@ -185,10 +202,10 @@ export const GridLayout: Story = {
   render: () => (
     <Section paddingY="xl" className="grid grid-cols-1 md:grid-cols-2" gap="lg">
       <Box>
-        <Heading as="h2" marginBottom="sm">Two-column Grid</Heading>
-        <p className="text-lg mb-4">
-          Use className to apply grid layout directly.
-        </p>
+        <Heading as="h2" marginBottom="sm">
+          Two-column Grid
+        </Heading>
+        <p className="text-lg mb-4">Use className to apply grid layout directly.</p>
       </Box>
       <Box>
         <p className="text-gray-600 dark:text-gray-400">

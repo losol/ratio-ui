@@ -47,7 +47,7 @@ const getSelectedKey = (selection: Selection): Key | null => {
 export const Basic: Story = {
   render: () => (
     <ListBox aria-label="Fruit list">
-      {fruitItems.map(item => (
+      {fruitItems.map((item) => (
         <ListBoxItem key={item.id} id={item.id} textValue={item.label}>
           {item.label}
         </ListBoxItem>
@@ -60,7 +60,7 @@ export const Basic: Story = {
 export const WithDisabledOption: Story = {
   render: () => (
     <ListBox aria-label="Fruit list">
-      {fruitItems.map(item => (
+      {fruitItems.map((item) => (
         <ListBoxItem
           key={item.id}
           id={item.id}
@@ -89,7 +89,7 @@ const ControlledExample = () => {
           setSelectedKey(getSelectedKey(selection));
         }}
       >
-        {fruitItems.map(item => (
+        {fruitItems.map((item) => (
           <ListBoxItem key={item.id} id={item.id} textValue={item.label}>
             {item.label}
           </ListBoxItem>

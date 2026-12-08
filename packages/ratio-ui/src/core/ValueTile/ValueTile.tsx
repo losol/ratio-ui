@@ -81,8 +81,7 @@ const ValueTileRoot: React.FC<ValueTileProps> = ({
   className,
   testId,
 }) => {
-  const layoutClass =
-    orientation === 'horizontal' ? 'flex items-baseline gap-3' : 'flex flex-col';
+  const layoutClass = orientation === 'horizontal' ? 'flex items-baseline gap-3' : 'flex flex-col';
 
   const useConvenienceApi = number !== undefined || label !== undefined;
   const inner = useConvenienceApi ? (
@@ -114,10 +113,7 @@ const ValueTileRoot: React.FC<ValueTileProps> = ({
  */
 const ValueTileValue: React.FC<ValueTileValueProps> = ({ children, className }) => (
   <div
-    className={cn(
-      'font-serif text-4xl leading-none tracking-tight text-(--primary)',
-      className,
-    )}
+    className={cn('font-serif text-4xl leading-none tracking-tight text-(--primary)', className)}
   >
     {children}
   </div>

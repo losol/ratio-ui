@@ -10,12 +10,7 @@ export default defineReactLibConfig({
   // Keep ratio-ui, shiki (incl. subpaths like shiki/engine/javascript), and the
   // fine-grained grammar/theme packages (@shikijs/langs, @shikijs/themes) as
   // peer deps — the consumer owns those versions and dedupes them with shiki.
-  external: [
-    '@eventuras/ratio-ui',
-    /^@eventuras\/ratio-ui\//,
-    /^shiki/,
-    /^@shikijs\//,
-  ],
+  external: ['@eventuras/ratio-ui', /^@eventuras\/ratio-ui\//, /^shiki/, /^@shikijs\//],
   viteConfig: {
     build: {
       rollupOptions: {

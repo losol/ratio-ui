@@ -37,14 +37,16 @@ describe('continuesGroup', () => {
     expect(continuesGroup(msg(), msg())).toBe(false);
   });
 
-  it.each(['divider', 'event', 'action'] as const)('breaks the group at a %s', type => {
+  it.each(['divider', 'event', 'action'] as const)('breaks the group at a %s', (type) => {
     const between = msg('ingrid', { type });
     expect(continuesGroup(msg('ingrid'), between)).toBe(false);
     expect(continuesGroup(between, msg('ingrid'))).toBe(false);
   });
 
   it('ignores the display time', () => {
-    expect(continuesGroup(msg('ingrid', { time: '09:00' }), msg('ingrid', { time: '17:30' }))).toBe(true);
+    expect(continuesGroup(msg('ingrid', { time: '09:00' }), msg('ingrid', { time: '17:30' }))).toBe(
+      true,
+    );
   });
 });
 
@@ -70,7 +72,9 @@ describe('continuesGroup with timestamps', () => {
 
   it('takes a Date or epoch milliseconds', () => {
     expect(continuesGroup(msg('ingrid', { timestamp: new Date(t0) }), at(t0 + 60_000))).toBe(true);
-    expect(continuesGroup(msg('ingrid', { timestamp: new Date(t0) }), at(t0 + 6 * 60_000))).toBe(false);
+    expect(continuesGroup(msg('ingrid', { timestamp: new Date(t0) }), at(t0 + 6 * 60_000))).toBe(
+      false,
+    );
   });
 
   it('falls back to the nick when either side has no timestamp', () => {
@@ -78,7 +82,9 @@ describe('continuesGroup with timestamps', () => {
     expect(continuesGroup(at(t0), msg('ingrid'))).toBe(true);
     expect(continuesGroup(msg('ingrid'), at(hoursLater))).toBe(true);
     // An invalid date counts as none.
-    expect(continuesGroup(msg('ingrid', { timestamp: new Date('not a date') }), at(hoursLater))).toBe(true);
+    expect(
+      continuesGroup(msg('ingrid', { timestamp: new Date('not a date') }), at(hoursLater)),
+    ).toBe(true);
   });
 
   it('measures the pause either way round, for messages out of order', () => {

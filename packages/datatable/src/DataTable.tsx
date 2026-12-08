@@ -149,10 +149,11 @@ const INTERACTIVE = 'a,button,input,select,textarea,label,[role="button"],[role=
 /** Only one row stays open — the id that just turned on wins. */
 function keepOne(previous: ExpandedState, next: ExpandedState): ExpandedState {
   if (typeof next === 'boolean') return next;
-  const wasOpen = typeof previous === 'boolean' ? [] : Object.keys(previous).filter(id => previous[id]);
-  const isOpen = Object.keys(next).filter(id => next[id]);
+  const wasOpen =
+    typeof previous === 'boolean' ? [] : Object.keys(previous).filter((id) => previous[id]);
+  const isOpen = Object.keys(next).filter((id) => next[id]);
   if (isOpen.length <= wasOpen.length) return next; // a row closed
-  const opened = isOpen.find(id => !wasOpen.includes(id));
+  const opened = isOpen.find((id) => !wasOpen.includes(id));
   return opened ? { [opened]: true } : next;
 }
 
@@ -195,12 +196,12 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   }, [globalFilter, isControlled]);
 
   const handleExpandedChange = React.useCallback<OnChangeFn<ExpandedState>>(
-    updater => {
+    (updater) => {
       if (isControlled) {
         onExpandedChange?.(updater);
         return;
       }
-      setInternalExpanded(old => {
+      setInternalExpanded((old) => {
         const next = typeof updater === 'function' ? updater(old) : updater;
         // While searching every row is open, so the single-row policy would
         // collapse the very matches the search opened.
@@ -242,7 +243,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   const searchInput = props.enableGlobalSearch ? (
     <SearchField
       value={globalFilter ?? ''}
-      onChange={value => setGlobalFilter(value)}
+      onChange={(value) => setGlobalFilter(value)}
       placeholder="Search all columns..."
       aria-label="Search table"
     />
@@ -259,9 +260,9 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
         : searchInput}
       <Table>
         <Table.Header>
-          {table.getHeaderGroups().map(headerGroup => (
+          {table.getHeaderGroups().map((headerGroup) => (
             <Table.Row key={headerGroup.id}>
-              {headerGroup.headers.map(header => (
+              {headerGroup.headers.map((header) => (
                 <Table.HeadCell key={header.id} scope="col">
                   {header.isPlaceholder
                     ? null
@@ -272,13 +273,13 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
           ))}
         </Table.Header>
         <Table.Body>
-          {rows.map(row => (
+          {rows.map((row) => (
             <React.Fragment key={row.id}>
               <Table.Row
                 className={onRowClick ? 'cursor-pointer hover:bg-card-hover' : ''}
                 onClick={
                   onRowClick
-                    ? event => {
+                    ? (event) => {
                         // Let a control inside the row keep its own click.
                         const target = event.target;
                         if (target instanceof Element && target.closest(INTERACTIVE)) return;
@@ -287,7 +288,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
                     : undefined
                 }
               >
-                {row.getVisibleCells().map(cell => (
+                {row.getVisibleCells().map((cell) => (
                   <Table.Cell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </Table.Cell>
@@ -295,9 +296,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
               </Table.Row>
               {row.getIsExpanded() && props.renderSubComponent && (
                 <Table.Row className="bg-card">
-                  <Table.Cell colSpan={columnCount}>
-                    {props.renderSubComponent({ row })}
-                  </Table.Cell>
+                  <Table.Cell colSpan={columnCount}>{props.renderSubComponent({ row })}</Table.Cell>
                 </Table.Row>
               )}
             </React.Fragment>
@@ -320,9 +319,7 @@ const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
         <Pagination
           currentPage={table.state.pagination.pageIndex + 1}
           totalPages={table.getPageCount()}
-          onPreviousPageClick={() =>
-            handleClientPageChange(table.state.pagination.pageIndex - 1)
-          }
+          onPreviousPageClick={() => handleClientPageChange(table.state.pagination.pageIndex - 1)}
           onNextPageClick={() => handleClientPageChange(table.state.pagination.pageIndex + 1)}
         />
       ) : null}

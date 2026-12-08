@@ -54,14 +54,12 @@ function findStatics(src) {
   const hits = [];
   // var Navbar = Object.assign(NavbarRoot, { … })  →  reaches an export as `Navbar`
   for (const m of src.matchAll(
-    /(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*Object\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/g
+    /(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*Object\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/g,
   )) {
     hits.push({ exportedAs: m[1], how: `Object.assign(${m[2]}, { … })` });
   }
   // Object.assign(Exported, { … })  —  mutated in place
-  for (const m of src.matchAll(
-    /(?<!=\s*)\bObject\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/g
-  )) {
+  for (const m of src.matchAll(/(?<!=\s*)\bObject\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/g)) {
     hits.push({ exportedAs: m[1], how: `Object.assign(${m[1]}, { … })` });
   }
   // Tabs.Item = TabItem
@@ -102,13 +100,13 @@ for (const file of walk(DIST)) {
 
 if (offenders.length) {
   console.error(
-    `\n✖ ${offenders.length} compound static(s) attached inside a 'use client' module:\n`
+    `\n✖ ${offenders.length} compound static(s) attached inside a 'use client' module:\n`,
   );
   for (const o of offenders) console.error(`    ${o.file}\n      ${o.how}`);
   console.error(
     '\n  A server component sees these exports as client references, so the\n' +
       '  statics read back as `undefined` and React throws at request time.\n' +
-      '  Attach them in a directive-free index instead — see core/Navbar/index.tsx.\n'
+      '  Attach them in a directive-free index instead — see core/Navbar/index.tsx.\n',
   );
   process.exit(1);
 }

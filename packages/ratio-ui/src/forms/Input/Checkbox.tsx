@@ -52,7 +52,12 @@ type CheckboxWithSubComponents = React.ForwardRefExoticComponent<
   Description: FC<SubComponentProps>;
 };
 
-export const CheckBoxLabel: FC<SubComponentProps> = ({ children, className, unstyled = false, htmlFor }) => {
+export const CheckBoxLabel: FC<SubComponentProps> = ({
+  children,
+  className,
+  unstyled = false,
+  htmlFor,
+}) => {
   const labelClassName = cn(!unstyled && checkboxStyles.label, className);
   return (
     <label htmlFor={htmlFor} className={labelClassName}>
@@ -61,9 +66,18 @@ export const CheckBoxLabel: FC<SubComponentProps> = ({ children, className, unst
   );
 };
 
-export const CheckBoxDescription: FC<SubComponentProps> = ({ children, className, unstyled = false, id }) => {
+export const CheckBoxDescription: FC<SubComponentProps> = ({
+  children,
+  className,
+  unstyled = false,
+  id,
+}) => {
   const descriptionClassName = cn(!unstyled && checkboxStyles.description, className);
-  return <p id={id} className={descriptionClassName}>{children}</p>;
+  return (
+    <p id={id} className={descriptionClassName}>
+      {children}
+    </p>
+  );
 };
 
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
@@ -86,13 +100,14 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) 
   // Tie the label to the input with htmlFor, and the description with
   // aria-describedby, so it is read after the name.
   const descriptionIds: string[] = [];
-  const enhancedChildren = React.Children.map(children, child => {
+  const enhancedChildren = React.Children.map(children, (child) => {
     if (React.isValidElement<SubComponentProps>(child) && child.type === CheckBoxLabel) {
       return React.cloneElement(child, { htmlFor: id } as SubComponentProps);
     }
     if (React.isValidElement<SubComponentProps>(child) && child.type === CheckBoxDescription) {
       const descriptionId =
-        child.props.id ?? `${id}-description${descriptionIds.length ? `-${descriptionIds.length}` : ''}`;
+        child.props.id ??
+        `${id}-description${descriptionIds.length ? `-${descriptionIds.length}` : ''}`;
       descriptionIds.push(descriptionId);
       return React.cloneElement(child, { id: descriptionId } as SubComponentProps);
     }

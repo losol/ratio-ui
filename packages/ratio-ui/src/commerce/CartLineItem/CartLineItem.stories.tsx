@@ -46,7 +46,13 @@ export const Default: Story = {};
 export const Norwegian: Story = {
   render: (args) => (
     <OrderSummary
-      summary={{ items: [item], subtotalExVat: 720, totalVat: 180, totalIncVat: 900, currency: 'NOK' }}
+      summary={{
+        items: [item],
+        subtotalExVat: 720,
+        totalVat: 180,
+        totalIncVat: 900,
+        currency: 'NOK',
+      }}
       locale="nb"
       formatPrice={formatPrice}
       title="Ordresammendrag"

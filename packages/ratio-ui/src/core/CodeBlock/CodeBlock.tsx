@@ -225,11 +225,7 @@ export function CodeBlock({
   // don't fold the block.
   const actions = showHeader && (
     // biome-ignore lint/a11y/noStaticElementInteractions: stops toolbar clicks from folding the block (role="presentation"); the buttons inside handle the keyboard
-    <div
-      className="codeblock__actions"
-      onClick={(e) => e.stopPropagation()}
-      role="presentation"
-    >
+    <div className="codeblock__actions" onClick={(e) => e.stopPropagation()} role="presentation">
       {showWrap && (
         <ActionButton
           aria-label={toggleWrap}
@@ -282,7 +278,7 @@ export function CodeBlock({
         wrapped && 'codeblock--wrap',
         collapsed && 'codeblock--collapsed',
         !showLineNumbers && 'codeblock--no-ln',
-        className
+        className,
       )}
     >
       {showHeader && (
@@ -336,7 +332,10 @@ export function CodeBlock({
                     return (
                       <div
                         key={n}
-                        className={cn('codeblock__annotation', `codeblock__annotation--${severity}`)}
+                        className={cn(
+                          'codeblock__annotation',
+                          `codeblock__annotation--${severity}`,
+                        )}
                       >
                         <div className="codeblock__annotation-meta">
                           <span className="codeblock__annotation-severity">

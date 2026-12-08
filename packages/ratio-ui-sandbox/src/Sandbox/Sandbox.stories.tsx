@@ -24,9 +24,9 @@ const needsSandboxOrigin: Decorator = (Story, context) => {
   if (context.args.src) return <Story />;
   return (
     <p style={{ maxWidth: '40rem' }}>
-      These stories need a sandbox origin, and this Storybook has none. Run{' '}
-      <code>pnpm build</code> and <code>pnpm storybook</code> locally, or set{' '}
-      <code>STORYBOOK_SANDBOX_URL</code> to a deployed <code>frame.html</code>.
+      These stories need a sandbox origin, and this Storybook has none. Run <code>pnpm build</code>{' '}
+      and <code>pnpm storybook</code> locally, or set <code>STORYBOOK_SANDBOX_URL</code> to a
+      deployed <code>frame.html</code>.
     </p>
   );
 };
@@ -292,9 +292,6 @@ export const FailingCode: Story = {
 export const RefusesOwnOrigin: Story = {
   args: { title: 'Refused', code: counter },
   render: (args) => (
-    <Sandbox
-      {...args}
-      src={`${globalThis.location?.origin ?? ''}/sandbox-runtime/frame.html`}
-    />
+    <Sandbox {...args} src={`${globalThis.location?.origin ?? ''}/sandbox-runtime/frame.html`} />
   ),
 };

@@ -51,7 +51,9 @@ export const Described: StoryObj<typeof Checkbox> = {
         <Checkbox.Label>Newsletter</Checkbox.Label>
         <Checkbox.Description>One email a month, no more.</Checkbox.Description>
       </Checkbox>
-      <p id="newsletter-terms" className="text-sm">You can unsubscribe at any time.</p>
+      <p id="newsletter-terms" className="text-sm">
+        You can unsubscribe at any time.
+      </p>
       <Checkbox id="digest" aria-describedby="newsletter-terms">
         <Checkbox.Label>Weekly digest</Checkbox.Label>
         <Checkbox.Description>Sent on Mondays.</Checkbox.Description>
@@ -60,9 +62,9 @@ export const Described: StoryObj<typeof Checkbox> = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByRole('checkbox', { name: 'Newsletter' }),
-    ).toHaveAccessibleDescription('One email a month, no more.');
+    await expect(canvas.getByRole('checkbox', { name: 'Newsletter' })).toHaveAccessibleDescription(
+      'One email a month, no more.',
+    );
     await expect(
       canvas.getByRole('checkbox', { name: 'Weekly digest' }),
     ).toHaveAccessibleDescription('You can unsubscribe at any time. Sent on Mondays.');

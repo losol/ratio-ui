@@ -2,14 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { useAsyncList, type Selection } from 'react-aria-components';
 
-import {
-  AutoComplete,
-  SearchField,
-  Label,
-  Input,
-  ListBox,
-  ListBoxItem,
-} from './index';
+import { AutoComplete, SearchField, Label, Input, ListBox, ListBoxItem } from './index';
 
 const meta: Meta<typeof AutoComplete> = {
   component: AutoComplete,
@@ -274,9 +267,9 @@ const mockEvents: Event[] = [
 
 // Mock API for async examples
 const mockSearchAPI = async (query: string, delay = 500): Promise<Country[]> => {
-  await new Promise(resolve => setTimeout(resolve, delay));
+  await new Promise((resolve) => setTimeout(resolve, delay));
   const normalizedQuery = query.toLowerCase();
-  return countries.filter(c => c.name.toLowerCase().includes(normalizedQuery));
+  return countries.filter((c) => c.name.toLowerCase().includes(normalizedQuery));
 };
 
 /**
@@ -313,7 +306,7 @@ const ClientSideFilteringExample = () => {
             selectionMode="single"
             onSelectionChange={(keys) => {
               const countryId = Array.from(keys)[0] as number;
-              const country = countries.find(c => c.id === countryId);
+              const country = countries.find((c) => c.id === countryId);
               if (country) {
                 setSelected(country.name);
                 setInputValue(country.name);
@@ -325,7 +318,7 @@ const ClientSideFilteringExample = () => {
               </div>
             )}
           >
-            {item => {
+            {(item) => {
               const country = item as Country;
               return (
                 <ListBoxItem textValue={country.name}>
@@ -350,7 +343,7 @@ export const ClientSideFiltering: Story = {
  */
 const AsyncSearchExample = () => {
   const [selected, setSelected] = useState<string | null>(null);
-  const list = useAsyncList<typeof countries[number]>({
+  const list = useAsyncList<(typeof countries)[number]>({
     async load({ filterText }) {
       if (selected && filterText === selected) {
         return { items: [] };
@@ -380,10 +373,7 @@ const AsyncSearchExample = () => {
         <SearchField className="flex flex-col gap-1">
           <Label>Search Countries</Label>
           <div className="relative">
-            <Input
-              className="w-full pr-10"
-              placeholder="Type at least 2 characters..."
-            />
+            <Input className="w-full pr-10" placeholder="Type at least 2 characters..." />
             {list.isLoading && (
               <div className="absolute right-3 top-1/2 -translate-y-1/2">
                 <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full" />
@@ -392,39 +382,37 @@ const AsyncSearchExample = () => {
           </div>
         </SearchField>
         {list.filterText.length > 0 && list.filterText !== selected && (
-        <ListBox
-          items={list.items}
-          selectionMode="single"
-          onSelectionChange={(keys) => {
-            const countryId = Array.from(keys)[0] as number;
-            const country = list.items.find(c => c.id === countryId);
-            if (country) {
-              setSelected(country.name);
-              list.setFilterText(country.name);
-            }
-          }}
-          renderEmptyState={() => (
-            <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-              {list.filterText.length < 2
-                ? 'Type at least 2 characters to search'
-                : 'No countries found'}
-            </div>
-          )}
-        >
-          {item => {
-            const country = item as Country;
-            return (
-              <ListBoxItem textValue={country.name}>
-                <div className="flex items-center justify-between">
-                  <span>{country.name}</span>
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
-                    {country.code}
-                  </span>
-                </div>
-              </ListBoxItem>
-            );
-          }}
-        </ListBox>
+          <ListBox
+            items={list.items}
+            selectionMode="single"
+            onSelectionChange={(keys) => {
+              const countryId = Array.from(keys)[0] as number;
+              const country = list.items.find((c) => c.id === countryId);
+              if (country) {
+                setSelected(country.name);
+                list.setFilterText(country.name);
+              }
+            }}
+            renderEmptyState={() => (
+              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                {list.filterText.length < 2
+                  ? 'Type at least 2 characters to search'
+                  : 'No countries found'}
+              </div>
+            )}
+          >
+            {(item) => {
+              const country = item as Country;
+              return (
+                <ListBoxItem textValue={country.name}>
+                  <div className="flex items-center justify-between">
+                    <span>{country.name}</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400">{country.code}</span>
+                  </div>
+                </ListBoxItem>
+              );
+            }}
+          </ListBox>
         )}
       </AutoComplete>
     </div>
@@ -442,59 +430,59 @@ export const AsyncSearch: Story = {
 const CustomRenderingExample = () => {
   const [inputValue, setInputValue] = useState('');
 
-    return (
-      <div className="w-full max-w-md p-4">
-        <AutoComplete
-          inputValue={inputValue}
-          onInputChange={setInputValue}
-          filter={(textValue, inputValue) => {
-            if (!inputValue) return false;
-            return textValue.toLowerCase().includes(inputValue.toLowerCase());
-          }}
-        >
-          <SearchField className="flex flex-col gap-1">
-            <Label>Search Users</Label>
-            <Input placeholder="Search by name, email, or department..." />
-          </SearchField>
-          {inputValue && (
-            <ListBox
-              items={mockUsers}
-              renderEmptyState={() => (
-                <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                  No users found
-                </div>
-              )}
-            >
-              {item => {
-                const user = item as User;
-                return (
-                  <ListBoxItem textValue={`${user.name} ${user.email} ${user.department}`}>
-                    <div className="flex items-center gap-3">
-                      <div className="text-2xl">{user.avatar}</div>
-                      <div className="flex-1 min-w-0">
-                        <div className="font-medium truncate">{user.name}</div>
-                        <div className="text-sm text-gray-600 truncate">{user.email}</div>
-                        <div className="text-xs text-gray-500">{user.department}</div>
-                      </div>
-                      {(user.role === 'Admin' || user.role === 'Manager') && (
-                        <div
-                          className={`px-2 py-1 text-xs font-medium rounded ${
-                            user.role === 'Admin'
-                              ? 'bg-purple-100 text-purple-800'
-                              : 'bg-blue-100 text-blue-800'
-                          }`}
-                        >
-                          {user.role}
-                        </div>
-                      )}
+  return (
+    <div className="w-full max-w-md p-4">
+      <AutoComplete
+        inputValue={inputValue}
+        onInputChange={setInputValue}
+        filter={(textValue, inputValue) => {
+          if (!inputValue) return false;
+          return textValue.toLowerCase().includes(inputValue.toLowerCase());
+        }}
+      >
+        <SearchField className="flex flex-col gap-1">
+          <Label>Search Users</Label>
+          <Input placeholder="Search by name, email, or department..." />
+        </SearchField>
+        {inputValue && (
+          <ListBox
+            items={mockUsers}
+            renderEmptyState={() => (
+              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                No users found
+              </div>
+            )}
+          >
+            {(item) => {
+              const user = item as User;
+              return (
+                <ListBoxItem textValue={`${user.name} ${user.email} ${user.department}`}>
+                  <div className="flex items-center gap-3">
+                    <div className="text-2xl">{user.avatar}</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium truncate">{user.name}</div>
+                      <div className="text-sm text-gray-600 truncate">{user.email}</div>
+                      <div className="text-xs text-gray-500">{user.department}</div>
                     </div>
-                  </ListBoxItem>
-                );
-              }}
-            </ListBox>
-          )}
-        </AutoComplete>
-      </div>
+                    {(user.role === 'Admin' || user.role === 'Manager') && (
+                      <div
+                        className={`px-2 py-1 text-xs font-medium rounded ${
+                          user.role === 'Admin'
+                            ? 'bg-purple-100 text-purple-800'
+                            : 'bg-blue-100 text-blue-800'
+                        }`}
+                      >
+                        {user.role}
+                      </div>
+                    )}
+                  </div>
+                </ListBoxItem>
+              );
+            }}
+          </ListBox>
+        )}
+      </AutoComplete>
+    </div>
   );
 };
 
@@ -510,62 +498,58 @@ const WithSelectionHandlerExample = () => {
   const [inputValue, setInputValue] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
 
-    const handleSelectionChange = (keys: Selection) => {
-      const countryId = Array.from(keys)[0] as number;
-      const country = countries.find(c => c.id === countryId);
-      if (country) {
-        setSelected(country.name);
-        setInputValue(country.name);
-      }
-    };
+  const handleSelectionChange = (keys: Selection) => {
+    const countryId = Array.from(keys)[0] as number;
+    const country = countries.find((c) => c.id === countryId);
+    if (country) {
+      setSelected(country.name);
+      setInputValue(country.name);
+    }
+  };
 
-    return (
-      <div className="w-full max-w-md space-y-4 p-4">
-        <AutoComplete
-          inputValue={inputValue}
-          onInputChange={setInputValue}
-          filter={(textValue, filterValue) => {
-            if (!filterValue) return false;
-            // Don't show dropdown if input exactly matches the selected value
-            if (selected && filterValue === selected) return false;
-            return textValue.toLowerCase().includes(filterValue.toLowerCase());
-          }}
-        >
-          <SearchField className="flex flex-col gap-1">
-            <Label>Select Country</Label>
-            <Input placeholder="Type to search..." />
-          </SearchField>
-          {inputValue && inputValue !== selected && (
-            <ListBox
-              items={countries}
-              selectionMode="single"
-              onSelectionChange={handleSelectionChange}
-              renderEmptyState={() => (
-                <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                  No countries found
-                </div>
-              )}
-            >
-              {item => {
-                const country = item as Country;
-                return (
-                  <ListBoxItem textValue={country.name}>
-                    {country.name}
-                  </ListBoxItem>
-                );
-              }}
-            </ListBox>
-          )}
-        </AutoComplete>
-
-        {selected && (
-          <div className="p-3 bg-green-50 border border-green-200 rounded-md">
-            <p className="text-sm text-green-800">
-              <strong>Selected:</strong> {selected}
-            </p>
-          </div>
+  return (
+    <div className="w-full max-w-md space-y-4 p-4">
+      <AutoComplete
+        inputValue={inputValue}
+        onInputChange={setInputValue}
+        filter={(textValue, filterValue) => {
+          if (!filterValue) return false;
+          // Don't show dropdown if input exactly matches the selected value
+          if (selected && filterValue === selected) return false;
+          return textValue.toLowerCase().includes(filterValue.toLowerCase());
+        }}
+      >
+        <SearchField className="flex flex-col gap-1">
+          <Label>Select Country</Label>
+          <Input placeholder="Type to search..." />
+        </SearchField>
+        {inputValue && inputValue !== selected && (
+          <ListBox
+            items={countries}
+            selectionMode="single"
+            onSelectionChange={handleSelectionChange}
+            renderEmptyState={() => (
+              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                No countries found
+              </div>
+            )}
+          >
+            {(item) => {
+              const country = item as Country;
+              return <ListBoxItem textValue={country.name}>{country.name}</ListBoxItem>;
+            }}
+          </ListBox>
         )}
-      </div>
+      </AutoComplete>
+
+      {selected && (
+        <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+          <p className="text-sm text-green-800">
+            <strong>Selected:</strong> {selected}
+          </p>
+        </div>
+      )}
+    </div>
   );
 };
 
@@ -580,65 +564,59 @@ const MinimalExample = () => {
   const [inputValue, setInputValue] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
 
-    return (
-      <div className="p-8 min-h-100">
-        <div className="max-w-md">
-          <p className="text-sm text-gray-600 mb-4">
-            Start typing to filter countries (e.g., "nor", "swe")
-          </p>
-          <AutoComplete
-            inputValue={inputValue}
-            onInputChange={(value) => {
-              if (selected && value !== selected) {
-                setSelected(null);
-              }
-              setInputValue(value);
-            }}
-            filter={(textValue, inputValue) => {
-              // Only show results when user has typed something
-              if (!inputValue) return false;
-              if (selected && inputValue === selected) return false;
-              return textValue.toLowerCase().includes(inputValue.toLowerCase());
-            }}
-          >
-            <SearchField>
-              <Label>Search Countries</Label>
-              <Input placeholder="Type to search..." />
-            </SearchField>
-            {inputValue && inputValue !== selected && (
-              <ListBox
-                items={countries}
-                selectionMode="single"
-                onSelectionChange={(keys) => {
-                  const countryId = Array.from(keys)[0] as number;
-                  const country = countries.find(c => c.id === countryId);
-                  if (country) {
-                    setSelected(country.name);
-                    setInputValue(country.name);
-                  }
-                }}
-                renderEmptyState={() => (
-                  <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                    No countries found
-                  </div>
-                )}
-              >
-                {item => {
-                  const country = item as Country;
-                  return (
-                    <ListBoxItem textValue={country.name}>
-                      {country.name}
-                    </ListBoxItem>
-                  );
-                }}
-              </ListBox>
-            )}
-          </AutoComplete>
-          <p className="text-xs text-gray-500 mt-2">
-            Current input: "{inputValue}"
-          </p>
-        </div>
+  return (
+    <div className="p-8 min-h-100">
+      <div className="max-w-md">
+        <p className="text-sm text-gray-600 mb-4">
+          Start typing to filter countries (e.g., "nor", "swe")
+        </p>
+        <AutoComplete
+          inputValue={inputValue}
+          onInputChange={(value) => {
+            if (selected && value !== selected) {
+              setSelected(null);
+            }
+            setInputValue(value);
+          }}
+          filter={(textValue, inputValue) => {
+            // Only show results when user has typed something
+            if (!inputValue) return false;
+            if (selected && inputValue === selected) return false;
+            return textValue.toLowerCase().includes(inputValue.toLowerCase());
+          }}
+        >
+          <SearchField>
+            <Label>Search Countries</Label>
+            <Input placeholder="Type to search..." />
+          </SearchField>
+          {inputValue && inputValue !== selected && (
+            <ListBox
+              items={countries}
+              selectionMode="single"
+              onSelectionChange={(keys) => {
+                const countryId = Array.from(keys)[0] as number;
+                const country = countries.find((c) => c.id === countryId);
+                if (country) {
+                  setSelected(country.name);
+                  setInputValue(country.name);
+                }
+              }}
+              renderEmptyState={() => (
+                <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                  No countries found
+                </div>
+              )}
+            >
+              {(item) => {
+                const country = item as Country;
+                return <ListBoxItem textValue={country.name}>{country.name}</ListBoxItem>;
+              }}
+            </ListBox>
+          )}
+        </AutoComplete>
+        <p className="text-xs text-gray-500 mt-2">Current input: "{inputValue}"</p>
       </div>
+    </div>
   );
 };
 
@@ -653,66 +631,66 @@ export const Minimal: Story = {
 const EventSearchExample = () => {
   const [inputValue, setInputValue] = useState('');
 
-    return (
-      <div className="w-full max-w-2xl p-4">
-        <AutoComplete
-          inputValue={inputValue}
-          onInputChange={setInputValue}
-          filter={(textValue, inputValue) => {
-            if (!inputValue) return false;
-            return textValue.toLowerCase().includes(inputValue.toLowerCase());
-          }}
-        >
-          <SearchField className="flex flex-col gap-1">
-            <Label>Search Events</Label>
-            <Input placeholder="Search by title, location, or category..." />
-          </SearchField>
-          {inputValue && (
-            <ListBox
-              className="max-h-72"
-              items={mockEvents}
-              renderEmptyState={() => (
-                <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                  No events found
-                </div>
-              )}
-            >
-              {item => {
-                const event = item as Event;
-                return (
-                  <ListBoxItem
-                    textValue={`${event.title} ${event.location} ${event.category}`}
-                    className="px-3 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="font-medium text-gray-900">{event.title}</div>
-                        <div className="px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded">
-                          {event.category}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-4 text-sm text-gray-600">
-                        <div className="flex items-center gap-1">
-                          <span>📍</span>
-                          <span>{event.location}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <span>📅</span>
-                          <span>{event.date}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <span>👥</span>
-                          <span>{event.attendees.toLocaleString()} attendees</span>
-                        </div>
+  return (
+    <div className="w-full max-w-2xl p-4">
+      <AutoComplete
+        inputValue={inputValue}
+        onInputChange={setInputValue}
+        filter={(textValue, inputValue) => {
+          if (!inputValue) return false;
+          return textValue.toLowerCase().includes(inputValue.toLowerCase());
+        }}
+      >
+        <SearchField className="flex flex-col gap-1">
+          <Label>Search Events</Label>
+          <Input placeholder="Search by title, location, or category..." />
+        </SearchField>
+        {inputValue && (
+          <ListBox
+            className="max-h-72"
+            items={mockEvents}
+            renderEmptyState={() => (
+              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+                No events found
+              </div>
+            )}
+          >
+            {(item) => {
+              const event = item as Event;
+              return (
+                <ListBoxItem
+                  textValue={`${event.title} ${event.location} ${event.category}`}
+                  className="px-3 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="font-medium text-gray-900">{event.title}</div>
+                      <div className="px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded">
+                        {event.category}
                       </div>
                     </div>
-                  </ListBoxItem>
-                );
-              }}
-            </ListBox>
-          )}
-        </AutoComplete>
-      </div>
+                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                      <div className="flex items-center gap-1">
+                        <span>📍</span>
+                        <span>{event.location}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <span>📅</span>
+                        <span>{event.date}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <span>👥</span>
+                        <span>{event.attendees.toLocaleString()} attendees</span>
+                      </div>
+                    </div>
+                  </div>
+                </ListBoxItem>
+              );
+            }}
+          </ListBox>
+        )}
+      </AutoComplete>
+    </div>
   );
 };
 

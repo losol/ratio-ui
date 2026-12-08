@@ -127,7 +127,12 @@ export interface ToggleButtonGroupProps {
  *   ]}
  * />
  */
-const VARIANT_PILL = { segmented: 'segmented', chips: 'chip', tints: 'tint', tiles: 'tile' } as const;
+const VARIANT_PILL = {
+  segmented: 'segmented',
+  chips: 'chip',
+  tints: 'tint',
+  tiles: 'tile',
+} as const;
 
 export function ToggleButtonGroup({
   variant = 'segmented',
@@ -161,9 +166,7 @@ export function ToggleButtonGroup({
         : undefined;
 
   const selectionProps =
-    controlledKeys !== undefined
-      ? { selectedKeys: controlledKeys }
-      : { defaultSelectedKeys };
+    controlledKeys !== undefined ? { selectedKeys: controlledKeys } : { defaultSelectedKeys };
 
   const handleSelectionChange = (keys: Set<Key>) => {
     onSelectionChange?.(keys);

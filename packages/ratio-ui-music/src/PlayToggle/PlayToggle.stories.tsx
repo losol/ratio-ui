@@ -36,7 +36,9 @@ const panel: CSSProperties = {
 };
 
 /** The same toggle on a light surface and in a `.surface-dark` scope. */
-function OnBothSurfaces({ children }: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
+function OnBothSurfaces({
+  children,
+}: Readonly<{ children: (surface: 'light' | 'dark') => ReactNode }>) {
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <div className="surface-light" style={panel}>
@@ -68,7 +70,9 @@ function Toggle(props: Readonly<PlayToggleProps>) {
 export const Stopped: Story = {
   args: { playing: false, testId: 'toggle' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
@@ -80,7 +84,9 @@ export const Stopped: Story = {
     await expect(args.onPress).not.toHaveBeenCalled();
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -88,7 +94,9 @@ export const Stopped: Story = {
 export const Playing: Story = {
   args: { playing: true, testId: 'toggle' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -99,7 +107,9 @@ export const Playing: Story = {
     }
 
     const report = await axe.run(canvasElement);
-    await expect(report.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+    await expect(
+      report.violations.map((violation) => `${violation.id}: ${violation.help}`),
+    ).toEqual([]);
   },
 };
 
@@ -125,7 +135,9 @@ export const Toggling: Story = {
 export const Disabled: Story = {
   args: { playing: false, isDisabled: true, testId: 'toggle' },
   render: (args) => (
-    <OnBothSurfaces>{(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}</OnBothSurfaces>
+    <OnBothSurfaces>
+      {(surface) => <PlayToggle {...args} testId={`toggle-${surface}`} />}
+    </OnBothSurfaces>
   ),
   play: async ({ args, canvasElement }) => {
     const user = userEvent.setup();

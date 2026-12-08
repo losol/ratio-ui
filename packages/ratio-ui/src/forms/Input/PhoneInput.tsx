@@ -132,7 +132,7 @@ const defaultInvalidLength = ({ country, length, min, max, exact }: PhoneLengthE
 function parsePhoneValue(
   value: string | undefined,
   countries: CountryCode[],
-  defaultCountry: CountryCode
+  defaultCountry: CountryCode,
 ): { country?: CountryCode; localNumber: string } {
   if (!value) return { localNumber: '' };
   const matched = countries.find((c) => value.startsWith(c.code));
@@ -142,18 +142,20 @@ function parsePhoneValue(
 }
 
 // Memoized country item component to prevent unnecessary re-renders
-const CountryItem = React.memo(({ country, stableId }: { country: CountryCode; stableId: string }) => (
-  <ListBoxItem
-    key={stableId}
-    id={stableId}
-    textValue={`${country.flag} ${country.code} ${country.name}`}
-    className={componentStyles.listBoxItem}
-  >
-    <span className="text-lg mr-2">{country.flag}</span>
-    <span className={textStyles.listBoxItemPrimary}>{country.code}</span>
-    <span className={`${textStyles.listBoxItemSecondary} ml-2`}>{country.name}</span>
-  </ListBoxItem>
-));
+const CountryItem = React.memo(
+  ({ country, stableId }: { country: CountryCode; stableId: string }) => (
+    <ListBoxItem
+      key={stableId}
+      id={stableId}
+      textValue={`${country.flag} ${country.code} ${country.name}`}
+      className={componentStyles.listBoxItem}
+    >
+      <span className="text-lg mr-2">{country.flag}</span>
+      <span className={textStyles.listBoxItemPrimary}>{country.code}</span>
+      <span className={`${textStyles.listBoxItemSecondary} ml-2`}>{country.name}</span>
+    </ListBoxItem>
+  ),
+);
 
 CountryItem.displayName = 'CountryItem';
 
@@ -174,15 +176,17 @@ export function PhoneInput({
 }: PhoneInputProps) {
   // Memoize default country calculation
   const defaultCountry = useMemo(
-    () => countries.find((c) => c.code === defaultCode) || countries[0] || { name: '', code: '', flag: '' },
-    [countries, defaultCode]
+    () =>
+      countries.find((c) => c.code === defaultCode) ||
+      countries[0] || { name: '', code: '', flag: '' },
+    [countries, defaultCode],
   );
 
   const [country, setCountry] = useState<CountryCode>(
-    () => parsePhoneValue(value, countries, defaultCountry).country ?? defaultCountry
+    () => parsePhoneValue(value, countries, defaultCountry).country ?? defaultCountry,
   );
   const [localNumber, setLocalNumber] = useState(
-    () => parsePhoneValue(value, countries, defaultCountry).localNumber
+    () => parsePhoneValue(value, countries, defaultCountry).localNumber,
   );
   const [comboInputValue, setComboInputValue] = useState(country.code);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -218,7 +222,7 @@ export function PhoneInput({
         country: selectedCountry,
       });
     },
-    [onChange]
+    [onChange],
   );
 
   // Change handlers
@@ -229,7 +233,7 @@ export function PhoneInput({
       setLocalError(null);
       emitChange(country, cleaned);
     },
-    [country, emitChange]
+    [country, emitChange],
   );
 
   const handleNumberBlur = useCallback(() => {
@@ -266,7 +270,7 @@ export function PhoneInput({
       }
       emitChange(selectedCountry, localNumber);
     },
-    [countries, emitChange, localNumber]
+    [countries, emitChange, localNumber],
   );
 
   const handleInputChange = useCallback((val: string) => {
@@ -281,7 +285,7 @@ export function PhoneInput({
         setComboInputValue(country.code);
       }
     },
-    [country]
+    [country],
   );
 
   // --- NEW: helper to commit typed codes like "+47" or "47" ---
@@ -305,7 +309,7 @@ export function PhoneInput({
       }
       return false;
     },
-    [countries, country.code, emitChange, localNumber]
+    [countries, country.code, emitChange, localNumber],
   );
 
   // Commit on blur; otherwise snap back to current code
@@ -322,13 +326,15 @@ export function PhoneInput({
       return countries;
     }
     return countries.filter(
-      (c) => c.name.toLowerCase().includes(query) || c.code.toLowerCase().includes(query)
+      (c) => c.name.toLowerCase().includes(query) || c.code.toLowerCase().includes(query),
     );
   }, [countries, comboInputValue, country.code]);
 
   // Stable selected key for ComboBox
   const selectedKey = useMemo(() => {
-    return country.code && country.name ? `${country.code}:${country.name.replaceAll(/\s+/g, '_')}` : null;
+    return country.code && country.name
+      ? `${country.code}:${country.name.replaceAll(/\s+/g, '_')}`
+      : null;
   }, [country.code, country.name]);
 
   // Render countries

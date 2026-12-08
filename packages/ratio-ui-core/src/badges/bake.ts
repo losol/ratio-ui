@@ -89,7 +89,10 @@ export function unbakeSvg(svg: string): UnbakedSvg {
   );
   const verify = match[1]?.match(/\sverify="([^"]*)"/);
   if (verify) {
-    const jws = verify[1]!.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+    const jws = verify[1]!
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, '<')
+      .replace(/&amp;/g, '&');
     return { svg: rest, credential: jws };
   }
   const body = (match[2] ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim();

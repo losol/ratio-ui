@@ -78,7 +78,10 @@ describe('isOpenBadgeCredential', () => {
   it('accepts the AchievementCredential alias and refuses other credentials', () => {
     const credential = defineCredential({ issuer: { id: 'https://x' }, achievement: gangemester });
     expect(
-      isOpenBadgeCredential({ ...credential, type: ['VerifiableCredential', 'AchievementCredential'] }),
+      isOpenBadgeCredential({
+        ...credential,
+        type: ['VerifiableCredential', 'AchievementCredential'],
+      }),
     ).toBe(true);
     expect(
       isOpenBadgeCredential({ ...credential, type: ['VerifiableCredential', 'DriverLicence'] }),

@@ -1,9 +1,24 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Shelf, useShelfSurface, type ShelfItem, type ShelfPoint, type ShelfVia } from '../src/shelf';
+import {
+  Shelf,
+  useShelfSurface,
+  type ShelfItem,
+  type ShelfPoint,
+  type ShelfVia,
+} from '../src/shelf';
 
 // The surface sits at 100,100–300,300 on screen; jsdom lays nothing out.
-const BOX = { left: 100, top: 100, right: 300, bottom: 300, width: 200, height: 200, x: 100, y: 100 };
+const BOX = {
+  left: 100,
+  top: 100,
+  right: 300,
+  bottom: 300,
+  width: 200,
+  height: 200,
+  x: 100,
+  y: 100,
+};
 
 // biome-ignore lint/suspicious/noConfusingVoidType: mirrors the public `onDrop` type
 function Bench({ onDrop }: { onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void }) {
@@ -28,7 +43,11 @@ function setup(onDrop: (item: ShelfItem, point: ShelfPoint) => boolean | void = 
   const drop = vi.fn(onDrop);
   render(
     <>
-      <Shelf aria-label="Parts" onAdd={onAdd} labels={{ cancelled: (item) => `${item.name} put back.` }}>
+      <Shelf
+        aria-label="Parts"
+        onAdd={onAdd}
+        labels={{ cancelled: (item) => `${item.name} put back.` }}
+      >
         <Shelf.Group title="Sources">
           <Shelf.Tile id="battery" name="Battery" />
           <Shelf.Tile id="motor" name="Motor" locked="Unlocks in Two lamps" />
@@ -67,7 +86,9 @@ describe('Shelf', () => {
     const { onAdd, onDrop } = setup();
     const motor = screen.getByRole('button', { name: /Motor/ });
     expect(motor.getAttribute('aria-disabled')).toBe('true');
-    expect(document.getElementById(motor.getAttribute('aria-describedby')!)?.textContent).toBe('Unlocks in Two lamps');
+    expect(document.getElementById(motor.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Unlocks in Two lamps',
+    );
     fireEvent.click(motor, { detail: 1 });
     fireEvent.keyDown(motor, { key: 'Enter' });
     fireEvent.pointerDown(motor, { ...pointer, clientX: 10, clientY: 10 });

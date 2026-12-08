@@ -7,14 +7,7 @@ import { cn } from '../../utils/cn';
 import { progressFraction } from './progress';
 import './Progress.css';
 
-export type MeterTone =
-  | 'primary'
-  | 'accent'
-  | 'neutral'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+export type MeterTone = 'primary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
 export interface MeterThreshold {
   /** Fraction of `max` (0–1) from which this tone applies: `0.85` is 85 %. */
@@ -58,7 +51,11 @@ const toneClasses: Record<MeterTone, string> = {
 };
 
 /** The tone for a fraction: the threshold with the highest `from` at or below it, else the base tone. */
-export function meterTone(fraction: number, tone: MeterTone, thresholds: MeterThreshold[] = []): MeterTone {
+export function meterTone(
+  fraction: number,
+  tone: MeterTone,
+  thresholds: MeterThreshold[] = [],
+): MeterTone {
   let current = tone;
   let best = -Infinity;
   for (const t of thresholds) {

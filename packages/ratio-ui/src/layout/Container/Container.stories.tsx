@@ -90,7 +90,7 @@ const Content: React.FC<{ children?: React.ReactNode }> = ({ children = 'content
   <div className={contentBg}>{children}</div>
 );
 
-export const Playground: ContainerStory = args => (
+export const Playground: ContainerStory = (args) => (
   <PageBg>
     <Container {...args} className={containerBg}>
       <Content>Container content</Content>
@@ -113,7 +113,7 @@ export const Default: ContainerStory = () => (
 export const Sizes: ContainerStory = () => (
   <PageBg>
     <div className="space-y-4">
-      {(['sm', 'md', 'lg', 'xl', 'full'] as const).map(size => (
+      {(['sm', 'md', 'lg', 'xl', 'full'] as const).map((size) => (
         <Container
           key={size}
           size={size}
@@ -132,7 +132,7 @@ export const Sizes: ContainerStory = () => (
 export const PaddingShowcase: ContainerStory = () => (
   <PageBg>
     <div className="space-y-4">
-      {(['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const).map(p => (
+      {(['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const).map((p) => (
         <Container key={p} className={containerBg} radius="md" padding={p}>
           <Content>padding="{p}"</Content>
         </Container>

@@ -103,12 +103,10 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
   return (
     <div className="flex items-start gap-4">
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-(--text) truncate">
-          {item.title}
-        </p>
+        <p className="text-sm font-medium text-(--text) truncate">{item.title}</p>
         <p className="mt-1 text-xs text-(--text-subtle)">
-          {item.quantity} x {formatPrice(item.pricePerUnitIncVat, item.currency, locale)}
-          {' '}({vatAmount(formatPrice(item.vatAmount, item.currency, locale))})
+          {item.quantity} x {formatPrice(item.pricePerUnitIncVat, item.currency, locale)} (
+          {vatAmount(formatPrice(item.vatAmount, item.currency, locale))})
         </p>
 
         {showQuantityControls && QuantityField && onQuantityChange && (
@@ -139,9 +137,7 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
           <p className="text-sm font-semibold text-(--text) whitespace-nowrap">
             {formatPrice(item.lineTotalIncVat, item.currency, locale)}
           </p>
-          <p className="text-xs text-(--text-subtle)">
-            {totalIncludesVat}
-          </p>
+          <p className="text-xs text-(--text-subtle)">{totalIncludesVat}</p>
         </div>
       </div>
     </div>

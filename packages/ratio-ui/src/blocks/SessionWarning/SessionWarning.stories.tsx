@@ -27,7 +27,7 @@ export default meta;
 
 type SessionWarningStory = StoryFn<SessionWarningProps>;
 
-export const Playground: SessionWarningStory = args => <SessionWarning {...args} />;
+export const Playground: SessionWarningStory = (args) => <SessionWarning {...args} />;
 
 export const SessionExpired: SessionWarningStory = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -106,7 +106,7 @@ export const Interactive: SessionWarningStory = () => {
   const handleLoginNow = async () => {
     setIsLoading(true);
     // Simulate login process
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     setIsLoading(false);
     setIsOpen(false);
     console.log('Logged in successfully');

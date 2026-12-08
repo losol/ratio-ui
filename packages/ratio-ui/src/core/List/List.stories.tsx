@@ -25,7 +25,7 @@ export default meta;
 
 type ListStory = StoryFn<ListProps>;
 
-export const Playground: ListStory = args => (
+export const Playground: ListStory = (args) => (
   <List {...args}>
     <ListItem>First item</ListItem>
     <ListItem>Second item</ListItem>

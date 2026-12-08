@@ -14,7 +14,12 @@ export interface LinkProps extends SpacingProps {
   href: string;
   children?: React.ReactNode;
   className?: string;
-  variant?: 'button-primary' | 'button-secondary' | 'button-light' | 'button-outline' | 'button-text';
+  variant?:
+    | 'button-primary'
+    | 'button-secondary'
+    | 'button-light'
+    | 'button-outline'
+    | 'button-text';
   /** Size of a `button-*` link, matching `Button`'s sizes. @default 'md' */
   size?: keyof typeof buttonSizes;
   block?: boolean;
@@ -36,20 +41,41 @@ export const Link = React.forwardRef<HTMLElement, LinkProps>(
       variant,
       size = 'md',
       linkOverlay = false,
-      padding, paddingX, paddingY, paddingTop, paddingBottom,
-      margin, marginX, marginY, marginTop, marginBottom,
+      padding,
+      paddingX,
+      paddingY,
+      paddingTop,
+      paddingBottom,
+      margin,
+      marginX,
+      marginY,
+      marginTop,
+      marginBottom,
       gap,
       testId,
       ...rest
     },
-    ref
+    ref,
   ) => {
-    const spacingClasses = buildSpacingClasses({ padding, paddingX, paddingY, paddingTop, paddingBottom, margin, marginX, marginY, marginTop, marginBottom, gap });
+    const spacingClasses = buildSpacingClasses({
+      padding,
+      paddingX,
+      paddingY,
+      paddingTop,
+      paddingBottom,
+      margin,
+      marginX,
+      marginY,
+      marginTop,
+      marginBottom,
+      gap,
+    });
 
     // Default link styling (when no variant or custom className is set)
-    const defaultLinkClasses = !variant && !className
-      ? 'text-(--primary) hover:opacity-80 underline decoration-current/30 hover:decoration-current underline-offset-2 transition-colors'
-      : '';
+    const defaultLinkClasses =
+      !variant && !className
+        ? 'text-(--primary) hover:opacity-80 underline decoration-current/30 hover:decoration-current underline-offset-2 transition-colors'
+        : '';
 
     // Transparent variants (`button-outline`, `button-text`) inherit text
     // color from `--text` so they react to `surface-dark` / `surface-light`
@@ -67,7 +93,12 @@ export const Link = React.forwardRef<HTMLElement, LinkProps>(
       const key = variant.replace('button-', '') as keyof typeof buttonStyles;
       // Same size classes as `Button` (padding and font size), so a button
       // link lines up with a button next to it.
-      if (buttonStyles[key]) variantClasses = cn(buttonSizes[size], 'inline-flex items-center justify-center gap-2 whitespace-nowrap', buttonStyles[key]);
+      if (buttonStyles[key])
+        variantClasses = cn(
+          buttonSizes[size],
+          'inline-flex items-center justify-center gap-2 whitespace-nowrap',
+          buttonStyles[key],
+        );
     }
 
     const classes = cn(
@@ -86,17 +117,11 @@ export const Link = React.forwardRef<HTMLElement, LinkProps>(
       : componentProps;
 
     return (
-      <Component
-        href={href}
-        className={classes}
-        ref={ref}
-        {...finalComponentProps}
-        {...rest}
-      >
+      <Component href={href} className={classes} ref={ref} {...finalComponentProps} {...rest}>
         {children}
       </Component>
     );
-  }
+  },
 );
 
 Link.displayName = 'Link';

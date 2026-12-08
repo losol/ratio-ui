@@ -13,12 +13,12 @@ const meta: Meta<typeof Card> = {
     docs: {
       description: {
         component:
-          'A card on the theme\'s card surface, with its border, corner and shadow. With `onPress` it is one pressable target and lifts while pressed — the web card\'s hover, where touch has none.',
+          "A card on the theme's card surface, with its border, corner and shadow. With `onPress` it is one pressable target and lifts while pressed — the web card's hover, where touch has none.",
       },
     },
   },
   decorators: [
-    Story => (
+    (Story) => (
       <BothModes>
         <Story />
       </BothModes>
@@ -37,13 +37,17 @@ export const Default: Story = {
           14.–16. SEP 2026
         </Text>
         <Heading level={3}>Knowledge-sharing summit</Heading>
-        <Text tone="muted">Three days of talks, workshops and long lunches in the conference centre.</Text>
+        <Text tone="muted">
+          Three days of talks, workshops and long lunches in the conference centre.
+        </Text>
         <Button>Register</Button>
       </View>
     </Card>
   ),
   play: async ({ canvasElement }) => {
-    const [heading] = within(canvasElement).getAllByRole('heading', { name: 'Knowledge-sharing summit' });
+    const [heading] = within(canvasElement).getAllByRole('heading', {
+      name: 'Knowledge-sharing summit',
+    });
     const card = heading!.closest('div[style*="border"]') ?? heading!.parentElement!.parentElement!;
     await expect(getComputedStyle(card).boxShadow).toMatch(/2px 2px 0px/);
   },
@@ -53,7 +57,7 @@ export const Default: Story = {
 export const Elevation: Story = {
   render: () => (
     <View style={{ gap: 12 }}>
-      {(['none', 'xs', 'sm', 'md'] as const).map(elevation => (
+      {(['none', 'xs', 'sm', 'md'] as const).map((elevation) => (
         <Card key={elevation} elevation={elevation} padding="s">
           <Text>elevation="{elevation}"</Text>
         </Card>
@@ -89,7 +93,7 @@ export const Featured: Story = {
 /** With `onPress` the whole card is one button, named by its content. */
 export const Pressable: Story = {
   args: { onPress: fn() },
-  render: args => (
+  render: (args) => (
     <Card onPress={args.onPress} aria-label="Open the volunteer handbook">
       <View style={{ gap: 4 }}>
         <Heading level={4}>Volunteer handbook</Heading>
@@ -100,7 +104,9 @@ export const Pressable: Story = {
     </Card>
   ),
   play: async ({ canvasElement, args }) => {
-    const [card] = within(canvasElement).getAllByRole('button', { name: 'Open the volunteer handbook' });
+    const [card] = within(canvasElement).getAllByRole('button', {
+      name: 'Open the volunteer handbook',
+    });
     await userEvent.click(card!);
     await expect(args.onPress).toHaveBeenCalledTimes(1);
   },

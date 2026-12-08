@@ -80,7 +80,9 @@ export const Grid: Story = {
         <ValueTile.Value>
           1 <em className="text-(--accent)">subscription</em>
         </ValueTile.Value>
-        <ValueTile.Caption>Open access, free for the curious, supported by patrons</ValueTile.Caption>
+        <ValueTile.Caption>
+          Open access, free for the curious, supported by patrons
+        </ValueTile.Caption>
       </ValueTile>
     </div>
   ),

@@ -37,14 +37,16 @@ for (const file of files) {
     .split('\n')
     .forEach((line, i) => {
       if (/^\s*(\*|\/\/|\/\*)/.test(line)) return;
-      if (BANNED.some(re => re.test(line))) {
+      if (BANNED.some((re) => re.test(line))) {
         offences.push(`${relative(pkgRoot, file)}:${i + 1}  ${line.trim()}`);
       }
     });
 }
 
 if (offences.length > 0) {
-  console.error('ratio-ui-native renders with React Native only — share through @eventuras/ratio-ui-core:\n');
+  console.error(
+    'ratio-ui-native renders with React Native only — share through @eventuras/ratio-ui-core:\n',
+  );
   for (const offence of offences) console.error(`  ${offence}`);
   process.exit(1);
 }

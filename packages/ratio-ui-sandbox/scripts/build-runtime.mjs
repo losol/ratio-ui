@@ -141,7 +141,9 @@ const manifest = {
     [ratioUi.name]: ratioUi.version,
   },
   imports: Object.fromEntries(
-    [...entries].sort(([a], [b]) => a.localeCompare(b)).map(([specifier, { name }]) => [specifier, `${name}.js`]),
+    [...entries]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([specifier, { name }]) => [specifier, `${name}.js`]),
   ),
   stylesheets: ['fonts.css', 'ratio-ui.css'],
 };

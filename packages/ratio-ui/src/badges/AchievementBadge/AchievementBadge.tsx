@@ -25,7 +25,6 @@ export type { AchievementBadgeArtProps, BadgeArtColors } from './AchievementBadg
 // ratio-ui-core, shared with the native renderer and with whatever bakes
 // the credential into the picture. This file draws it for the DOM.
 
-
 export type AchievementBadgeLayout = 'art' | 'tile' | 'row';
 
 export interface AchievementBadgeLabels {
@@ -132,7 +131,9 @@ export function AchievementBadge({
   const celebrating = celebrate && state === 'earned';
   // Sample presentation without making tier changes another celebration.
   const tier = useRef(display?.tier);
-  useEffect(() => { tier.current = display?.tier; }, [display?.tier]);
+  useEffect(() => {
+    tier.current = display?.tier;
+  }, [display?.tier]);
   useEffect(() => {
     if (!celebrating) return;
     let cancelled = false;

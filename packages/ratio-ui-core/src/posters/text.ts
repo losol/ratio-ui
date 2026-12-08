@@ -110,7 +110,7 @@ export function wrapText(
   const paragraphs = text
     .replace(/\r\n?/g, '\n')
     .split('\n')
-    .map(line => line.replace(/\s+/g, ' ').trim());
+    .map((line) => line.replace(/\s+/g, ' ').trim());
   // Leading and trailing empty lines carry nothing.
   while (paragraphs[0] === '') paragraphs.shift();
   while (paragraphs.at(-1) === '') paragraphs.pop();
@@ -206,7 +206,7 @@ export function fitText(text: string, options: FitOptions, measure: MeasureText)
   };
   const fits = ({ font, lines }: ReturnType<typeof set>) =>
     linesHeight(lines, font.size, lineHeight, paragraphGap) <= height + 1e-6 &&
-    (maxLines === undefined || lines.filter(line => !line.gap).length <= maxLines);
+    (maxLines === undefined || lines.filter((line) => !line.gap).length <= maxLines);
 
   const largest = set(range.max);
   if (fits(largest)) return { ...largest, overflow: false };
@@ -241,7 +241,11 @@ function cut(
   let count = 0;
   for (const line of lines) {
     const next = [...kept, line];
-    if (linesHeight(next, font.size, options.lineHeight, options.paragraphGap) > options.height + 1e-6) break;
+    if (
+      linesHeight(next, font.size, options.lineHeight, options.paragraphGap) >
+      options.height + 1e-6
+    )
+      break;
     if (!line.gap && options.maxLines !== undefined && count >= options.maxLines) break;
     kept.push(line);
     if (!line.gap) count += 1;
@@ -250,7 +254,8 @@ function cut(
   const last = kept.at(-1);
   if (last) {
     let text = last.text;
-    while (text && measure(`${text}…`, font) > options.width) text = Array.from(text).slice(0, -1).join('');
+    while (text && measure(`${text}…`, font) > options.width)
+      text = Array.from(text).slice(0, -1).join('');
     kept[kept.length - 1] = { text: `${text.trimEnd()}…`, gap: false };
   }
   return { font, lines: kept };

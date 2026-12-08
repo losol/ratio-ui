@@ -95,15 +95,61 @@ export const Disabled: Story = {
 export const VoicePanel: Story = {
   args: { label: 'Attack' },
   render: function VoicePanelStory() {
-    const [voice, setVoice] = useState({ attack: 10, release: 300, cutoff: 5000, echo: 0, volume: 70 });
-    const set = (key: keyof typeof voice) => (value: number) => setVoice((v) => ({ ...v, [key]: value }));
+    const [voice, setVoice] = useState({
+      attack: 10,
+      release: 300,
+      cutoff: 5000,
+      echo: 0,
+      volume: 70,
+    });
+    const set = (key: keyof typeof voice) => (value: number) =>
+      setVoice((v) => ({ ...v, [key]: value }));
     return (
       <Card className="flex flex-wrap justify-around gap-4">
-        <Knob label="Attack" scale="log" minValue={1} maxValue={1500} defaultValue={10} value={voice.attack} onChange={set('attack')} formatValue={ms} />
-        <Knob label="Release" scale="log" minValue={20} maxValue={3000} defaultValue={300} value={voice.release} onChange={set('release')} formatValue={ms} />
-        <Knob label="Cutoff" scale="log" minValue={80} maxValue={12000} defaultValue={5000} value={voice.cutoff} onChange={set('cutoff')} formatValue={hz} />
-        <Knob label="Echo" defaultValue={0} value={voice.echo} onChange={set('echo')} formatValue={percent} />
-        <Knob label="Volume" defaultValue={70} value={voice.volume} onChange={set('volume')} formatValue={percent} />
+        <Knob
+          label="Attack"
+          scale="log"
+          minValue={1}
+          maxValue={1500}
+          defaultValue={10}
+          value={voice.attack}
+          onChange={set('attack')}
+          formatValue={ms}
+        />
+        <Knob
+          label="Release"
+          scale="log"
+          minValue={20}
+          maxValue={3000}
+          defaultValue={300}
+          value={voice.release}
+          onChange={set('release')}
+          formatValue={ms}
+        />
+        <Knob
+          label="Cutoff"
+          scale="log"
+          minValue={80}
+          maxValue={12000}
+          defaultValue={5000}
+          value={voice.cutoff}
+          onChange={set('cutoff')}
+          formatValue={hz}
+        />
+        <Knob
+          label="Echo"
+          defaultValue={0}
+          value={voice.echo}
+          onChange={set('echo')}
+          formatValue={percent}
+        />
+        <Knob
+          label="Volume"
+          defaultValue={70}
+          value={voice.volume}
+          onChange={set('volume')}
+          formatValue={percent}
+        />
       </Card>
     );
   },
@@ -128,10 +174,42 @@ export const OnADarkRack: Story = {
         } as React.CSSProperties
       }
     >
-      <Knob size="sm" label="Cutoff" scale="log" minValue={80} maxValue={12000} defaultValue={1800} formatValue={hz} />
-      <Knob size="sm" label="Resonance" scale="log" minValue={0.5} maxValue={20} defaultValue={4} formatValue={(v) => v.toFixed(1)} />
-      <Knob size="sm" label="Attack" scale="log" minValue={1} maxValue={1500} defaultValue={10} formatValue={ms} />
-      <Knob size="sm" label="Release" scale="log" minValue={20} maxValue={3000} defaultValue={400} formatValue={ms} />
+      <Knob
+        size="sm"
+        label="Cutoff"
+        scale="log"
+        minValue={80}
+        maxValue={12000}
+        defaultValue={1800}
+        formatValue={hz}
+      />
+      <Knob
+        size="sm"
+        label="Resonance"
+        scale="log"
+        minValue={0.5}
+        maxValue={20}
+        defaultValue={4}
+        formatValue={(v) => v.toFixed(1)}
+      />
+      <Knob
+        size="sm"
+        label="Attack"
+        scale="log"
+        minValue={1}
+        maxValue={1500}
+        defaultValue={10}
+        formatValue={ms}
+      />
+      <Knob
+        size="sm"
+        label="Release"
+        scale="log"
+        minValue={20}
+        maxValue={3000}
+        defaultValue={400}
+        formatValue={ms}
+      />
     </div>
   ),
 };

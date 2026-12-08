@@ -41,17 +41,15 @@ const users: User[] = [
 
 // Simulate a server search with a small delay.
 const searchCountries = async (query: string): Promise<Country[]> => {
-  await new Promise(resolve => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, 300));
   const regex = new RegExp(query, 'i');
-  return countries.filter(c => regex.test(c.name));
+  return countries.filter((c) => regex.test(c.name));
 };
 
 const searchUsers = async (query: string): Promise<User[]> => {
-  await new Promise(resolve => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, 300));
   const q = query.toLowerCase();
-  return users.filter(
-    u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q),
-  );
+  return users.filter((u) => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
 };
 
 const meta: Meta<typeof Lookup> = {
@@ -62,7 +60,7 @@ const meta: Meta<typeof Lookup> = {
     docs: {
       description: {
         component:
-          'Inline typeahead picker: search asynchronously, navigate results with the keyboard, pick one to trigger an action. Built on `react-aria`\'s `Autocomplete` + `ListBox` + `useAsyncList`. For a modal / Cmd+K variant, see `CommandPalette`.',
+          "Inline typeahead picker: search asynchronously, navigate results with the keyboard, pick one to trigger an action. Built on `react-aria`'s `Autocomplete` + `ListBox` + `useAsyncList`. For a modal / Cmd+K variant, see `CommandPalette`.",
       },
     },
   },
@@ -82,15 +80,15 @@ export const Basic: Story = {
         label="Country"
         placeholder="Search countries..."
         load={searchCountries}
-        getItemKey={c => c.id}
-        getItemLabel={c => c.name}
-        renderItem={c => (
+        getItemKey={(c) => c.id}
+        getItemLabel={(c) => c.name}
+        renderItem={(c) => (
           <div className="flex items-center justify-between">
             <span>{c.name}</span>
             <span className="text-sm text-gray-500">{c.code}</span>
           </div>
         )}
-        onItemSelected={c => console.log('Selected:', c)}
+        onItemSelected={(c) => console.log('Selected:', c)}
         labels={{ empty: 'No countries found' }}
       />
     </div>
@@ -110,16 +108,16 @@ export const WithMinChars: Story = {
         placeholder="Search by name or email (min 3 characters)"
         minChars={3}
         load={searchUsers}
-        getItemKey={u => u.id}
-        getItemLabel={u => u.name}
-        getItemTextValue={u => `${u.name} ${u.email}`}
-        renderItem={u => (
+        getItemKey={(u) => u.id}
+        getItemLabel={(u) => u.name}
+        getItemTextValue={(u) => `${u.name} ${u.email}`}
+        renderItem={(u) => (
           <div>
             <div className="font-medium">{u.name}</div>
             <div className="text-sm text-gray-600">{u.email}</div>
           </div>
         )}
-        onItemSelected={u => console.log('Selected:', u)}
+        onItemSelected={(u) => console.log('Selected:', u)}
         labels={{ empty: 'No users found' }}
       />
     </div>
@@ -139,15 +137,15 @@ export const RichRendering: Story = {
         placeholder="Search team members..."
         minChars={1}
         load={searchUsers}
-        getItemKey={u => u.id}
-        getItemLabel={u => u.name}
-        getItemTextValue={u => `${u.name} ${u.email} ${u.role}`}
-        renderItem={u => (
+        getItemKey={(u) => u.id}
+        getItemLabel={(u) => u.name}
+        getItemTextValue={(u) => `${u.name} ${u.email} ${u.role}`}
+        renderItem={(u) => (
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
               {u.name
                 .split(' ')
-                .map(s => s[0])
+                .map((s) => s[0])
                 .join('')}
             </div>
             <div className="flex-1 min-w-0">
@@ -165,7 +163,7 @@ export const RichRendering: Story = {
             </span>
           </div>
         )}
-        onItemSelected={u => console.log('Selected:', u)}
+        onItemSelected={(u) => console.log('Selected:', u)}
         labels={{ empty: 'No team members found' }}
       />
     </div>

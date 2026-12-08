@@ -58,7 +58,7 @@ export function parseColor(input: string): Rgba {
 
   const hex = HEX.exec(value)?.[1];
   if (hex) {
-    const wide = hex.length <= 4 ? [...hex].map(ch => ch + ch).join('') : hex;
+    const wide = hex.length <= 4 ? [...hex].map((ch) => ch + ch).join('') : hex;
     const n = (i: number) => parseInt(wide.slice(i, i + 2), 16);
     return { r: n(0), g: n(2), b: n(4), a: wide.length === 8 ? n(6) / 255 : 1 };
   }
@@ -71,19 +71,21 @@ export function parseColor(input: string): Rgba {
   const alpha = parts.length === 4 ? num(parts[3]!, 'alpha') : 1;
 
   if (name.toLowerCase().startsWith('rgb')) {
-    const [r, g, b] = parts.slice(0, 3).map(p => num(p, 'channel'));
-    if (r === undefined || g === undefined || b === undefined) throw new Error(`Unsupported colour "${input}"`);
+    const [r, g, b] = parts.slice(0, 3).map((p) => num(p, 'channel'));
+    if (r === undefined || g === undefined || b === undefined)
+      throw new Error(`Unsupported colour "${input}"`);
     return { r, g, b, a: alpha };
   }
 
   const [L, C, h] = parts.slice(0, 3);
-  if (L === undefined || C === undefined || h === undefined) throw new Error(`Unsupported colour "${input}"`);
+  if (L === undefined || C === undefined || h === undefined)
+    throw new Error(`Unsupported colour "${input}"`);
   const lightness = L.endsWith('%') ? num(L.slice(0, -1), 'lightness') / 100 : num(L, 'lightness');
   return oklchToRgba(lightness, num(C, 'chroma'), num(h, 'hue'), alpha);
 }
 
 /** `#rrggbb` when opaque, otherwise `rgba(r, g, b, a)` — both read by every renderer. */
 export function formatColor({ r, g, b, a }: Rgba): string {
-  if (a >= 1) return `#${[r, g, b].map(c => c.toString(16).padStart(2, '0')).join('')}`;
+  if (a >= 1) return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
   return `rgba(${r}, ${g}, ${b}, ${Math.round(a * 1000) / 1000})`;
 }

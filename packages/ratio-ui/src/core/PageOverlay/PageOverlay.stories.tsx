@@ -33,7 +33,9 @@ export const Default: Story = {
     'aria-labelledby': 'default-overlay-title',
     children: (
       <div className="text-center text-white">
-        <h1 id="default-overlay-title" className="text-4xl font-bold mb-4">Default Overlay</h1>
+        <h1 id="default-overlay-title" className="text-4xl font-bold mb-4">
+          Default Overlay
+        </h1>
         <p className="text-xl">This is the default dark overlay variant</p>
       </div>
     ),
@@ -96,9 +98,7 @@ export const WarningVariant: Story = {
         <ErrorBlock.Description>
           The system is currently undergoing maintenance. Please check back soon.
         </ErrorBlock.Description>
-        <ErrorBlock.Details>
-          Expected completion time: 2 hours
-        </ErrorBlock.Details>
+        <ErrorBlock.Details>Expected completion time: 2 hours</ErrorBlock.Details>
         <ErrorBlock.Actions>
           <button className="px-4 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-700 transition-colors">
             Check Status
@@ -175,10 +175,7 @@ export const ErrorWithContactInfo: Story = {
             </p>
             <p>
               Phone:{' '}
-              <a
-                href="tel:+1234567890"
-                className="text-blue-400 hover:text-blue-300 underline"
-              >
+              <a href="tel:+1234567890" className="text-blue-400 hover:text-blue-300 underline">
                 +1 (234) 567-890
               </a>
             </p>

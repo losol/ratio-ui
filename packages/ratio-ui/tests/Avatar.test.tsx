@@ -12,7 +12,9 @@ it('is an image named after the person, with their initials', () => {
 });
 
 it('is hidden from assistive technology when decorative, label and all', () => {
-  const view = render(<Avatar name="Kari Nordmann" aria-label="Profile" src="/kari.jpg" decorative />);
+  const view = render(
+    <Avatar name="Kari Nordmann" aria-label="Profile" src="/kari.jpg" decorative />,
+  );
   expect(view.queryByRole('img')).toBeNull();
   const avatar = view.container.firstElementChild as HTMLElement;
   expect(avatar.getAttribute('aria-hidden')).toBe('true');

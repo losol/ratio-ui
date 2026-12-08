@@ -24,7 +24,7 @@ export type MarkdownHeading = {
  */
 export function extractHeadings(
   markdown: string,
-  options: { slugify: (text: string) => string }
+  options: { slugify: (text: string) => string },
 ): MarkdownHeading[] {
   const { slugify } = options;
   const headings: MarkdownHeading[] = [];

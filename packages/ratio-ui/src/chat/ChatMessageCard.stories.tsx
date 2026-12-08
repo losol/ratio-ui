@@ -17,7 +17,7 @@ const meta: Meta<typeof ChatMessageCard> = {
     },
   },
   decorators: [
-    Story => (
+    (Story) => (
       <div className="max-w-xl">
         <Story />
       </div>
@@ -68,7 +68,9 @@ export const Default: Story = {
       'href',
       '#/rooms/volunteers/m1',
     );
-    await expect(canvas.getByRole('link', { name: /Map of the conference centre/ })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('link', { name: /Map of the conference centre/ }),
+    ).toBeInTheDocument();
     await expect(canvas.getByText('@tor')).toBeInTheDocument();
     await expect(within(card).getByText('👍 3')).toBeInTheDocument();
   },
@@ -97,7 +99,7 @@ export const Removed: Story = {
 export const Narrow: Story = {
   args: Default.args,
   decorators: [
-    Story => (
+    (Story) => (
       <div className="w-[360px]">
         <Story />
       </div>
@@ -109,7 +111,7 @@ export const Narrow: Story = {
 export const Dark: Story = {
   args: Default.args,
   decorators: [
-    Story => (
+    (Story) => (
       <div className="surface-dark rounded-lg bg-surface p-4">
         <Story />
       </div>
@@ -122,7 +124,7 @@ export const Dark: Story = {
  * room. An answered one shows its receipt, an open one what was asked.
  */
 export const WithPrompt: Story = {
-  render: args => (
+  render: (args) => (
     <div className="flex flex-col gap-3">
       <ChatMessageCard
         {...args}
@@ -167,7 +169,9 @@ export const WithPrompt: Story = {
   },
   play: async ({ canvasElement }) => {
     const answered = within(within(canvasElement).getByTestId('answered'));
-    await expect(answered.getByRole('group', { name: 'Room for the briefing' })).toHaveTextContent('Svart Room 2.11');
+    await expect(answered.getByRole('group', { name: 'Room for the briefing' })).toHaveTextContent(
+      'Svart Room 2.11',
+    );
     const open = within(within(canvasElement).getByTestId('open'));
     await expect(open.getAllByRole('listitem')).toHaveLength(2);
     await expect(open.queryByRole('button')).toBeNull();

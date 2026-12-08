@@ -74,8 +74,11 @@ export function SplitButton({
   const variantClasses = buttonStyles[variant];
 
   // Extract padding from size for consistent styling (only px- and py- classes)
-  const paddingClasses = sizeClasses.split(' ').filter(c => c.startsWith('px-') || c.startsWith('py-')).join(' ');
-  const textClass = sizeClasses.split(' ').find(c => c.startsWith('text-')) ?? '';
+  const paddingClasses = sizeClasses
+    .split(' ')
+    .filter((c) => c.startsWith('px-') || c.startsWith('py-'))
+    .join(' ');
+  const textClass = sizeClasses.split(' ').find((c) => c.startsWith('text-')) ?? '';
 
   // Both halves keep the variant's --button-radius; only the seam between
   // them is squared, so the pair reads as one button in every theme.
@@ -83,7 +86,10 @@ export function SplitButton({
   const disabledClasses = isDisabled ? 'opacity-75 cursor-not-allowed' : '';
 
   return (
-    <div className="inline-flex rounded-[var(--button-radius,9999px)] overflow-hidden" data-testid={testId}>
+    <div
+      className="inline-flex rounded-[var(--button-radius,9999px)] overflow-hidden"
+      data-testid={testId}
+    >
       {/* Primary action button */}
       <button
         type="button"
@@ -111,12 +117,12 @@ export function SplitButton({
         <Popover placement="bottom end">
           <AriaMenu
             className={menuStyles}
-            onAction={key => {
-              const action = actions.find(a => a.id === key);
+            onAction={(key) => {
+              const action = actions.find((a) => a.id === key);
               if (action) action.onClick();
             }}
           >
-            {actions.map(action => (
+            {actions.map((action) => (
               <MenuItem key={action.id} id={action.id} className={menuItemStyles}>
                 {action.icon && <span className="shrink-0">{action.icon}</span>}
                 <span>{action.label}</span>

@@ -5,13 +5,7 @@
 import { Card } from './Card';
 
 export const htmlAttributes = (
-  <Card
-    as="section"
-    id="answers"
-    role="region"
-    aria-labelledby="answers-title"
-    data-ui="card"
-  />
+  <Card as="section" id="answers" role="region" aria-labelledby="answers-title" data-ui="card" />
 );
 
 export const collapsibleToggle = (

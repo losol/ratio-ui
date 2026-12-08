@@ -22,7 +22,8 @@ const BLACK_PITCH_CLASSES = new Set([1, 3, 6, 8, 10]);
  *
  * @beta
  */
-export const isBlackKey = (midi: number): boolean => BLACK_PITCH_CLASSES.has(((Math.round(midi) % 12) + 12) % 12);
+export const isBlackKey = (midi: number): boolean =>
+  BLACK_PITCH_CLASSES.has(((Math.round(midi) % 12) + 12) % 12);
 
 /**
  * The range a keyboard draws for `from`–`to`: whole notes, lowest first, and

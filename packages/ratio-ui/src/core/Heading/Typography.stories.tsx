@@ -42,8 +42,8 @@ export const HeadingScale: StoryObj = {
 
       <Heading as="h4">Heading 4 — Source Sans, base, 650</Heading>
       <p>
-        Body text following an h4. From this level down the sans-serif body font takes over,
-        keeping smaller headings clean and distinct from body text through weight alone.
+        Body text following an h4. From this level down the sans-serif body font takes over, keeping
+        smaller headings clean and distinct from body text through weight alone.
       </p>
 
       <Heading as="h5">Heading 5 — Source Sans, base</Heading>
@@ -80,8 +80,8 @@ export const ArticleLayout: StoryObj = {
     <article className="max-w-2xl mx-auto">
       <Heading as="h1">Kursbasert etterutdanning i nordnorsk allmennmedisin</Heading>
       <Lead>
-        Etterutdanning bør være faglig oppdatert, praktisk relevant og tilgjengelig for
-        allmennleger i hele landsdelen. Kurs i Nord arbeider for å gjøre nettopp dette mulig.
+        Etterutdanning bør være faglig oppdatert, praktisk relevant og tilgjengelig for allmennleger
+        i hele landsdelen. Kurs i Nord arbeider for å gjøre nettopp dette mulig.
       </Lead>
 
       <Heading as="h2">Bakgrunn</Heading>
@@ -121,21 +121,20 @@ export const ArticleLayout: StoryObj = {
 
       <Heading as="h4">Spesialemner</Heading>
       <p>
-        Enkelte kurs går i dybden på smalere fagfelt som barneortopedi, arbeids- og
-        trygdemedisin eller palliativ behandling i hjemmet.
+        Enkelte kurs går i dybden på smalere fagfelt som barneortopedi, arbeids- og trygdemedisin
+        eller palliativ behandling i hjemmet.
       </p>
 
       <Heading as="h4">Tverrfaglige sesjoner</Heading>
       <p>
-        Kurs med tverrfaglig vinkling inkluderer bidrag fra sykepleiere, fysioterapeuter
-        og psykologer for å belyse sammensatte problemstillinger fra ulike perspektiver.
+        Kurs med tverrfaglig vinkling inkluderer bidrag fra sykepleiere, fysioterapeuter og
+        psykologer for å belyse sammensatte problemstillinger fra ulike perspektiver.
       </p>
 
       <Blockquote>
         <p>
-          «Kursene gir en unik mulighet til å oppdatere seg faglig og samtidig bygge
-          nettverk med kolleger i regionen. Det er verdifullt å møte andre som jobber
-          under lignende forhold.»
+          «Kursene gir en unik mulighet til å oppdatere seg faglig og samtidig bygge nettverk med
+          kolleger i regionen. Det er verdifullt å møte andre som jobber under lignende forhold.»
         </p>
         <footer className="text-sm text-gray-500 dark:text-gray-400 mt-2">
           — Allmennlege, Troms
@@ -144,8 +143,8 @@ export const ArticleLayout: StoryObj = {
 
       <Heading as="h2">Praktisk informasjon</Heading>
       <p>
-        Kursene er godkjent som tellende timer for spesialistutdanning og videre- og
-        etterutdanning i allmennmedisin. Deltakeravgift inkluderer kursmateriell og lunsj.
+        Kursene er godkjent som tellende timer for spesialistutdanning og videre- og etterutdanning
+        i allmennmedisin. Deltakeravgift inkluderer kursmateriell og lunsj.
       </p>
 
       <Heading as="h5">Påmelding</Heading>
@@ -167,8 +166,11 @@ export const ArticleLayout: StoryObj = {
 export const HeadingComparison: StoryObj = {
   render: () => (
     <div className="max-w-3xl mx-auto space-y-6">
-      {([1, 2, 3, 4, 5, 6] as const).map(level => (
-        <div key={level} className="flex items-baseline gap-6 border-b border-gray-200 dark:border-gray-700 pb-4">
+      {([1, 2, 3, 4, 5, 6] as const).map((level) => (
+        <div
+          key={level}
+          className="flex items-baseline gap-6 border-b border-gray-200 dark:border-gray-700 pb-4"
+        >
           <span className="text-xs font-mono text-gray-400 w-6 shrink-0">h{level}</span>
           <Heading as={`h${level}`} marginTop="none" marginBottom="none">
             Overskrift nivå {level}

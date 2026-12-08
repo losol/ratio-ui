@@ -13,9 +13,7 @@ export interface ActionBarProps {
  * Action bar for grouping page-level actions (save, preview, etc.)
  */
 const ActionBarBase: FC<ActionBarProps> = ({ children, className = '' }) => (
-  <div
-    className={`flex items-center gap-2 rounded-md bg-overlay-hover px-4 py-3 ${className}`}
-  >
+  <div className={`flex items-center gap-2 rounded-md bg-overlay-hover px-4 py-3 ${className}`}>
     {children}
   </div>
 );

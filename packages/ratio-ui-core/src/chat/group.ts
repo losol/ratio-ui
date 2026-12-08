@@ -39,5 +39,7 @@ export const continuesGroup = (
     return false;
   }
   const [before, after] = [msOf(previous.timestamp), msOf(message.timestamp)];
-  return before === undefined || after === undefined || Math.abs(after - before) <= CHAT_GROUP_WINDOW_MS;
+  return (
+    before === undefined || after === undefined || Math.abs(after - before) <= CHAT_GROUP_WINDOW_MS
+  );
 };

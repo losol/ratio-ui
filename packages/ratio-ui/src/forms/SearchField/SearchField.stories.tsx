@@ -34,9 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Basic usage — type something to see the clear button appear. */
 export const Basic: Story = {
-  render: () => (
-    <SearchField placeholder="Search the archive…" aria-label="Search the archive" />
-  ),
+  render: () => <SearchField placeholder="Search the archive…" aria-label="Search the archive" />,
 };
 
 /**

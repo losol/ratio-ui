@@ -31,15 +31,35 @@ export const Lead: React.FC<LeadProps> = ({
   text,
   as: Component = 'p',
   className = '',
-  padding, paddingX, paddingY, paddingTop, paddingBottom,
-  margin, marginX, marginY, marginTop, marginBottom,
+  padding,
+  paddingX,
+  paddingY,
+  paddingTop,
+  paddingBottom,
+  margin,
+  marginX,
+  marginY,
+  marginTop,
+  marginBottom,
   gap,
   testId,
 }: LeadProps) => {
   const renderable = text ?? children;
   if (renderable == null) return null;
 
-  const spacingCls = buildSpacingClasses({ padding, paddingX, paddingY, paddingTop, paddingBottom, margin, marginX, marginY, marginTop, marginBottom, gap });
+  const spacingCls = buildSpacingClasses({
+    padding,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingBottom,
+    margin,
+    marginX,
+    marginY,
+    marginTop,
+    marginBottom,
+    gap,
+  });
 
   const leadClasses = ['text-lg font-medium leading-relaxed', spacingCls, className]
     .filter(Boolean)
