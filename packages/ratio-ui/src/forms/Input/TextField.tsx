@@ -2,11 +2,12 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, {
+import type React from 'react';
+import type {
   InputHTMLAttributes,
   TextareaHTMLAttributes,
 } from 'react';
-import { InputFieldProps } from './InputProps';
+import type { InputFieldProps } from './InputProps';
 import { formStyles } from '../styles/formStyles';
 import { Label } from '../common/Label';
 import { InputError } from '../common/InputError';

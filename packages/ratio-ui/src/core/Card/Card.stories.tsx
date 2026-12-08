@@ -1,7 +1,7 @@
 
 
 import React from 'react';
-import { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Card } from './Card';
 import { Image } from '../Image';

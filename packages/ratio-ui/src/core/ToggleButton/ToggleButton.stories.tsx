@@ -1,5 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
-import { ToggleButton, ToggleButtonProps } from './ToggleButton';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import { ToggleButton, type ToggleButtonProps } from './ToggleButton';
 import { useState } from 'react';
 
 const meta: Meta<typeof ToggleButton> = {

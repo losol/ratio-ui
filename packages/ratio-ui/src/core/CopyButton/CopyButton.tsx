@@ -4,7 +4,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 import { ActionButton, type ActionButtonSize } from '../ActionButton';
 import { cn } from '../../utils/cn';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';

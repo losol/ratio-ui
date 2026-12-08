@@ -1,8 +1,8 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react-vite';
-import { ThreeColumnLayout, ThreeColumnLayoutProps } from './ThreeColumnLayout';
-import { NavTree, NavTreeItem } from '../../core/NavTree';
-import { TableOfContents, TocHeading } from '../../core/TableOfContents/TableOfContents';
+import type React from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThreeColumnLayout, type ThreeColumnLayoutProps } from './ThreeColumnLayout';
+import { NavTree, type NavTreeItem } from '../../core/NavTree';
+import { TableOfContents, type TocHeading } from '../../core/TableOfContents/TableOfContents';
 
 // The demo is itself a small lesson: how knowledge learned to travel — from
 // hand-copied scrolls to open access. Sidebar, article, and TOC all walk the

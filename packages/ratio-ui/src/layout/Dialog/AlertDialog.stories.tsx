@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { AlertDialog, AlertDialogProps, AlertDialogVariant } from './AlertDialog';
+import { AlertDialog, type AlertDialogProps, type AlertDialogVariant } from './AlertDialog';
 import { Button } from '../../core/Button';
 
 const meta: Meta<AlertDialogProps> = {

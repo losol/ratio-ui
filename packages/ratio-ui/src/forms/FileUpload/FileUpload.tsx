@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Button, DropZone, FileTrigger, Text } from 'react-aria-components';
 import type { DropItem } from 'react-aria-components';
 import { AlertCircle, Check, CloudUpload, File as FileIcon, LoaderCircle, X } from '../../icons';

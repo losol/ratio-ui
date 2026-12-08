@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React from 'react';
-import { Card, CardProps } from '../Card/Card';
+import type React from 'react';
+import { Card, type CardProps } from '../Card/Card';
 import { Button } from '../Button';
 import { Link } from '../Link/Link';
 

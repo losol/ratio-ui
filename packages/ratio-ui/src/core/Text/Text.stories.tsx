@@ -1,5 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
-import { Text, TextProps } from './Text';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import { Text, type TextProps } from './Text';
 
 const meta: Meta<typeof Text> = {
   component: Text,

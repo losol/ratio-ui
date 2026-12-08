@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen } from 'storybook/test';
 import { useState } from 'react';
-import { Dialog, DialogProps, DialogSize } from './Dialog';
+import { Dialog, type DialogProps, type DialogSize } from './Dialog';
 import { Button } from '../../core/Button';
 
 const meta: Meta<DialogProps> = {

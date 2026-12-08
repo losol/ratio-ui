@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import { EditorView, keymap } from '@codemirror/view';
 import { Annotation, EditorState, Compartment, Prec, type Extension } from '@codemirror/state';
 import { indentWithTab } from '@codemirror/commands';

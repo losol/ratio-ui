@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import type React from 'react';
+import { createContext, useContext, useState, useMemo } from 'react';
 import { ChevronRight, X } from '../../icons';
 import { ActionButton } from '../ActionButton';
 import { cn } from '../../utils/cn';

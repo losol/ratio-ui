@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { readFrameMessage, SANDBOX_HOST_SOURCE, type SandboxHostMessage } from './protocol';
 
 /** Built-in text of `Sandbox`. Each entry falls back to English. */

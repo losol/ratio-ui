@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 export interface ActionBarProps {
   children: ReactNode;

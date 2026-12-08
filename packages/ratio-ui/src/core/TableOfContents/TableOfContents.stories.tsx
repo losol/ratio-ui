@@ -1,7 +1,7 @@
-import React from 'react';
-import { Meta, StoryObj } from '@storybook/react-vite';
+import type React from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
-import { TableOfContents, TableOfContentsProps, TocHeading } from './TableOfContents';
+import { TableOfContents, type TableOfContentsProps, type TocHeading } from './TableOfContents';
 
 // A reader's guide to Euclid's Elements — the textbook that stayed in use
 // for two thousand years, and a good test of wayfinding in long-form text.

@@ -2,12 +2,12 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useState, type CSSProperties } from 'react';
 import type { Key } from 'react-aria-components';
 import { expect, userEvent, within } from 'storybook/test';
 import { Badge } from '../Badge/Badge';
-import { ToggleButtonGroup, ToggleButtonGroupProps } from './ToggleButtonGroup';
+import { ToggleButtonGroup, type ToggleButtonGroupProps } from './ToggleButtonGroup';
 
 const meta: Meta<typeof ToggleButtonGroup> = {
   component: ToggleButtonGroup,

@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { type ReactNode } from 'react';
+import type React from 'react';
+import type { ReactNode } from 'react';
 
 import { ActionButton } from '../ActionButton';
 import { buttonSizes, buttonStyles } from '../Button/buttonStyles';

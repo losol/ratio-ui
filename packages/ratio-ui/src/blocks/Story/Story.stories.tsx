@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Story, StoryHeader, StoryBody, StoryFooter } from './';
 import { Heading } from '../../core/Heading';
 import { Lead } from '../../core/Lead';

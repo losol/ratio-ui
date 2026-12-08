@@ -11,7 +11,7 @@
 // from a server component.
 
 import {
-  ReactNode,
+  type ReactNode,
   createContext,
   useContext,
   useEffect,
@@ -24,7 +24,7 @@ import {
   Header as AriaHeader,
   Menu as AriaMenu,
   MenuItem,
-  MenuItemProps,
+  type MenuItemProps,
   MenuSection as AriaMenuSection,
   MenuTrigger as AriaMenuTrigger,
   Popover,

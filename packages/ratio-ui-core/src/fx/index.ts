@@ -7,20 +7,20 @@
 // every renderer obeys: how much motion the page allows and the flash cap.
 // Nothing here draws; `@eventuras/ratio-ui/fx` does on the web.
 
-export {
-  type FxAmbient,
-  type FxBolt,
-  type FxBurst,
-  type FxEffect,
-  type FxMotion,
-  type FxOrigin,
-  type FxParticle,
-  type FxPoint,
-  type FxRect,
-  type FxShape,
-  type FxShell,
-  type FxStrike,
-  type FxStrikePlan,
+export type {
+  FxAmbient,
+  FxBolt,
+  FxBurst,
+  FxEffect,
+  FxMotion,
+  FxOrigin,
+  FxParticle,
+  FxPoint,
+  FxRect,
+  FxShape,
+  FxShell,
+  FxStrike,
+  FxStrikePlan,
 } from './types';
 export { fxRandom, type FxRandom } from './random';
 export { FX_MAX_STEP, centerOf, isRect, particleOpacity, stepParticles } from './step';

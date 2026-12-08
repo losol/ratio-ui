@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import React, { useEffect, useRef, useState } from 'react';
-import { FileUpload, FileUploadItem } from './FileUpload';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { FileUpload, type FileUploadItem } from './FileUpload';
 
 const meta: Meta<typeof FileUpload> = {
   title: 'Forms/FileUpload',

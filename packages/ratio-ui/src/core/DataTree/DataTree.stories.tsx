@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { DataTree, type DataNode } from './DataTree';
 
 const meta: Meta<typeof DataTree> = {

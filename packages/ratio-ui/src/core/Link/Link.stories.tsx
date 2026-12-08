@@ -1,10 +1,10 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import type { MouseEvent } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { ShoppingCart } from '../../icons';
 import { Button } from '../Button';
-import { Link, LinkProps } from './Link';
+import { Link, type LinkProps } from './Link';
 
 const meta: Meta<typeof Link> = {
   component: Link,

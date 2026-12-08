@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { Card } from '../../core/Card';
 import { Heading } from '../../core/Heading';
 import { AsideLayout } from './AsideLayout';

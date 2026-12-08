@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useId, useRef, useState } from 'react';
+import type React from 'react';
+import { useId, useRef, useState } from 'react';
 import {
   describePromptResponse,
   promptStatus,

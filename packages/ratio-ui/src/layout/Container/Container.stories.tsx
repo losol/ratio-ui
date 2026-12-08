@@ -1,5 +1,5 @@
-import React from 'react';
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type React from 'react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { Container, type ContainerProps } from './Container';
 
 const meta: Meta<typeof Container> = {

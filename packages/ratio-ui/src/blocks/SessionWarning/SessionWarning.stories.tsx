@@ -1,5 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
-import { SessionWarning, SessionWarningProps } from './SessionWarning';
+import type { Meta, StoryFn } from '@storybook/react-vite';
+import { SessionWarning, type SessionWarningProps } from './SessionWarning';
 import { expect, fn, within } from 'storybook/test';
 import { useState } from 'react';
 

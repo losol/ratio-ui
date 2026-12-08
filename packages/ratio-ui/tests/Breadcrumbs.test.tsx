@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import { act, getByRole, getAllByRole, isInaccessible } from '@testing-library/react';

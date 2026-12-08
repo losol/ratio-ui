@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useCallback, useRef, useState } from 'react';
+import type React from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { cn } from '../../utils/cn';
 

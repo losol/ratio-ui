@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { Pagination, type PaginationProps } from './Pagination';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { useState } from 'react';

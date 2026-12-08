@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React from 'react';
+import type React from 'react';
 import { Text as RNText } from 'react-native';
 import type { ChatTextSegment } from '@eventuras/ratio-ui-core/chat';
 import { useTheme } from '../RatioProvider';
