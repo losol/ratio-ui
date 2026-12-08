@@ -16,8 +16,8 @@
     "clean:build": "npx rimraf \"**/{.turbo,dist,storybook-static}\" \"!**/node_modules/**\"",
     "clean:deps": "pnpm -r exec rm -rf node_modules && rm -rf node_modules pnpm-lock.yaml",
     "dev": "pnpm storybook",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint:fix",
+    "lint": "biome lint --error-on-warnings",
+    "lint:fix": "biome lint --write",
     "release": "changeset publish",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:mcp": "npx -y storybook@latest mcp --storybook-url http://127.0.0.1:6006",
@@ -27,6 +27,7 @@
     "test:unit": "vitest run --project '!storybook' --project '!table-layout'"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@changesets/cli": "^3.0.3",
     "@eventuras/eslint-config": "^1.0.6",
     "@eventuras/typescript-config": "^1.1.1",

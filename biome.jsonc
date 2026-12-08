@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  // Skip what git ignores: dist, storybook-static, .turbo, coverage, logs.
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true, "defaultBranch": "main" },
+  "files": {
+    "includes": ["**", "!pnpm-lock.yaml"]
+  },
+  // Formatting and import sorting come in a separate PR, so this one does not
+  // reformat anything.
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "css": {
+    // Parse Tailwind v4 at-rules (@theme, @apply, @custom-variant, @plugin).
+    "parser": { "tailwindDirectives": true }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "react": "recommended",
+      "project": "recommended",
+      "test": "recommended",
+      "turborepo": "recommended"
+    },
+    // Every rule that is on fails the lint. `pnpm lint` runs with
+    // `--error-on-warnings`, which turns the rules whose default severity is
+    // "warn" into failures. Rules whose default severity is "info" are not
+    // covered by that flag, so the recommended ones are raised to "error" here.
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "noExtraBooleanCast": "error",
+        "noFlatMapIdentity": "error",
+        "noUselessCatch": "error",
+        "noUselessConstructor": "error",
+        "noUselessContinue": "error",
+        "noUselessEmptyExport": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessFragments": "error",
+        "noUselessLabel": "error",
+        "noUselessLoneBlockStatements": "error",
+        "noUselessRename": "error",
+        "noUselessStringRaw": "error",
+        "noUselessSwitchCase": "error",
+        "noUselessTernary": "error",
+        "noUselessThisAlias": "error",
+        "noUselessTypeConstraint": "error",
+        "noUselessUndefinedInitialization": "error",
+        "useFlatMap": "error",
+        "useIndexOf": "error",
+        "useLiteralKeys": "error"
+      },
+      "correctness": {
+        "useParseIntRadix": "error"
+      },
+      "style": {
+        "useArrayLiterals": "error",
+        "useExponentiationOperator": "error",
+        "useNodejsImportProtocol": "error",
+        "useShorthandFunctionType": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": {
+        "noDuplicateFields": "error",
+        "noQuickfixBiome": "error"
+      }
+    }
+  }
+}

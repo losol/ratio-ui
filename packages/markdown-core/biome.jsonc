@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": false,
+  "extends": "//",
+  "overrides": [
+    {
+      // Framework-agnostic tier: no React, no renderer, no design system (see
+      // ../markdown/docs/adr/0001-engine-renderer-split.md). React lives in
+      // @eventuras/markdown-react; design systems in binding packages.
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react/**",
+                      "react-dom",
+                      "react-dom/**",
+                      "react-markdown",
+                      "@eventuras/markdown-react",
+                      "@eventuras/ratio-ui",
+                      "@eventuras/ratio-ui/**",
+                      "@eventuras/ratio-ui-*",
+                      "@eventuras/ratio-ui-*/**"
+                    ],
+                    "message": "markdown-core is framework-agnostic — React belongs in @eventuras/markdown-react, design systems in binding packages."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
