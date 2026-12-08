@@ -375,8 +375,6 @@ export const OnTabula: Story = {
  * show the shape.
  */
 export const ForAFile: Story = {
-  // TODO(a11y): fix scrollable-region-focusable, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'For a file',
   render: () => {
     const svg = renderToStaticMarkup(
@@ -398,7 +396,15 @@ export const ForAFile: Story = {
         <a href={href} download="times-tables.svg">
           Download times-tables.svg
         </a>
-        <pre className="max-w-full overflow-auto text-xs" data-testid="baked">
+        {/* Scrolls sideways, so it takes keyboard focus and a name. */}
+        <pre
+          className="max-w-full overflow-auto text-xs"
+          data-testid="baked"
+          role="region"
+          aria-label="Baked SVG, first 600 characters"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable, so it has to be reachable by keyboard
+          tabIndex={0}
+        >
           {baked.slice(0, 600)}…
         </pre>
       </div>

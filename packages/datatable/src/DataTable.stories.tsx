@@ -113,10 +113,11 @@ const columns = [
 ];
 
 // The expander is a column, TanStack-style — the table renders the open row's
-// content but never invents the control that opens it.
+// content but never invents the control that opens it. Its header has no
+// visible title, but a screen reader still needs one to name the column.
 const expander = column.display({
   id: 'expander',
-  header: () => null,
+  header: () => <span className="sr-only">Copies</span>,
   cell: ({ row }) =>
     row.getCanExpand() ? (
       <ActionButton
@@ -184,8 +185,6 @@ export const Default: Story = {
  * a match inside an expanded copy list is visible; clearing it collapses them.
  */
 export const SearchAndCounts: Story = {
-  // TODO(a11y): fix empty-table-header, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     columns: [expander, ...columns],
     data: MANUSCRIPTS,
@@ -219,8 +218,6 @@ export const SearchAndCounts: Story = {
  * open at a time (`expansionMode`).
  */
 export const ExpandAll: Story = {
-  // TODO(a11y): fix empty-table-header, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: { columns: [expander, ...columns], data: MANUSCRIPTS },
   render: function ExpandAllStory(args) {
     const [showCopies, setShowCopies] = useState(false);
