@@ -48,6 +48,10 @@ When a finding is intentional, suppress it on the line with
 `// biome-ignore lint/<group>/<rule>: <reason>`, and give a reason a reviewer can
 check.
 
+The commit that first formatted the code is listed in `.git-blame-ignore-revs`.
+GitHub's blame view skips it on its own; for `git blame` on your machine, run
+`git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+
 ## Styling And Themes
 
 CSS entry points and theme authoring are documented in
