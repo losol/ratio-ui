@@ -24,6 +24,16 @@ type Story = StoryObj<typeof meta>;
 /** Uncontrolled, one per press, no bounds. */
 export const Default: Story = {
   args: { label: 'Seats', defaultValue: 2, minValue: 1, maxValue: 8 },
+  // Pressing + up to the limit from the keyboard keeps focus on the button.
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const more = canvas.getByRole('button', { name: 'Increase' });
+    more.focus();
+    for (let i = 0; i < 7; i++) await userEvent.keyboard('{Enter}');
+    expect(canvas.getByRole('group', { name: 'Seats' })).toHaveTextContent('8');
+    expect(more).toHaveAttribute('aria-disabled', 'true');
+    expect(more).toHaveFocus();
+  },
 };
 
 /**
@@ -51,7 +61,11 @@ export const WithUnit: Story = {
     const slower = canvas.getByRole('button', { name: 'Slower' });
     for (let i = 0; i < 8; i++) await userEvent.click(slower);
     expect(group).toHaveTextContent('40 bpm');
-    expect(slower).toBeDisabled();
+    // At the limit the button is inactive but stays focusable.
+    expect(slower).toHaveAttribute('aria-disabled', 'true');
+    expect(slower).not.toBeDisabled();
+    await userEvent.click(slower);
+    expect(group).toHaveTextContent('40 bpm');
   },
 };
 
@@ -87,4 +101,9 @@ export const Sizes: Story = {
 
 export const Disabled: Story = {
   args: { label: 'Seats', defaultValue: 2, isDisabled: true },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByRole('button', { name: 'Decrease' })).toBeDisabled();
+    expect(canvas.getByRole('button', { name: 'Increase' })).toBeDisabled();
+  },
 };

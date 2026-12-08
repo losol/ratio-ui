@@ -42,7 +42,7 @@ export const ChatLinkPreviewCard: React.FC<ChatLinkPreviewCardProps> = ({
         // In a narrow log the text column is the row, so the card spans it.
         '@max-lg/chat:max-w-none',
         'text-(--text) no-underline transition-colors hover:border-border-2 hover:bg-(--chat-row-hover-bg)',
-        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+        'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
         className,
       )}
     >

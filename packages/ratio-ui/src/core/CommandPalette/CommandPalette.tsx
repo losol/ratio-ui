@@ -271,7 +271,7 @@ export function CommandPalette({
                 aria-autocomplete="list"
                 aria-controls="command-palette-results"
                 aria-expanded={items.length > 0}
-                className="w-full bg-transparent py-4 text-base text-(--text) outline-none placeholder:text-(--text-subtle)"
+                className="w-full bg-transparent py-4 text-base text-(--text) outline-none focus-visible:outline-hidden placeholder:text-(--text-subtle)"
                 onChange={(e) => handleQueryChange(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={placeholder}

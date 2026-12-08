@@ -217,7 +217,7 @@ export function Knob({
       onDoubleClick={onDoubleClick}
       className={cn(
         'ratio-knob inline-flex flex-col items-center gap-1.5 rounded-lg p-1',
-        'touch-none select-none outline-none',
+        'touch-none select-none outline-none focus-visible:outline-hidden',
         'focus-visible:ring-4 focus-visible:ring-(--focus-ring)',
         isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-ns-resize',
         className,

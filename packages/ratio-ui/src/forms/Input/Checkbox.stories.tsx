@@ -1,5 +1,6 @@
-import { Meta } from '@storybook/react-vite';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { expect, within } from 'storybook/test';
 
 import { Checkbox, type CheckboxProps } from './Checkbox';
 
@@ -38,3 +39,32 @@ export const WithCustomStyles: React.FC<CheckboxProps> = () => (
     <Checkbox.Description>Description Here</Checkbox.Description>
   </Checkbox>
 );
+
+/**
+ * `Checkbox.Description` describes the input: it is read after the label,
+ * and joins any `aria-describedby` the caller passes.
+ */
+export const Described: StoryObj<typeof Checkbox> = {
+  render: () => (
+    <>
+      <Checkbox id="newsletter">
+        <Checkbox.Label>Newsletter</Checkbox.Label>
+        <Checkbox.Description>One email a month, no more.</Checkbox.Description>
+      </Checkbox>
+      <p id="newsletter-terms" className="text-sm">You can unsubscribe at any time.</p>
+      <Checkbox id="digest" aria-describedby="newsletter-terms">
+        <Checkbox.Label>Weekly digest</Checkbox.Label>
+        <Checkbox.Description>Sent on Mondays.</Checkbox.Description>
+      </Checkbox>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('checkbox', { name: 'Newsletter' }),
+    ).toHaveAccessibleDescription('One email a month, no more.');
+    await expect(
+      canvas.getByRole('checkbox', { name: 'Weekly digest' }),
+    ).toHaveAccessibleDescription('You can unsubscribe at any time. Sent on Mondays.');
+  },
+};

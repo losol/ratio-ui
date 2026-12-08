@@ -11,9 +11,12 @@ type ProgressBarProps = {
   max: number;
   color?: ProgressColor;
   height?: number;
+  /** Visible label above the bar; it also names the progress bar. */
   label?: string;
   showValue?: boolean;
   className?: string;
+  /** Accessible name when there is no visible `label`. */
+  'aria-label'?: string;
 };
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
@@ -24,8 +27,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   label,
   showValue = true,
   className = '',
+  'aria-label': ariaLabel,
 }) => {
   const pct = progressFraction(value, max);
+  const labelId = React.useId();
   const resolvedColor = resolveColor(color);
   const widthPct = `${pct * 100}%`;
 
@@ -34,7 +39,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       {(label || showValue) && (
         <div className="flex justify-between mb-1 text-sm">
           {label && (
-            <span className="font-medium text-(--text-muted)">{label}</span>
+            <span id={labelId} className="font-medium text-(--text-muted)">{label}</span>
           )}
           {showValue && (
             <span className="text-(--text-subtle)">
@@ -45,6 +50,8 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       )}
       <div
         role="progressbar"
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : ariaLabel}
         aria-valuenow={Math.min(Math.max(value, 0), max)}
         aria-valuemin={0}
         aria-valuemax={max}

@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+import { useId } from 'react';
 import { PageOverlay } from '../../core/PageOverlay';
 import { Button } from '../../core/Button';
 
@@ -68,12 +69,13 @@ export function SessionWarning({
   isLoading = false,
   messages,
 }: Readonly<SessionWarningProps>) {
+  const titleId = useId();
   if (!isOpen) return null;
 
   return (
-    <PageOverlay status="warning" fullScreen>
+    <PageOverlay status="warning" fullScreen aria-labelledby={titleId}>
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">{messages.title}</h1>
+        <h1 id={titleId} className="text-2xl font-bold">{messages.title}</h1>
         <p className="text-lg">{messages.description}</p>
 
         {messages.tip && (

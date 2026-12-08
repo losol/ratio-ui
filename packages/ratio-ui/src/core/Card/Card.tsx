@@ -295,7 +295,7 @@ const CardHeader: React.FC<CardHeaderProps> = ({ children, summary, className, a
         className={cn(
           base,
           'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
-          'rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+          'rounded-sm outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
         )}
       >
         {inner}

@@ -36,13 +36,13 @@ export interface SelectProps {
   /** Size — same `sm | md | lg` scale as Button. @default 'md' */
   size?: SelectSize;
 
-  // — React Aria selection model —
+  // — React Aria selection model (`value` / `defaultValue` / `onChange`) —
   /** Controlled selected value (`null` clears it). */
-  selectedKey?: string | null;
+  value?: string | null;
   /** Uncontrolled initial value. */
-  defaultSelectedKey?: string;
+  defaultValue?: string;
   /** Fires with the newly selected value, or `null` when the selection is cleared. */
-  onSelectionChange?: (value: string | null) => void;
+  onChange?: (value: string | null) => void;
   /** Disable the whole control. */
   isDisabled?: boolean;
   /** Mark the field required. */
@@ -56,15 +56,24 @@ export interface SelectProps {
   onFocus?: (e: React.FocusEvent) => void;
   onFocusChange?: (isFocused: boolean) => void;
 
-  // — Deprecated (pre-refresh) props, kept working for a smooth migration —
+  // — Deprecated props, kept working for a smooth migration —
   /**
-   * @deprecated Use `selectedKey`. (The previous `value` was wired to a DOM
-   * attribute, not React Aria's selection — so controlled use never worked;
-   * this now maps correctly.)
+   * @deprecated Use `value`. React Aria deprecated `selectedKey` on `Select`
+   * in favour of `value`. If both are passed, `selectedKey` wins.
    */
-  value?: string;
-  /** @deprecated Use `defaultSelectedKey`. */
-  defaultValue?: string;
+  selectedKey?: string | null;
+  /**
+   * @deprecated Use `defaultValue`. React Aria deprecated
+   * `defaultSelectedKey` on `Select` in favour of `defaultValue`. If both are
+   * passed, `defaultSelectedKey` wins.
+   */
+  defaultSelectedKey?: string;
+  /**
+   * @deprecated Use `onChange`, which takes the same `(value: string | null)`
+   * argument. React Aria deprecated `onSelectionChange` on `Select` in favour
+   * of `onChange`. If both are passed, both fire.
+   */
+  onSelectionChange?: (value: string | null) => void;
   /** @deprecated Use `isDisabled`. */
   disabled?: boolean;
   /** @deprecated Use `isRequired`. */
@@ -94,7 +103,7 @@ const styles = {
   trigger:
     'w-full flex items-center justify-between gap-2 bg-card border text-(--text) transition-colors ' +
     'hover:border-(--primary) ' +
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) ' +
+    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring) ' +
     'disabled:opacity-70 disabled:cursor-not-allowed',
   value: 'flex-1 truncate text-left text-(--text)',
   // Muted (not subtle): a subtle placeholder dimmed further by the disabled
@@ -102,10 +111,10 @@ const styles = {
   // muted + italic, below the selected value's `--text`.
   placeholder: 'text-(--text-muted) italic',
   popover:
-    'w-[--trigger-width] mt-1 rounded-lg bg-card border border-border-1 shadow-(--popover-shadow) overflow-hidden',
+    'min-w-(--trigger-width) mt-1 rounded-lg bg-card border border-border-1 shadow-(--popover-shadow) overflow-hidden',
   listBox: 'max-h-60 overflow-auto p-1',
   itemBase:
-    'flex items-center justify-between gap-2 cursor-pointer select-none text-(--text) outline-none transition-colors',
+    'flex items-center justify-between gap-2 cursor-pointer select-none text-(--text) outline-none focus-visible:outline-hidden transition-colors',
 };
 
 /**
@@ -120,8 +129,8 @@ const styles = {
  *     { value: 'logic', label: 'Logic' },
  *     { value: 'ethics', label: 'Ethics' },
  *   ]}
- *   defaultSelectedKey="logic"
- *   onSelectionChange={(value) => setField(value)}
+ *   defaultValue="logic"
+ *   onChange={(value) => setField(value)}
  * />
  */
 export const Select: React.FC<SelectProps> = ({
@@ -129,9 +138,9 @@ export const Select: React.FC<SelectProps> = ({
   label,
   placeholder = 'Select…',
   size = 'md',
-  selectedKey,
-  defaultSelectedKey,
-  onSelectionChange,
+  value,
+  defaultValue,
+  onChange,
   isDisabled,
   isRequired,
   isInvalid,
@@ -139,8 +148,9 @@ export const Select: React.FC<SelectProps> = ({
   onBlur,
   onFocus,
   onFocusChange,
-  value,
-  defaultValue,
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
   disabled,
   required,
   className,
@@ -149,24 +159,29 @@ export const Select: React.FC<SelectProps> = ({
   'aria-describedby': ariaDescribedBy,
   testId,
 }) => {
-  // Selection precedence: the new controlled `selectedKey` wins, then the
-  // deprecated `value`; otherwise run uncontrolled from `defaultSelectedKey`
-  // (falling back to the deprecated `defaultValue`).
-  const controlledKey = selectedKey !== undefined ? selectedKey : value;
+  // Selection precedence, unchanged from 2.x: the deprecated `selectedKey`
+  // wins over `value` when both are passed (it did when `value` was the
+  // deprecated name), and `defaultSelectedKey` over `defaultValue`. Either
+  // controlled prop makes the select controlled; otherwise it runs
+  // uncontrolled from the default. React Aria gets its current `value` /
+  // `defaultValue` / `onChange`, not the deprecated `selectedKey` family.
+  const controlledValue = selectedKey !== undefined ? selectedKey : value;
   const selectionProps =
-    controlledKey !== undefined
-      ? { selectedKey: controlledKey }
-      : { defaultSelectedKey: defaultSelectedKey ?? defaultValue };
+    controlledValue !== undefined
+      ? { value: controlledValue }
+      : { defaultValue: defaultSelectedKey ?? defaultValue };
 
   return (
     <AriaSelect
       className={cn(styles.wrapper, className)}
       {...selectionProps}
-      // Correct React Aria hook — the previous code passed `onChange`, which is
-      // a DOM event on the wrapper and never fires for a Select.
-      // Mirror `selectedKey`'s nullability: forward a cleared selection as
-      // `null`, never the literal string `'null'`.
-      onSelectionChange={(key) => onSelectionChange?.(key == null ? null : String(key))}
+      // Forward a cleared selection as `null`, never the literal string
+      // `'null'`, to both the current and the deprecated handler.
+      onChange={(key) => {
+        const next = key == null ? null : String(key);
+        onChange?.(next);
+        onSelectionChange?.(next);
+      }}
       onBlur={onBlur}
       onFocus={onFocus}
       onFocusChange={onFocusChange}

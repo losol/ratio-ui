@@ -1,6 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-vite';
 import { SessionWarning, SessionWarningProps } from './SessionWarning';
-import { fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import { useState } from 'react';
 
 const defaultMessages = {
@@ -40,6 +40,12 @@ export const SessionExpired: SessionWarningStory = () => {
       messages={defaultMessages}
     />
   );
+};
+// The overlay is named by the warning's title.
+SessionExpired.play = async ({ canvasElement }) => {
+  await expect(
+    within(canvasElement).getByRole('dialog', { name: defaultMessages.title }),
+  ).toBeInTheDocument();
 };
 
 export const WithoutTip: SessionWarningStory = () => {

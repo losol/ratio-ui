@@ -61,11 +61,15 @@ const SIZE = {
 
 const BUTTON = [
   'flex shrink-0 cursor-pointer items-center justify-center rounded-pill',
-  'text-(--text) outline-none transition-colors',
+  'text-(--text) outline-none focus-visible:outline-hidden transition-colors',
   'hover:bg-[color-mix(in_srgb,var(--text)_7%,transparent)]',
   'pressed:bg-[color-mix(in_srgb,var(--text)_12%,transparent)]',
   'focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
   'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent',
+  // At a limit the button stays focusable (see `Counter`), so style
+  // `aria-disabled` the same way as `disabled`.
+  'aria-disabled:cursor-not-allowed aria-disabled:opacity-40',
+  'aria-disabled:hover:bg-transparent aria-disabled:pressed:bg-transparent',
 ].join(' ');
 
 /**
@@ -122,8 +126,11 @@ export function Counter({
     onChange?.(clamped);
   };
 
-  const canDecrement = !isDisabled && value - step >= minValue;
-  const canIncrement = !isDisabled && value + step <= maxValue;
+  // At a limit the button is `aria-disabled`, not `disabled`: disabling the
+  // button that was just pressed would drop keyboard focus to the page.
+  // `isDisabled` disables both for real.
+  const canDecrement = value - step >= minValue;
+  const canIncrement = value + step <= maxValue;
   const s = SIZE[size];
 
   return (
@@ -148,8 +155,9 @@ export function Counter({
       >
         <AriaButton
           aria-label={labels?.decrement ?? 'Decrease'}
-          isDisabled={!canDecrement}
-          onPress={() => setValue(value - step)}
+          isDisabled={isDisabled}
+          aria-disabled={!isDisabled && !canDecrement ? true : undefined}
+          onPress={() => canDecrement && setValue(value - step)}
           className={cn(BUTTON, s.button)}
           data-testid={testId ? `${testId}-decrement` : undefined}
         >
@@ -163,8 +171,9 @@ export function Counter({
         </output>
         <AriaButton
           aria-label={labels?.increment ?? 'Increase'}
-          isDisabled={!canIncrement}
-          onPress={() => setValue(value + step)}
+          isDisabled={isDisabled}
+          aria-disabled={!isDisabled && !canIncrement ? true : undefined}
+          onPress={() => canIncrement && setValue(value + step)}
           className={cn(BUTTON, s.button)}
           data-testid={testId ? `${testId}-increment` : undefined}
         >

@@ -128,14 +128,37 @@ export function Switch({
     </span>
   );
 
+  // The description sits inside the `<label>`, which would fold it into the
+  // accessible name. Name the switch by `children` alone and describe it by
+  // `description`, unless the caller named or described it already.
+  const id = React.useId();
+  const nameId = `${id}-name`;
+  const descriptionId = `${id}-description`;
+
   const label = (children || description) && (
     <span className="flex min-w-0 flex-col">
-      {children && <span className={cn(labelSize[size], 'text-(--text)')}>{children}</span>}
-      {description && <span className="text-sm text-(--text-subtle)">{description}</span>}
+      {children && (
+        <span id={nameId} className={cn(labelSize[size], 'text-(--text)')}>
+          {children}
+        </span>
+      )}
+      {description && (
+        <span id={descriptionId} className="text-sm text-(--text-subtle)">
+          {description}
+        </span>
+      )}
     </span>
   );
 
   const { field, button } = splitProps(props);
+  if (description) {
+    if (children && !field['aria-label'] && !field['aria-labelledby']) {
+      field['aria-labelledby'] = nameId;
+    }
+    field['aria-describedby'] = [field['aria-describedby'], descriptionId]
+      .filter(Boolean)
+      .join(' ');
+  }
 
   // `contents` keeps the field's wrapper `<div>` out of layout, so `className`
   // (e.g. `w-full justify-between`) still sizes the label as it did before.
@@ -145,7 +168,7 @@ export function Switch({
         data-testid={testId}
         {...button}
         className={cn(
-          'group flex cursor-pointer items-center gap-3 outline-none',
+          'group flex cursor-pointer items-center gap-3 outline-none focus-visible:outline-hidden',
           'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
           'data-[readonly]:cursor-default',
           className,

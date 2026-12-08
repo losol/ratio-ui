@@ -351,9 +351,9 @@ export function PhoneInput({
       <div className={`${componentStyles.phoneInputContainer} flex items-stretch`}>
         {/* Country Selector */}
         <ComboBox
-          selectedKey={selectedKey}
+          value={selectedKey}
           inputValue={comboInputValue}
-          onSelectionChange={handleCountryChange}
+          onChange={handleCountryChange}
           onInputChange={handleInputChange}
           onOpenChange={handleOpenChange}
           className={`${componentStyles.integratedComboBoxContainer} min-w-16 max-w-24`}

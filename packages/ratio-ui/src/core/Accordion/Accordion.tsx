@@ -63,7 +63,7 @@ function Summary({
     <summary
       className={cn(
         'flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-3 font-medium',
-        'hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
+        'hover:bg-card-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring)',
         '[&::-webkit-details-marker]:hidden',
         className,
       )}

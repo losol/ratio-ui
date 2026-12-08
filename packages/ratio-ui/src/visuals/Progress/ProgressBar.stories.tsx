@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { ProgressBar } from './ProgressBar';
 
 const meta: Meta<typeof ProgressBar> = {
@@ -25,6 +26,11 @@ export const Default: Story = {
     color: '#188097',
     label: 'Your score',
   },
+  // The visible label names the bar.
+  play: async ({ canvasElement }) => {
+    const bar = within(canvasElement).getByRole('progressbar', { name: 'Your score' });
+    await expect(bar).toHaveAttribute('aria-valuenow', '52');
+  },
 };
 
 export const Tall: Story = {
@@ -37,11 +43,18 @@ export const Tall: Story = {
   },
 };
 
+/** Without a visible `label`, name the bar with `aria-label`. */
 export const NoLabel: Story = {
   args: {
     value: 30,
     max: 100,
     height: 6,
+    'aria-label': 'Upload',
+  },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole('progressbar', { name: 'Upload' }),
+    ).toBeInTheDocument();
   },
 };
 

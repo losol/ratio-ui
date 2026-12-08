@@ -416,7 +416,7 @@ const PanelHeader: React.FC<PanelHeaderProps> = ({
         className={cn(
           base,
           'cursor-pointer list-none hover:bg-overlay-hover [&::-webkit-details-marker]:hidden',
-          'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-none',
+          'focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:outline-hidden',
         )}
       >
         {inner}

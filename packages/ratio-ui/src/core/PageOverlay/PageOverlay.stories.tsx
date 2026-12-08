@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { PageOverlay } from './PageOverlay';
 import { ErrorBlock } from '../../blocks/Error';
 
@@ -29,12 +30,19 @@ export const Default: Story = {
   args: {
     fullScreen: true,
     status: 'neutral',
+    'aria-labelledby': 'default-overlay-title',
     children: (
       <div className="text-center text-white">
-        <h1 className="text-4xl font-bold mb-4">Default Overlay</h1>
+        <h1 id="default-overlay-title" className="text-4xl font-bold mb-4">Default Overlay</h1>
         <p className="text-xl">This is the default dark overlay variant</p>
       </div>
     ),
+  },
+  // Named by its heading. Not `aria-modal`: it does not move or hold focus,
+  // so the page behind it is not inert.
+  play: async ({ canvasElement }) => {
+    const overlay = within(canvasElement).getByRole('dialog', { name: 'Default Overlay' });
+    await expect(overlay).not.toHaveAttribute('aria-modal');
   },
 };
 
