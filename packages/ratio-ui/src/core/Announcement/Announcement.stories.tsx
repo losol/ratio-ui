@@ -30,9 +30,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // The site chrome the band sits against. Elevated and centered, so the
-// band's container lines up with the brand.
-const SiteNavbar = () => (
-  <Navbar elevated>
+// band's container lines up with the brand. A story that shows it twice names
+// each copy, so the page's navigation landmarks stay distinct.
+const SiteNavbar = ({ 'aria-label': ariaLabel }: { 'aria-label'?: string }) => (
+  <Navbar elevated aria-label={ariaLabel}>
     <Navbar.Brand>
       <span className="font-serif text-xl font-semibold">Alexandria</span>
     </Navbar.Brand>
@@ -156,15 +157,17 @@ const TONES: { tone: AnnouncementTone; label: string; text: string }[] = [
  * band is active, the caller shows nothing else.
  *
  * In a `row` the `Title` is the bold lead-in, not a headline.
+ *
+ * Each band is a region landmark named by `aria-label` ("Announcement" by
+ * default). When more than one band shares a page, as here, give each its
+ * own name so a screen reader's landmark list can tell them apart.
  */
 export const Tones: Story = {
-  // TODO(a11y): fix landmark-unique, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col py-6">
       {TONES.map(({ tone, label, text }) => (
-        <Announcement key={tone} tone={tone}>
+        <Announcement key={tone} tone={tone} aria-label={`${label} announcement`}>
           <Announcement.Body>
             <Announcement.Title>{label}</Announcement.Title> · {text}
           </Announcement.Body>
@@ -181,8 +184,6 @@ export const Tones: Story = {
  * and never changes the layout beneath it.
  */
 export const Placement: Story = {
-  // TODO(a11y): fix landmark-unique, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col gap-8 py-6">
@@ -191,8 +192,8 @@ export const Placement: Story = {
           Row · below the navbar
         </p>
         <div className="bg-surface pb-6">
-          <SiteNavbar />
-          <Announcement tone="warning" onDismiss={() => {}}>
+          <SiteNavbar aria-label="Main, row example" />
+          <Announcement tone="warning" aria-label="Notice" onDismiss={() => {}}>
             <Info size={17} aria-hidden className="shrink-0" />
             <Announcement.Body>
               The reading room is closed 3–5 September while the floor is replaced.{' '}
@@ -215,7 +216,7 @@ export const Placement: Story = {
             </Announcement.Body>
             <Announcement.Action href="#in-memoriam">Read more</Announcement.Action>
           </Announcement>
-          <SiteNavbar />
+          <SiteNavbar aria-label="Main, banner example" />
           {pageBody}
         </div>
       </div>
@@ -230,24 +231,22 @@ export const Placement: Story = {
  * that stops people refreshing.
  */
 export const OperationalNotices: Story = {
-  // TODO(a11y): fix landmark-unique, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex flex-col gap-4 py-6">
-      <Announcement tone="warning" onDismiss={() => {}}>
+      <Announcement tone="warning" aria-label="Maintenance notice" onDismiss={() => {}}>
         <Announcement.Body>
           <Announcement.Title>Maintenance</Announcement.Title> · The catalogue is read-only on
           Sunday 6 September, 02:00–04:00, while it moves to new servers.
         </Announcement.Body>
       </Announcement>
-      <Announcement tone="error" onDismiss={() => {}}>
+      <Announcement tone="error" aria-label="Outage notice" onDismiss={() => {}}>
         <Announcement.Body>
           Sign-in is unavailable while our identity provider is down. Reading works as usual.
         </Announcement.Body>
         <Announcement.Action href="#status">Status page</Announcement.Action>
       </Announcement>
-      <Announcement tone="success" onDismiss={() => {}}>
+      <Announcement tone="success" aria-label="All-clear notice" onDismiss={() => {}}>
         <Announcement.Body>
           The move is complete — the catalogue is back at full speed.
         </Announcement.Body>
@@ -419,12 +418,10 @@ export const InsideACard: Story = {
  * changing the band's height.
  */
 export const OnANarrowScreen: Story = {
-  // TODO(a11y): fix landmark-unique, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {},
   render: () => (
     <div className="flex max-w-88 flex-col gap-4 border-r border-border-1 py-6">
-      <Announcement tone="warning" onDismiss={() => {}}>
+      <Announcement tone="warning" aria-label="Notice" onDismiss={() => {}}>
         <Info size={17} aria-hidden className="shrink-0" />
         <Announcement.Body>
           The catalogue is read-only on Sunday 6 September, 02:00–04:00.{' '}
