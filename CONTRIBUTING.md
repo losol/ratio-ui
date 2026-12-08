@@ -2,6 +2,7 @@
 
 Thanks for your interest in Ratio UI. This guide covers the contribution flow;
 the project layout and package details are documented in [`README.md`](README.md).
+AI coding agents follow [`AGENTS.md`](AGENTS.md), which builds on this guide.
 
 ## Ways To Contribute
 
