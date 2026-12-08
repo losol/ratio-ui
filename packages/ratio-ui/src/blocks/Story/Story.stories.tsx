@@ -1,4 +1,3 @@
-
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Story, StoryHeader, StoryBody, StoryFooter } from './';
 import { Heading } from '../../core/Heading';
