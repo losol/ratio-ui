@@ -20,7 +20,7 @@
    *   .console.--theme-retro  (CRT phosphor, scanlines, monospace)
    *
    * Console-local tokens (`--c-*`) drive everything; severity colors map
-   * to the existing status tokens (`--info-solid` etc.), and the retro
+   * to the existing status text tokens (`--info-text` etc.), and the retro
    * theme reads from the shared `--retro-*` tokens in `tokens/retro.css`.
    * Consumers can override individual `--c-*` vars to tweak the palette
    * without forking the theme.
@@ -37,15 +37,19 @@
     --c-border-2:  var(--border-2);
     --c-text:      var(--color-neutral-900);
     --c-muted:     var(--color-neutral-700);
-    --c-subtle:    var(--color-neutral-500);
+    /* 600, not 500: 500 is ~4.2:1 on the strip, under the AA floor. */
+    --c-subtle:    var(--color-neutral-600);
     --c-accent:    var(--color-primary-700);
     --c-mono:      ui-monospace, "SF Mono", "Cascadia Code", monospace;
 
-    --c-debug:   var(--debug-solid);
-    --c-info:    var(--info-solid);
-    --c-success: var(--success-solid);
-    --c-warning: var(--warning-solid);
-    --c-error:   var(--error-solid);
+    /* Severity is text on the console's background, so it reads the -text
+       tokens; the root's surface-light / surface-dark class resolves them in
+       the console's scheme. */
+    --c-debug:   var(--debug-text);
+    --c-info:    var(--info-text);
+    --c-success: var(--success-text);
+    --c-warning: var(--warning-text);
+    --c-error:   var(--error-text);
 
     /* Chips inside Console pick up the console palette. LiveIndicator
        inherits these too (it composes Chip). */
@@ -306,7 +310,6 @@
     font-variant-numeric: tabular-nums;
     font-weight: 500;
   }
-  .console-entry-time-ms { opacity: 0.6; }
 
   .console-entry-source {
     font-family: var(--c-mono);

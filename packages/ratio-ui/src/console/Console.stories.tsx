@@ -37,15 +37,18 @@ interface SampleEntry {
   payload: Record<string, unknown>;
 }
 
+// The source colour is label text, so it needs 4.5:1 on both console
+// themes: a darker step for light, a lighter one for dark. `light-dark()`
+// picks by the console's own colour scheme.
 const SOURCE_COLORS = {
-  Realtime: 'oklch(0.55 0.13 280)',
-  HTTP: 'oklch(0.45 0.15 226)',
-  Audit: 'oklch(0.52 0.10 78)',
-  Job: 'oklch(0.55 0.10 200)',
-  Email: 'oklch(0.52 0.12 320)',
-  Payment: 'oklch(0.50 0.10 145)',
-  Health: 'oklch(0.55 0 0)',
-  Enrollment: 'oklch(0.52 0.13 28)',
+  Realtime: 'light-dark(oklch(0.53 0.13 280), oklch(0.66 0.13 280))',
+  HTTP: 'light-dark(oklch(0.45 0.15 226), oklch(0.64 0.15 226))',
+  Audit: 'light-dark(oklch(0.52 0.10 78), oklch(0.66 0.10 78))',
+  Job: 'light-dark(oklch(0.52 0.10 200), oklch(0.65 0.10 200))',
+  Email: 'light-dark(oklch(0.52 0.12 320), oklch(0.67 0.12 320))',
+  Payment: 'light-dark(oklch(0.50 0.10 145), oklch(0.65 0.10 145))',
+  Health: 'light-dark(oklch(0.53 0 0), oklch(0.66 0 0))',
+  Enrollment: 'light-dark(oklch(0.52 0.13 28), oklch(0.67 0.13 28))',
 } as const;
 
 const SAMPLE: SampleEntry[] = [
@@ -275,8 +278,6 @@ const RETRO_FRAME =
   'h-[700px] p-6 bg-[radial-gradient(ellipse_at_center,_#0d130c_0%,_#050803_100%)]';
 
 export const Light: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Theme — Light',
   render: () => (
     <div className={LIGHT_FRAME}>
@@ -286,8 +287,6 @@ export const Light: Story = {
 };
 
 export const Dark: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Theme — Dark',
   render: () => (
     <div className={DARK_FRAME}>
@@ -306,8 +305,6 @@ export const Retro: Story = {
 };
 
 export const Paused: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'State — Paused',
   render: () => (
     <div className={LIGHT_FRAME}>
@@ -317,8 +314,6 @@ export const Paused: Story = {
 };
 
 export const Compact720: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Responsive — 720px (drops source column)',
   render: () => (
     <div className={`w-[720px] ${LIGHT_FRAME}`}>
@@ -328,8 +323,6 @@ export const Compact720: Story = {
 };
 
 export const Compact440: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Responsive — 440px (two-line rows)',
   render: () => (
     <div className="w-[440px] h-[700px] p-4 bg-secondary-200">
@@ -341,8 +334,6 @@ export const Compact440: Story = {
 /* ── Minimal example for docs ──────────────────────────────── */
 
 export const MinimalApi: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   name: 'Minimal API',
   render: () => (
     <div className="h-[400px] p-6 bg-secondary-200">
@@ -380,8 +371,6 @@ export const MinimalApi: Story = {
 export const Liveblog: Story = {
   name: 'Use case — Liveblog',
   parameters: {
-    // TODO(a11y): fix color-contrast, then drop this override.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         story:
