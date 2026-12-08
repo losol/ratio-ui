@@ -177,6 +177,30 @@ describe('MarkdownEngine', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
   });
 
+  it('keeps rendered elements mounted when the renderer set is a new object', () => {
+    // Overrides are made per slot component, so a renderer set rebuilt on
+    // every render, with the same components in it, remounts nothing.
+    const mounts: string[] = [];
+    const Fence = ({ code }: MarkdownCodeBlockProps) => {
+      React.useEffect(() => {
+        mounts.push(code);
+      }, [code]);
+      return <pre data-testid="fence">{code}</pre>;
+    };
+    const md = '# Title\n\n```js\nconst a = 1;\n```';
+    const page = () => (
+      <MarkdownEngine markdown={md} renderers={{ ...renderers, codeBlock: Fence }} />
+    );
+    const { rerender } = render(page());
+    const heading = screen.getByRole('heading', { level: 1 });
+
+    rerender(page());
+    rerender(page());
+
+    expect(mounts).toEqual(['const a = 1;']);
+    expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
+  });
+
   it('renders again with new settings without remounting', () => {
     const md = '[go](https://example.com)';
     const { container, rerender } = render(engine({ markdown: md }));

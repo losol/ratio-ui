@@ -41,6 +41,9 @@ import { MarkdownContent } from '@eventuras/markdown';
 />
 ```
 
+`MarkdownContent` renders from a React Server Component as well as from a
+client component; it needs no `'use client'` boundary of its own.
+
 ## Alerts
 
 GitHub alerts render as a Ratio UI `Panel` with the type's icon and title — no
