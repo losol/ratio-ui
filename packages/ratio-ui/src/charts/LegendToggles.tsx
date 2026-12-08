@@ -9,7 +9,7 @@
 // It draws nothing and computes nothing; the bars, the line and the
 // tooltips are already on the page, each tagged with `data-series`.
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '../utils/cn';
 
 /** A series as the toggles show it: plain data, so a server part can hand it over. */

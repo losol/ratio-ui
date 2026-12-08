@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /* Theme axes (see docs/bureau-theme-spec.md):
    - standard theme carries palette + mode in one attr: data-theme="light|dark"

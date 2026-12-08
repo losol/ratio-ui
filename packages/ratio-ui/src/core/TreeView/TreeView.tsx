@@ -4,7 +4,6 @@
 
 'use client';
 
-import React from 'react';
 import { NavTree, type NavTreeItem, type NavTreeProps } from '../NavTree';
 
 /** @deprecated Renamed — use `NavTreeItem` from `core/NavTree`. */
