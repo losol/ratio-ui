@@ -49,8 +49,6 @@ export function Flashcard({ question, answer }: Card) {
 
 /** A React flashcard component, highlighted client-side by Shiki. */
 export const Default: Story = {
-  // TODO(a11y): fix color-contrast, scrollable-region-focusable, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     code: FLASHCARD_TSX,
     language: 'tsx',
@@ -91,8 +89,6 @@ const REVIEW_NOTES: CodeAnnotation[] = [
  * sitting under the line it refers to instead of behind a hover target.
  */
 export const Review: Story = {
-  // TODO(a11y): fix color-contrast, scrollable-region-focusable, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     code: FLASHCARD_TSX,
     language: 'tsx',
@@ -120,8 +116,6 @@ const rgb = (hex: string) => {
  * mode toggle: each block keeps the colors of its own band.
  */
 export const SurfaceContexts: Story = {
-  // TODO(a11y): fix color-contrast, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: { code: SNIPPET, language: 'ts', showHeader: false },
   render: (args) => (
     <div className="flex flex-col gap-4">
