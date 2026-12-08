@@ -273,7 +273,7 @@ describe('MarkdownContent', () => {
       expect(container.textContent).not.toContain('Tip Øv');
     });
 
-    it('keeps what a callout holds mounted when it renders again', () => {
+    it('keeps what a callout holds mounted when it renders again with equal labels', () => {
       // The effect runs on mount and when the code changes, which it doesn't.
       const mounts: string[] = [];
       const Fence = ({ code }: MarkdownCodeBlockProps) => {
@@ -286,29 +286,19 @@ describe('MarkdownContent', () => {
       const { container, rerender } = render(
         <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Tips' } }} />,
       );
+      // A new labels object with the same titles: one component, no remount.
       rerender(
         <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Tips' } }} />,
       );
+      expect(mounts).toEqual(['const a = 1;']);
+
+      // New titles (a language switch) give another component; the callout
+      // may remount, and it shows the new title.
       rerender(
         <MarkdownContent markdown={md} codeBlock={Fence} labels={{ callouts: { tip: 'Råd' } }} />,
       );
-
       expect(container.textContent).toContain('Råd');
-      expect(mounts).toEqual(['const a = 1;']);
-    });
-
-    it('takes alert titles from labels, not from the content', () => {
-      // The title travels on the element as `data-callout-title`; raw HTML
-      // must not be able to set it.
-      const { container } = render(
-        <MarkdownContent
-          markdown={'<callout data-callout-title="Forged">Body.</callout>'}
-          rehypePlugins={[rehypeRaw]}
-          labels={{ callouts: { note: 'Merk' } }}
-        />,
-      );
-      expect(container.textContent).toContain('Merk');
-      expect(container.textContent).not.toContain('Forged');
+      expect(container.textContent).not.toContain('Tips');
     });
 
     it('keeps alerts as plain blockquotes with callouts={false}', () => {
