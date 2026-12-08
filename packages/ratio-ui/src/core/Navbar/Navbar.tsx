@@ -442,6 +442,8 @@ export const NavbarRoot = ({
         // Keep the wash's blend inside the bar, off the page behind it.
         zones > 0 && 'isolate',
         dark && 'surface-dark',
+        // Before the width classes: cn lets a later m-0 drop mx-auto.
+        'text-(--text) m-0 p-0',
         // Elevation, never lines. Fluid bars stay flat (app header); centered
         // bars become a floating card from md (full-bleed below).
         elevated && 'bg-card overflow-hidden shadow-(--navbar-shadow)',
@@ -449,7 +451,6 @@ export const NavbarRoot = ({
         // With rows, the width constraint sits on the bar itself so the rows
         // (and their background tones) always span the full card.
         hasRows && !fluid && 'container mx-auto',
-        'text-(--text) m-0 p-0',
         className,
       )}
     >
