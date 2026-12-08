@@ -7,6 +7,7 @@ import { cleanup } from '@testing-library/react';
 import { Button } from '../src/core/Button';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
+import { PageOverlay } from '../src/core/PageOverlay';
 import { TextField } from '../src/forms/Input/TextField';
 import { Drawer } from '../src/layout/Drawer';
 import { Meter, ProgressBar, ProgressRing } from '../src/visuals/Progress';
@@ -41,6 +42,34 @@ describe('Progress components render their value on the server', () => {
     const html = renderToStaticMarkup(<Meter value={3} max={4} aria-label="Seats" />);
     expect(html).toContain('ratio-meter-fill');
     expect(html).toContain('width:75%');
+  });
+});
+
+describe('PageOverlay renders its content on the server', () => {
+  // The full-screen overlay is a modal dialog with client-side focus
+  // handling, but it is not portalled: a server-rendered error page still
+  // carries the overlay and its text in the first HTML.
+  it('full screen, as a modal dialog', () => {
+    const html = renderToStaticMarkup(
+      <PageOverlay status="error" aria-label="Fatal error">
+        <p>The application stopped.</p>
+      </PageOverlay>,
+    );
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain('aria-modal="true"');
+    expect(html).toContain('aria-label="Fatal error"');
+    expect(html).toContain('The application stopped.');
+  });
+
+  it('inline, as a dialog that is not modal', () => {
+    const html = renderToStaticMarkup(
+      <PageOverlay fullScreen={false} aria-label="Notice">
+        <p>Inline notice.</p>
+      </PageOverlay>,
+    );
+    expect(html).toContain('role="dialog"');
+    expect(html).not.toContain('aria-modal');
+    expect(html).toContain('Inline notice.');
   });
 });
 

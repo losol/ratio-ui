@@ -5,12 +5,17 @@
 import type React from 'react';
 import type { Status } from '../../tokens/colors';
 import { cn } from '../../utils/cn';
+import { PageOverlayModal } from './PageOverlay.client';
 
 /** Props for {@link PageOverlay} */
 export interface PageOverlayProps {
   /** Status affecting overlay tint */
   status?: Status;
-  /** Whether to render as fullscreen overlay (default: true) */
+  /**
+   * Whether to render as fullscreen overlay (default: true). A fullscreen
+   * overlay is a modal dialog: it takes focus when it opens, keeps it while
+   * it is open and gives it back when it closes.
+   */
   fullScreen?: boolean;
   /** Custom className for the overlay container */
   className?: string;
@@ -57,25 +62,41 @@ export function PageOverlay({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
 }: Readonly<PageOverlayProps>) {
-  // A dialog, but not a modal one: the overlay neither moves focus in nor
-  // keeps it there, so it must not tell assistive technology that the page
-  // behind it is inert (`aria-modal`). Name it with `aria-labelledby`.
+  const overlayClassName = cn(
+    fullScreen ? 'fixed inset-0 z-50' : 'relative',
+    statusOverlayClasses[status],
+    'flex items-center justify-center p-4 sm:p-10',
+    className,
+  );
+  const panel = (
+    <div className="w-full max-w-2xl bg-card rounded-lg shadow-(--panel-shadow) p-6 sm:p-8">
+      {children}
+    </div>
+  );
+
+  if (fullScreen) {
+    return (
+      <PageOverlayModal
+        className={overlayClassName}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+      >
+        {panel}
+      </PageOverlayModal>
+    );
+  }
+
+  // Inline, the overlay covers only its own box and leaves the page usable,
+  // so it neither takes focus nor marks the page behind it inert.
   return (
     <div
-      className={cn(
-        fullScreen ? 'fixed inset-0 z-50' : 'relative',
-        statusOverlayClasses[status],
-        'flex items-center justify-center p-4 sm:p-10',
-        className,
-      )}
+      className={overlayClassName}
       role="dialog"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       aria-live="assertive"
     >
-      <div className="w-full max-w-2xl bg-card rounded-lg shadow-(--panel-shadow) p-6 sm:p-8">
-        {children}
-      </div>
+      {panel}
     </div>
   );
 }

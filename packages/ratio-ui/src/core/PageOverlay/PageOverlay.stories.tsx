@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { PageOverlay } from './PageOverlay';
 import { ErrorBlock } from '../../blocks/Error';
 
@@ -40,11 +41,11 @@ export const Default: Story = {
       </div>
     ),
   },
-  // Named by its heading. Not `aria-modal`: it does not move or hold focus,
-  // so the page behind it is not inert.
+  // Named by its heading. Full screen, it is a modal dialog that takes focus.
   play: async ({ canvasElement }) => {
     const overlay = within(canvasElement).getByRole('dialog', { name: 'Default Overlay' });
-    await expect(overlay).not.toHaveAttribute('aria-modal');
+    await expect(overlay).toHaveAttribute('aria-modal', 'true');
+    await waitFor(() => expect(overlay).toHaveFocus());
   },
 };
 
@@ -142,6 +143,12 @@ export const WithCustomContent: Story = {
 };
 
 export const NonFullScreen: Story = {
+  // Inline, it covers only its own box: not modal, and focus stays put.
+  play: async ({ canvasElement }) => {
+    const overlay = within(canvasElement).getByRole('dialog', { name: 'Modal Overlay' });
+    await expect(overlay).not.toHaveAttribute('aria-modal');
+    await expect(overlay).not.toHaveFocus();
+  },
   args: {
     fullScreen: false,
     status: 'info',
@@ -202,5 +209,58 @@ export const ErrorWithContactInfo: Story = {
         </ErrorBlock.Actions>
       </ErrorBlock>
     ),
+  },
+};
+
+function OpenAndCloseDemo() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="p-8">
+      <button type="button" onClick={() => setIsOpen(true)}>
+        Show overlay
+      </button>
+      <a href="#behind" className="ml-4 underline">
+        A link behind the overlay
+      </a>
+      {isOpen && (
+        <PageOverlay aria-labelledby="open-close-title">
+          <h2 id="open-close-title" className="text-2xl font-bold mb-4">
+            Unsaved changes
+          </h2>
+          <button type="button" onClick={() => setIsOpen(false)}>
+            Close
+          </button>
+        </PageOverlay>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The overlay takes focus when it opens, keeps Tab inside while it is open
+ * and gives focus back to the button that opened it.
+ */
+export const FocusOnOpenAndClose: Story = {
+  render: () => <OpenAndCloseDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const opener = canvas.getByRole('button', { name: 'Show overlay' });
+    await userEvent.click(opener);
+
+    const overlay = await canvas.findByRole('dialog', { name: 'Unsaved changes' });
+    await waitFor(() => expect(overlay).toHaveFocus());
+
+    const close = within(overlay).getByRole('button', { name: 'Close' });
+    await userEvent.tab();
+    await expect(close).toHaveFocus();
+    // Tab wraps around the overlay's controls instead of reaching the page.
+    await userEvent.tab();
+    await expect(close).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(close).toHaveFocus();
+    await expect(canvas.getByRole('link', { name: 'A link behind the overlay' })).not.toHaveFocus();
+
+    await userEvent.click(close);
+    await waitFor(() => expect(opener).toHaveFocus());
   },
 };
