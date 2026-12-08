@@ -28,6 +28,16 @@
     // covered by that flag, so the recommended ones are raised to "error" here.
     "rules": {
       "preset": "recommended",
+      // Besides the recommended set, these carry over rules ESLint ran here
+      // (eslint and typescript-eslint recommended) whose Biome counterparts
+      // Biome does not recommend: style/noCommonJs, noNamespace,
+      // useAsConstAssertion, useErrorCause, useSpreadOverApply;
+      // suspicious/noConstantBinaryExpressions, noUnassignedVariables,
+      // noUnusedExpressions, noVar; and correctness/noUndeclaredVariables for
+      // JavaScript files (see overrides). None has a hit today. ESLint's
+      // no-empty is not carried over: suspicious/noEmptyBlockStatements also
+      // reports empty functions (78 no-op callbacks), which no-empty never
+      // checked.
       "complexity": {
         "noExtraBooleanCast": "error",
         "noFlatMapIdentity": "error",
@@ -77,10 +87,15 @@
         // and relies on them winning by specificity, so every hit is that
         // pattern.
         "noDescendingSpecificity": "off",
+        "noCommonJs": "error",
+        "noNamespace": "error",
         "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "useErrorCause": "error",
         "useExponentiationOperator": "error",
         "useNodejsImportProtocol": "error",
         "useShorthandFunctionType": "error",
+        "useSpreadOverApply": "error",
         "useTemplate": "error"
       },
       "suspicious": {
@@ -89,12 +104,21 @@
         // segments, poster layers. The index is the identity, and none of them
         // is reordered under stateful children.
         "noArrayIndexKey": "off",
+        "noConstantBinaryExpressions": "error",
         "noDuplicateFields": "error",
-        "noQuickfixBiome": "error"
+        "noQuickfixBiome": "error",
+        "noUnassignedVariables": "error",
+        "noUnusedExpressions": "error",
+        "noVar": "error"
       }
     }
   },
   "overrides": [
+    {
+      // ESLint's no-undef ran on JavaScript files; TypeScript checks the rest.
+      "includes": ["**/*.js", "**/*.mjs", "**/*.cjs"],
+      "linter": { "rules": { "correctness": { "noUndeclaredVariables": "error" } } }
+    },
     {
       // Files outside every package tsconfig fall back to the root
       // tsconfig.json, which compiles JSX with the classic transform
