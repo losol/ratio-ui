@@ -1,0 +1,8 @@
+# Commits that only reformat code. `git blame` skips them when
+# `blame.ignoreRevsFile` points here; GitHub's blame view reads this file
+# on its own.
+#
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Chore: Format JavaScript and TypeScript with Biome (#378)
+4eebf6c8d33386e9761766617ddd93fc64b2b45b
