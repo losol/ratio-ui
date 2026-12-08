@@ -87,7 +87,8 @@ opens it — add an expander column, TanStack-style:
 ```tsx
 const expander = column.display({
   id: 'expander',
-  header: () => null,
+  // No visible title, but screen readers need one to name the column.
+  header: () => <span className="sr-only">Details</span>,
   cell: ({ row }) =>
     row.getCanExpand() ? (
       <button onClick={row.getToggleExpandedHandler()}>…</button>
@@ -108,6 +109,11 @@ row, the density control a long admin list needs. A global search opens every
 row while it's active, so a match inside expanded content is visible.
 
 ## Accessibility
+
+Give every column a header. A column with no visible title — an expander, a
+row checkbox — still needs one for screen readers: render it visually hidden
+(`<span className="sr-only">Details</span>`) instead of `null`, so the header
+cell is not empty.
 
 `onRowClick` is a pointer convenience: it does not make the row focusable.
 Keep the real destination in a cell — a link or a button — so keyboard and

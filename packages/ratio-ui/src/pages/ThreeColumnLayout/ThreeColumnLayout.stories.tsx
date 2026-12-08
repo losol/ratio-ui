@@ -67,8 +67,15 @@ const StoryLink = ({ href, ...rest }: React.ComponentPropsWithoutRef<'a'>) => (
   />
 );
 
+// Scrolls sideways, so it takes keyboard focus and a name.
 const CodeBlock = ({ children }: { children: string }) => (
-  <pre className="my-4 overflow-x-auto rounded-lg border border-border-1 bg-card p-4 text-sm">
+  <pre
+    className="my-4 overflow-x-auto rounded-lg border border-border-1 bg-card p-4 text-sm"
+    role="region"
+    aria-label="Code example"
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable, so it has to be reachable by keyboard
+    tabIndex={0}
+  >
     <code>{children}</code>
   </pre>
 );
@@ -182,8 +189,6 @@ export default meta;
 type Story = StoryObj<ThreeColumnLayoutProps>;
 
 export const Default: Story = {
-  // TODO(a11y): fix scrollable-region-focusable, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     left: (
       <NavTree
@@ -199,8 +204,6 @@ export const Default: Story = {
 };
 
 export const WithoutRightColumn: Story = {
-  // TODO(a11y): fix scrollable-region-focusable, then drop this override.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     left: (
       <NavTree
