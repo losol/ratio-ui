@@ -94,8 +94,10 @@
     --text-on-primary: var(--hero-bg);
     --focus-ring: var(--hero-fg);
     /* The band's --accent is chosen for its fill; accent text follows it
-       rather than the page's --accent-text. */
+       rather than the page's --accent-text. Secondary text is tuned for the
+       page surface too, so on the band it takes the band's muted ink. */
     --accent-text: var(--accent);
+    --secondary-text: var(--text-muted);
   }
 
   /*

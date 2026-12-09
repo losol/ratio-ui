@@ -2,6 +2,7 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Button } from '../../core/Button';
+import { Text } from '../../core/Text';
 import { ValueTile } from '../../core/ValueTile';
 import { Hero } from './Hero';
 
@@ -264,6 +265,9 @@ export const DisplayOnPrimary: Story = {
         <Hero.Lead>
           Articles and short notes on health, technology and knowledge worth sharing.
         </Hero.Lead>
+        <Text color="secondary" className="mt-4 text-sm">
+          New notes every week
+        </Text>
       </Hero.Main>
     </Hero>
   ),
@@ -282,6 +286,9 @@ export const DisplayOnAccent: Story = {
           Spaced repetition works. <em>Most courses ignore it</em>
         </Hero.Title>
         <Hero.Lead>Forty years of evidence, and a schedule that fits a term.</Hero.Lead>
+        <Text color="secondary" className="text-sm">
+          12 min read
+        </Text>
         <Hero.Actions>
           <Button variant="primary" size="lg">
             Read the article
