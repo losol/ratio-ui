@@ -1,5 +1,109 @@
 # @eventuras/ratio-ui
 
+## 2.43.0
+
+### Minor Changes
+
+- 5eff24a: `Select`: `value`, `defaultValue` and `onChange` are the current props again, and `selectedKey`, `defaultSelectedKey` and `onSelectionChange` are now the deprecated ones.
+  
+  React Aria has deprecated `selectedKey`, `defaultSelectedKey` and `onSelectionChange` on its `Select` in favour of `value`, `defaultValue` and `onChange`. ratio-ui had gone the other way, and the 3.0 upgrade guide told you to move to the names React Aria is retiring. `Select` now follows React Aria: `value` (a `string`, or `null` for no selection), `defaultValue` and `onChange(value: string | null)`, passed straight to React Aria's current props.
+  
+  Nothing stops working. `selectedKey`, `defaultSelectedKey` and `onSelectionChange` behave as before, with a deprecation warning in your editor. If you pass both forms, `selectedKey` wins over `value` and `defaultSelectedKey` over `defaultValue`, as in earlier 2.x releases, and both `onChange` and `onSelectionChange` fire. If you never moved off `value` and `defaultValue`, they are no longer deprecated; use `onChange` for the handler.
+  
+  `PhoneInput`'s country picker uses React Aria's current `ComboBox` props too. Its own props do not change; the one difference is that picking the country that is already selected no longer calls `onChange` a second time with the same number.
+  
+  The 3.0 upgrade guide also names the chat components by their exports (`ChatLog`, `ChatUsers`, `ChatMessageCard`), names `Navbar.Toggle` (not `Navbar`) as the component with the deprecated `ariaLabel`, and `Menu.ThemeToggle` for `lightLabel` and `darkLabel`.
+  
+  `Select`'s list is now at least as wide as its trigger. The width class was written in Tailwind 3 syntax and produced no valid CSS, so the list shrank to its longest option (124px under a 280px trigger in the basic example).
+
+### Patch Changes
+
+- 41f1fab: Fix colour contrast and keyboard access found by the accessibility checks.
+  
+  - **Status colours.** `--success-solid`, `--info-solid` and `--error-solid` are a step darker (`#03834d`, `#297a9b`, `#ce3d3e`), so their on-solid text reaches 4.5:1 (it was 3.4, 4.3 and 4.2:1). Same hues; every theme that inherits them follows, and the Bureau and Tabula theme objects in `@eventuras/ratio-ui-core` carry the new values. Fills (Meter, Timeline, chart series, the LiveIndicator dot) still clear 3:1 on every theme's surfaces.
+  - **`Badge`** filled status badges use the status's on-solid text instead of white, so a warning badge is dark text on amber. With `definition`, the badge renders a `<dl>` around its `<dt>`/`<dd>` instead of a `<span>`, which was invalid markup.
+  - **`Button variant="danger"`** darkens on hover instead of fading to 90% opacity, which let the page through and took the label under 4.5:1.
+  - **`Console`**: the `light` and `dark` themes now set `surface-light` / `surface-dark` on the root, so the shared tokens they read (status text, `LiveIndicator`, chips) follow the console's scheme rather than the page's. A light console on a dark page no longer shows pale green "Live" on a light chip. Severity chips use the `--*-text` tokens, the light theme's `--c-subtle` is `--color-neutral-600` (was 500, 4.2:1), and the milliseconds of a timestamp are no longer faded to 60% opacity.
+  - **`CodeBlock`**: `--code-gutter` and `--code-muted` reach 4.5:1 in light and dark, on the body, the header and the annotation tints. The scrollable code area takes keyboard focus (`tabIndex={0}`, `role="group"`, named by the new `labels.code`, default "Code"), and the collapse toggle has a name when its row shows no text (a `languageSelector` and no `filename`; new `labels.toggleCollapse`, default "Toggle code").
+  - **`Table`**: the horizontal scroll wrapper takes keyboard focus, so a wide table can be scrolled without a mouse. Every table is now one tab stop.
+  - **`@eventuras/ratio-ui-shiki`**: with the default themes, github-dark's comment grey (`#6a737d`, 3.8:1 on the dark code surface) renders as `#78818b`, and github-light's orange (`#e36209`, 3.5:1 on white) as `#ca4b00`. Other themes are untouched. Precomputed tokens pick this up when you regenerate them.
+- 79ae12e: Accessibility fixes from a code review. Screen readers now announce these components correctly, and keyboard focus is visible in Windows High Contrast:
+  
+  - `SplitButton`: the chevron button that opens the menu is named "More actions". Set your own text with the new optional `labels.more`.
+  - `RadioGroup`: the group is a `radiogroup` named by `label`. With `error`, it is `aria-invalid` and the error message describes it. Each radio is named by its option label only, and the option's `description` and `price` describe it.
+  - `Checkbox`: a direct `Checkbox.Description` child now describes the checkbox through `aria-describedby`, together with any `aria-describedby` you pass.
+  - `ProgressBar`: the visible `label` names the progress bar. Without a label, name it with the new optional `aria-label`.
+  - `Switch`: the `description` describes the switch and is no longer part of its accessible name.
+  - `PageOverlay`: no longer sets `aria-modal`, because it does not move or hold focus. Name it with the new optional `aria-labelledby` or `aria-label`. `SessionWarning` names its overlay by its title.
+  - `Counter`: at `minValue` or `maxValue` the − or + button is `aria-disabled` and ignores presses. It keeps keyboard focus instead of dropping it to the page. A disabled `Counter` (`isDisabled`) still disables both buttons.
+  - Focus rings: components no longer use `outline-none` alone. Focused elements use Tailwind's `outline-hidden`, so a focus outline still shows in forced-colors mode, where the box-shadow ring is dropped. Nothing changes in normal colour mode.
+- ffe0b52: Accent-coloured text now uses `--accent-text`, so it reads in light themes too. `Heading.Eyebrow tone="accent"`, the `Teaser` eyebrow, the eyebrow in `Dialog` and `Drawer` headers, the role pill in `Menu`'s header, the italic accent in a display `Hero` title and a display `Footer` wordmark, and the `Footer` tag drew their text in `--accent`. That fill colour is too light for text on Bureau's and Tabula's light paper, where it fell well under 4.5:1. The footer tag's ink leans a little further toward the text colour, because it sits on a tint. In a `Hero` or `Footer` with `surface="primary|secondary|accent"`, accent text follows the band's own colours as before.
+- 3320706: `Text color="secondary"` is now readable inside a coloured `Hero` (`surface="primary|accent"`) or a coloured `Footer` (`surface="primary|secondary|accent"`). The bands set `--secondary-text` to their own muted ink. Before, secondary text kept the page's colour, which was tuned for the page surface and fell under 4.5:1 on the band.
+- 42a155b: Bureau light: `--text-subtle` (`textSubtle` in the theme data) is one step darker, `#6a634f` instead of `#6b6450`. Small subtle text on Bureau's paper background now meets WCAG AA (4.54:1, was 4.47:1). The hue is unchanged and the difference is not visible; on cards the contrast rises from 5.79:1 to 5.88:1. React Native apps using `@eventuras/ratio-ui-native` with the default Bureau theme pick it up through `@eventuras/ratio-ui-core`.
+- 74a17c5: `CodeBlock`'s "Copy" label and toolbar icons are now readable in light mode. The light `--code-icon` token moves from `#697582` to `#5f6a77`. Against the code header the contrast rises from 4.2:1 to 4.9:1.
+- 8f3aa4b: `h3` in `ratio-ui.css` gets its top margin again. The rule read `var(--space-md)`, a token that does not exist, so the margin computed to 0 and an `h3` sat directly under the text above it. It now reads `--space-m` (1.3125–1.5rem, between `h2`'s `--space-xl` and `h4`'s `--space-s`). Pages that use `ratio-ui.css` will see more space above every `h3` that does not follow another heading.
+  
+  Two classes that generated no CSS are fixed as well:
+  
+  - `Button` with `variant="text"`: the hover background is the translucent tint the class list asked for (`primary-200` at 20%, Tailwind v3's `bg-opacity-20`), not the solid `primary-200` it has shown since the Tailwind v4 upgrade.
+  - `FileDrawer`: the preview frame's border uses `--border-1` (`border-border` was not a class), instead of the current text colour.
+  
+  A new build check, `check-token-refs`, fails on a `var(--…)` reference to a custom property that is not defined and has no fallback.
+- 60b6458: Accessible names now contain the text the controls show (WCAG 2.5.3 Label in Name), so speech-input users can say what they see:
+  
+  - `CopyLabel`: the copy button is named by its label and value ("API key demo_api_key_…") instead of "Copy API key to clipboard". `labels.copyValue` still sets that sentence, now as the button's description.
+  - `Chat.LinkPreviewCard` (link previews in `ChatLog` and `ChatMessageCard`): the card link is named by all of its text — site, title and description — followed by the new-tab note, instead of the title alone.
+  - `CommandPalette`: the trigger button is named by its visible placeholder and shortcut hint instead of an `aria-label` that left the hint out. On narrow screens, where only the icon shows, the placeholder stays as screen-reader text. The button also declares its shortcut with `aria-keyshortcuts`.
+  
+  Tests that find these controls by their old names need the new ones.
+- 9d54d08: A `Navbar` with `Navbar.Row`s is centred again. Its `mx-auto` was dropped by a later `m-0` in the same class list, so the bar sat at the left edge on wide screens.
+- 07e5fc6: A `Navbar` with a `wash` now draws its muted text in the full text colour. Its links default to `--text-muted`, which in some themes fell under 4.5:1 over the coloured zones (Tabula, and Ink on paper). Apps that pass their own wash colours have more contrast to spend.
+- b3dd4e1: A full-screen `PageOverlay` is now a modal dialog that handles focus. It moves focus into itself when it opens, so a screen reader announces it; until now its `aria-live` region mounted together with its content and was often not read. While it is open, Tab and Shift+Tab wrap around its controls and the page behind it cannot take focus. When it closes, focus goes back to where it was. It carries `aria-modal="true"`, and it no longer sets `aria-live`. It still renders in place, not in a portal, so server-rendered markup keeps it. `SessionWarning` uses it and gets the same behaviour. An inline overlay (`fullScreen={false}`) is unchanged.
+- e370544: `RadioGroup` renders its group caption as a `<span>` instead of a `<label>`. The caption names the radio group through `aria-labelledby` and labels no single control, so a `<label>` was the wrong element. It looks the same.
+- 0994633: The `secondary` variant of `Button`, and `Link variant="button-secondary"`, now stay readable inside a `.surface-dark` scope, such as `<Section dark>`, in a light theme. Before, the button took its dark `--card` fill from the scope but kept dark text, so the label nearly disappeared. The label now uses `--text`, which the scope switches together with `--card`.
+- b8c11ed: Fix components that broke, or lost their styling, when rendered from a React Server Component.
+  
+  Checked in a Next.js 16 app router build, rendering each component from a server page:
+  
+  - **Lost classes, no error.** `<Link variant="button-…">` and `Announcement.Action` rendered as bare `<a>` tags: they read `buttonStyles` / `buttonSizes` from the client `Button` module, which a server component only sees as a client reference. The class maps now live in a module without `'use client'`.
+  - **Build or prerender failures.** Importing `Menu`, `Dialog`, `AlertDialog`, `Drawer`, `FileDrawer`, `FileUpload`, `ProgressBar`, `ProgressRing`, `SplitButton`, `ToggleButton`, `NumberField`, `Setting`, `RadioGroup`, `toast`, `forms/Autocomplete` or the `forms` barrel from a server component failed the build. The interactive modules are now marked `'use client'`. `Setting` and `RadioGroup` stay server components: `Setting` no longer pulls in React Aria for a class string, and `RadioGroup` moved its change handler into a small client part, so it works from a server component when `onChange` is a server function. `CartLineItem` did the same for its remove and quantity handlers.
+  - **`TextField` and `ErrorBoundary`.** `TextField` always set a ref on its input, which a server component may not do, so a server page failed at prerender; it now passes the caller's ref through and sets none otherwise. `ErrorBoundary` is a class component and is now marked `'use client'`, so it can wrap server-rendered children.
+  - **Wrong layout from a server component.** `Navbar.Row` / `Navbar.Collapse`, `Button.Avatar`, `Menu.Trigger` / `Menu.Header` and `Drawer.Header` were found by `child.type` inside the client root, which receives a server component's children as lazy elements. The check now runs in the server-safe wrapper, so rows stack, the avatar pill tightens, the menu header sits above the list, and a drawer with a header shows one close button, from server and client components alike.
+  - **`ProgressBar`, `ProgressRing` and `Meter`** now animate in with CSS instead of a state flag, so they render on the server and the server markup shows the real value instead of an empty bar until hydration. The animation timing is unchanged. `Meter` is no longer a client component, so `meterTone` can be called from a server component.
+  - `Dialog.Content`, `Dialog.Footer`, `Drawer.Body`, `Drawer.Footer`, `Menu.Header` (with its `Name` / `Email` / `Role`) and `Menu.Chevron` are now plain server components; the other parts are client components that a server component can render with server-rendered children.
+  
+  The package build now runs `check:server-graph`, which fails when a module reachable from a public entry without crossing a `'use client'` boundary uses hooks, `createContext`, React Aria, an inline event handler, or reads a value from a client module.
+- bd263e5: `Spinner` is hidden from assistive technology (`aria-hidden="true"`). It is a decorative SVG with no name, so a screen reader could announce it as an unlabelled image. `Loading` already announces its text next to the spinner; where `Spinner` is used on its own, give the surrounding element the status text.
+- 83ed00a: `ToastRenderer`, `Menu` and `Stepper` now draw status colours from the theme's status token pairs, so their text stays readable in every theme.
+  
+  - **`ToastRenderer`:** info, success, warning and error toasts were white text on the status fill. On the warning fill that was unreadable. They now use each status's `*-on-solid` ink, and the close button follows that ink.
+  - **`Menu`:** danger items (`variant="danger"`) used the error fill colour as text. They now use `--error-text`.
+  - **`Stepper`:** the complete and error markers used the fixed `success-500` and `error-500` steps with white text. They now use the theme's `success` and `error` fills with their on-solid ink.
+- 7b60ac4: `Table`'s scroll container is now a tab stop only while the table is wider than it. Before, every table added an extra, unnamed tab stop, even one that never scrolls. A wide table can still be scrolled by keyboard. The container measures overflow in a small client part, so the table markup still renders on the server.
+- be11860: `Text color="secondary"` and `color="accent"` are readable now. They used the `--secondary` and `--accent` fills, and `--secondary` is a surface tint in every theme, so secondary text all but disappeared, and a bright accent such as Bureau's light ochre (`#f0b429`, 1.4:1 on its paper) failed in light themes.
+  
+  - **New theme tokens `--secondary-text` and `--accent-text`**: the secondary and accent colours as text, in the same hue with the lightness adjusted to reach WCAG AA (4.5:1) on `--surface` and `--card`. The standard, Bureau, Tabula and Ink themes set them in light and dark. Where an accent already reads (the standard ochre, Ink's, every dark arm), `--accent-text` is the accent itself.
+  - **`Text`** reads `--secondary-text` and `--accent-text`, falling back to `--text-muted` when neither the theme nor the standard tokens define them. The props are unchanged.
+  - **Custom themes**: if your theme changes `--secondary` or `--accent`, set the matching text token in each mode, or the standard theme's values apply:
+  
+    ```css
+    :root[data-theme="acme"] {
+      --secondary-text: #4b5563;
+      --accent-text: #b45309;
+    }
+    :root[data-theme="acme"][data-color-scheme="dark"] {
+      --secondary-text: #9ca3af;
+      --accent-text: #fbbf24;
+    }
+    ```
+  
+    The token contract in `docs/authoring-themes.md` and `tokens/theme-template.css` list them.
+  - **`@eventuras/ratio-ui-core`**: `ThemeMode` has two new optional keys, `secondaryText` and `accentText` (minor: new API). The Bureau and Tabula theme objects set them to the CSS values. A theme from `defineTheme` that leaves them out still type-checks, and `resolveTheme` fills them with `textMuted`, so `ResolvedMode` (the `colors` of `@eventuras/ratio-ui-native`'s `useTheme()`) always has both.
+- Updated dependencies [41f1fab]
+- Updated dependencies [42a155b]
+- Updated dependencies [be11860]
+  - @eventuras/ratio-ui-core@0.10.0
+
 ## 2.42.0
 
 ### Minor Changes

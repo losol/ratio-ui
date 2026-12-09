@@ -1,5 +1,11 @@
 # @eventuras/datatable
 
+## 0.8.3
+
+### Patch Changes
+
+- face47a: Searching opens the matching rows in the same render as the filter, instead of showing them folded for one frame first.
+
 ## 0.8.2
 
 ### Patch Changes

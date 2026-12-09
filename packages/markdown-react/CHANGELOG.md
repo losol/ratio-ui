@@ -1,5 +1,18 @@
 # @eventuras/markdown-react
 
+## 0.2.3
+
+### Patch Changes
+
+- 6cf3857: GitHub alerts keep their type when you render with `rehype-raw`. `rehype-raw` re-parses the tree, and the alert type comes back as the hast property `dataCalloutType`, which `calloutSanitizeSchema` did not allow, so sanitization dropped it and every alert rendered as NOTE. This also affected callouts written as raw HTML (`<callout data-callout-type="WARNING">`). The schema now allows the type under both names. If you merge your own schema instead of using `calloutSanitizeSchema`, allow `dataCalloutType` on `callout` as well.
+- f4988d4: `MarkdownContent` and `MarkdownEngine` now work from a React Server Component.
+  
+  Importing either from a server component failed with `createContext is not a function`: the engine passed its settings to the rendered elements through React context, and so did `MarkdownContent` for the GitHub alert titles, and React's server build has no context. Neither uses context any more, so a server page can render markdown without a `'use client'` wrapper. Nothing changes in how they render. Passing the same props again, even as new objects, still re-renders the content instead of remounting it, as in 0.16.2. Two changes remount part of it: switching `allowExternalLinks` remounts the links and images, and new `labels.callouts` (a language switch, say) remount the alerts, because each label set has its own callout component.
+  
+  `createCalloutComponents(labels)` now returns the same `callout` component for equal labels, even from a new object, so calling it during render no longer remounts the callouts.
+- Updated dependencies [6cf3857]
+  - @eventuras/markdown-core@0.1.2
+
 ## 0.2.2
 
 ### Patch Changes
