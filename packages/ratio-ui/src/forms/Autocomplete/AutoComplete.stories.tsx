@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { useAsyncList, type Selection } from 'react-aria-components';
 
+import { Badge } from '../../core/Badge';
 import { AutoComplete, SearchField, Label, Input, ListBox, ListBoxItem } from './index';
 
 const meta: Meta<typeof AutoComplete> = {
@@ -313,9 +314,7 @@ const ClientSideFilteringExample = () => {
               }
             }}
             renderEmptyState={() => (
-              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                No countries found
-              </div>
+              <div className="px-3 py-2 text-sm text-(--text-muted)">No countries found</div>
             )}
           >
             {(item) => {
@@ -394,7 +393,7 @@ const AsyncSearchExample = () => {
               }
             }}
             renderEmptyState={() => (
-              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+              <div className="px-3 py-2 text-sm text-(--text-muted)">
                 {list.filterText.length < 2
                   ? 'Type at least 2 characters to search'
                   : 'No countries found'}
@@ -407,7 +406,7 @@ const AsyncSearchExample = () => {
                 <ListBoxItem textValue={country.name}>
                   <div className="flex items-center justify-between">
                     <span>{country.name}</span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">{country.code}</span>
+                    <span className="text-sm text-(--text-muted)">{country.code}</span>
                   </div>
                 </ListBoxItem>
               );
@@ -448,9 +447,7 @@ const CustomRenderingExample = () => {
           <ListBox
             items={mockUsers}
             renderEmptyState={() => (
-              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                No users found
-              </div>
+              <div className="px-3 py-2 text-sm text-(--text-muted)">No users found</div>
             )}
           >
             {(item) => {
@@ -461,8 +458,8 @@ const CustomRenderingExample = () => {
                     <div className="text-2xl">{user.avatar}</div>
                     <div className="flex-1 min-w-0">
                       <div className="font-medium truncate">{user.name}</div>
-                      <div className="text-sm text-gray-600 truncate">{user.email}</div>
-                      <div className="text-xs text-gray-500">{user.department}</div>
+                      <div className="text-sm text-(--text-muted) truncate">{user.email}</div>
+                      <div className="text-xs text-(--text-muted)">{user.department}</div>
                     </div>
                     {(user.role === 'Admin' || user.role === 'Manager') && (
                       <div
@@ -529,9 +526,7 @@ const WithSelectionHandlerExample = () => {
             selectionMode="single"
             onSelectionChange={handleSelectionChange}
             renderEmptyState={() => (
-              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                No countries found
-              </div>
+              <div className="px-3 py-2 text-sm text-(--text-muted)">No countries found</div>
             )}
           >
             {(item) => {
@@ -648,9 +643,7 @@ const EventSearchExample = () => {
             className="max-h-72"
             items={mockEvents}
             renderEmptyState={() => (
-              <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
-                No events found
-              </div>
+              <div className="px-3 py-2 text-sm text-(--text-muted)">No events found</div>
             )}
           >
             {(item) => {
@@ -658,16 +651,14 @@ const EventSearchExample = () => {
               return (
                 <ListBoxItem
                   textValue={`${event.title} ${event.location} ${event.category}`}
-                  className="px-3 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0"
+                  className="px-3 py-3 border-b border-border-1 last:border-0"
                 >
                   <div className="space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="font-medium text-gray-900">{event.title}</div>
-                      <div className="px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded">
-                        {event.category}
-                      </div>
+                      <div className="font-medium">{event.title}</div>
+                      <Badge variant="soft">{event.category}</Badge>
                     </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                    <div className="flex items-center gap-4 text-sm text-(--text-muted)">
                       <div className="flex items-center gap-1">
                         <span>📍</span>
                         <span>{event.location}</span>

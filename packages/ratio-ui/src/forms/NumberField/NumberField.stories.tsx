@@ -118,7 +118,7 @@ const ControlledExample = () => {
   return (
     <div className="space-y-4">
       <NumberField label="Cookies to buy" value={value} onChange={setValue} minValue={0} />
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+      <div className="text-sm text-(--text-muted)">
         Current value: <span className="font-mono">{value}</span>
       </div>
       <button

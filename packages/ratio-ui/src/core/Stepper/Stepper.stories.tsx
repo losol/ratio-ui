@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { Button } from '../Button';
 import { Stepper } from './Stepper';
 
 const meta = {
@@ -171,25 +172,23 @@ export const Interactive: Story = {
         <Stepper {...args} currentStep={currentStep} />
 
         <div className="flex gap-2 justify-center">
-          <button
-            className="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300 dark:hover:bg-gray-600"
-            onClick={() => setCurrentStep(Math.max(1, currentStep - 1))}
-            disabled={currentStep === 1}
+          <Button
+            variant="secondary"
+            onPress={() => setCurrentStep(Math.max(1, currentStep - 1))}
+            isDisabled={currentStep === 1}
           >
             Previous
-          </button>
-          <button
-            className="px-4 py-2 bg-primary-600 text-white rounded hover:bg-primary-700"
-            onClick={() => setCurrentStep(Math.min(3, currentStep + 1))}
-            disabled={currentStep === 3}
+          </Button>
+          <Button
+            variant="primary"
+            onPress={() => setCurrentStep(Math.min(3, currentStep + 1))}
+            isDisabled={currentStep === 3}
           >
             Next
-          </button>
+          </Button>
         </div>
 
-        <div className="text-center text-sm text-gray-600 dark:text-gray-400">
-          Current Step: {currentStep}
-        </div>
+        <div className="text-center text-sm text-(--text-muted)">Current Step: {currentStep}</div>
       </div>
     );
   },

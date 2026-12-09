@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { PageOverlay } from './PageOverlay';
 import { ErrorBlock } from '../../blocks/Error';
+import { Button } from '../Button';
 
 const meta: Meta<typeof PageOverlay> = {
   title: 'Core/PageOverlay',
@@ -119,7 +120,7 @@ export const WithCustomContent: Story = {
     status: 'neutral',
     'aria-labelledby': 'custom-overlay-title',
     children: (
-      <div className="max-w-md text-center text-white space-y-6">
+      <div className="max-w-md mx-auto text-center space-y-6">
         <div>
           <h1 className="text-5xl font-bold mb-2">🚀</h1>
           <h2 id="custom-overlay-title" className="text-3xl font-bold mb-4">
@@ -130,12 +131,12 @@ export const WithCustomContent: Story = {
           </p>
         </div>
         <div className="flex gap-4 justify-center">
-          <button className="px-6 py-3 bg-white text-gray-900 rounded-md hover:bg-gray-100 transition-colors font-medium">
+          <Button variant="primary" size="lg">
             Notify Me
-          </button>
-          <button className="px-6 py-3 border border-white text-white rounded-md hover:bg-white hover:text-gray-900 transition-colors font-medium">
+          </Button>
+          <Button variant="outline" size="lg">
             Learn More
-          </button>
+          </Button>
         </div>
       </div>
     ),
@@ -200,12 +201,8 @@ export const ErrorWithContactInfo: Story = {
           </div>
         </ErrorBlock.Details>
         <ErrorBlock.Actions>
-          <button className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors">
-            Try Again
-          </button>
-          <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-            Go Home
-          </button>
+          <Button variant="primary">Try Again</Button>
+          <Button variant="outline">Go Home</Button>
         </ErrorBlock.Actions>
       </ErrorBlock>
     ),

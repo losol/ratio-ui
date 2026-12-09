@@ -143,8 +143,8 @@ export const AllVariants = () => {
         </div>
       </div>
 
-      <div className="surface-dark bg-gray-900 p-4 rounded">
-        <h4 className="mb-2 font-semibold text-white">On Dark Surface</h4>
+      <div className="surface-dark bg-surface p-4 rounded">
+        <h4 className="mb-2 font-semibold text-(--text)">On Dark Surface</h4>
         <div className="flex flex-wrap gap-2">
           <Link href="#">Text link</Link>
           <Link href="#" variant="button-primary">

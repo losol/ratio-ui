@@ -95,7 +95,7 @@ const ControlledExample = () => {
           </ListBoxItem>
         ))}
       </ListBox>
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+      <div className="text-sm text-(--text-muted)">
         Selected: <span className="font-medium">{selectedKey ?? 'none'}</span>
       </div>
     </div>

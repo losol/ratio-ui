@@ -13,7 +13,7 @@ import { ProgressRing } from '@eventuras/ratio-ui/visuals/Progress';
 
 <ProgressRing value={50.4} max={70} color="primary" size={100} strokeWidth={7}>
   <span className="text-xl font-bold">50.4</span>
-  <span className="text-xs text-gray-500">of 70</span>
+  <span className="text-xs text-(--text-muted)">of 70</span>
 </ProgressRing>
 ```
 

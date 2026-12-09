@@ -113,7 +113,7 @@ export const WithPadding: GridStory = () => (
 );
 
 export const WithWrapper: GridStory = () => (
-  <Grid cols={{ md: 2 }} wrapperClassName="bg-gray-100 dark:bg-gray-800 p-4 rounded">
+  <Grid cols={{ md: 2 }} wrapperClassName="bg-card-hover p-4 rounded">
     <DemoCard>Item 1</DemoCard>
     <DemoCard>Item 2</DemoCard>
     <DemoCard>Item 3</DemoCard>
@@ -123,20 +123,20 @@ export const WithWrapper: GridStory = () => (
 
 export const ProductGrid: GridStory = () => (
   <Grid cols={{ sm: 1, md: 2, lg: 3 }}>
-    <div className="bg-white dark:bg-gray-800 p-4 rounded shadow">
-      <div className="bg-gray-200 dark:bg-gray-700 h-32 mb-2 rounded"></div>
+    <div className="bg-card p-4 rounded shadow">
+      <div className="bg-border-1 h-32 mb-2 rounded"></div>
       <h3 className="font-bold">Product 1</h3>
-      <p className="text-gray-600 dark:text-gray-400">$99.99</p>
+      <p className="text-(--text-muted)">$99.99</p>
     </div>
-    <div className="bg-white dark:bg-gray-800 p-4 rounded shadow">
-      <div className="bg-gray-200 dark:bg-gray-700 h-32 mb-2 rounded"></div>
+    <div className="bg-card p-4 rounded shadow">
+      <div className="bg-border-1 h-32 mb-2 rounded"></div>
       <h3 className="font-bold">Product 2</h3>
-      <p className="text-gray-600 dark:text-gray-400">$149.99</p>
+      <p className="text-(--text-muted)">$149.99</p>
     </div>
-    <div className="bg-white dark:bg-gray-800 p-4 rounded shadow">
-      <div className="bg-gray-200 dark:bg-gray-700 h-32 mb-2 rounded"></div>
+    <div className="bg-card p-4 rounded shadow">
+      <div className="bg-border-1 h-32 mb-2 rounded"></div>
       <h3 className="font-bold">Product 3</h3>
-      <p className="text-gray-600 dark:text-gray-400">$199.99</p>
+      <p className="text-(--text-muted)">$199.99</p>
     </div>
   </Grid>
 );
