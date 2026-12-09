@@ -3,7 +3,7 @@ import type { Selection } from 'react-aria-components';
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import Menu, { type MenuProps } from './Menu';
 import { Avatar } from '../Avatar';
-import { fn } from 'storybook/test';
+import { fn, userEvent, within } from 'storybook/test';
 import { AlertTriangle, BookOpen, Copy, Eye, LogOut, Mail, ScrollText } from '../../icons';
 
 const meta: Meta<typeof Menu> = {
@@ -163,3 +163,10 @@ export const ManuscriptActions: MenuStory = () => (
     </Menu.Button>
   </Menu>
 );
+
+/** `ManuscriptActions` opened, so the accessibility check covers the danger row. */
+export const ManuscriptActionsOpen: MenuStory = ManuscriptActions.bind({});
+ManuscriptActionsOpen.play = async ({ canvasElement }) => {
+  await userEvent.click(within(canvasElement).getByRole('button', { name: /Almagest/ }));
+  await within(document.body).findByRole('menuitem', { name: 'Report damaged scroll' });
+};

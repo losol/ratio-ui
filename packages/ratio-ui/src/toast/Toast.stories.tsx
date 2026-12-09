@@ -121,6 +121,27 @@ const clearQueue = () => {
   }
 };
 
+/**
+ * One toast per status, shown at once and kept open, so the accessibility
+ * check covers each status's fill and ink.
+ */
+export const AllStatuses: Story = {
+  render: () => <ToastRenderer />,
+  play: async () => {
+    clearQueue();
+    toastQueue.add({ message: 'Notice', status: 'neutral' });
+    toastQueue.add({ message: 'New version available', status: 'info' });
+    toastQueue.add({ message: 'Saved successfully', status: 'success' });
+    toastQueue.add({
+      message: 'Password expires soon',
+      status: 'warning',
+      description: 'Change it within 3 days.',
+    });
+    toastQueue.add({ message: 'Something went wrong', status: 'error' });
+    await within(document.body).findByText('Something went wrong');
+  },
+};
+
 const ClickDismissTrigger = () => {
   const toast = useToast();
   return (
