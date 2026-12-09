@@ -41,7 +41,7 @@ export const RichValue: Story = {
   render: () => (
     <ValueTile>
       <ValueTile.Value>
-        <em className="text-(--accent)">240+</em> articles
+        <em className="text-(--accent-text)">240+</em> articles
       </ValueTile.Value>
       <ValueTile.Caption>Across reading, writing, research, and craft</ValueTile.Caption>
     </ValueTile>
@@ -66,19 +66,19 @@ export const Grid: Story = {
     <div className="grid gap-7 max-w-sm border-l border-border-2 pl-10">
       <ValueTile>
         <ValueTile.Value>
-          <em className="text-(--accent)">240+</em> articles
+          <em className="text-(--accent-text)">240+</em> articles
         </ValueTile.Value>
         <ValueTile.Caption>Across reading, writing, research, and craft</ValueTile.Caption>
       </ValueTile>
       <ValueTile>
         <ValueTile.Value>
-          12 <em className="text-(--accent)">collections</em>
+          12 <em className="text-(--accent-text)">collections</em>
         </ValueTile.Value>
         <ValueTile.Caption>Editorial reading lists curated by topic</ValueTile.Caption>
       </ValueTile>
       <ValueTile>
         <ValueTile.Value>
-          1 <em className="text-(--accent)">subscription</em>
+          1 <em className="text-(--accent-text)">subscription</em>
         </ValueTile.Value>
         <ValueTile.Caption>
           Open access, free for the curious, supported by patrons

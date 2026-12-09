@@ -43,7 +43,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
           <Hero.Eyebrow>Knowledge platform · Sentence case is the norm</Hero.Eyebrow>
           <Hero.Title>
             Find knowledge — <em className="font-serif text-(--primary)">considered</em>,{' '}
-            <em className="font-serif text-(--accent)">measured</em>, ours.
+            <em className="font-serif text-(--accent-text)">measured</em>, ours.
           </Hero.Title>
           <Hero.Lead>
             A design system built on clarity, proportion, and composable components. Use it to build
@@ -61,7 +61,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
         <Hero.Side>
           <ValueTile>
             <ValueTile.Value>
-              <em className="text-(--accent)">11</em>-step scales
+              <em className="text-(--accent-text)">11</em>-step scales
             </ValueTile.Value>
             <ValueTile.Caption>
               Linseed, Linen, Ochre — three voices, eleven stops each
@@ -69,13 +69,13 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
           </ValueTile>
           <ValueTile>
             <ValueTile.Value>
-              2 <em className="text-(--accent)">families</em>
+              2 <em className="text-(--accent-text)">families</em>
             </ValueTile.Value>
             <ValueTile.Caption>Source Serif 4 + Source Sans 3, self-hosted</ValueTile.Caption>
           </ValueTile>
           <ValueTile>
             <ValueTile.Value>
-              1 <em className="text-(--accent)">surface</em>
+              1 <em className="text-(--accent-text)">surface</em>
             </ValueTile.Value>
             <ValueTile.Caption>Linen-200 by default, Linseed-950 in dark mode</ValueTile.Caption>
           </ValueTile>
@@ -132,7 +132,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
       <Section dark paddingY="xl" className="bg-(--color-primary-900)">
         <Container className="text-center">
           <Heading as="h2" className="!mb-3">
-            Built for content that <em className="font-serif text-(--accent)">lasts</em>
+            Built for content that <em className="font-serif text-(--accent-text)">lasts</em>
           </Heading>
           <p className="max-w-[56ch] mx-auto mb-8 text-(--text-muted)">
             The system is open source, MPL-2.0 licensed. No build step required, just install and

@@ -67,7 +67,7 @@ export interface ValueTileCaptionProps {
  *
  * <ValueTile>
  *   <ValueTile.Value>
- *     <em className="text-(--accent)">240+</em> articles
+ *     <em className="text-(--accent-text)">240+</em> articles
  *   </ValueTile.Value>
  *   <ValueTile.Caption>Across reading, writing, research, and craft</ValueTile.Caption>
  * </ValueTile>
