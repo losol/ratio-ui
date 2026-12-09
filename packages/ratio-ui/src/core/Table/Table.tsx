@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
+import { TableScroll } from './Table.client';
 
 type TableProps = React.TableHTMLAttributes<HTMLTableElement> & {
   children: React.ReactNode;
@@ -49,17 +50,13 @@ export const Table: React.FC<TableProps> & {
   Caption: React.FC<TableCaptionProps>;
 } = ({ children, className = '', ...rest }) => {
   return (
-    // A wide table scrolls sideways here; the wrapper takes focus so keyboard
-    // users can scroll it too.
-    <div
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll container must be focusable to scroll by keyboard.
-      tabIndex={0}
-      className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-ring)"
-    >
+    // A wide table scrolls sideways in this container, which takes focus
+    // only while it overflows, so keyboard users can scroll it.
+    <TableScroll>
       <table className={`min-w-full border-collapse ${className}`} {...rest}>
         {children}
       </table>
-    </div>
+    </TableScroll>
   );
 };
 

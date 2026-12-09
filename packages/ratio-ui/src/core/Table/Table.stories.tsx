@@ -1,4 +1,5 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import { Card } from '../Card';
 import { Table } from './Table';
 
@@ -211,3 +212,52 @@ export const MobileAvailability: TableStory = () => (
     </Card>
   </div>
 );
+
+/**
+ * A table wider than its container scrolls sideways, and the container
+ * becomes a tab stop so keyboard users can scroll it.
+ */
+export const ScrollsInANarrowContainer: TableStory = () => (
+  <div className="max-w-[16rem]">
+    <Table>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeadCell>Shelfmark</Table.HeadCell>
+          <Table.HeadCell>Title</Table.HeadCell>
+          <Table.HeadCell>Scribe</Table.HeadCell>
+          <Table.HeadCell>Century</Table.HeadCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>GKS 1005 fol.</Table.Cell>
+          <Table.Cell>Flateyjarbók</Table.Cell>
+          <Table.Cell>Jón Þórðarson</Table.Cell>
+          <Table.Cell>14th</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  </div>
+);
+ScrollsInANarrowContainer.play = async ({ canvasElement }) => {
+  const container = canvasElement.querySelector('table')?.parentElement;
+  await waitFor(() => expect(container).toHaveAttribute('tabindex', '0'));
+};
+
+/** A table that fits its container is no tab stop. */
+export const FitsItsContainer: TableStory = () => (
+  <Table>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Vellum</Table.Cell>
+        <Table.Cell>Calf</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table>
+);
+FitsItsContainer.play = async ({ canvasElement }) => {
+  const container = canvasElement.querySelector('table')?.parentElement;
+  // Let the first measurement run before asserting nothing changed.
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await expect(container).not.toHaveAttribute('tabindex');
+};
