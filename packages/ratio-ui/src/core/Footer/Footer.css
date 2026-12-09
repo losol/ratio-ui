@@ -44,9 +44,11 @@
     --border-1: color-mix(in oklab, var(--footer-fg) 35%, var(--footer-bg));
     --border-2: color-mix(in oklab, var(--footer-fg) 55%, var(--footer-bg));
     --focus-ring: var(--footer-fg);
-    /* Accent text is tuned for the page surface; on a band it takes the
-       band's ink, as the display wordmark's accent does. */
+    /* Accent and secondary text are tuned for the page surface; on a band
+       accent text takes the band's ink, as the display wordmark's accent
+       does, and secondary text the band's muted ink. */
     --accent-text: var(--footer-fg);
+    --secondary-text: var(--text-muted);
   }
   /* Links in the brand colour would vanish on a brand fill: ink instead. */
   .ratio-footer:is([data-surface='primary'], [data-surface='secondary'], [data-surface='accent']) .ratio-footer__publisher a {

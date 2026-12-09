@@ -3,6 +3,7 @@ import { AtSign, MessageCircle, Rss } from 'lucide-react';
 
 import { Footer, type Publisher, type FooterSurface } from './Footer';
 import { Button } from '../Button';
+import { Text } from '../Text';
 
 const meta: Meta<typeof Footer> = {
   component: Footer,
@@ -251,7 +252,7 @@ const SURFACES: FooterSurface[] = [
  * `surface` picks the fill. On `primary`, `secondary` and `accent` the
  * footer is a band in that colour: text, muted and subtle tones and the
  * borders are re-derived from the band's ink, links take the ink, and a tag
- * becomes a solid stamp. In dark mode the primary and accent bands step back
+ * becomes a solid stamp. Secondary and accent text take the ink too. In dark mode the primary and accent bands step back
  * into the surface — flip the theme to see it. `dark` is a deep block
  * whatever the page theme.
  */
@@ -271,6 +272,9 @@ export const Surfaces: FooterStory = () => (
             </Footer.LinkColumn>
             <Footer.Publisher publisher={samplePublisher} />
           </div>
+          <Text color="secondary" className="mt-6 text-sm">
+            Published every other Thursday since 2019.
+          </Text>
           <Footer.BottomBar copyright="© 2026 Meridian">
             <a href="#">Privacy</a>
             <a href="#">English</a>
