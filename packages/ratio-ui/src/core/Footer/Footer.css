@@ -146,7 +146,10 @@
     padding: 2px 6px;
     border-radius: 4px;
     background: color-mix(in oklch, var(--accent) 16%, transparent);
-    color: var(--accent-text);
+    /* The accent text token is tuned for the page surface; the footer's
+       paper and the tag's tint are darker, so the tag's ink leans further
+       toward the text colour to keep 4.5:1 at this small size. */
+    color: color-mix(in oklch, var(--accent-text) 70%, var(--text));
   }
   .ratio-footer__link-external {
     width: 12px;
