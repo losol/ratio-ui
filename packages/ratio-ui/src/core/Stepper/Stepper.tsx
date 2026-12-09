@@ -33,10 +33,10 @@ const getStepStatusClasses = (status: StepStatus, variant: StepperVariant) => {
   if (variant === 'dots') {
     const sizeClasses = 'w-3 h-3';
     const statusClasses = {
-      complete: 'bg-success-500',
+      complete: 'bg-success',
       current: 'bg-(--primary) ring-4 ring-primary-200 dark:ring-primary-800',
       upcoming: 'bg-border-2',
-      error: 'bg-error-500 ring-4 ring-error-200 dark:ring-error-800',
+      error: 'bg-error ring-4 ring-error-200 dark:ring-error-800',
     };
     return `${baseClasses} ${sizeClasses} ${statusClasses[status]}`;
   }
@@ -44,19 +44,17 @@ const getStepStatusClasses = (status: StepStatus, variant: StepperVariant) => {
   // numbered variant
   const sizeClasses = 'w-10 h-10 text-sm font-semibold';
   const statusClasses = {
-    complete: 'bg-success-500 text-white',
+    complete: 'bg-success text-success-on',
     current:
       'bg-(--primary) text-(--text-on-primary) ring-4 ring-primary-200 dark:ring-primary-800',
     upcoming: 'bg-card-hover text-(--text-muted)',
-    error: 'bg-error-500 text-white ring-4 ring-error-200 dark:ring-error-800',
+    error: 'bg-error text-error-on ring-4 ring-error-200 dark:ring-error-800',
   };
   return `${baseClasses} ${sizeClasses} ${statusClasses[status]}`;
 };
 
 const getConnectorClasses = (isComplete: boolean) => {
-  return `flex-1 h-0.5 transition-all duration-300 ${
-    isComplete ? 'bg-success-500' : 'bg-border-2'
-  }`;
+  return `flex-1 h-0.5 transition-all duration-300 ${isComplete ? 'bg-success' : 'bg-border-2'}`;
 };
 
 const getStepLabelColor = (status: StepStatus): string => {
@@ -133,7 +131,7 @@ const VerticalStepper: React.FC<{ steps: Step[]; variant: StepperVariant }> = ({
             {index < steps.length - 1 && (
               <div
                 className={`w-0.5 flex-1 min-h-8 transition-all duration-300 ${
-                  step.status === 'complete' ? 'bg-success-500' : 'bg-border-2'
+                  step.status === 'complete' ? 'bg-success' : 'bg-border-2'
                 }`}
               />
             )}

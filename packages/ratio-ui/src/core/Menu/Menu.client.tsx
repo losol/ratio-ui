@@ -65,15 +65,15 @@ const styles = {
     'data-[current]:before:rounded-[3px] data-[current]:before:bg-(--accent)',
   ),
   menuItemDanger: cn(
-    'text-error',
-    'hover:bg-[color-mix(in_oklch,var(--error-solid)_14%,transparent)] hover:text-error',
+    'text-error-text',
+    'hover:bg-[color-mix(in_oklch,var(--error-solid)_14%,transparent)] hover:text-error-text',
   ),
   itemIcon: cn(
     'shrink-0 text-(--text-subtle) transition-colors group-hover:text-(--text)',
     'group-data-[current]:text-(--primary)',
     '[&>svg]:h-[17px] [&>svg]:w-[17px]',
   ),
-  itemIconDanger: 'text-error group-hover:text-error',
+  itemIconDanger: 'text-error-text group-hover:text-error-text',
   // T2 trigger: outline pill that fills with primary and glows when open;
   // the chevron cap rotates via `in-aria-expanded` (see MenuChevron).
   // Colours, shape, shadow and press feedback come from the --menu-trigger-*

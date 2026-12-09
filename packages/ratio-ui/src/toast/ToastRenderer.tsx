@@ -19,10 +19,10 @@ import './Toast.css';
 
 const statusClasses: Record<Status, string> = {
   neutral: 'bg-neutral-700 text-white',
-  info: 'bg-info text-white',
-  success: 'bg-success text-white',
-  warning: 'bg-warning text-white',
-  error: 'bg-error text-white',
+  info: 'bg-info text-info-on',
+  success: 'bg-success text-success-on',
+  warning: 'bg-warning text-warning-on',
+  error: 'bg-error text-error-on',
 };
 
 /** Built-in text of `ToastRenderer`. Each entry falls back to English. */
@@ -62,7 +62,7 @@ export const ToastRenderer: React.FC<ToastRendererProps> = ({ labels }) => {
             <Button
               slot="close"
               aria-label={labels?.close ?? 'Close'}
-              className="flex flex-none items-center justify-center w-6 h-6 rounded-sm bg-transparent border-none text-white p-0 outline-none hover:bg-white/10 pressed:bg-white/15 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 cursor-pointer"
+              className="flex flex-none items-center justify-center w-6 h-6 rounded-sm bg-transparent border-none text-current p-0 outline-none hover:bg-current/10 pressed:bg-current/15 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 cursor-pointer"
             >
               ×
             </Button>
