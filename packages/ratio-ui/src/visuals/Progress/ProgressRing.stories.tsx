@@ -27,7 +27,7 @@ export const Default: Story = {
   render: (args) => (
     <ProgressRing {...args}>
       <span className="text-2xl font-bold">{args.value}</span>
-      <span className="text-xs text-gray-500">of {args.max}</span>
+      <span className="text-xs text-(--text-muted)">of {args.max}</span>
     </ProgressRing>
   ),
 };
@@ -43,7 +43,7 @@ export const CustomScore: Story = {
   render: (args) => (
     <ProgressRing {...args}>
       <span className="text-xl font-bold">{args.value}</span>
-      <span className="text-xs text-gray-500">of {args.max}</span>
+      <span className="text-xs text-(--text-muted)">of {args.max}</span>
     </ProgressRing>
   ),
 };
@@ -72,7 +72,7 @@ export const ZeroValue: Story = {
   },
   render: (args) => (
     <ProgressRing {...args}>
-      <span className="text-2xl font-bold text-gray-400">0</span>
+      <span className="text-2xl font-bold text-(--text-muted)">0</span>
     </ProgressRing>
   ),
 };
@@ -101,7 +101,7 @@ const scoreData = [
 
 export const ScoreCard: Story = {
   render: () => (
-    <div className="rounded-xl bg-white p-8 shadow dark:bg-gray-900">
+    <div className="rounded-xl bg-card p-8 shadow">
       <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
         {scoreData.map(({ label, value, max, color }) => (
           <div key={label} className="flex flex-col items-center gap-3">
@@ -116,9 +116,9 @@ export const ScoreCard: Story = {
               <span className="text-2xl font-bold" style={{ color }}>
                 {value}
               </span>
-              <span className="text-xs text-gray-400">of {max}</span>
+              <span className="text-xs text-(--text-muted)">of {max}</span>
             </ProgressRing>
-            <span className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</span>
+            <span className="text-sm font-medium text-(--text-muted)">{label}</span>
           </div>
         ))}
       </div>

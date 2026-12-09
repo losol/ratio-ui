@@ -72,7 +72,7 @@ function UserSearch() {
           <ListBoxItem textValue={user.name}>
             <div>
               <div className="font-semibold">{user.name}</div>
-              <div className="text-sm text-gray-600">{user.email}</div>
+              <div className="text-sm text-(--text-muted)">{user.email}</div>
             </div>
           </ListBoxItem>
         )}
@@ -256,7 +256,7 @@ function UserAutocomplete() {
               <Avatar src={user.avatar} />
               <div className="flex-1">
                 <div className="font-medium">{user.name}</div>
-                <div className="text-sm text-gray-600">{user.email}</div>
+                <div className="text-sm text-(--text-muted)">{user.email}</div>
               </div>
               {user.role === 'admin' && (
                 <Badge variant="primary">Admin</Badge>

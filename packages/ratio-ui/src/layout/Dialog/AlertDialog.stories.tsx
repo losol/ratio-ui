@@ -34,7 +34,7 @@ const StatefulAlertDialog = (args: StatefulAlertDialogProps) => {
   return (
     <div className="flex flex-col gap-3">
       <Button onPress={() => setOpen(true)}>Open AlertDialog</Button>
-      {lastAction && <p className="text-sm text-gray-600">Last action: {lastAction}</p>}
+      {lastAction && <p className="text-sm text-(--text-muted)">Last action: {lastAction}</p>}
       <AlertDialog
         {...args}
         isOpen={open}
