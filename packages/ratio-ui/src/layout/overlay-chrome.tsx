@@ -35,7 +35,7 @@ export const OverlayEyebrow = ({
 }) => (
   <span
     className={cn(
-      'text-[11px] font-semibold tracking-[0.08em] text-(--accent) uppercase',
+      'text-[11px] font-semibold tracking-[0.08em] text-(--accent-text) uppercase',
       className,
     )}
   >

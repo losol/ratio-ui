@@ -25,7 +25,7 @@ export const WithStatPanel: Story = {
         <Hero.Eyebrow>A knowledge platform</Hero.Eyebrow>
         <Hero.Title>
           Build something <em className="font-serif text-(--primary)">considered</em>,{' '}
-          <em className="font-serif text-(--accent)">curated</em>, and worth coming back to.
+          <em className="font-serif text-(--accent-text)">curated</em>, and worth coming back to.
         </Hero.Title>
         <Hero.Lead>
           A place for long-form articles, study guides, and editorial collections — with the tooling
@@ -44,19 +44,19 @@ export const WithStatPanel: Story = {
       <Hero.Side>
         <ValueTile>
           <ValueTile.Value>
-            <em className="text-(--accent)">240+</em> articles
+            <em className="text-(--accent-text)">240+</em> articles
           </ValueTile.Value>
           <ValueTile.Caption>Across reading, writing, research, and craft</ValueTile.Caption>
         </ValueTile>
         <ValueTile>
           <ValueTile.Value>
-            12 <em className="text-(--accent)">collections</em>
+            12 <em className="text-(--accent-text)">collections</em>
           </ValueTile.Value>
           <ValueTile.Caption>Editorial reading lists curated by topic</ValueTile.Caption>
         </ValueTile>
         <ValueTile>
           <ValueTile.Value>
-            1 <em className="text-(--accent)">subscription</em>
+            1 <em className="text-(--accent-text)">subscription</em>
           </ValueTile.Value>
           <ValueTile.Caption>
             Open access, free for the curious, supported by patrons
@@ -78,7 +78,7 @@ export const SingleColumn: Story = {
         <Hero.Eyebrow>The reading room</Hero.Eyebrow>
         <Hero.Title>
           Find knowledge — <em className="font-serif text-(--primary)">considered</em>,{' '}
-          <em className="font-serif text-(--accent)">measured</em>, ours.
+          <em className="font-serif text-(--accent-text)">measured</em>, ours.
         </Hero.Title>
         <Hero.Lead>
           A design system built on clarity, proportion, and composable components. Use it to build
@@ -108,7 +108,7 @@ export const DarkSurface: Story = {
       <Hero.Main>
         <Hero.Eyebrow>The winter issue</Hero.Eyebrow>
         <Hero.Title>
-          Slow knowledge for <em className="font-serif text-(--accent)">long evenings</em>.
+          Slow knowledge for <em className="font-serif text-(--accent-text)">long evenings</em>.
         </Hero.Title>
         <Hero.Lead>
           Twelve essays on memory, attention, and the practice of reading — selected for the months
@@ -175,7 +175,7 @@ export const Watermark: Story = {
       <Hero.Main>
         <Hero.Eyebrow>Anniversary lecture</Hero.Eyebrow>
         <Hero.Title>
-          The year the <em className="font-serif text-(--accent)">sky</em> moved
+          The year the <em className="font-serif text-(--accent-text)">sky</em> moved
         </Hero.Title>
         <Hero.Lead>
           Copernicus put the sun at the centre in a book he waited thirty years to print. One

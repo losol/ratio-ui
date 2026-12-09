@@ -107,7 +107,7 @@ export interface HeadingEyebrowProps {
 
 const eyebrowToneClasses: Record<NonNullable<HeadingEyebrowProps['tone']>, string> = {
   primary: 'text-(--primary)',
-  accent: 'text-(--accent)',
+  accent: 'text-(--accent-text)',
 };
 
 /**

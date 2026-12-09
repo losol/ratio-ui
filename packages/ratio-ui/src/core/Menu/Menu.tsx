@@ -119,7 +119,7 @@ const MenuHeaderRole = ({ children, className }: MenuHeaderSlotProps) => (
     className={cn(
       'self-start mt-2 inline-flex items-center px-2.5 py-0.5 rounded-pill',
       'text-[10px] uppercase tracking-[0.06em] font-bold',
-      'text-(--accent) border border-(--accent)',
+      'text-(--accent-text) border border-(--accent)',
       className,
     )}
   >

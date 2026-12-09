@@ -93,6 +93,9 @@
     --primary: var(--hero-fg);
     --text-on-primary: var(--hero-bg);
     --focus-ring: var(--hero-fg);
+    /* The band's --accent is chosen for its fill; accent text follows it
+       rather than the page's --accent-text. */
+    --accent-text: var(--accent);
   }
 
   /*
@@ -140,6 +143,6 @@
   }
   .ratio-hero__title--display em {
     font-style: italic;
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }

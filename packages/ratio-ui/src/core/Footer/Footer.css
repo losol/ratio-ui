@@ -44,6 +44,9 @@
     --border-1: color-mix(in oklab, var(--footer-fg) 35%, var(--footer-bg));
     --border-2: color-mix(in oklab, var(--footer-fg) 55%, var(--footer-bg));
     --focus-ring: var(--footer-fg);
+    /* Accent text is tuned for the page surface; on a band it takes the
+       band's ink, as the display wordmark's accent does. */
+    --accent-text: var(--footer-fg);
   }
   /* Links in the brand colour would vanish on a brand fill: ink instead. */
   .ratio-footer:is([data-surface='primary'], [data-surface='secondary'], [data-surface='accent']) .ratio-footer__publisher a {
@@ -90,7 +93,7 @@
   }
   .ratio-footer__wordmark--display em {
     font-style: italic;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ratio-footer:is([data-surface='primary'], [data-surface='secondary'], [data-surface='accent']) .ratio-footer__wordmark--display em {
     color: inherit;
@@ -143,7 +146,7 @@
     padding: 2px 6px;
     border-radius: 4px;
     background: color-mix(in oklch, var(--accent) 16%, transparent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ratio-footer__link-external {
     width: 12px;

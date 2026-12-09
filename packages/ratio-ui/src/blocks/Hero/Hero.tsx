@@ -121,7 +121,7 @@ function arcGradient(colors: readonly string[]): string {
  *     <Hero.Eyebrow>A knowledge platform</Hero.Eyebrow>
  *     <Hero.Title>
  *       Build something <em className="text-(--primary)">considered</em> —
- *       <em className="text-(--accent)">curated</em>, and worth coming back to.
+ *       <em className="text-(--accent-text)">curated</em>, and worth coming back to.
  *     </Hero.Title>
  *     <Hero.Lead>A place for long-form articles and editorial collections ...</Hero.Lead>
  *     <Hero.Actions>
