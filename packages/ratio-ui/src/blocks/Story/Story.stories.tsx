@@ -361,7 +361,7 @@ export const NewsArticle: StoryStory = {
     children: (
       <>
         <StoryHeader>
-          <Text className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+          <Text color="accent" className="text-sm font-semibold">
             BREAKING NEWS
           </Text>
           <Heading as="h1">Major Update Released for Popular Framework</Heading>

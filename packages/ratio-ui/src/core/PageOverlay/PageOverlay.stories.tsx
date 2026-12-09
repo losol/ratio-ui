@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { PageOverlay } from './PageOverlay';
 import { ErrorBlock } from '../../blocks/Error';
 import { Button } from '../Button';
+import { Link } from '../Link';
 
 const meta: Meta<typeof PageOverlay> = {
   title: 'Core/PageOverlay',
@@ -34,7 +35,7 @@ export const Default: Story = {
     status: 'neutral',
     'aria-labelledby': 'default-overlay-title',
     children: (
-      <div className="text-center text-white">
+      <div className="text-center">
         <h1 id="default-overlay-title" className="text-4xl font-bold mb-4">
           Default Overlay
         </h1>
@@ -62,9 +63,7 @@ export const ErrorVariant: Story = {
           The server encountered an unexpected error. Please try again later.
         </ErrorBlock.Description>
         <ErrorBlock.Actions>
-          <button className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors">
-            Go Home
-          </button>
+          <Button variant="primary">Go Home</Button>
         </ErrorBlock.Actions>
       </ErrorBlock>
     ),
@@ -83,9 +82,7 @@ export const InfoVariant: Story = {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </ErrorBlock.Description>
         <ErrorBlock.Actions>
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
-            Go Home
-          </button>
+          <Button variant="primary">Go Home</Button>
         </ErrorBlock.Actions>
       </ErrorBlock>
     ),
@@ -105,9 +102,7 @@ export const WarningVariant: Story = {
         </ErrorBlock.Description>
         <ErrorBlock.Details>Expected completion time: 2 hours</ErrorBlock.Details>
         <ErrorBlock.Actions>
-          <button className="px-4 py-2 bg-amber-700 text-white rounded-md hover:bg-amber-800 transition-colors">
-            Check Status
-          </button>
+          <Button variant="primary">Check Status</Button>
         </ErrorBlock.Actions>
       </ErrorBlock>
     ),
@@ -155,14 +150,12 @@ export const NonFullScreen: Story = {
     status: 'info',
     'aria-labelledby': 'inline-overlay-title',
     children: (
-      <div className="text-center text-white p-12">
+      <div className="text-center p-12">
         <h2 id="inline-overlay-title" className="text-2xl font-bold mb-4">
           Modal Overlay
         </h2>
         <p className="mb-4">This overlay is not fullscreen</p>
-        <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
-          Close
-        </button>
+        <Button variant="primary">Close</Button>
       </div>
     ),
   },
@@ -183,21 +176,12 @@ export const ErrorWithContactInfo: Story = {
           <div className="text-sm space-y-2">
             <p className="font-medium">Need immediate help?</p>
             <p>
-              Support Email:{' '}
-              <a
-                href="mailto:support@example.com"
-                className="text-blue-400 hover:text-blue-300 underline"
-              >
-                support@example.com
-              </a>
+              Support Email: <Link href="mailto:support@example.com">support@example.com</Link>
             </p>
             <p>
-              Phone:{' '}
-              <a href="tel:+1234567890" className="text-blue-400 hover:text-blue-300 underline">
-                +1 (234) 567-890
-              </a>
+              Phone: <Link href="tel:+1234567890">+1 (234) 567-890</Link>
             </p>
-            <p className="text-xs opacity-75 mt-4">Error ID: ERR-2025-10-20-12345</p>
+            <p className="text-xs mt-4">Error ID: ERR-2025-10-20-12345</p>
           </div>
         </ErrorBlock.Details>
         <ErrorBlock.Actions>
