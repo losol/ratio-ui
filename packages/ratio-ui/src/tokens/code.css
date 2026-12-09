@@ -25,7 +25,7 @@
   --code-muted: #586572; /* filename */
   --code-badge-bg: #e7eff4;
   --code-badge-text: #2b5d78;
-  --code-icon: #697582;
+  --code-icon: #5f6a77; /* 4.9:1 on the header, 5.5:1 on the body */
   --code-icon-hover: #2a313b;
   --code-accent: #2f6f8f; /* copied confirmation; near --primary */
 }
