@@ -208,7 +208,7 @@ export const GridLayout: Story = {
         <p className="text-lg mb-4">Use className to apply grid layout directly.</p>
       </Box>
       <Box>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-(--text-muted)">
           On mobile, the columns stack. On desktop, side by side.
         </p>
       </Box>

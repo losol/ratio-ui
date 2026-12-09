@@ -74,7 +74,7 @@ function UserSearch() {
           <ListBoxItem textValue={user.name}>
             <div>
               <div className="font-semibold">{user.name}</div>
-              <div className="text-sm text-gray-600">{user.email}</div>
+              <div className="text-sm text-(--text-muted)">{user.email}</div>
             </div>
           </ListBoxItem>
         )}

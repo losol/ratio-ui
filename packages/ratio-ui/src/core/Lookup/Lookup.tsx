@@ -99,7 +99,7 @@ export interface LookupProps<T> {
  *   renderItem={u => (
  *     <>
  *       <div className="font-medium">{u.name}</div>
- *       <div className="text-sm text-gray-600">{u.email}</div>
+ *       <div className="text-sm text-(--text-muted)">{u.email}</div>
  *     </>
  *   )}
  *   onItemSelected={u => setSelected(u)}

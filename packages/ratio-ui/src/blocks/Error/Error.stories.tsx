@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../../core/Button';
+import { Link } from '../../core/Link';
 import { ErrorBlock } from './Error';
 
 const meta: Meta<typeof ErrorBlock> = {
@@ -22,15 +24,10 @@ export const ServerError: Story = {
       </ErrorBlock.Description>
       <ErrorBlock.Details>Error code: 500 - Internal Server Error</ErrorBlock.Details>
       <ErrorBlock.Actions>
-        <a
-          href="#/"
-          className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
-        >
+        <Link href="#/" variant="button-primary">
           Go Home
-        </a>
-        <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-          Try Again
-        </button>
+        </Link>
+        <Button variant="outline">Try Again</Button>
       </ErrorBlock.Actions>
     </ErrorBlock>
   ),
@@ -45,9 +42,7 @@ export const NetworkError: Story = {
       </ErrorBlock.Description>
       <ErrorBlock.Details>Please try again in a few moments.</ErrorBlock.Details>
       <ErrorBlock.Actions>
-        <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-          Back to Events
-        </button>
+        <Button variant="outline">Back to Events</Button>
       </ErrorBlock.Actions>
     </ErrorBlock>
   ),
@@ -64,12 +59,9 @@ export const Forbidden: Story = {
         If you believe this is an error, please contact your administrator.
       </ErrorBlock.Details>
       <ErrorBlock.Actions>
-        <a
-          href="#/"
-          className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
-        >
+        <Link href="#/" variant="button-primary">
           Go Home
-        </a>
+        </Link>
       </ErrorBlock.Actions>
     </ErrorBlock>
   ),
@@ -83,18 +75,12 @@ export const NotFound: Story = {
         The resource you're looking for doesn't exist or has been moved.
       </ErrorBlock.Description>
       <ErrorBlock.Actions>
-        <a
-          href="#/"
-          className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors"
-        >
+        <Link href="#/" variant="button-primary">
           Go Home
-        </a>
-        <a
-          href="#/search"
-          className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-        >
+        </Link>
+        <Link href="#/search" variant="button-outline">
           Search
-        </a>
+        </Link>
       </ErrorBlock.Actions>
     </ErrorBlock>
   ),
@@ -108,9 +94,7 @@ export const GenericError: Story = {
         An unexpected error occurred. Please try again.
       </ErrorBlock.Description>
       <ErrorBlock.Actions>
-        <button className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 transition-colors">
-          Retry
-        </button>
+        <Button variant="primary">Retry</Button>
       </ErrorBlock.Actions>
     </ErrorBlock>
   ),

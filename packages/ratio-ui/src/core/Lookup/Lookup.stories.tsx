@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { Badge } from '../Badge';
 import { Lookup } from './Lookup';
 
 type Country = {
@@ -85,7 +86,7 @@ export const Basic: Story = {
         renderItem={(c) => (
           <div className="flex items-center justify-between">
             <span>{c.name}</span>
-            <span className="text-sm text-gray-500">{c.code}</span>
+            <span className="text-sm text-(--text-muted)">{c.code}</span>
           </div>
         )}
         onItemSelected={(c) => console.log('Selected:', c)}
@@ -114,7 +115,7 @@ export const WithMinChars: Story = {
         renderItem={(u) => (
           <div>
             <div className="font-medium">{u.name}</div>
-            <div className="text-sm text-gray-600">{u.email}</div>
+            <div className="text-sm text-(--text-muted)">{u.email}</div>
           </div>
         )}
         onItemSelected={(u) => console.log('Selected:', u)}
@@ -150,17 +151,14 @@ export const RichRendering: Story = {
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-medium truncate">{u.name}</div>
-              <div className="text-xs text-gray-500 truncate">{u.email}</div>
+              <div className="text-xs text-(--text-muted) truncate">{u.email}</div>
             </div>
-            <span
-              className={`rounded px-2 py-0.5 text-xs font-medium ${(() => {
-                if (u.role === 'Admin') return 'bg-purple-100 text-purple-800';
-                if (u.role === 'Manager') return 'bg-blue-100 text-blue-800';
-                return 'bg-gray-100 text-gray-700';
-              })()}`}
+            <Badge
+              variant="soft"
+              tone={u.role === 'Admin' ? 'accent' : u.role === 'Manager' ? 'primary' : undefined}
             >
               {u.role}
-            </span>
+            </Badge>
           </div>
         )}
         onItemSelected={(u) => console.log('Selected:', u)}
