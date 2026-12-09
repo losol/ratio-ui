@@ -19,14 +19,16 @@ const ANIMATION_CLASSES = ['ratio-button', 'transition-all', 'duration-200', 'ea
 
 export const buttonStyles = {
   primary: `border border-transparent font-medium bg-(--primary) hover:opacity-90 text-(--text-on-primary) rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
-  // Filled-light variants keep their own light card/primary-100 background, so
-  // their text must contrast *that* — not follow a `.surface-dark` override of
-  // `--text`. Using `--text-dark` + `dark:--text-light` stays theme-adaptive
-  // (dark text in light theme, light text in dark theme) while ignoring the
-  // surface override, so the label doesn't vanish on a dark surface.
+  // `secondary` fills with `--card`. A `.surface-dark` scope overrides
+  // `--card` together with `--text`, so the label follows `--text` and the
+  // pair stays readable both inside and outside the scope.
   secondary:
-    `border border-border-1 font-medium text-(--text-dark) dark:text-(--text-light) bg-card hover:bg-card-hover hover:border-border-2 ` +
+    `border border-border-1 font-medium text-(--text) bg-card hover:bg-card-hover hover:border-border-2 ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
+  // `light` fills with the fixed `primary-100` step, which no surface scope
+  // overrides. Its label therefore follows the theme (`--text-dark`, or
+  // `--text-light` in dark mode) and ignores a `.surface-dark` override of
+  // `--text`, so it doesn't vanish on a dark surface.
   light:
     `font-medium bg-primary-100 text-(--text-dark) dark:text-(--text-light) hover:bg-primary-200 dark:bg-primary-800 dark:hover:bg-primary-700 ` +
     `rounded-[var(--button-radius,9999px)] ${ANIMATION_CLASSES}`,
