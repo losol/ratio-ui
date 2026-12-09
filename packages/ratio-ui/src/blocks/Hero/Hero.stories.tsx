@@ -196,12 +196,14 @@ export const Arcs: Story = {
   render: () => (
     <Hero arcs={['#E4322B', '#F08A1D', '#F5C93B', '#3E9B54', '#2C5FA8', '#7A4A9E']}>
       <Hero.Main>
-        {/* Small text: the purple takes a lighter step on a dark page to keep 4.5:1. */}
+        {/* The purple takes a lighter step on a dark page: 4.5:1 for the small
+            eyebrow, 3:1 for the large title. */}
         <Hero.Eyebrow className="text-[light-dark(#7A4A9E,#A675CD)]">
           Pride week · 20–28 June
         </Hero.Eyebrow>
         <Hero.Title className="text-(--text)">
-          Everyone is <em className="font-serif text-[#7A4A9E]">welcome</em> in the reading room
+          Everyone is <em className="font-serif text-[light-dark(#7A4A9E,#A675CD)]">welcome</em> in
+          the reading room
         </Hero.Title>
         <Hero.Lead>
           The library has been open to all since it opened. This week we say so out loud.
