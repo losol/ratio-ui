@@ -1,5 +1,42 @@
 # @eventuras/ratio-ui-core
 
+## 0.10.0
+
+### Minor Changes
+
+- be11860: `Text color="secondary"` and `color="accent"` are readable now. They used the `--secondary` and `--accent` fills, and `--secondary` is a surface tint in every theme, so secondary text all but disappeared, and a bright accent such as Bureau's light ochre (`#f0b429`, 1.4:1 on its paper) failed in light themes.
+  
+  - **New theme tokens `--secondary-text` and `--accent-text`**: the secondary and accent colours as text, in the same hue with the lightness adjusted to reach WCAG AA (4.5:1) on `--surface` and `--card`. The standard, Bureau, Tabula and Ink themes set them in light and dark. Where an accent already reads (the standard ochre, Ink's, every dark arm), `--accent-text` is the accent itself.
+  - **`Text`** reads `--secondary-text` and `--accent-text`, falling back to `--text-muted` when neither the theme nor the standard tokens define them. The props are unchanged.
+  - **Custom themes**: if your theme changes `--secondary` or `--accent`, set the matching text token in each mode, or the standard theme's values apply:
+  
+    ```css
+    :root[data-theme="acme"] {
+      --secondary-text: #4b5563;
+      --accent-text: #b45309;
+    }
+    :root[data-theme="acme"][data-color-scheme="dark"] {
+      --secondary-text: #9ca3af;
+      --accent-text: #fbbf24;
+    }
+    ```
+  
+    The token contract in `docs/authoring-themes.md` and `tokens/theme-template.css` list them.
+  - **`@eventuras/ratio-ui-core`**: `ThemeMode` has two new optional keys, `secondaryText` and `accentText` (minor: new API). The Bureau and Tabula theme objects set them to the CSS values. A theme from `defineTheme` that leaves them out still type-checks, and `resolveTheme` fills them with `textMuted`, so `ResolvedMode` (the `colors` of `@eventuras/ratio-ui-native`'s `useTheme()`) always has both.
+
+### Patch Changes
+
+- 41f1fab: Fix colour contrast and keyboard access found by the accessibility checks.
+  
+  - **Status colours.** `--success-solid`, `--info-solid` and `--error-solid` are a step darker (`#03834d`, `#297a9b`, `#ce3d3e`), so their on-solid text reaches 4.5:1 (it was 3.4, 4.3 and 4.2:1). Same hues; every theme that inherits them follows, and the Bureau and Tabula theme objects in `@eventuras/ratio-ui-core` carry the new values. Fills (Meter, Timeline, chart series, the LiveIndicator dot) still clear 3:1 on every theme's surfaces.
+  - **`Badge`** filled status badges use the status's on-solid text instead of white, so a warning badge is dark text on amber. With `definition`, the badge renders a `<dl>` around its `<dt>`/`<dd>` instead of a `<span>`, which was invalid markup.
+  - **`Button variant="danger"`** darkens on hover instead of fading to 90% opacity, which let the page through and took the label under 4.5:1.
+  - **`Console`**: the `light` and `dark` themes now set `surface-light` / `surface-dark` on the root, so the shared tokens they read (status text, `LiveIndicator`, chips) follow the console's scheme rather than the page's. A light console on a dark page no longer shows pale green "Live" on a light chip. Severity chips use the `--*-text` tokens, the light theme's `--c-subtle` is `--color-neutral-600` (was 500, 4.2:1), and the milliseconds of a timestamp are no longer faded to 60% opacity.
+  - **`CodeBlock`**: `--code-gutter` and `--code-muted` reach 4.5:1 in light and dark, on the body, the header and the annotation tints. The scrollable code area takes keyboard focus (`tabIndex={0}`, `role="group"`, named by the new `labels.code`, default "Code"), and the collapse toggle has a name when its row shows no text (a `languageSelector` and no `filename`; new `labels.toggleCollapse`, default "Toggle code").
+  - **`Table`**: the horizontal scroll wrapper takes keyboard focus, so a wide table can be scrolled without a mouse. Every table is now one tab stop.
+  - **`@eventuras/ratio-ui-shiki`**: with the default themes, github-dark's comment grey (`#6a737d`, 3.8:1 on the dark code surface) renders as `#78818b`, and github-light's orange (`#e36209`, 3.5:1 on white) as `#ca4b00`. Other themes are untouched. Precomputed tokens pick this up when you regenerate them.
+- 42a155b: Bureau light: `--text-subtle` (`textSubtle` in the theme data) is one step darker, `#6a634f` instead of `#6b6450`. Small subtle text on Bureau's paper background now meets WCAG AA (4.54:1, was 4.47:1). The hue is unchanged and the difference is not visible; on cards the contrast rises from 5.79:1 to 5.88:1. React Native apps using `@eventuras/ratio-ui-native` with the default Bureau theme pick it up through `@eventuras/ratio-ui-core`.
+
 ## 0.9.0
 
 ### Minor Changes
