@@ -222,6 +222,33 @@ describe('MarkdownContent', () => {
       expect(container.textContent).toContain('Be careful here.');
     });
 
+    // With rehype-raw the tree is re-parsed from HTML, and the type comes
+    // back as the hast property `dataCalloutType` instead of the
+    // `data-callout-type` key `remarkCallout` writes. Sanitization must keep
+    // both, or every alert falls back to NOTE.
+    it('keeps the alert type with rehype-raw', () => {
+      const { container } = render(
+        <MarkdownContent
+          markdown={'> [!WARNING]\n> Be careful here.'}
+          rehypePlugins={[rehypeRaw]}
+        />,
+      );
+      expect(container.textContent).toContain('Warning');
+      expect(container.textContent).not.toContain('Note');
+    });
+
+    it('keeps the type of a callout written as raw HTML', () => {
+      const { container } = render(
+        <MarkdownContent
+          markdown={'<callout data-callout-type="CAUTION">Mind the gap.</callout>'}
+          rehypePlugins={[rehypeRaw]}
+        />,
+      );
+      expect(container.textContent).toContain('Caution');
+      expect(container.textContent).toContain('Mind the gap.');
+      expect(container.textContent).not.toContain('Note');
+    });
+
     it('leaves regular blockquotes unchanged', async () => {
       const { remarkCallout, calloutComponents, calloutSanitizeSchema } = await setup();
       const md = '> Just a regular quote.';
