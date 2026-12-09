@@ -172,7 +172,7 @@ export const HeadingComparison: StoryObj = {
           key={level}
           className="flex items-baseline gap-6 border-b border-gray-200 dark:border-gray-700 pb-4"
         >
-          <span className="text-xs font-mono text-gray-400 w-6 shrink-0">h{level}</span>
+          <span className="text-xs font-mono text-(--text-muted) w-6 shrink-0">h{level}</span>
           <Heading as={`h${level}`} marginTop="none" marginBottom="none">
             Overskrift nivå {level}
           </Heading>
