@@ -70,9 +70,11 @@ export interface NavbarProps extends React.ComponentPropsWithoutRef<'nav'> {
    * `screen` on a dark one) so the bar's text stays legible over each. The
    * bar is isolated while a wash is on, so the blend never reaches the
    * page behind it — give the bar a background (`bgColor`, `glass`) for
-   * the zones to tint. The occasion slot for flag colours (pride, a
-   * national day, a season); the app owns the list and must check AA
-   * contrast of the bar text over every colour.
+   * the zones to tint. While a wash is on, muted text in the bar takes the
+   * full text colour, which leaves more contrast to spend on the zones. The
+   * occasion slot for flag colours (pride, a national day, a season); the
+   * app owns the list and must check AA contrast of the bar text over every
+   * colour.
    */
   wash?: readonly string[];
   className?: string;
@@ -439,8 +441,10 @@ export const NavbarRoot = ({
         bgColor,
         positionClass,
         glassClass,
-        // Keep the wash's blend inside the bar, off the page behind it.
-        zones > 0 && 'isolate',
+        // Keep the wash's blend inside the bar, off the page behind it. Muted
+        // text loses its margin over the coloured zones, so it takes the full
+        // text colour while a wash is on.
+        zones > 0 && 'isolate [--text-muted:var(--text)]',
         dark && 'surface-dark',
         // Before the width classes: cn lets a later m-0 drop mx-auto.
         'text-(--text) m-0 p-0',

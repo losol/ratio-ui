@@ -211,7 +211,7 @@ export const EditorialSplit: Story = {
           </span>
           <span className="flex shrink-0 items-center gap-3 whitespace-nowrap">
             <span className="hidden sm:inline">NO · EN</span>
-            <a href="#visit" className="text-(--accent) underline underline-offset-2">
+            <a href="#visit" className="text-(--accent-text) underline underline-offset-2">
               Plan your visit
             </a>
           </span>
@@ -442,7 +442,7 @@ const winterSky = (
 export const OccasionMotif: Story = {
   render: () => (
     <div className="space-y-6">
-      <Navbar bgColor="bg-[#22463C]" dark aria-label="Site — still motif">
+      <Navbar bgColor="bg-[#18342C]" dark aria-label="Site — still motif">
         {athenaeum}
         <Navbar.Motif className="text-accent-300">{winterSky}</Navbar.Motif>
         <Navbar.Actions>
@@ -451,7 +451,7 @@ export const OccasionMotif: Story = {
           </Button>
         </Navbar.Actions>
       </Navbar>
-      <Navbar bgColor="bg-[#22463C]" dark aria-label="Site — motif with entry">
+      <Navbar bgColor="bg-[#18342C]" dark aria-label="Site — motif with entry">
         {athenaeum}
         <Navbar.Motif entry className="text-accent-300">
           {winterSky}
