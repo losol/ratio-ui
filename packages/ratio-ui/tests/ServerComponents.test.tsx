@@ -8,6 +8,7 @@ import { Button } from '../src/core/Button';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
 import { PageOverlay } from '../src/core/PageOverlay';
+import { Table } from '../src/core/Table';
 import { TextField } from '../src/forms/Input/TextField';
 import { Drawer } from '../src/layout/Drawer';
 import { Meter, ProgressBar, ProgressRing } from '../src/visuals/Progress';
@@ -70,6 +71,26 @@ describe('PageOverlay renders its content on the server', () => {
     expect(html).toContain('role="dialog"');
     expect(html).not.toContain('aria-modal');
     expect(html).toContain('Inline notice.');
+  });
+});
+
+describe('Table renders on the server', () => {
+  // The scroll container is a client part that measures overflow. The table
+  // itself is server markup, and the container starts as no tab stop.
+  it('renders the rows inside a container that is no tab stop yet', () => {
+    const html = renderToStaticMarkup(
+      <Table>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Vellum</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    expect(html).toContain('<td');
+    expect(html).toContain('Vellum');
+    expect(html).toContain('overflow-x-auto');
+    expect(html).not.toContain('tabindex');
   });
 });
 
