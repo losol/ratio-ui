@@ -6,6 +6,7 @@ import { cleanup } from '@testing-library/react';
 
 import { Button } from '../src/core/Button';
 import { Callout } from '../src/core/Callout';
+import { Panel } from '../src/core/Panel';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
 import { PageOverlay } from '../src/core/PageOverlay';
@@ -70,12 +71,68 @@ describe('Progress components render their value on the server', () => {
   });
 });
 
+describe('Panel passes HTML attributes to its root', () => {
+  it('on a section, a link and a disclosure', () => {
+    const attrs = { id: 'p', 'data-testid': 'panel', 'aria-labelledby': 'h' } as const;
+    for (const html of [
+      renderToStaticMarkup(<Panel {...attrs}>Text</Panel>),
+      renderToStaticMarkup(
+        <Panel {...attrs} href="/x">
+          Text
+        </Panel>,
+      ),
+      renderToStaticMarkup(
+        <Panel {...attrs} collapsible>
+          Text
+        </Panel>,
+      ),
+    ]) {
+      const root = html.slice(0, html.indexOf('>'));
+      expect(root).toContain('id="p"');
+      expect(root).toContain('data-testid="panel"');
+      expect(root).toContain('aria-labelledby="h"');
+    }
+  });
+
+  it('keeps its own data attributes and the deprecated testId', () => {
+    const html = renderToStaticMarkup(
+      <Panel status="warning" testId="old" margin="md">
+        Text
+      </Panel>,
+    );
+    const root = html.slice(0, html.indexOf('>'));
+    expect(root).toContain('data-testid="old"');
+    expect(root).toContain('data-status="warning"');
+    // Spacing props become classes, not attributes.
+    expect(root).not.toContain('margin=');
+  });
+
+  it('gives the root to a ref', () => {
+    const ref = React.createRef<HTMLElement>();
+    render(<Panel ref={ref}>Text</Panel>);
+    expect(ref.current?.tagName).toBe('SECTION');
+  });
+});
+
 describe('Callout renders on the server', () => {
   it('is titled by its type and is not a live region', () => {
     const html = renderToStaticMarkup(<Callout type="tip">Arrow keys move.</Callout>);
     expect(html).toContain('Tip');
     expect(html).toContain('Arrow keys move.');
     expect(html).not.toContain('role=');
+  });
+
+  it('passes HTML attributes to its root', () => {
+    const html = renderToStaticMarkup(
+      <Callout id="c" data-testid="callout" aria-labelledby="h">
+        Text
+      </Callout>,
+    );
+    const root = html.slice(0, html.indexOf('>'));
+    expect(root).toMatch(/^<section/);
+    expect(root).toContain('id="c"');
+    expect(root).toContain('data-testid="callout"');
+    expect(root).toContain('aria-labelledby="h"');
   });
 
   it('takes a title of its own, or the labels of another language', () => {

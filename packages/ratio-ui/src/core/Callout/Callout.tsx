@@ -6,7 +6,13 @@ import React, { type ReactNode } from 'react';
 import { AlertTriangle, Info, Lightbulb, MessageSquareWarning, OctagonAlert } from '../../icons';
 import type { SpacingProps } from '../../tokens/spacing';
 import { cn } from '../../utils/cn';
-import { Panel, type PanelSize, type PanelStatus, type PanelTitleProps } from '../Panel';
+import {
+  Panel,
+  type PanelProps,
+  type PanelSize,
+  type PanelStatus,
+  type PanelTitleProps,
+} from '../Panel';
 
 /** What a callout is for. The five are GitHub's alert types. */
 export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution';
@@ -25,7 +31,17 @@ export interface CalloutLabels {
   caution?: string;
 }
 
-export interface CalloutProps extends SpacingProps {
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the
+ * root `<section>`. `title` and `role` are left out: the title is a
+ * `Callout.Title`, and a callout is never a live region.
+ */
+type CalloutHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  keyof SpacingProps | 'children' | 'className' | 'role' | 'title' | 'onToggle'
+>;
+
+export interface CalloutProps extends SpacingProps, CalloutHTMLAttributes {
   /**
    * What the callout is for. It picks the colour, the icon and the title.
    * @default 'note'
@@ -43,6 +59,8 @@ export interface CalloutProps extends SpacingProps {
   className?: string;
   /** The text, and optionally a `Callout.Title`. */
   children?: ReactNode;
+  /** The root element. */
+  ref?: PanelProps['ref'];
 }
 
 export interface CalloutTitleProps {
@@ -90,7 +108,7 @@ function CalloutRoot({
   size,
   className,
   children,
-  ...spacingProps
+  ...rest
 }: Readonly<CalloutProps>) {
   const preset = TYPES[type];
   const parts = React.Children.toArray(children);
@@ -100,7 +118,7 @@ function CalloutRoot({
   const body = parts.filter((part) => !isTitle(part));
   return (
     <Panel
-      {...spacingProps}
+      {...rest}
       status={preset.status}
       accent="flush"
       surface="transparent"
