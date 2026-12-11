@@ -56,10 +56,15 @@ const SIZE: Record<StampSize, string> = {
  * A stamp is a verdict, not a label: for a count or a category use `Badge`;
  * for a status in a list use `Chip`.
  *
+ * The slant is the CSS `rotate` property, so an animation of `transform`
+ * keeps it. `animate-land` brings a stamp down on the paper when it appears,
+ * and stands still under reduced motion.
+ *
  * @example
  * ```tsx
  * <Stamp tone="success">Approved</Stamp>
  * <Stamp tone="error" tilt={4}>Overdue</Stamp>
+ * <Stamp tone="success" className="animate-land">Passed</Stamp>
  * ```
  */
 export function Stamp({

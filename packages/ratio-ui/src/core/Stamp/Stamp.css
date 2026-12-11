@@ -27,7 +27,10 @@
     line-height: 1.3;
     text-transform: uppercase;
     white-space: nowrap;
-    transform: rotate(var(--stamp-tilt));
+    /* The slant is the `rotate` property, not a `transform`, so an animation
+       or a utility that sets `transform` (a pop, the landing) adds to the
+       slant and does not take it away. */
+    rotate: var(--stamp-tilt);
   }
 
   .stamp-sm {

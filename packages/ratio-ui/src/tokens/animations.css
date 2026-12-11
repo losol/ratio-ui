@@ -25,6 +25,28 @@
      load, never a loop. Use via the `animate-motif-in` utility. */
   --animate-motif-in: motif-in 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
+  /* A stamp coming down on the paper: from large and faint, past its size
+     and back, with a small twist. Once, then still. Written as a `transform`,
+     so it adds to an element's own `rotate` (a `Stamp`'s slant) and leaves
+     it standing. Still under `prefers-reduced-motion` (see below). Use via
+     the `animate-land` utility. */
+  --animate-land: land 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+
+  @keyframes land {
+    0% {
+      opacity: 0;
+      transform: scale(1.8) rotate(-8deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.94) rotate(1deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @keyframes motif-in {
     from {
       opacity: 0;
@@ -48,6 +70,17 @@
       transform: scale(1);
       opacity: 1;
     }
+  }
+}
+
+/*
+ * A landing is a flourish, so it stands still for a reader who has asked for
+ * less motion: the element is simply there. Outside the layers, so it beats
+ * the utility without the caller adding `motion-reduce:animate-none`.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-land {
+    animation: none;
   }
 }
 
