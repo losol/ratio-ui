@@ -27,7 +27,9 @@ import { ProgressRing } from '@eventuras/ratio-ui/visuals/Progress';
 | `size` | `number` | `120` | Outer diameter in px |
 | `strokeWidth` | `number` | `8` | Arc thickness in px |
 | `roundCaps` | `boolean` | `false` | Round the arc ends |
-| `label` | `string` | — | Accessible name (falls back to `"{value} of {max}"`) |
+| `aria-label` | `string` | — | Accessible name (falls back to `"{value} of {max}"`) |
+| `aria-labelledby` | `string` | — | Id of a visible element that names the ring; takes precedence over `aria-label` |
+| `label` | `string` | — | Deprecated: use `aria-label` |
 | `children` | `ReactNode` | — | Content centered in the ring |
 | `className` | `string` | — | Additional classes on wrapper |
 
@@ -41,7 +43,7 @@ A threshold is a point on the ring, given as a fraction of `max`. With a `color`
   max={5}
   color="neutral"
   thresholds={[{ from: 0.8, color: 'success', mark: true }]}
-  label="Result"
+  aria-label="Result"
   valueText="4 of 5 correct, passed"
 >
   <span className="text-2xl font-bold">4 of 5</span>

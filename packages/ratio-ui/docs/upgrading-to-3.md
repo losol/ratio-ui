@@ -126,6 +126,7 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 | `Panel` | `variant="alert"` | `accent="flush"` (`surface` defaults to `filled`) |
 | `Panel` | `variant="callout"` | `surface="outline"` |
 | `Panel` | `variant="notice"` | nothing — it is the default |
+| `ProgressRing` | `label` (the accessible name) | `aria-label` |
 | `Unauthorized` | `homeUrl` | nothing — it was never rendered; delete it |
 
 The `PanelVariant` type goes with `variant`.
