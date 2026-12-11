@@ -146,5 +146,30 @@ export interface FxAmbient<Options> {
   recycle(particle: FxParticle, viewport: FxRect, random: FxRandom): FxParticle;
 }
 
+/** Where the target of a nudge is, from its start to its end. */
+export interface FxNudgePlan {
+  /**
+   * The target's offset from where it rests, px, at even steps from the
+   * start to the end. The last one is at rest. Empty for no movement.
+   */
+  offsets: readonly FxPoint[];
+  /** How long it takes, ms. */
+  duration: number;
+}
+
+/**
+ * A nudge: it moves the element the effect is for and draws nothing — a
+ * shake. It needs an element; played at a point, it does nothing.
+ */
+export interface FxNudge<Options> {
+  readonly name: string;
+  readonly kind: 'nudge';
+  nudge(options: Partial<Options>, random: FxRandom): FxNudgePlan;
+}
+
 /** Any effect a renderer can play. */
-export type FxEffect<Options> = FxBurst<Options> | FxStrike<Options> | FxAmbient<Options>;
+export type FxEffect<Options> =
+  | FxBurst<Options>
+  | FxStrike<Options>
+  | FxAmbient<Options>
+  | FxNudge<Options>;

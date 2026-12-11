@@ -25,6 +25,7 @@ import {
   type FxMotion,
   type FxOrigin,
   type FxParticle,
+  type FxPoint,
   type FxStrikePlan,
 } from '@eventuras/ratio-ui-core/fx';
 import './fx.css';
@@ -310,18 +311,26 @@ function start(run: Run): boolean {
   return true;
 }
 
-/** Shakes an element, on top of whatever transform it has. */
+/**
+ * Moves an element through `offsets` over `duration` ms, on top of whatever
+ * transform it has, and puts it back. Null where the element cannot animate.
+ */
+function move(element: Element, offsets: readonly FxPoint[], duration: number): Animation | null {
+  if (offsets.length === 0 || typeof (element as HTMLElement).animate !== 'function') return null;
+  return (element as HTMLElement).animate(
+    offsets.map(({ x, y }) => ({ transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)` })),
+    { duration, composite: 'add' },
+  );
+}
+
+/** Shakes what lightning struck. */
 function shake(element: Element, plan: FxStrikePlan): Animation | null {
-  if (plan.shake <= 0 || typeof (element as HTMLElement).animate !== 'function') return null;
-  const frames: Keyframe[] = [];
+  if (plan.shake <= 0) return null;
+  const offsets: FxPoint[] = [];
   for (let t = 0; t <= plan.shakeDuration; t += 30) {
-    const { x, y } = shakeOffset(t, plan.shakeDuration, plan.shake, plan.seed);
-    frames.push({ transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)` });
+    offsets.push(shakeOffset(t, plan.shakeDuration, plan.shake, plan.seed));
   }
-  return (element as HTMLElement).animate(frames, {
-    duration: plan.shakeDuration,
-    composite: 'add',
-  });
+  return move(element, offsets, plan.shakeDuration);
 }
 
 /** Has the reader interacted with the page? Browsers block sound until then. */
@@ -462,6 +471,7 @@ const settled = (motion: FxMotion): FxPlayback => ({
  * play(confetti, { origin: button });
  * play(sparkles, { origin: badgeRef.current, colors: 'tier:gold' });
  * play(lightning, { origin: card, shake: 8, sound: true });
+ * play(shake, { origin: field });
  */
 export function play<Options>(
   effect: FxEffect<Options>,
@@ -484,6 +494,26 @@ export function play<Options>(
   }
 
   const random = fxRandom(seed ?? Math.floor(Math.random() * 2 ** 32));
+
+  if (effect.kind === 'nudge') {
+    // Nothing to draw, so no canvas: the element itself moves.
+    if (!element || !allowed.shake) return settled(motion);
+    const plan = effect.nudge(rest as Partial<Options>, random);
+    const moving = move(element, plan.offsets, plan.duration);
+    if (!moving) return settled(motion);
+    return {
+      motion,
+      // A cancelled animation rejects; stopping is not an error here.
+      finished: moving.finished.then(
+        () => {},
+        () => {},
+      ),
+      stop() {
+        moving.cancel();
+      },
+    };
+  }
+
   let resolve = () => {};
   const drawn = new Promise<void>((r) => {
     resolve = r;

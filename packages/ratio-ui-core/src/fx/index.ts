@@ -13,6 +13,8 @@ export type {
   FxBurst,
   FxEffect,
   FxMotion,
+  FxNudge,
+  FxNudgePlan,
   FxOrigin,
   FxParticle,
   FxPoint,
@@ -31,5 +33,6 @@ export { confetti, type ConfettiOptions } from './confetti';
 export { sparkles, type SparklesOptions } from './sparkles';
 export { fireworks, type FireworksOptions } from './fireworks';
 export { lightning, shakeOffset, type LightningOptions } from './lightning';
+export { shake, type ShakeOptions } from './shake';
 export { snow, rain, stepAmbient, type AmbientOptions } from './ambient';
 export { nationalDay, newYear, winter } from './occasions';
