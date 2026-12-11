@@ -14,6 +14,7 @@ import {
   fireworks,
   lightning,
   play as playFx,
+  shake,
   sparkles,
   useFx,
   type FxMotion,
@@ -167,6 +168,58 @@ export const Lightning: Story = {
     await expect(overlay()).not.toBeNull();
     await expect(canvas.getByTestId('target').getAnimations()).toHaveLength(1);
     await waitFor(() => expect(overlay()).toBeNull(), { timeout: 2000 });
+  },
+};
+
+/**
+ * Shake: the element goes side to side and comes to rest, as a head says
+ * no. Nothing is drawn, so there is no canvas. It tells a reader who sees it
+ * move, and no one else: the message says it in words. Under reduced motion
+ * the element gets the still ring instead.
+ */
+export const Shake: Story = {
+  render: function ShakeStory() {
+    const fx = useFx();
+    const card = useRef<HTMLDivElement>(null);
+    const [refused, setRefused] = useState(false);
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <div ref={card} data-testid="target">
+          <Card padding="md">Door code: 1234</Card>
+        </div>
+        <p role="status" className="min-h-5 text-sm text-error-text">
+          {refused ? 'That code is not right.' : ''}
+        </p>
+        <Button
+          variant="secondary"
+          onPress={() => {
+            setRefused(true);
+            fx(shake, { origin: card.current });
+          }}
+        >
+          Try the code
+        </Button>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const target = canvas.getByTestId('target');
+    const button = canvas.getByRole('button', { name: 'Try the code' });
+
+    await userEvent.click(button);
+    await expect(target.getAnimations()).toHaveLength(1);
+    await expect(overlay()).toBeNull();
+    await expect(canvas.getByRole('status')).toHaveTextContent('That code is not right.');
+    // It comes to rest by itself.
+    await waitFor(() => expect(target.getAnimations()).toHaveLength(0), { timeout: 2000 });
+
+    await withReducedMotion(async () => {
+      await userEvent.click(button);
+      await expect(target.getAnimations()).toHaveLength(0);
+      await expect(target).toHaveAttribute('data-fx-ack');
+    });
+    await waitFor(() => expect(target).not.toHaveAttribute('data-fx-ack'), { timeout: 2000 });
   },
 };
 

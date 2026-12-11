@@ -104,7 +104,7 @@ src/commerce/   Commerce-specific UI components
 src/console/    Console layout components
 src/toast/      Toast queue, renderer, and hook
 src/shelf/      Shelf: a palette of tiles to drag, tap or press onto a work surface, and useShelfSurface()
-src/fx/         Visual effects (bursts, lightning, ambient weather, occasion presets): play() and useFx()
+src/fx/         Visual effects (bursts, lightning, shake, ambient weather, occasion presets): play() and useFx()
 ```
 
 Component examples live in `*.stories.tsx` files next to the component source.

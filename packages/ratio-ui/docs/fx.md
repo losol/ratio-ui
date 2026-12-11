@@ -62,6 +62,32 @@ additional `FxBurst` or `FxAmbient` objects. Optional `FxBurst.colors` supplies
 an effect's palette ahead of the web theme; explicit `play` colors win. Bursts
 without that property retain their existing theme colors.
 
+## Shake
+
+```tsx
+import { play, shake } from '@eventuras/ratio-ui/fx';
+
+play(shake, { origin: field });
+play(shake, { origin: field, distance: 10, turns: 2 });
+```
+
+`shake` moves the element it is played on: side to side, less each time, and
+back to rest. It draws nothing, so it makes no canvas, and it needs an element
+as `origin`; played at a point or with no origin it does nothing. The movement
+is added to the element's own transform and removed when it ends. An inline
+element does not move: give it `display: inline-block`.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `distance` | `6` | How far to each side at most, px. Clamped to 0–16; `0` gives no movement. |
+| `turns` | `3` | How many times there and back. Rounded and clamped to 1–5; each takes 120 ms. |
+
+A shake says "no" to a reader who sees it move, and nothing to anyone else.
+Say it in words too: an error message, `isInvalid` on the field, a live region.
+Under `prefers-reduced-motion` the element gets the still acknowledgement
+instead, and inside `data-motion="none"` nothing happens. `finished` settles
+when the element is at rest, or at once after `stop()`.
+
 ## Motion, visibility and decoration
 
 Only full motion draws particles. Under `prefers-reduced-motion`, playback gives
