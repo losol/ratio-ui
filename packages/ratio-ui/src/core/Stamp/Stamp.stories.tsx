@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Stamp } from './Stamp';
+import { Button } from '../Button';
 import { Card } from '../Card';
 import { Heading } from '../Heading';
 import { Text } from '../Text';
@@ -32,6 +34,9 @@ export const Default: Story = {
     const stamp = canvas.getByText('Approved');
     await expect(stamp).toHaveClass('ratio-stamp');
     await expect(stamp).not.toHaveAttribute('aria-hidden');
+    // The slant is `rotate`, which leaves `transform` free for animations.
+    await expect(getComputedStyle(stamp).rotate).toBe('-6deg');
+    await expect(getComputedStyle(stamp).transform).toBe('none');
   },
 };
 
@@ -98,5 +103,51 @@ export const OnASheet: Story = {
       'aria-hidden',
       'true',
     );
+  },
+};
+
+/**
+ * Landing: `animate-land` brings the stamp down on the paper when it
+ * appears, and it keeps its slant on the way. The status region announces
+ * the verdict; the movement is for the eye. Under reduced motion the stamp
+ * is simply there.
+ */
+export const Landing: Story = {
+  render: function LandingStory() {
+    const [approved, setApproved] = useState(false);
+    return (
+      <Card padding="lg" gap="sm" className="max-w-md">
+        <Heading as="h3" size="md">
+          Application no. 0412
+        </Heading>
+        <Text>A library card for the reading room.</Text>
+        <div role="status" className="flex min-h-10 items-center">
+          {approved && (
+            <Stamp tone="success" size="md" className="animate-land">
+              Approved
+            </Stamp>
+          )}
+        </div>
+        <div>
+          <Button variant="primary" onPress={() => setApproved(true)} isDisabled={approved}>
+            Approve
+          </Button>
+        </div>
+      </Card>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Approve' }));
+    const stamp = await canvas.findByText('Approved');
+
+    const landing = stamp.getAnimations();
+    await expect(landing).toHaveLength(1);
+    await expect((landing[0] as CSSAnimation).animationName).toBe('land');
+    // The slant stands while the landing runs, and after it.
+    await expect(getComputedStyle(stamp).rotate).toBe('-6deg');
+    await waitFor(() => expect(landing[0]?.playState).toBe('finished'), { timeout: 2000 });
+    await expect(getComputedStyle(stamp).rotate).toBe('-6deg');
+    await expect(getComputedStyle(stamp).opacity).toBe('1');
   },
 };
