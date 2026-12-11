@@ -112,7 +112,7 @@ export const ScoreCard: Story = {
               color={color}
               size={130}
               strokeWidth={9}
-              label={label}
+              aria-label={label}
             >
               <span className="text-2xl font-bold" style={{ color }}>
                 {value}
@@ -150,7 +150,7 @@ export const Thresholds: Story = {
               { from: 0.5, color: 'warning' },
               { from: 0.8, color: 'success' },
             ]}
-            label={label}
+            aria-label={label}
           >
             <span className="text-2xl font-bold">{value} %</span>
           </ProgressRing>
@@ -192,7 +192,7 @@ export const PassMark: Story = {
             thresholds={[{ from: 0.8, color: 'success', mark: true }]}
             size={140}
             strokeWidth={10}
-            label={label}
+            aria-label={label}
             valueText={`${value} of 5 correct, ${verdict.toLowerCase()}`}
           >
             <span className="text-2xl font-bold">{value} of 5</span>

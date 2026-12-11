@@ -43,6 +43,17 @@ export type ProgressRingProps = {
   size?: number;
   strokeWidth?: number;
   roundCaps?: boolean;
+  /**
+   * Accessible name: "Wellbeing". Without it, or `aria-labelledby`, the ring
+   * is named "{value} of {max}".
+   */
+  'aria-label'?: string;
+  /** The id of a visible element that names the ring. Takes precedence over `aria-label`. */
+  'aria-labelledby'?: string;
+  /**
+   * Accessible name.
+   * @deprecated Use `aria-label` instead. `label` will be removed in 3.0.
+   */
   label?: string;
   className?: string;
   children?: React.ReactNode;
@@ -57,6 +68,8 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   size = 120,
   strokeWidth = 8,
   roundCaps = false,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   label,
   className = '',
   children,
@@ -75,7 +88,8 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   return (
     <div
       role="meter"
-      aria-label={label ?? `${value} of ${max}`}
+      aria-labelledby={ariaLabelledBy}
+      aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? label ?? `${value} of ${max}`)}
       aria-valuenow={Math.min(Math.max(value, 0), max)}
       aria-valuemin={0}
       aria-valuemax={max}
