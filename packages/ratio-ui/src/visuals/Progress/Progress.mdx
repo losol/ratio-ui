@@ -25,6 +25,18 @@ Circular gauge with content centered inside the ring. Best suited as a focal ele
 
 <Canvas of={ProgressRingStories.Small} />
 
+### Thresholds
+
+A threshold is a point on the ring, given as a fraction of `max`. With a `color` it recolours the fill once the value reaches it; the one with the highest `from` at or below the current fraction wins.
+
+<Canvas of={ProgressRingStories.Thresholds} />
+
+### Pass mark
+
+A threshold with `mark` draws a tick on the ring, reached or not. With a `color` as well, it is a score against a pass mark. Say the outcome in the ring and in `valueText` too, so it does not rest on the colour.
+
+<Canvas of={ProgressRingStories.PassMark} />
+
 ---
 
 ## ProgressBar
@@ -62,7 +74,7 @@ A thin bar for a value against its ceiling — registrations against capacity, s
 | **Best for** | Hero metrics, dashboards, cards | A task's progress in lists and cards | A value against its ceiling, in list rows |
 | **Visual weight** | High — draws attention | Low — blends into content | Lowest — a hairline under the text |
 | **Custom content** | Yes — via `children` slot | Label + value only | None — the row shows the numbers |
-| **Tone** | One `color` | One `color` | `tone`, changing at `thresholds` |
+| **Tone** | `color`, changing at `thresholds` | One `color` | `tone`, changing at `thresholds` |
 
 They pair well together: a ring as the hero element at the top, with bars for the breakdown below.
 
@@ -84,7 +96,7 @@ Avoid hardcoding hex values unless the color is outside the design system (e.g. 
 
 ## Accessibility
 
-- **ProgressRing** uses `role="meter"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`.
+- **ProgressRing** uses `role="meter"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`, plus `aria-valuetext` from `valueText`.
 - **ProgressBar** uses `role="progressbar"` with the same aria attributes.
 - **Meter** uses `role="meter"` with the same aria attributes, plus `aria-valuetext` from `valueText`. Name it with `aria-label` or `aria-labelledby`.
 - Ring content (`children`) is visible to screen readers — make sure it reads well as plain text.

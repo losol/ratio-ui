@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { ProgressRing } from './ProgressRing';
 
 const meta: Meta<typeof ProgressRing> = {
@@ -124,4 +125,103 @@ export const ScoreCard: Story = {
       </div>
     </div>
   ),
+};
+
+const LEVELS = [
+  { label: 'Module 1', value: 35 },
+  { label: 'Module 2', value: 65 },
+  { label: 'Module 3', value: 90 },
+];
+
+/**
+ * The fill changes colour as the value climbs: the threshold with the
+ * highest `from` at or below the current fraction sets it, and `color` is
+ * what shows below them all.
+ */
+export const Thresholds: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-8">
+      {LEVELS.map(({ label, value }) => (
+        <div key={label} className="flex flex-col items-center gap-3">
+          <ProgressRing
+            value={value}
+            color="error"
+            thresholds={[
+              { from: 0.5, color: 'warning' },
+              { from: 0.8, color: 'success' },
+            ]}
+            label={label}
+          >
+            <span className="text-2xl font-bold">{value} %</span>
+          </ProgressRing>
+          <span className="text-sm font-medium text-(--text-muted)">{label}</span>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const fill = (name: string) =>
+      canvas.getByRole('meter', { name }).querySelector('.ratio-progress-ring-fill');
+    await expect(fill('Module 1')).toHaveAttribute('stroke', 'var(--color-error-600)');
+    await expect(fill('Module 2')).toHaveAttribute('stroke', 'var(--color-warning-500)');
+    await expect(fill('Module 3')).toHaveAttribute('stroke', 'var(--color-success-600)');
+  },
+};
+
+const RESULTS = [
+  { label: 'First try', value: 3, verdict: 'Not passed' },
+  { label: 'Second try', value: 4, verdict: 'Passed' },
+];
+
+/**
+ * A score against a pass mark. One threshold does both jobs: `mark` draws
+ * the tick at 80 %, and `color` turns the fill green once the score reaches
+ * it. The verdict is in the ring and in `valueText`, so it does not rest on
+ * the colour.
+ */
+export const PassMark: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-8">
+      {RESULTS.map(({ label, value, verdict }) => (
+        <div key={label} className="flex flex-col items-center gap-3">
+          <ProgressRing
+            value={value}
+            max={5}
+            color="neutral"
+            thresholds={[{ from: 0.8, color: 'success', mark: true }]}
+            size={140}
+            strokeWidth={10}
+            label={label}
+            valueText={`${value} of 5 correct, ${verdict.toLowerCase()}`}
+          >
+            <span className="text-2xl font-bold">{value} of 5</span>
+            <span className="text-xs text-(--text-muted)">{verdict}</span>
+          </ProgressRing>
+          <span className="text-sm font-medium text-(--text-muted)">{label}</span>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const first = canvas.getByRole('meter', { name: 'First try' });
+    const second = canvas.getByRole('meter', { name: 'Second try' });
+
+    await expect(first).toHaveAttribute('aria-valuetext', '3 of 5 correct, not passed');
+    await expect(second).toHaveAttribute('aria-valuetext', '4 of 5 correct, passed');
+
+    // The mark is drawn whether or not the score has reached it.
+    await expect(first.querySelector('[data-threshold-mark="0.8"]')).not.toBeNull();
+    await expect(second.querySelector('[data-threshold-mark="0.8"]')).not.toBeNull();
+
+    await expect(first.querySelector('.ratio-progress-ring-fill')).toHaveAttribute(
+      'stroke',
+      'var(--color-neutral-500)',
+    );
+    await expect(second.querySelector('.ratio-progress-ring-fill')).toHaveAttribute(
+      'stroke',
+      'var(--color-success-600)',
+    );
+  },
 };
