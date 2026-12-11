@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
+import { Badge } from '../../core/Badge';
 import { BookOpen, Check, FlaskConical, Landmark, Telescope, X } from '../../icons';
 import { Meter } from '../../visuals/Progress';
 import { ChoiceGroup } from './ChoiceGroup';
@@ -225,6 +226,69 @@ export const Reviewed: Story = {
     await expect(canvas.getByRole('checkbox', { name: 'Sirius' })).not.toBeChecked();
     await userEvent.click(canvas.getByText('Mercury'));
     await expect(canvas.getByRole('checkbox', { name: 'Mercury' })).toBeChecked();
+  },
+};
+
+/**
+ * The same review with the verdict as a badge. The items take no `status`,
+ * so the tiles stay neutral and show only what was picked; a `Badge` in
+ * `ItemMeta` says the verdict and is read as the item's description. There
+ * is no prop for this: the badge is content like any other.
+ */
+export const ReviewedWithBadges: Story = {
+  render: () => (
+    <ChoiceGroup
+      selectionMode="multiple"
+      isReadOnly
+      defaultValue={['mercury', 'moon']}
+      className="max-w-md"
+    >
+      <ChoiceGroup.Label>Which of these are planets?</ChoiceGroup.Label>
+      <ChoiceGroup.Item value="mercury">
+        <ChoiceGroup.Indicator />
+        <ChoiceGroup.ItemLabel>Mercury</ChoiceGroup.ItemLabel>
+        <ChoiceGroup.ItemMeta>
+          <Badge status="success" variant="soft" className="inline-flex items-center gap-1">
+            <Check aria-hidden="true" className="h-3 w-3" />
+            Right
+          </Badge>
+        </ChoiceGroup.ItemMeta>
+      </ChoiceGroup.Item>
+      <ChoiceGroup.Item value="moon">
+        <ChoiceGroup.Indicator />
+        <ChoiceGroup.ItemLabel>The Moon</ChoiceGroup.ItemLabel>
+        <ChoiceGroup.ItemMeta>
+          <Badge status="error" variant="soft" className="inline-flex items-center gap-1">
+            <X aria-hidden="true" className="h-3 w-3" />
+            Not a planet
+          </Badge>
+        </ChoiceGroup.ItemMeta>
+      </ChoiceGroup.Item>
+      <ChoiceGroup.Item value="neptune">
+        <ChoiceGroup.Indicator />
+        <ChoiceGroup.ItemLabel>Neptune</ChoiceGroup.ItemLabel>
+        <ChoiceGroup.ItemMeta>
+          <Badge status="success" variant="soft">
+            You missed this one
+          </Badge>
+        </ChoiceGroup.ItemMeta>
+      </ChoiceGroup.Item>
+      <ChoiceGroup.Item value="sirius">
+        <ChoiceGroup.Indicator />
+        <ChoiceGroup.ItemLabel>Sirius</ChoiceGroup.ItemLabel>
+      </ChoiceGroup.Item>
+    </ChoiceGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const moon = canvas.getByRole('checkbox', { name: 'The Moon' });
+    await expect(moon).toBeChecked();
+    await expect(moon).toHaveAccessibleDescription('Not a planet');
+    await expect(moon).not.toHaveAttribute('data-status');
+
+    const neptune = canvas.getByRole('checkbox', { name: 'Neptune' });
+    await expect(neptune).not.toBeChecked();
+    await expect(neptune).toHaveAccessibleDescription('You missed this one');
   },
 };
 
