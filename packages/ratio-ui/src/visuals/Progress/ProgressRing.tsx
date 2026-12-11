@@ -103,15 +103,11 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           strokeLinecap={roundCaps ? 'round' : 'butt'}
           strokeDasharray={C}
           strokeDashoffset={offset}
-          // Sweeps in from empty on mount with a CSS animation (Progress.css),
-          // so this renders on the server with no client code.
+          // Sweeps in from empty on mount with a CSS animation and runs later
+          // changes through a CSS transition (Progress.css), so this renders
+          // on the server with no client code, and reduced motion stops both.
           className="ratio-progress-ring-fill"
-          style={
-            {
-              '--progress-circumference': C,
-              transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
-            } as React.CSSProperties
-          }
+          style={{ '--progress-circumference': C } as React.CSSProperties}
         />
         {marks.map((t) => {
           // The svg is turned a quarter back, so angle 0 is the top.

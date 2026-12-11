@@ -28,6 +28,8 @@ describe('Progress components render their value on the server', () => {
     const html = renderToStaticMarkup(<ProgressBar value={40} max={100} />);
     expect(html).toContain('class="ratio-progress-bar-fill"');
     expect(html).toContain('width:40%');
+    // The transition is in Progress.css, where reduced motion turns it off.
+    expect(html).not.toContain('transition');
   });
 
   it('ProgressRing', () => {
@@ -38,6 +40,7 @@ describe('Progress components render their value on the server', () => {
     expect(html).toContain('class="ratio-progress-ring-fill"');
     expect(html).toContain(`stroke-dashoffset="${C - 0.25 * C}"`);
     expect(html).toContain(`--progress-circumference:${C}`);
+    expect(html).not.toContain('transition');
   });
 
   it('ProgressRing with a threshold mark', () => {

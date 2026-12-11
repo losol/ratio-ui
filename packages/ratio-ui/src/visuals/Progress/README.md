@@ -104,4 +104,6 @@ color="var(--my-custom-color)"
 
 ## Animation
 
-Both components animate from 0 to the actual value on mount. The animation is triggered via `requestAnimationFrame` to ensure the CSS transition runs after the first paint. There is no prop to disable animation — if needed, add an `animated?: boolean` prop.
+`ProgressRing`, `ProgressBar` and `Meter` fill in from 0 to the actual value on mount with a CSS animation (`Progress.css`), and run later value changes through a CSS transition. No client code is involved, so they render from React Server Components, and the server-rendered markup already carries the real value.
+
+When the reader asks for reduced motion (`prefers-reduced-motion: reduce`), the animation and the transition are off: the fill shows its value at once, on mount and when it changes. There is no prop to turn the animation off otherwise.

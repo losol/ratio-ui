@@ -10,7 +10,7 @@
      names only its start, so the animation ends on the value the component
      set inline. `backwards`, not `both`: a filled animation would keep
      overriding the property, and later value changes would jump instead of
-     running through the inline `transition`.
+     running through the transition.
      CSS-only, so the three render as server components and their markup
      carries the real value before any script runs. */
   @keyframes ratio-progress-width-in {
@@ -25,20 +25,31 @@
     }
   }
 
+  /* The transitions live here, not in an inline style, so the reduced-motion
+     rule below can switch them off. Meter's is a Tailwind class. */
   .ratio-progress-bar-fill {
     animation: ratio-progress-width-in 1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .ratio-progress-ring-fill {
     animation: ratio-progress-ring-in 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .ratio-meter-fill {
     animation: ratio-progress-width-in 500ms ease-out backwards;
   }
 
-  /* Meter already dropped its transition for reduced motion; keep that. */
+  /* With reduced motion the fills show their value at once, on mount and on
+     later changes. Meter drops its transition with `motion-reduce:`. */
   @media (prefers-reduced-motion: reduce) {
+    .ratio-progress-bar-fill,
+    .ratio-progress-ring-fill {
+      animation: none;
+      transition: none;
+    }
+
     .ratio-meter-fill {
       animation: none;
     }

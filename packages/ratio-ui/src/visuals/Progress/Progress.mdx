@@ -104,3 +104,5 @@ Avoid hardcoding hex values unless the color is outside the design system (e.g. 
 ## Animation
 
 Both components animate from 0 to the actual value on mount with a CSS animation (`Progress.css`), and run later value changes through a CSS transition. No client code is involved, so they render from React Server Components, and the server-rendered markup already carries the real value.
+
+When the reader asks for reduced motion (`prefers-reduced-motion: reduce`), the animation and the transition are off: the fill shows its value at once, on mount and when it changes.
