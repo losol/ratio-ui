@@ -77,12 +77,15 @@ describe('Callout renders on the server', () => {
 
   it('takes a title of its own, or the labels of another language', () => {
     const own = renderToStaticMarkup(
-      <Callout type="note" title="Remember" titleAs="h3">
+      <Callout type="note">
         Text
+        <Callout.Title as="h3">Remember</Callout.Title>
       </Callout>,
     );
     expect(own).toMatch(/<h3[^>]*>Remember<\/h3>/);
     expect(own).not.toContain('Note');
+    // The title goes in the header, wherever it stands among the children.
+    expect(own.indexOf('Remember')).toBeLessThan(own.indexOf('Text'));
 
     const translated = renderToStaticMarkup(
       <Callout type="caution" labels={{ caution: 'Forsiktig' }}>

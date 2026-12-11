@@ -15,7 +15,6 @@ const meta: Meta<typeof Callout> = {
   argTypes: {
     type: { control: 'select', options: ['note', 'tip', 'important', 'warning', 'caution'] },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
-    titleAs: { control: 'select', options: ['span', 'h2', 'h3', 'h4', 'h5', 'h6'] },
     icon: { control: false },
   },
   args: {
@@ -66,20 +65,25 @@ export const Types: Story = {
 };
 
 /**
- * A title of your own. The type still sets the colour and the icon, so pick
- * the one whose meaning is closest.
+ * A title of your own, as a `Callout.Title` among the children. The type
+ * still sets the colour and the icon, so pick the one whose meaning is
+ * closest. The title can hold more than text.
  */
 export const CustomTitle: Story = {
   name: 'Custom title',
   render: () => (
     <div className="flex flex-col gap-4">
-      <Callout type="note" title="Remember">
-        A mean is pulled by its extremes; a median is not.
+      <Callout type="note">
+        <Callout.Title>Remember</Callout.Title>A mean is pulled by its extremes; a median is not.
       </Callout>
-      <Callout type="tip" title="In short">
+      <Callout type="tip">
+        <Callout.Title>In short</Callout.Title>
         Sort the values and take the middle one.
       </Callout>
-      <Callout type="important" title="New this year" icon={<Calendar />}>
+      <Callout type="important" icon={<Calendar />}>
+        <Callout.Title>
+          New this year: <a href="#exam">the digital exam</a>
+        </Callout.Title>
         The exam is taken on your own computer.
       </Callout>
     </div>
@@ -88,6 +92,7 @@ export const CustomTitle: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText('Remember')).toBeVisible();
     await expect(canvas.queryByText('Note')).toBeNull();
+    await expect(canvas.getByRole('link', { name: 'the digital exam' })).toBeVisible();
   },
 };
 
@@ -119,7 +124,7 @@ export const Translated: Story = {
   },
 };
 
-/** Among paragraphs, with the title as a heading so it is in the page outline. */
+/** Among paragraphs, with `Callout.Title as="h3"` so the title is in the page outline. */
 export const InText: Story = {
   name: 'In running text',
   render: () => (
@@ -128,7 +133,8 @@ export const InText: Story = {
         The mean and the median both describe the middle of a set of values, and they often
         disagree.
       </Text>
-      <Callout type="note" title="Median" titleAs="h3" marginY="md">
+      <Callout type="note" marginY="md">
+        <Callout.Title as="h3">Median</Callout.Title>
         <p>The middle value when the values are sorted.</p>
         <p>With an even number of values it is the mean of the two in the middle.</p>
       </Callout>

@@ -3,4 +3,4 @@
 // SPDX-License-Identifier: MPL-2.0
 
 export { Callout } from './Callout';
-export type { CalloutLabels, CalloutProps, CalloutType } from './Callout';
+export type { CalloutLabels, CalloutProps, CalloutTitleProps, CalloutType } from './Callout';
