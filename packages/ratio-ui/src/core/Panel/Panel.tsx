@@ -9,7 +9,7 @@ import { ChevronDown, X } from '../../icons';
 import { DescriptionList } from '../DescriptionList';
 import type { Status } from '../../tokens/colors';
 import type { SpacingProps } from '../../tokens/spacing';
-import { buildSpacingClasses } from '../../tokens/spacing';
+import { buildSpacingClasses, extractSpacingProps } from '../../tokens/spacing';
 import { cn } from '../../utils/cn';
 import './Panel.css';
 
@@ -33,7 +33,18 @@ export interface PanelLabels {
   dismiss?: string;
 }
 
-export interface PanelProps extends SpacingProps {
+/** HTML attributes `Panel` passes to its root, less the ones it defines itself. */
+type PanelHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  keyof SpacingProps | 'children' | 'className' | 'role' | 'onToggle'
+>;
+
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the
+ * root element: the `<section>` (or `as`), the `<a>` with `href`, or the
+ * `<details>` when `collapsible`.
+ */
+export interface PanelProps extends SpacingProps, PanelHTMLAttributes {
   children?: ReactNode;
   /** Colour of the signal. @default 'neutral' */
   status?: PanelStatus;
@@ -81,6 +92,9 @@ export interface PanelProps extends SpacingProps {
    */
   role?: 'status' | 'alert' | null;
   className?: string;
+  /** The root element. */
+  ref?: React.Ref<HTMLElement>;
+  /** @deprecated Pass `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -198,29 +212,34 @@ const isSlot = (child: ReactNode, name: string): boolean =>
  * Not `Announcement`: that is the band across the top of the page. This is
  * the block inside the content.
  */
-const PanelRoot: React.FC<PanelProps> = ({
-  children,
-  status = 'neutral',
-  accent,
-  surface,
-  variant,
-  size = 'md',
-  collapsible = false,
-  defaultOpen = true,
-  open,
-  onToggle,
-  dismissible = false,
-  onDismiss,
-  dismissLabel,
-  labels,
-  loading = false,
-  href,
-  as,
-  role,
-  className,
-  testId,
-  ...spacingProps
-}) => {
+const PanelRoot: React.FC<PanelProps> = (props) => {
+  const [
+    spacingProps,
+    {
+      children,
+      status = 'neutral',
+      accent,
+      surface,
+      variant,
+      size = 'md',
+      collapsible = false,
+      defaultOpen = true,
+      open,
+      onToggle,
+      dismissible = false,
+      onDismiss,
+      dismissLabel,
+      labels,
+      loading = false,
+      href,
+      as,
+      role,
+      className,
+      ref,
+      testId,
+      ...rest
+    },
+  ] = extractSpacingProps(props);
   const preset = variant ? VARIANT_PRESETS[variant] : undefined;
   const resolvedAccent = accent ?? preset?.accent ?? 'none';
   const resolvedSurface = surface ?? preset?.surface ?? 'filled';
@@ -323,7 +342,9 @@ const PanelRoot: React.FC<PanelProps> = ({
   );
 
   const shared = {
-    'data-testid': testId,
+    ...rest,
+    // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+    ...(testId === undefined ? {} : { 'data-testid': testId }),
     'data-status': status,
     'data-accent': resolvedAccent,
     'data-surface': resolvedSurface,
@@ -336,6 +357,7 @@ const PanelRoot: React.FC<PanelProps> = ({
     return (
       <details
         {...shared}
+        ref={ref as React.Ref<HTMLDetailsElement>}
         {...(open === undefined ? { open: defaultOpen } : { open })}
         onToggle={onToggle && ((event) => onToggle(event.currentTarget.open))}
       >
@@ -346,7 +368,7 @@ const PanelRoot: React.FC<PanelProps> = ({
 
   if (href) {
     return (
-      <a href={href} {...shared}>
+      <a href={href} {...shared} ref={ref as React.Ref<HTMLAnchorElement>}>
         {body}
       </a>
     );
@@ -355,7 +377,7 @@ const PanelRoot: React.FC<PanelProps> = ({
   // Only here: a live-region role would strip a link or a `<details>` of its own.
   const Component = as ?? 'section';
   return (
-    <Component {...shared} role={resolvedRole}>
+    <Component {...shared} ref={ref} role={resolvedRole}>
       {body}
     </Component>
   );
