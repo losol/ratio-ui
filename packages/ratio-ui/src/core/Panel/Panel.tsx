@@ -99,20 +99,26 @@ export interface PanelProps extends SpacingProps, PanelHTMLAttributes {
 }
 
 /**
- * Every treatment below reads the same four variables, so a status is one
- * entry here instead of a row per variant. `neutral` is the only one that
- * has no semantic status token set yet and borrows the card surface.
+ * Every treatment below reads the same variables, so a status is one entry
+ * here instead of a row per variant. `neutral` is the only one that has no
+ * semantic status token set yet and borrows the card surface.
+ *
+ * `--panel-icon` colours the header icon. A status icon takes the status
+ * text colour, as the title does: the solid is made for a stripe, and on a
+ * page or a status background it can fall under the 3:1 that WCAG 1.4.11
+ * asks of graphics (a yellow warning on a light page, a green success on a
+ * filled dark panel). `neutral` keeps a muted grey icon under a plain title.
  */
 const STATUS_VARS: Record<PanelStatus, string> = {
   neutral:
-    '[--panel-solid:var(--color-neutral-500)] [--panel-bg:var(--card)] [--panel-border:var(--border-1)] [--panel-text:var(--text)]',
-  info: '[--panel-solid:var(--color-info)] [--panel-bg:var(--color-info-bg)] [--panel-border:var(--color-info-border)] [--panel-text:var(--color-info-text)]',
+    '[--panel-solid:var(--color-neutral-500)] [--panel-bg:var(--card)] [--panel-border:var(--border-1)] [--panel-text:var(--text)] [--panel-icon:var(--panel-solid)]',
+  info: '[--panel-solid:var(--color-info)] [--panel-bg:var(--color-info-bg)] [--panel-border:var(--color-info-border)] [--panel-text:var(--color-info-text)] [--panel-icon:var(--panel-text)]',
   success:
-    '[--panel-solid:var(--color-success)] [--panel-bg:var(--color-success-bg)] [--panel-border:var(--color-success-border)] [--panel-text:var(--color-success-text)]',
+    '[--panel-solid:var(--color-success)] [--panel-bg:var(--color-success-bg)] [--panel-border:var(--color-success-border)] [--panel-text:var(--color-success-text)] [--panel-icon:var(--panel-text)]',
   warning:
-    '[--panel-solid:var(--color-warning)] [--panel-bg:var(--color-warning-bg)] [--panel-border:var(--color-warning-border)] [--panel-text:var(--color-warning-text)]',
+    '[--panel-solid:var(--color-warning)] [--panel-bg:var(--color-warning-bg)] [--panel-border:var(--color-warning-border)] [--panel-text:var(--color-warning-text)] [--panel-icon:var(--panel-text)]',
   error:
-    '[--panel-solid:var(--color-error)] [--panel-bg:var(--color-error-bg)] [--panel-border:var(--color-error-border)] [--panel-text:var(--color-error-text)]',
+    '[--panel-solid:var(--color-error)] [--panel-bg:var(--color-error-bg)] [--panel-border:var(--color-error-border)] [--panel-text:var(--color-error-text)] [--panel-icon:var(--panel-text)]',
 };
 
 const SURFACE_CLASSES: Record<PanelSurface, string> = {
@@ -428,7 +434,7 @@ const PanelHeader: React.FC<PanelHeaderProps> = ({
       {icon && (
         <span
           aria-hidden
-          className="mt-0.5 flex-none text-(--panel-solid) [&>svg]:h-4.5 [&>svg]:w-4.5"
+          className="mt-0.5 flex-none text-(--panel-icon) [&>svg]:h-4.5 [&>svg]:w-4.5"
         >
           {icon}
         </span>
