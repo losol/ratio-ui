@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
 import { Button } from '../src/core/Button';
+import { Callout } from '../src/core/Callout';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
 import { PageOverlay } from '../src/core/PageOverlay';
@@ -63,6 +64,36 @@ describe('Progress components render their value on the server', () => {
     const html = renderToStaticMarkup(<Meter value={3} max={4} aria-label="Seats" />);
     expect(html).toContain('ratio-meter-fill');
     expect(html).toContain('width:75%');
+  });
+});
+
+describe('Callout renders on the server', () => {
+  it('is titled by its type and is not a live region', () => {
+    const html = renderToStaticMarkup(<Callout type="tip">Arrow keys move.</Callout>);
+    expect(html).toContain('Tip');
+    expect(html).toContain('Arrow keys move.');
+    expect(html).not.toContain('role=');
+  });
+
+  it('takes a title of its own, or the labels of another language', () => {
+    const own = renderToStaticMarkup(
+      <Callout type="note" title="Remember" titleAs="h3">
+        Text
+      </Callout>,
+    );
+    expect(own).toMatch(/<h3[^>]*>Remember<\/h3>/);
+    expect(own).not.toContain('Note');
+
+    const translated = renderToStaticMarkup(
+      <Callout type="caution" labels={{ caution: 'Forsiktig' }}>
+        Text
+      </Callout>,
+    );
+    expect(translated).toContain('Forsiktig');
+    // A type without a label falls back to English.
+    expect(renderToStaticMarkup(<Callout labels={{ tip: 'Tips' }}>Text</Callout>)).toContain(
+      'Note',
+    );
   });
 });
 
