@@ -33,6 +33,11 @@ export const Default: Story = {
   ),
 };
 
+/**
+ * `color` also takes any raw CSS colour, passed through unchanged. Prefer a
+ * semantic name (`primary`, `success`, …), which follows the theme; a raw
+ * value is for a colour outside the design system, such as external branding.
+ */
 export const CustomScore: Story = {
   args: {
     value: 50.4,
@@ -53,7 +58,7 @@ export const Small: Story = {
   args: {
     value: 85,
     max: 100,
-    color: 'var(--color-success-600, #16a34a)',
+    color: 'success',
     size: 64,
     strokeWidth: 5,
   },
@@ -82,7 +87,7 @@ export const Full: Story = {
   args: {
     value: 100,
     max: 100,
-    color: 'var(--color-success-600, #16a34a)',
+    color: 'success',
     size: 120,
     strokeWidth: 8,
   },
@@ -93,11 +98,13 @@ export const Full: Story = {
   ),
 };
 
+// One colour per category, all from the theme: the primary and accent
+// tokens, and two of the status names.
 const scoreData = [
-  { label: 'Wellbeing', value: 52, max: 70, color: '#188097' },
-  { label: 'Activity', value: 11.5, max: 22.5, color: '#7c3aed' },
-  { label: 'Social', value: 8, max: 24, color: '#ca8a04' },
-  { label: 'Purpose', value: 15, max: 25, color: '#059669' },
+  { label: 'Wellbeing', value: 52, max: 70, color: 'var(--primary)' },
+  { label: 'Activity', value: 11.5, max: 22.5, color: 'var(--accent)' },
+  { label: 'Social', value: 8, max: 24, color: 'info' },
+  { label: 'Purpose', value: 15, max: 25, color: 'success' },
 ];
 
 export const ScoreCard: Story = {
@@ -114,9 +121,7 @@ export const ScoreCard: Story = {
               strokeWidth={9}
               label={label}
             >
-              <span className="text-2xl font-bold" style={{ color }}>
-                {value}
-              </span>
+              <span className="text-2xl font-bold">{value}</span>
               <span className="text-xs text-(--text-muted)">of {max}</span>
             </ProgressRing>
             <span className="text-sm font-medium text-(--text-muted)">{label}</span>
@@ -163,9 +168,9 @@ export const Thresholds: Story = {
     const canvas = within(canvasElement);
     const fill = (name: string) =>
       canvas.getByRole('meter', { name }).querySelector('.ratio-progress-ring-fill');
-    await expect(fill('Module 1')).toHaveAttribute('stroke', 'var(--color-error-600)');
-    await expect(fill('Module 2')).toHaveAttribute('stroke', 'var(--color-warning-500)');
-    await expect(fill('Module 3')).toHaveAttribute('stroke', 'var(--color-success-600)');
+    await expect(fill('Module 1')).toHaveAttribute('stroke', 'var(--color-error)');
+    await expect(fill('Module 2')).toHaveAttribute('stroke', 'var(--color-warning)');
+    await expect(fill('Module 3')).toHaveAttribute('stroke', 'var(--color-success)');
   },
 };
 
@@ -217,11 +222,11 @@ export const PassMark: Story = {
 
     await expect(first.querySelector('.ratio-progress-ring-fill')).toHaveAttribute(
       'stroke',
-      'var(--color-neutral-500)',
+      'var(--text-subtle)',
     );
     await expect(second.querySelector('.ratio-progress-ring-fill')).toHaveAttribute(
       'stroke',
-      'var(--color-success-600)',
+      'var(--color-success)',
     );
   },
 };

@@ -2,13 +2,15 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+// The tokens themes set, as `Meter`'s tones use them, so a named colour
+// follows the theme and its light or dark scheme.
 const colorTokens: Record<string, string> = {
-  primary: 'var(--color-primary-700)',
-  success: 'var(--color-success-600)',
-  warning: 'var(--color-warning-500)',
-  error: 'var(--color-error-600)',
-  info: 'var(--color-info-600)',
-  neutral: 'var(--color-neutral-500)',
+  primary: 'var(--primary)',
+  success: 'var(--color-success)',
+  warning: 'var(--color-warning)',
+  error: 'var(--color-error)',
+  info: 'var(--color-info)',
+  neutral: 'var(--text-subtle)',
 };
 
 export type ProgressColor = keyof typeof colorTokens | (string & {});

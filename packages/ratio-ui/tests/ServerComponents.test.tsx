@@ -54,7 +54,7 @@ describe('Progress components render their value on the server', () => {
     // The ring gives up 3px of radius to the mark's overhang.
     const C = 2 * Math.PI * 53;
     expect(html).toContain(`stroke-dashoffset="${C - 0.8 * C}"`);
-    expect(html).toContain('stroke="var(--color-success-600)"');
+    expect(html).toContain('stroke="var(--color-success)"');
     expect(html).toContain('data-threshold-mark="0.8"');
     expect(html).toContain('aria-valuetext="4 of 5 correct"');
   });

@@ -57,12 +57,8 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         aria-valuenow={Math.min(Math.max(value, 0), max)}
         aria-valuemin={0}
         aria-valuemax={max}
-        className="w-full overflow-hidden"
-        style={{
-          height,
-          borderRadius: height / 2,
-          background: 'var(--color-neutral-50, #f9fafb)',
-        }}
+        className="w-full overflow-hidden bg-border-1"
+        style={{ height, borderRadius: height / 2 }}
       >
         <div
           // Grows from 0 on mount with a CSS animation (Progress.css), so

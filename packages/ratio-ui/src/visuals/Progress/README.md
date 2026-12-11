@@ -80,21 +80,23 @@ They pair well together: a ring as the "hero" element at the top, with bars for 
 
 ## Color usage
 
-Both components accept a `color` prop. Use semantic token names for consistency:
+Both components accept a `color` prop. Use the semantic names: they resolve to the tokens the theme sets, so they follow the theme and its light or dark scheme. The tracks use the theme's `--border-1`.
 
 ```tsx
 // Semantic names (recommended)
-color="primary"    // default
-color="success"    // green — complete, good result
-color="warning"    // yellow — partial, needs attention
-color="error"      // red — low, critical
+color="primary"    // default, the theme's --primary
+color="success"    // complete, good result
+color="warning"    // partial, needs attention
+color="error"      // low, critical
 color="info"
-color="neutral"
+color="neutral"    // the theme's --text-subtle
 
-// Raw CSS values also work
+// Raw CSS values pass through unchanged
+color="var(--accent)"
 color="#188097"
-color="var(--my-custom-color)"
 ```
+
+Avoid hardcoding hex values unless the color is outside the design system (e.g. external branding).
 
 ## Accessibility
 
