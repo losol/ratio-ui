@@ -142,6 +142,8 @@
   --choice-border-color-hover: var(--primary);
   --choice-radius: 0;
   --choice-fg: var(--primary);
+  /* The frame is the primary at rest too, so the picked tone is deeper. */
+  --choice-selected-bg: color-mix(in oklab, var(--primary) 24%, var(--card));
 
   /* A stamp: a thicker frame, square, in the condensed face. */
   --stamp-border-width: 3px;
@@ -240,6 +242,8 @@
   --choice-border-color-hover: var(--primary);
   --choice-radius: 0;
   --choice-fg: var(--primary);
+  /* The frame is the primary at rest too, so the picked tone is deeper. */
+  --choice-selected-bg: color-mix(in oklab, var(--primary) 24%, var(--card));
 
   /* Overlays flip to the warm ink on the dark field. */
   --overlay-ink: 233 228 214;

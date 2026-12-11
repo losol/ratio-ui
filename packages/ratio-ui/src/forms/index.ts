@@ -3,6 +3,18 @@
 // SPDX-License-Identifier: MPL-2.0
 
 export { Checkbox, CheckBoxDescription, CheckBoxLabel } from './Input/Checkbox';
+export { ChoiceGroup } from './ChoiceGroup';
+export type {
+  ChoiceGroupErrorMessageProps,
+  ChoiceGroupIndicatorProps,
+  ChoiceGroupItemProps,
+  ChoiceGroupLabelProps,
+  ChoiceGroupMultipleProps,
+  ChoiceGroupProps,
+  ChoiceGroupSelectionMode,
+  ChoiceGroupSingleProps,
+  ChoiceGroupTextProps,
+} from './ChoiceGroup';
 export { Fieldset } from './common/Fieldset';
 export { Form } from './common/Form';
 export { formStyles } from './styles/formStyles';

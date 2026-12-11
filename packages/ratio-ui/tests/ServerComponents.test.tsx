@@ -9,6 +9,7 @@ import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
 import { PageOverlay } from '../src/core/PageOverlay';
 import { Table } from '../src/core/Table';
+import { ChoiceGroup } from '../src/forms/ChoiceGroup';
 import { TextField } from '../src/forms/Input/TextField';
 import { Drawer } from '../src/layout/Drawer';
 import { Meter, ProgressBar, ProgressRing } from '../src/visuals/Progress';
@@ -91,6 +92,66 @@ describe('Table renders on the server', () => {
     expect(html).toContain('Vellum');
     expect(html).toContain('overflow-x-auto');
     expect(html).not.toContain('tabindex');
+  });
+});
+
+describe('ChoiceGroup from a Server Component', () => {
+  // The parts are statics on a module without the directive, so a server
+  // component can name them, and the picked item is in the server markup.
+  it('renders radios, with the default value checked', () => {
+    const html = renderToStaticMarkup(
+      <ChoiceGroup aria-label="Plan" name="plan" defaultValue="team">
+        <ChoiceGroup.Item value="free">
+          <ChoiceGroup.Indicator />
+          <ChoiceGroup.ItemLabel>Free</ChoiceGroup.ItemLabel>
+        </ChoiceGroup.Item>
+        <ChoiceGroup.Item value="team" status="success">
+          <ChoiceGroup.ItemLabel>Team</ChoiceGroup.ItemLabel>
+          <ChoiceGroup.ItemStatus>Recommended</ChoiceGroup.ItemStatus>
+        </ChoiceGroup.Item>
+      </ChoiceGroup>,
+    );
+    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('data-selection-mode="single"');
+    expect(html.match(/type="radio"/g)).toHaveLength(2);
+    expect(html).toMatch(
+      /<input[^>]*checked=""[^>]*value="team"|<input[^>]*value="team"[^>]*checked=""/,
+    );
+    expect(html).toContain('data-status="success"');
+  });
+
+  it('renders checkboxes when several answers are allowed', () => {
+    const html = renderToStaticMarkup(
+      <ChoiceGroup selectionMode="multiple" aria-label="Days" defaultValue={['mon']}>
+        <ChoiceGroup.Item value="mon">Monday</ChoiceGroup.Item>
+        <ChoiceGroup.Item value="tue">Tuesday</ChoiceGroup.Item>
+      </ChoiceGroup>,
+    );
+    expect(html).toContain('data-selection-mode="multiple"');
+    expect(html.match(/type="checkbox"/g)).toHaveLength(2);
+  });
+
+  it('names an item by its label part once the page has it', async () => {
+    render(
+      <ChoiceGroup aria-label="Delivery">
+        <ChoiceGroup.Item value="post">
+          <ChoiceGroup.ItemLabel>By post</ChoiceGroup.ItemLabel>
+          <ChoiceGroup.ItemDescription>3 to 5 working days</ChoiceGroup.ItemDescription>
+          <ChoiceGroup.ItemMeta>59 kr</ChoiceGroup.ItemMeta>
+        </ChoiceGroup.Item>
+        <ChoiceGroup.Item value="pickup">Pick up</ChoiceGroup.Item>
+      </ChoiceGroup>,
+    );
+    const post = await screen.findByRole('radio', { name: 'By post' });
+    const ids = (post.getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids.map((id) => document.getElementById(id)?.textContent)).toEqual([
+      '3 to 5 working days',
+      '59 kr',
+    ]);
+    // An item with no parts keeps the name its <label> gives it.
+    const pickup = screen.getByRole('radio', { name: 'Pick up' });
+    expect(pickup.hasAttribute('aria-labelledby')).toBe(false);
+    expect(pickup.hasAttribute('aria-describedby')).toBe(false);
   });
 });
 
