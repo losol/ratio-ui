@@ -117,7 +117,7 @@ export const WithFooter: Story = {
  */
 export const Sizes: Story = {
   render: () => {
-    const sizes: DialogSize[] = ['sm', 'md', 'lg', 'xl'];
+    const sizes: DialogSize[] = ['sm', 'md', 'lg', 'xl', 'full'];
     const Trigger = ({ size }: { size: DialogSize }) => {
       const [open, setOpen] = useState(false);
       return (
@@ -163,6 +163,52 @@ const LongContentDemo = (args: Omit<DialogProps, 'isOpen' | 'onClose' | 'childre
 
 export const LongContent: Story = {
   render: (args) => <LongContentDemo {...args} />,
+};
+
+const FullDemo = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onPress={() => setOpen(true)}>Open full-size dialog</Button>
+      <Dialog isOpen={open} onClose={() => setOpen(false)} size="full">
+        <Dialog.Header>
+          <Dialog.Heading>Timeline, 1800–1905</Dialog.Heading>
+        </Dialog.Header>
+        <Dialog.Content>
+          <div
+            data-testid="wide-content"
+            className="grid h-[150dvh] w-[2400px] place-items-center rounded bg-overlay-hover"
+          >
+            Wide and tall content: Dialog.Content scrolls both ways.
+          </div>
+        </Dialog.Content>
+      </Dialog>
+    </>
+  );
+};
+
+/**
+ * `size="full"` fills the screen less the overlay's gutter, in width and
+ * height: for a picture, a map or a wide table. The header, the close button,
+ * Escape and the backdrop work as in every other size.
+ */
+export const Full: Story = {
+  render: () => <FullDemo />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open full-size dialog' }));
+    const dialog = await screen.findByRole('dialog');
+    const panel = dialog.parentElement as HTMLElement;
+    const overlay = panel.parentElement as HTMLElement;
+    // The panel fills the overlay less its padding (the `p-4` gutter) on each
+    // side. Layout sizes, not bounding boxes: the test runner may scale the frame.
+    const pad = Number.parseFloat(getComputedStyle(overlay).paddingLeft);
+    await expect(Math.abs(panel.offsetWidth - (overlay.clientWidth - 2 * pad))).toBeLessThan(2);
+    await expect(Math.abs(panel.offsetHeight - (overlay.clientHeight - 2 * pad))).toBeLessThan(2);
+    // Wide content scrolls inside the panel, not the page.
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+    await userEvent.keyboard('{Escape}');
+    await expect(screen.queryByRole('dialog')).toBeNull();
+  },
 };
 
 const NonDismissableDemo = () => {

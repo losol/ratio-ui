@@ -24,7 +24,8 @@ export interface AlertDialogProps {
   title: string;
   children: ReactNode;
   variant?: AlertDialogVariant;
-  size?: DialogSize;
+  /** Width of the panel. An alert is short, so `full` is not offered. */
+  size?: Exclude<DialogSize, 'full'>;
   testId?: string;
 
   primaryActionLabel: string;
