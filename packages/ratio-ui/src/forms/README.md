@@ -19,6 +19,7 @@ Each control folder with an `index.ts` is also its own entry,
 | Entry | Exports |
 | --- | --- |
 | `forms/Autocomplete` | `AutoComplete`, plus the parts to compose one: `Input`, `Label`, `ListBox`, `ListBoxItem`, `SearchField`, `TextField` (the last two straight from React Aria) |
+| `forms/ChoiceGroup` | `ChoiceGroup` (beta), with its parts as statics: `ChoiceGroup.Item`, `ChoiceGroup.ItemLabel` and so on |
 | `forms/Counter` | `Counter` |
 | `forms/FileUpload` | `FileUpload` |
 | `forms/Input` | `PhoneInput` only. `Input`, `TextField` and `Checkbox` come from `forms` |
