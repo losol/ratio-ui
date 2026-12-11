@@ -39,6 +39,25 @@ describe('Progress components render their value on the server', () => {
     expect(html).toContain(`--progress-circumference:${C}`);
   });
 
+  it('ProgressRing with a threshold mark', () => {
+    const html = renderToStaticMarkup(
+      <ProgressRing
+        value={4}
+        max={5}
+        size={120}
+        strokeWidth={8}
+        thresholds={[{ from: 0.8, color: 'success', mark: true }]}
+        valueText="4 of 5 correct"
+      />,
+    );
+    // The ring gives up 3px of radius to the mark's overhang.
+    const C = 2 * Math.PI * 53;
+    expect(html).toContain(`stroke-dashoffset="${C - 0.8 * C}"`);
+    expect(html).toContain('stroke="var(--color-success-600)"');
+    expect(html).toContain('data-threshold-mark="0.8"');
+    expect(html).toContain('aria-valuetext="4 of 5 correct"');
+  });
+
   it('Meter', () => {
     const html = renderToStaticMarkup(<Meter value={3} max={4} aria-label="Seats" />);
     expect(html).toContain('ratio-meter-fill');

@@ -22,3 +22,35 @@ export function resolveColor(color: ProgressColor): string {
 export function progressFraction(value: number, max: number): number {
   return max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0;
 }
+
+export interface ProgressRingThreshold {
+  /** Fraction of `max` (0–1) where this threshold starts: `0.8` is 80 %. */
+  from: number;
+  /**
+   * The fill's colour from there on. Leave it out for a threshold that only
+   * draws its `mark`.
+   */
+  color?: ProgressColor;
+  /** Draw a tick across the ring where the threshold starts: a pass mark, a goal. */
+  mark?: boolean;
+}
+
+/**
+ * The colour for a fraction: that of the threshold with the highest `from`
+ * at or below it, among those that set one, else the base colour.
+ */
+export function thresholdColor(
+  fraction: number,
+  color: ProgressColor,
+  thresholds: ProgressRingThreshold[] = [],
+): ProgressColor {
+  let current = color;
+  let best = -Infinity;
+  for (const t of thresholds) {
+    if (t.color !== undefined && t.from <= fraction && t.from >= best) {
+      best = t.from;
+      current = t.color;
+    }
+  }
+  return current;
+}

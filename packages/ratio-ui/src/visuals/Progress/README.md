@@ -21,13 +21,35 @@ import { ProgressRing } from '@eventuras/ratio-ui/visuals/Progress';
 |------|------|---------|-------------|
 | `value` | `number` | — | Current value |
 | `max` | `number` | `100` | Maximum value |
-| `color` | `ProgressColor` | `'primary'` | Semantic name or CSS color value |
+| `color` | `ProgressColor` | `'primary'` | Semantic name or CSS color value. The fill's colour until a threshold takes over |
+| `thresholds` | `ProgressRingThreshold[]` | — | Points where the fill changes colour (`color`) or the ring gets a tick (`mark`). Beta |
+| `valueText` | `string` | — | What a screen reader says instead of the bare number. Beta |
 | `size` | `number` | `120` | Outer diameter in px |
 | `strokeWidth` | `number` | `8` | Arc thickness in px |
 | `roundCaps` | `boolean` | `false` | Round the arc ends |
 | `label` | `string` | — | Accessible name (falls back to `"{value} of {max}"`) |
 | `children` | `ReactNode` | — | Content centered in the ring |
 | `className` | `string` | — | Additional classes on wrapper |
+
+#### Thresholds
+
+A threshold is a point on the ring, given as a fraction of `max`. With a `color` it recolours the fill once the value reaches it; the threshold with the highest `from` at or below the current fraction wins. With `mark` it draws a tick there, reached or not. One threshold can do both, which is a score against a pass mark:
+
+```tsx
+<ProgressRing
+  value={4}
+  max={5}
+  color="neutral"
+  thresholds={[{ from: 0.8, color: 'success', mark: true }]}
+  label="Result"
+  valueText="4 of 5 correct, passed"
+>
+  <span className="text-2xl font-bold">4 of 5</span>
+  <span className="text-xs text-(--text-muted)">Passed</span>
+</ProgressRing>
+```
+
+Colour alone tells some readers nothing. Say the outcome in the ring's content and in `valueText` too.
 
 ### ProgressBar
 
@@ -76,7 +98,7 @@ color="var(--my-custom-color)"
 
 ## Accessibility
 
-- `ProgressRing` uses `role="meter"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`.
+- `ProgressRing` uses `role="meter"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`, plus `aria-valuetext` from `valueText`.
 - `ProgressBar` uses `role="progressbar"` with the same aria attributes.
 - Ring content (`children`) is visible to screen readers. Make sure it reads well as plain text.
 
