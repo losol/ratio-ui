@@ -1,5 +1,110 @@
 # @eventuras/ratio-ui
 
+## 2.44.0
+
+### Minor Changes
+
+- 5107f9c: `Callout` (beta) is a new component in `@eventuras/ratio-ui/core/Callout`: a few lines set apart from the text around them, with a coloured edge, an icon and a label. Its `type` is one of GitHub's five alert types (`note`, `tip`, `important`, `warning`, `caution`) and picks the colour, the icon and the title.
+  
+  ```tsx
+  <Callout type="tip">Arrow keys move between the answers.</Callout>
+  <Callout type="note">
+    <Callout.Title as="h3">Remember</Callout.Title>
+    A mean is pulled by its extremes; a median is not.
+  </Callout>
+  ```
+  
+  The title is the type's label, and `labels` translates the five (each falls back to English). A `Callout.Title` among the children replaces it with one of your own, which can hold a link or a badge, and its `as` makes it a heading. `icon` replaces the icon, and `size` and the spacing props are `Panel`'s.
+  
+  It is `Panel` with the choices made (a flush edge, a transparent surface, no live-region role), and it is a Server Component. For a footer with actions, a disclosure or a filled surface, compose `Panel` itself.
+- ab6f0ab: `ChoiceGroup` (beta) is a new form field in `@eventuras/ratio-ui/forms`: a question answered by picking tiles, one of them (`selectionMode="single"`, radios) or any number (`"multiple"`, checkboxes). It is built on React Aria's `RadioGroup` and `CheckboxGroup`, so it has their keyboard handling and takes `name`, `value`, `onChange`, `isRequired`, `isInvalid` and `isReadOnly`.
+  
+  You put it together from parts. The group takes `ChoiceGroup.Label`, `ChoiceGroup.Description`, `ChoiceGroup.ErrorMessage` and the items, and is a grid, so `className="sm:grid-cols-2"` sets its columns. An item takes `ChoiceGroup.Indicator`, `ChoiceGroup.ItemLabel`, `ChoiceGroup.ItemDescription`, `ChoiceGroup.ItemMeta` (a price, a count) and `ChoiceGroup.ItemStatus`, or any other content. `ItemLabel` names the item, and the other parts are read as its description.
+  
+  A picked item keeps the reading colour for its text. Its frame and indicator take the primary, and a tone of the primary lies under it: the new `--choice-selected-bg` token, which a theme can set (tabula makes it deeper). The frame and corner are the `--choice-*` tokens that `RadioGroup` and `ToggleButton` tiles use.
+  
+  An item's `status` (`info`, `success`, `warning`, `error`) is a verdict that shows whether the item is picked or not. It frames the item in the status colour, and a picked item takes the status tone and a filled indicator. With `isReadOnly` that draws a reviewed answer: right, wrong, and the one that was missed. It also draws the leading option of a poll or a time slot that is nearly full. Say the status in words in `ChoiceGroup.ItemStatus`.
+  
+  ```tsx
+  <ChoiceGroup name="delivery" defaultValue="post">
+    <ChoiceGroup.Label>Delivery</ChoiceGroup.Label>
+    <ChoiceGroup.Item value="post">
+      <ChoiceGroup.Indicator />
+      <ChoiceGroup.ItemLabel>By post</ChoiceGroup.ItemLabel>
+      <ChoiceGroup.ItemDescription>3 to 5 working days</ChoiceGroup.ItemDescription>
+      <ChoiceGroup.ItemMeta>59 kr</ChoiceGroup.ItemMeta>
+    </ChoiceGroup.Item>
+    <ChoiceGroup.Item value="pickup">
+      <ChoiceGroup.Indicator />
+      <ChoiceGroup.ItemLabel>Pick up</ChoiceGroup.ItemLabel>
+      <ChoiceGroup.ItemMeta>Free</ChoiceGroup.ItemMeta>
+    </ChoiceGroup.Item>
+  </ChoiceGroup>
+  ```
+  
+  `RadioGroup` and `ToggleButtonGroup` are unchanged.
+- 5fa70c8: `shake` is a new effect in `@eventuras/ratio-ui/fx` (beta): the element it is played on goes side to side, less each time, and comes to rest, as a head says no.
+  
+  ```tsx
+  import { play, shake } from '@eventuras/ratio-ui/fx';
+  
+  play(shake, { origin: field });
+  play(shake, { origin: field, distance: 10, turns: 2 });
+  ```
+  
+  It takes `distance` (px to each side, 6 by default, at most 16) and `turns` (3 by default, at most 5). It draws nothing, so it makes no canvas, and it needs an element as `origin`. Like every effect it follows the motion rules: under `prefers-reduced-motion` the element gets the still ring instead, and inside `data-motion="none"` nothing happens.
+  
+  A shake tells a reader who sees it move, and no one else. Say it in words too: an error message, `isInvalid` on the field, a live region.
+  
+  In the model, `@eventuras/ratio-ui-core/fx` gains the effect kind `FxNudge` and its `FxNudgePlan`, and `FxEffect` now includes it. A renderer of your own that switches on `effect.kind` needs a branch for `'nudge'`.
+- 9f551c8: `Panel` and `Callout` pass other HTML attributes to their root element, so `id`, `data-*`, `aria-*` and event handlers reach the DOM, and both take a `ref`. For `Panel` the root is the `<section>` (or `as`), the `<a>` with `href`, or the `<details>` when `collapsible`.
+  
+  `Panel`'s `testId` is deprecated: pass `data-testid`. It still works until the next major.
+- 0cf2a31: `ProgressRing` takes its accessible name through the native `aria-label`, or `aria-labelledby` to point at a visible element that names it, as `Meter` does. The `label` prop still works but is deprecated and will be removed in 3.0; replace it with `aria-label`:
+  
+  ```diff
+  - <ProgressRing value={4} max={5} label="Result" />
+  + <ProgressRing value={4} max={5} aria-label="Result" />
+  ```
+  
+  `aria-labelledby` wins over `aria-label`, and `aria-label` over `label`. With none of them the ring is still named "{value} of {max}". `ProgressBar` is unchanged: its `label` is visible text.
+- 1401b8e: `ProgressRing` takes `thresholds` and `valueText` (both beta), so it can show a score against a pass mark.
+  
+  A threshold is a point on the ring, given as a fraction of `max`. With a `color` it recolours the fill once the value reaches it; the threshold with the highest `from` at or below the current fraction wins, as on `Meter`. With `mark` it draws a tick across the ring there, whether or not the value has reached it. One threshold can do both:
+  
+  ```tsx
+  <ProgressRing
+    value={4}
+    max={5}
+    color="neutral"
+    thresholds={[{ from: 0.8, color: 'success', mark: true }]}
+    label="Result"
+    valueText="4 of 5 correct, passed"
+  >
+    <span className="text-2xl font-bold">4 of 5</span>
+    <span className="text-xs text-(--text-muted)">Passed</span>
+  </ProgressRing>
+  ```
+  
+  `valueText` is what a screen reader says instead of the bare number (`aria-valuetext`). Colour alone tells some readers nothing, so say the outcome there and in the ring's content.
+  
+  A ring with a mark is drawn 3px smaller in radius, so the tick can reach past both of its edges. Rings without `thresholds` are unchanged. The `ProgressRingProps`, `ProgressRingThreshold` and `ProgressColor` types are now exported from `@eventuras/ratio-ui/visuals/Progress`.
+- 9fe047e: A `Stamp` can land, and it keeps its slant while it does.
+  
+  - **`animate-land`** is a new animation utility: the element comes down from large and faint, past its size and back, with a small twist. It runs once, and it stands still under `prefers-reduced-motion` without `motion-reduce:animate-none`. Put it on a stamp that appears: `<Stamp tone="success" className="animate-land">Passed</Stamp>`.
+  - **The slant is now the CSS `rotate` property**, not a `transform`. An animation or a utility that sets `transform` (`animate-pop`, `animate-land`, one of your own) used to replace the slant while it ran, so the stamp straightened and snapped back. Now it adds to it.
+  
+  If you cancelled or changed a stamp's slant by overriding `transform` on it, use the `tilt` prop, the `--stamp-tilt` token or the `rotate` property instead. A Tailwind `rotate-*` utility on a stamp now sets its slant, where it used to add to it.
+
+### Patch Changes
+
+- d9c01c4: `ProgressBar` and `ProgressRing` respect reduced motion. When the reader's system asks for it (`prefers-reduced-motion: reduce`), the fill no longer animates in on mount and no longer slides when the value changes: it shows the value at once, as `Meter` already did. The transitions moved from an inline `style` into the component CSS (`.ratio-progress-bar-fill`, `.ratio-progress-ring-fill`), with the same durations and easing.
+- 0a43016: `ProgressRing` and `ProgressBar` take their colours from the theme. The named colours now resolve to the tokens themes set: `primary` to `--primary`, `success`, `warning`, `error` and `info` to `--color-success` and its siblings, and `neutral` to `--text-subtle`, as `Meter`'s tones do. The tracks use `--border-1` instead of a fixed light grey, so they no longer show near white in a dark theme.
+  
+  Named colours and the tracks therefore change shade, in every theme, to match the rest of the theme. A raw CSS value passed as `color` (`#188097`, `var(--my-colour)`) is passed through unchanged.
+- Updated dependencies [5fa70c8]
+  - @eventuras/ratio-ui-core@0.11.0
+
 ## 2.43.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @eventuras/ratio-ui-native
 
+## 0.4.5
+
+### Patch Changes
+
+- Updated dependencies [5fa70c8]
+  - @eventuras/ratio-ui-core@0.11.0
+
 ## 0.4.4
 
 ### Patch Changes
