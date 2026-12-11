@@ -65,15 +65,15 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         }}
       >
         <div
-          // Grows from 0 on mount with a CSS animation (Progress.css), so
-          // this renders on the server with no client code.
+          // Grows from 0 on mount with a CSS animation and runs later
+          // changes through a CSS transition (Progress.css), so this renders
+          // on the server with no client code, and reduced motion stops both.
           className="ratio-progress-bar-fill"
           style={{
             width: widthPct,
             height: '100%',
             borderRadius: height / 2,
             background: `linear-gradient(90deg, ${resolvedColor}, color-mix(in srgb, ${resolvedColor} 80%, transparent))`,
-            transition: 'width 1s cubic-bezier(0.4, 0, 0.2, 1)',
           }}
         />
       </div>
