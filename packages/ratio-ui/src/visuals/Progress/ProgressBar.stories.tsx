@@ -23,7 +23,7 @@ export const Default: Story = {
   args: {
     value: 52,
     max: 70,
-    color: '#188097',
+    color: 'primary',
     label: 'Your score',
   },
   // The visible label names the bar.
@@ -37,7 +37,7 @@ export const Tall: Story = {
   args: {
     value: 80,
     max: 100,
-    color: 'var(--color-success-600, #16a34a)',
+    color: 'success',
     height: 14,
     label: 'Progress',
   },
@@ -62,7 +62,7 @@ export const Full: Story = {
   args: {
     value: 100,
     max: 100,
-    color: 'var(--color-success-600, #16a34a)',
+    color: 'success',
     label: 'Complete',
   },
 };

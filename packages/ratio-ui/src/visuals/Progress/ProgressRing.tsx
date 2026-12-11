@@ -90,7 +90,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--color-neutral-100, #e5e7eb)"
+          stroke="var(--border-1)"
           strokeWidth={strokeWidth}
         />
         <circle
