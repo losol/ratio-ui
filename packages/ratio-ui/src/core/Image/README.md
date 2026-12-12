@@ -21,6 +21,7 @@ import { Image } from '@eventuras/ratio-ui/core/Image';
 | `loading` | `lazy` (default) or `eager`. |
 | `renderer`, `rendererProps` | A component that draws the picture, and extra props for it, such as `sizes`. |
 | `imgClassName`, `figureClassName`, `wrapperClassName`, `figCaptionClassName` | Classes for each part. |
+| `srcDark` | A version of the picture for a dark theme. `@beta` |
 | `surface` | What shows through transparent parts: `transparent` (default) or `light`. |
 | `expandable` | Lets the reader open the picture full size. `@beta` |
 | `labels` | Built-in text for `expandable`. Each entry falls back to English. |
@@ -37,6 +38,30 @@ same `--image-stage-bg` as the expanded view:
 ```
 
 An `imgClassName` with a background of its own wins over the surface.
+
+## A version for dark themes
+
+A diagram drawn with dark lines for a light page can come with a second file
+drawn with light lines. `srcDark` shows it instead of `src` while the theme is
+dark:
+
+```tsx
+<Image src="/flow.svg" srcDark="/flow-dark.svg" alt="From symptom to diagnosis" width={660} height={150} />
+```
+
+- The swap is CSS, with no JavaScript. It follows ratio-ui's dark themes
+  (`data-theme="dark"`, or `data-color-scheme="dark"` for a named theme), not
+  the operating system on its own, so it agrees with the rest of the page.
+- Both files are rendered and one is hidden. A lazy picture (the default)
+  fetches only the one shown; an eager one, or next/image's `priority`,
+  fetches both.
+- Both take the same `alt`, `width` and `height`.
+- `surface="light"` applies to `src` only. The dark version is drawn for a
+  dark page and keeps it.
+- With `expandable`, the view swaps the same way, and drops its light stage
+  behind the dark version. A larger `expandable.src` has its own
+  `expandable.srcDark`; without one, the view shows the larger light file in
+  both themes.
 
 ## Expandable pictures
 

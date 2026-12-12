@@ -34,6 +34,11 @@ export type ImageSurface = 'transparent' | 'light';
 export interface ImageExpandOptions {
   /** A larger or original file to show when expanded. Defaults to `src`. */
   src?: string;
+  /**
+   * The dark-theme version of `src` here. Without `src` here, the view uses
+   * the picture's own `srcDark`; with it, only this one.
+   */
+  srcDark?: string;
   /** Intrinsic size of the expanded file, to reserve its space while it loads. */
   width?: number;
   height?: number;
@@ -59,6 +64,15 @@ export interface ImageLabels {
 export interface ImageProps {
   /** URL for the image */
   src: string;
+  /**
+   * A version of the picture for a dark theme, such as a diagram drawn with
+   * light lines. It replaces `src` while the theme is dark (`data-theme` or
+   * `data-color-scheme`), in CSS, with no JavaScript. It takes the same
+   * `alt`, `width` and `height`. Both are rendered and one is hidden, so a
+   * lazy picture fetches only the one shown; an eager one fetches both.
+   * @beta
+   */
+  srcDark?: string;
   /** Accessible alt text */
   alt?: string;
   /** Optional caption text */
@@ -116,6 +130,7 @@ const NativeImg = ({ loading, ...rest }: ImageRendererProps) => (
  * - as="figure": wraps in <figure>.
  * - caption: always wraps in <figure> with <figcaption>.
  * - surface="light": a light neutral behind a transparent picture.
+ * - srcDark: a version for a dark theme, swapped in CSS.
  * - expandable: the picture (not the caption) becomes a button that opens it
  *   full size. Without it the output is plain markup and ships no JavaScript.
  * @see ImageProps
@@ -126,21 +141,40 @@ export function Image(props: Readonly<ImageProps>) {
   const Img = props.renderer ?? NativeImg;
 
   // common image props
+  const baseClassName = props.imgClassName ?? 'h-auto max-w-full rounded';
   const imgProps: ImageRendererProps = {
     src: props.src,
     alt: props.alt ?? '',
     width: props.width,
     height: props.height,
-    className: surfaced(props.imgClassName ?? 'h-auto max-w-full rounded', props.surface),
+    className: surfaced(baseClassName, props.surface),
     loading: props.loading,
     ...props.rendererProps,
   };
 
-  // the picture itself; expandable wraps it in a button, outside the caption
-  const rendered = <Img {...imgProps} />;
+  // the picture itself; expandable wraps it in a button, outside the caption.
+  // With a dark version, both render and CSS hides the one the theme does not
+  // use (`!`, to win over a parent that sets the display of its pictures).
+  // The dark version takes no light surface: it is drawn for a dark page.
+  const rendered = props.srcDark ? (
+    <>
+      <Img {...imgProps} className={cn(imgProps.className, 'dark:hidden!')} />
+      <Img
+        {...imgProps}
+        src={props.srcDark}
+        className={cn(
+          (props.rendererProps?.className as string | undefined) ?? baseClassName,
+          'not-dark:hidden!',
+        )}
+      />
+    </>
+  ) : (
+    <Img {...imgProps} />
+  );
   const picture = props.expandable ? (
     <ImageExpander
       src={props.src}
+      srcDark={props.srcDark}
       alt={props.alt ?? ''}
       width={props.width}
       height={props.height}

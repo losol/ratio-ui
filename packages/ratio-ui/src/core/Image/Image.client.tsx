@@ -25,6 +25,7 @@ export interface ImageExpanderProps {
   /** The rendered thumbnail. */
   children: ReactNode;
   src: string;
+  srcDark?: string;
   alt: string;
   width?: number;
   height?: number;
@@ -35,6 +36,7 @@ export interface ImageExpanderProps {
 export function ImageExpander({
   children,
   src,
+  srcDark,
   alt,
   width,
   height,
@@ -49,9 +51,15 @@ export function ImageExpander({
   const name = alt ? `${expand}: ${alt}` : expand;
 
   // A larger file has its own size; the thumbnail's size only fits `src`.
+  // A larger file only has the dark version given with it.
   const full = options?.src
-    ? { src: options.src, width: options.width, height: options.height }
-    : { src, width: options?.width ?? width, height: options?.height ?? height };
+    ? { src: options.src, srcDark: options.srcDark, width: options.width, height: options.height }
+    : {
+        src,
+        srcDark: options?.srcDark ?? srcDark,
+        width: options?.width ?? width,
+        height: options?.height ?? height,
+      };
 
   return (
     <>
@@ -90,6 +98,7 @@ export function ImageExpander({
             isOpen={isOpen}
             onClose={() => setOpen(false)}
             src={full.src}
+            srcDark={full.srcDark}
             width={full.width}
             height={full.height}
             alt={alt}

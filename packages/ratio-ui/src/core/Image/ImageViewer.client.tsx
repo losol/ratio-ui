@@ -20,6 +20,8 @@ export interface ImageViewerProps {
   onClose: () => void;
   /** The file to show, with its intrinsic size when known. */
   src: string;
+  /** The file to show instead while the theme is dark. */
+  srcDark?: string;
   width?: number;
   height?: number;
   alt: string;
@@ -31,6 +33,7 @@ export default function ImageViewer({
   isOpen,
   onClose,
   src,
+  srcDark,
   width,
   height,
   alt,
@@ -47,6 +50,14 @@ export default function ImageViewer({
 
   const expand = labels?.expand ?? 'Enlarge image';
 
+  // One file, or a light and a dark one with CSS hiding the other theme's.
+  const files = srcDark
+    ? [
+        { src, theme: 'light', hide: 'dark:hidden!' },
+        { src: srcDark, theme: 'dark', hide: 'not-dark:hidden!' },
+      ]
+    : [{ src, theme: undefined, hide: undefined }];
+
   return (
     <Dialog
       isOpen={isOpen}
@@ -62,17 +73,23 @@ export default function ImageViewer({
               ? (labels?.fitToScreen ?? 'Fit to screen')
               : (labels?.actualSize ?? 'Actual size')}
           </Button>
-          {showOriginalLink !== false && (
-            <a
-              href={src}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-(--text) underline underline-offset-2"
-            >
-              {labels?.openOriginal ?? 'Open the image in a new tab'}
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </a>
-          )}
+          {showOriginalLink !== false &&
+            files.map((file) => (
+              <a
+                key={file.src}
+                href={file.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-image-theme={file.theme}
+                className={cn(
+                  'inline-flex items-center gap-1 text-sm text-(--text) underline underline-offset-2',
+                  file.hide,
+                )}
+              >
+                {labels?.openOriginal ?? 'Open the image in a new tab'}
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            ))}
         </div>
       </Dialog.Header>
       {/* The stage: a light neutral in every theme, so a transparent PNG
@@ -80,7 +97,13 @@ export default function ImageViewer({
           at actual size it keeps the file's pixels and the stage pans both
           ways, by pointer, touch or arrow keys (it takes focus then). No
           `touch-action`, so pinch zoom works on a phone. */}
-      <Dialog.Content className="flex bg-(--image-stage-bg) p-0 md:p-0 overflow-hidden">
+      <Dialog.Content
+        className={cn(
+          'flex bg-(--image-stage-bg) p-0 md:p-0 overflow-hidden',
+          // A dark version is drawn for a dark page: no light stage behind it.
+          srcDark && 'dark:bg-transparent',
+        )}
+      >
         <div
           data-image-stage=""
           // Focusable only when it scrolls, so a keyboard can pan it.
@@ -95,19 +118,26 @@ export default function ImageViewer({
         >
           {/* A plain <img> with the file itself: a renderer such as
               next/image would scale or optimise it. */}
-          <img
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            decoding="async"
-            data-image-view={actualSize ? 'actual' : 'fit'}
-            className={
-              actualSize
-                ? 'm-auto block h-auto w-auto max-h-none max-w-none'
-                : 'block h-full w-full object-contain'
-            }
-          />
+          {files.map((file) => (
+            <img
+              key={file.src}
+              src={file.src}
+              alt={alt}
+              width={width}
+              height={height}
+              decoding="async"
+              // Lazy, so the browser skips the file the theme hides.
+              loading={srcDark ? 'lazy' : undefined}
+              data-image-view={actualSize ? 'actual' : 'fit'}
+              data-image-theme={file.theme}
+              className={cn(
+                actualSize
+                  ? 'm-auto block h-auto w-auto max-h-none max-w-none'
+                  : 'block h-full w-full object-contain',
+                file.hide,
+              )}
+            />
+          ))}
         </div>
       </Dialog.Content>
     </Dialog>
