@@ -334,3 +334,76 @@ export const Surface: Story = {
     await expect(getComputedStyle(light).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   },
 };
+
+// ————————————————————————————————————————————————————————————————
+// Dark version: a diagram drawn twice, for a light and a dark page
+// ————————————————————————————————————————————————————————————————
+const flowDiagram = (ink: string) => {
+  const box = (x: number, label: string) =>
+    `<rect x="${x}" y="40" width="150" height="70" rx="10" fill="none" stroke="${ink}" stroke-width="3"/>` +
+    `<text x="${x + 75}" y="82" font-family="sans-serif" font-size="20" text-anchor="middle" fill="${ink}">${label}</text>`;
+  const arrow = (x: number) =>
+    `<path d="M${x} 75 h50 m-12 -8 l12 8 l-12 8" fill="none" stroke="${ink}" stroke-width="3"/>`;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="660" height="150" viewBox="0 0 660 150">` +
+    box(10, 'Symptom') +
+    arrow(170) +
+    box(240, 'ECG') +
+    arrow(400) +
+    box(470, 'Diagnosis') +
+    `</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+const diagramLight = flowDiagram('#1f2933');
+const diagramDark = flowDiagram('#e4e7eb');
+
+// Switches every theme scope on the page: the root, and the story's wrapper.
+const setScheme = (scheme: 'light' | 'dark') => {
+  for (const scope of document.querySelectorAll('[data-theme]')) {
+    scope.setAttribute('data-theme', scheme);
+    scope.removeAttribute('data-color-scheme');
+  }
+};
+
+export const DarkVersion: Story = {
+  args: {
+    src: diagramLight,
+    srcDark: diagramDark,
+    alt: 'From symptom to ECG to diagnosis',
+    width: 660,
+    height: 150,
+    caption: 'One diagram, drawn for a light and a dark page',
+    expandable: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Which versions the page shows: 'light', 'dark' or both.
+    const shown = () =>
+      [...canvasElement.querySelectorAll('img')]
+        .filter((img) => getComputedStyle(img).display !== 'none')
+        .map((img) => (img.getAttribute('src') === diagramDark ? 'dark' : 'light'));
+
+    try {
+      setScheme('dark');
+      await waitFor(() => expect(shown()).toEqual(['dark']));
+      setScheme('light');
+      await waitFor(() => expect(shown()).toEqual(['light']));
+
+      // The expanded view swaps the same way, and drops the light stage.
+      setScheme('dark');
+      await userEvent.click(canvas.getByRole('button', { name: /^Enlarge image/ }));
+      const dialog = await screen.findByRole('dialog', {
+        name: 'From symptom to ECG to diagnosis',
+      });
+      const view = within(dialog).getByRole('img', { name: 'From symptom to ECG to diagnosis' });
+      await expect(view).toHaveAttribute('src', diagramDark);
+      await expect(within(dialog).getByRole('link')).toHaveAttribute('href', diagramDark);
+      const stage = dialog.querySelector('[data-image-stage]')?.parentElement as HTMLElement;
+      await expect(getComputedStyle(stage).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    } finally {
+      setScheme('dark');
+    }
+  },
+};

@@ -50,6 +50,37 @@ describe('Image surface', () => {
   });
 });
 
+describe('Image with a dark version', () => {
+  it('renders both, each hidden in the other theme', () => {
+    const html = renderToStaticMarkup(<Image src="/light.svg" srcDark="/dark.svg" alt="Flow" />);
+    expect(html).toContain(
+      'src="/light.svg" alt="Flow" class="h-auto max-w-full rounded dark:hidden!"',
+    );
+    expect(html).toContain(
+      'src="/dark.svg" alt="Flow" class="h-auto max-w-full rounded not-dark:hidden!"',
+    );
+  });
+
+  it('keeps the light surface off the dark version', () => {
+    const html = renderToStaticMarkup(
+      <Image src="/light.svg" srcDark="/dark.svg" alt="Flow" surface="light" />,
+    );
+    expect(html).toContain('class="bg-(--image-stage-bg) h-auto max-w-full rounded dark:hidden!"');
+    expect(html).toContain('class="h-auto max-w-full rounded not-dark:hidden!"');
+  });
+
+  it('hands the dark version to the expanded view as plain data', () => {
+    const element = Image({
+      src: '/light.svg',
+      srcDark: '/dark.svg',
+      alt: 'Flow',
+      expandable: true,
+    }) as ReactElement<Record<string, unknown>>;
+    expect(element.type).toBe(ImageExpander);
+    expect(element.props.srcDark).toBe('/dark.svg');
+  });
+});
+
 describe('Image with expandable', () => {
   afterEach(cleanup);
 
