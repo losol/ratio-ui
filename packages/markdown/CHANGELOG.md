@@ -1,5 +1,11 @@
 # @eventuras/markdown
 
+## 0.17.0
+
+### Minor Changes
+
+- ba8ef93: GitHub alerts (`> [!NOTE]` and the other four) are now drawn by ratio-ui's `Callout`. They look the same, and `MarkdownContent`, `createCalloutComponents` and `CalloutLabels` work as before. The package now needs `@eventuras/ratio-ui` 2.44.0 or later.
+
 ## 0.16.3
 
 ### Patch Changes

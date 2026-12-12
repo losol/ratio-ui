@@ -1,5 +1,37 @@
 # @eventuras/ratio-ui
 
+## 2.45.0
+
+### Minor Changes
+
+- c156bc2: `Dialog` takes `size="full"`: the panel fills the screen less the overlay's gutter (`p-4`), in width and in height, instead of stopping at `xl`'s 896 px and 84 % of the screen height. Use it for a picture, a map or a wide table: `Dialog.Content` gets a definite height to fit them into, and scrolls as before when its content is larger. The header, the close button, focus, Escape and the backdrop work as in the other sizes, and the other sizes are unchanged.
+  
+  `AlertDialog` does not take `full`: its `size` is now typed as `'sm' | 'md' | 'lg' | 'xl'`, since an alert never needs the whole screen.
+- 9beb922: `Image` takes `expandable`, so a reader can open a picture as large as the screen allows. It suits a picture too fine to read in the text column, such as an ECG strip or an X-ray. The picture becomes a button named after its `alt` text, with an "Enlarge image" hint. Pressing it opens the file in a full-size `Dialog`, fitted to the screen, with a toggle to the file's actual size, which pans both ways. A link opens the file in a new tab.
+  
+  ```tsx
+  <Image src={url} alt="ECG, lead II" width={720} height={180} expandable />
+  <Image src={thumb} alt="Chest X-ray" expandable={{ src: original, width: 3000, height: 2400, showOriginalLink: false }} />
+  ```
+  
+  `labels` translates the built-in text (`expand`, `close`, `openOriginal`, `actualSize`, `fitToScreen`). A caption stays outside the button.
+  
+  `Image` still renders in a server component, and the thumbnail still goes through the renderer, so `@eventuras/ratio-ui-next`'s `Image` takes the prop as it is. The full-size view is a plain `<img>` with the file itself. Without `expandable` the markup is unchanged. The dialog's code downloads only when a reader is about to open a picture; a page that only imports `Image` gets about 2 kB (gzip) of client code for the button.
+- 1645f7c: `Image` takes `srcDark`: a version of the picture for a dark theme, such as a diagram drawn with light lines. It replaces `src` while the theme is dark, in CSS with no JavaScript, and follows ratio-ui's dark themes rather than the operating system alone. A lazy picture fetches only the version shown. The expanded view of an `expandable` picture swaps the same way, and `expandable.srcDark` goes with a larger `expandable.src`.
+  
+  ```tsx
+  <Image src="/flow.svg" srcDark="/flow-dark.svg" alt="From symptom to diagnosis" width={660} height={150} expandable />
+  ```
+- 515d357: `Image` takes `surface`. `surface="light"` puts a light neutral behind the picture in every theme, so a transparent picture with dark lines, such as an ECG strip or a diagram, stays readable in a dark theme. It is the same `--image-stage-bg` the expanded view uses, so a theme can adjust both at once. The default, `transparent`, renders as before.
+  
+  ```tsx
+  <Image src="/ecg.png" alt="ECG, lead II" width={720} height={180} surface="light" expandable />
+  ```
+
+### Patch Changes
+
+- a68ade3: A status icon in `Panel.Header` (and so in `Callout`) takes the status text colour, the colour of a filled panel's text, instead of the solid colour of the stripe. The yellow warning icon was under 3:1 against a light page, and the green success icon under 3:1 on a filled panel in tabula's dark theme; every status icon is now at least 4.9:1 in all the built-in themes. A `neutral` panel keeps its grey icon. The colour is the new `--panel-icon` variable, which a class on the panel can set.
+
 ## 2.44.0
 
 ### Minor Changes
