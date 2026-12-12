@@ -18,24 +18,36 @@ import {
 import { cn } from '../../utils/cn';
 import { OverlayCloseButton } from '../overlay-chrome';
 
-export type DialogSize = 'sm' | 'md' | 'lg' | 'xl';
+/**
+ * Size of the dialog panel. `sm` to `xl` cap the width and grow with the
+ * content up to 84% of the screen height. `full` fills the screen less the
+ * overlay's gutter, in both directions: for a picture, a map or a wide table.
+ */
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
-// Tailwind max-w utilities (28 / 32 / 42 / 56 rem). All four class
-// names are safelisted via `@source inline(...)` in
-// src/components.css because the lookup is dynamic — keep
-// that list in sync if you add sizes here.
+// Width and height per size. The fixed sizes are Tailwind max-w utilities
+// (28 / 32 / 42 / 56 rem) under 84dvh. `full` drops the width cap and takes
+// the height of the overlay's content box (`h-full`), so it fills the viewport
+// less the overlay's `p-4` gutter, whatever a theme makes of the spacing
+// scale, and its content has a definite height to fit a picture into. The class
+// names are safelisted via `@source inline(...)` in src/components.css
+// because the lookup is dynamic — keep that list in sync if you add sizes.
 const sizeClasses: Record<DialogSize, string> = {
-  sm: 'max-w-md',
-  md: 'max-w-lg',
-  lg: 'max-w-2xl',
-  xl: 'max-w-4xl',
+  sm: 'max-w-md max-h-[84dvh]',
+  md: 'max-w-lg max-h-[84dvh]',
+  lg: 'max-w-2xl max-h-[84dvh]',
+  xl: 'max-w-4xl max-h-[84dvh]',
+  full: 'max-w-none h-full',
 };
 
 export interface DialogProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
-  /** Max width of the dialog panel. Defaults to 'md' (~512px). */
+  /**
+   * Max width of the dialog panel. Defaults to 'md' (~512px). `full` fills
+   * the whole screen less a gutter, in width and height.
+   */
   size?: DialogSize;
   testId?: string;
   /** Sets `role="alertdialog"` for prompts that interrupt the user. */
@@ -74,7 +86,7 @@ export const DialogRoot = ({
   isKeyboardDismissDisabled = false,
   labels,
 }: Readonly<DialogProps>) => {
-  const panelWidth = sizeClasses[size ?? 'md'];
+  const panelSize = sizeClasses[size ?? 'md'];
   const closeLabel = labels?.close;
   const context = useMemo(() => ({ onClose, closeLabel }), [onClose, closeLabel]);
 
@@ -96,10 +108,10 @@ export const DialogRoot = ({
       <Modal
         className={cn(
           'w-full',
-          panelWidth,
+          panelSize,
           // Same shell as Drawer — surface, hairline, overlay radius/shadow —
           // anchored center instead of at an edge, sized by its content.
-          'flex max-h-[84dvh] flex-col overflow-hidden bg-surface text-left align-middle text-(--text)',
+          'flex flex-col overflow-hidden bg-surface text-left align-middle text-(--text)',
           'rounded-overlay border border-border-2 shadow-(--overlay-shadow)',
           // A dialog interrupts, so it arrives faster than a drawer: fade and
           // settle from a slight scale instead of sliding in from an edge.
