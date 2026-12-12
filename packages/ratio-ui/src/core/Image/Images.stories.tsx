@@ -304,3 +304,33 @@ export const ExpandableWithoutAlt: Story = {
     await userEvent.keyboard('{Escape}');
   },
 };
+
+// ————————————————————————————————————————————————————————————————
+// Surface: what shows through a transparent picture
+// ————————————————————————————————————————————————————————————————
+// The ECG has no background of its own. On the page (left) its dark lines
+// vanish in a dark theme; `surface="light"` (right) gives it a light neutral
+// in every theme, as the expanded view does.
+export const Surface: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-6">
+      <Image src={ecgSmall} alt="ECG on the page" width={360} height={90} caption="transparent" />
+      <Image
+        src={ecgSmall}
+        alt="ECG on a light surface"
+        width={360}
+        height={90}
+        caption='surface="light"'
+        surface="light"
+        expandable
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = canvas.getByRole('img', { name: 'ECG on the page' });
+    const light = canvas.getByRole('img', { name: 'ECG on a light surface' });
+    await expect(getComputedStyle(page).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(light).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  },
+};

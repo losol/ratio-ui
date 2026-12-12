@@ -21,8 +21,22 @@ import { Image } from '@eventuras/ratio-ui/core/Image';
 | `loading` | `lazy` (default) or `eager`. |
 | `renderer`, `rendererProps` | A component that draws the picture, and extra props for it, such as `sizes`. |
 | `imgClassName`, `figureClassName`, `wrapperClassName`, `figCaptionClassName` | Classes for each part. |
+| `surface` | What shows through transparent parts: `transparent` (default) or `light`. |
 | `expandable` | Lets the reader open the picture full size. `@beta` |
 | `labels` | Built-in text for `expandable`. Each entry falls back to English. |
+
+## Transparent pictures
+
+A picture with no background of its own shows the page through it. Dark lines
+on no background, as in many ECG strips and diagrams, vanish on a dark page.
+`surface="light"` puts a light neutral behind the picture in every theme, the
+same `--image-stage-bg` as the expanded view:
+
+```tsx
+<Image src="/ecg.png" alt="ECG, lead II" width={720} height={180} surface="light" />
+```
+
+An `imgClassName` with a background of its own wins over the surface.
 
 ## Expandable pictures
 

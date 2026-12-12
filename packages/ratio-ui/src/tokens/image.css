@@ -5,9 +5,10 @@
  */
 
 /*
- * Image tokens — the stage an expanded `Image` is shown on. A light neutral
- * in every theme, so a transparent PNG with dark lines (an ECG strip, a
- * diagram) stays readable in a dark theme too. Override per theme or scope.
+ * Image tokens — the stage an expanded `Image` is shown on, and the
+ * background of an `Image` with `surface="light"`. A light neutral in every
+ * theme, so a transparent PNG with dark lines (an ECG strip, a diagram) stays
+ * readable in a dark theme too. Override per theme or scope.
  */
 :root {
   --image-stage-bg: var(--color-neutral-100);
