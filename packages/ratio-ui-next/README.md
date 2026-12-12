@@ -40,6 +40,14 @@ export function Example() {
 }
 ```
 
+`Image` takes every prop of ratio-ui's `Image` and draws the picture with
+next/image. With `expandable`, the reader can open it full size; the full-size
+view shows the file itself, not an optimised copy:
+
+```tsx
+<Image src="/ecg.png" alt="ECG, lead II" width={720} height={180} expandable />
+```
+
 The package also exports both components from its root entry:
 
 ```tsx

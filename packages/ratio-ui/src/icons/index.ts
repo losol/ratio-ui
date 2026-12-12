@@ -23,6 +23,7 @@ export {
   GripVertical,
   // Search
   Search,
+  ZoomIn,
   // Navigation
   Link,
   ChevronDown,

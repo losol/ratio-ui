@@ -6,6 +6,7 @@ import { cleanup } from '@testing-library/react';
 
 import { Button } from '../src/core/Button';
 import { Callout } from '../src/core/Callout';
+import { Image } from '../src/core/Image';
 import { Panel } from '../src/core/Panel';
 import { Menu } from '../src/core/Menu';
 import { Navbar } from '../src/core/Navbar';
@@ -157,6 +158,20 @@ describe('Callout renders on the server', () => {
     expect(renderToStaticMarkup(<Callout labels={{ tip: 'Tips' }}>Text</Callout>)).toContain(
       'Note',
     );
+  });
+});
+
+describe('Image renders on the server', () => {
+  // With `expandable`, the picture is a client button, but the thumbnail and
+  // the caption are in the first HTML. The dialog is not, until it opens.
+  it('renders the thumbnail inside a named button, and the caption outside it', () => {
+    const html = renderToStaticMarkup(
+      <Image src="/boat.jpg" alt="A boat" caption="At the quay" expandable />,
+    );
+    expect(html).toMatch(/<button[^>]*aria-label="Enlarge image: A boat"/);
+    expect(html).toContain('src="/boat.jpg"');
+    expect(html).toMatch(/<\/button><figcaption/);
+    expect(html).not.toContain('role="dialog"');
   });
 });
 
