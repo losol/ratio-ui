@@ -2,7 +2,13 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
+// No 'use client': `Image` renders in a server component, with a renderer
+// such as next/image, which is a function and cannot cross into a client
+// component. With `expandable` it renders the thumbnail itself and hands it,
+// already rendered, to `ImageExpander` in `Image.client.tsx`, with plain data.
+
 import type { ComponentType } from 'react';
+import { ImageExpander } from './Image.client';
 
 /** Minimal contract for any renderer (e.g. next/image) */
 export interface ImageRendererProps {
@@ -12,6 +18,31 @@ export interface ImageRendererProps {
   height?: number;
   className?: string;
   [key: string]: unknown;
+}
+
+/** Options for an expandable image. */
+export interface ImageExpandOptions {
+  /** A larger or original file to show when expanded. Defaults to `src`. */
+  src?: string;
+  /** Intrinsic size of the expanded file, to reserve its space while it loads. */
+  width?: number;
+  height?: number;
+  /** Show a link that opens the file itself in a new tab. @default true */
+  showOriginalLink?: boolean;
+}
+
+/** Built-in text of `Image`. Each entry falls back to English. */
+export interface ImageLabels {
+  /** Hint on the picture and start of its button name. @default 'Enlarge image' */
+  expand?: string;
+  /** Name of the expanded view's close button. @default 'Close image' */
+  close?: string;
+  /** The link to the file itself. @default 'Open the image in a new tab' */
+  openOriginal?: string;
+  /** Button that shows the file at its own size. @default 'Actual size' */
+  actualSize?: string;
+  /** Button that fits the file to the screen again. @default 'Fit to screen' */
+  fitToScreen?: string;
 }
 
 /** Public props (see fields for details) */
@@ -41,6 +72,16 @@ export interface ImageProps {
   renderer?: ComponentType<ImageRendererProps>;
   /** Extra props passed to the renderer (e.g. sizes, priority) */
   rendererProps?: Record<string, unknown>;
+  /**
+   * Lets the reader open the picture as large as the screen allows: the
+   * picture becomes a button that opens it in a full-size `Dialog`, fitted to
+   * the screen, with a toggle to the file's actual size. `true` opens `src`.
+   * An object can point to a larger file and turn the link to it off.
+   * @beta
+   */
+  expandable?: boolean | ImageExpandOptions;
+  /** Built-in text. Each entry falls back to English. */
+  labels?: ImageLabels;
 }
 
 /** Native `<img>` fallback, lazy-loaded unless told otherwise. */
@@ -54,6 +95,8 @@ const NativeImg = ({ loading, ...rest }: ImageRendererProps) => (
  * - Default: renders <img|renderer>.
  * - as="figure": wraps in <figure>.
  * - caption: always wraps in <figure> with <figcaption>.
+ * - expandable: the picture (not the caption) becomes a button that opens it
+ *   full size. Without it the output is plain markup and ships no JavaScript.
  * @see ImageProps
  * @see ImageRendererProps
  */
@@ -72,6 +115,23 @@ export function Image(props: Readonly<ImageProps>) {
     ...props.rendererProps,
   };
 
+  // the picture itself; expandable wraps it in a button, outside the caption
+  const rendered = <Img {...imgProps} />;
+  const picture = props.expandable ? (
+    <ImageExpander
+      src={props.src}
+      alt={props.alt ?? ''}
+      width={props.width}
+      height={props.height}
+      options={typeof props.expandable === 'object' ? props.expandable : undefined}
+      labels={props.labels}
+    >
+      {rendered}
+    </ImageExpander>
+  ) : (
+    rendered
+  );
+
   // decide wrapper semantics
   const mustBeFigure = Boolean(props.caption) || props.as === 'figure';
 
@@ -84,7 +144,7 @@ export function Image(props: Readonly<ImageProps>) {
 
     return (
       <figure className={wrapper}>
-        <Img {...imgProps} />
+        {picture}
         {props.caption ? (
           <figcaption className={cap}>
             <p>{props.caption}</p>
@@ -95,5 +155,5 @@ export function Image(props: Readonly<ImageProps>) {
   }
 
   // render simple image (no figure)
-  return <Img {...imgProps} />;
+  return picture;
 }
