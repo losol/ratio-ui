@@ -1,91 +1,25 @@
 import type React from 'react';
-import { Panel, type PanelStatus } from '@eventuras/ratio-ui/core/Panel';
-import {
-  AlertTriangle,
-  Info,
-  Lightbulb,
-  MessageSquareWarning,
-  OctagonAlert,
-} from '@eventuras/ratio-ui/icons';
+import { Callout, type CalloutLabels, type CalloutType } from '@eventuras/ratio-ui/core/Callout';
 
-/** Titles of the five GitHub alert types. Each falls back to English. */
-export interface CalloutLabels {
-  /** @default 'Note' */
-  note?: string;
-  /** @default 'Tip' */
-  tip?: string;
-  /** @default 'Important' */
-  important?: string;
-  /** @default 'Warning' */
-  warning?: string;
-  /** @default 'Caution' */
-  caution?: string;
-}
+export type { CalloutLabels };
 
-type CalloutKey = keyof CalloutLabels;
-
-const CALLOUTS: Record<
-  CalloutKey,
-  { status: PanelStatus; Icon: React.ComponentType; label: string; className?: string }
-> = {
-  note: { status: 'info', Icon: Info, label: 'Note' },
-  tip: { status: 'success', Icon: Lightbulb, label: 'Tip' },
-  // No status token fits "important", so it takes the primary colour to
-  // stand apart from NOTE.
-  important: {
-    status: 'neutral',
-    Icon: MessageSquareWarning,
-    label: 'Important',
-    className: '[--panel-solid:var(--primary)] [--panel-text:var(--primary)]',
-  },
-  warning: { status: 'warning', Icon: AlertTriangle, label: 'Warning' },
-  caution: { status: 'error', Icon: OctagonAlert, label: 'Caution' },
+/** English titles, for the cache key: `Callout` falls back to the same words. */
+const LABEL_DEFAULTS: Required<CalloutLabels> = {
+  note: 'Note',
+  tip: 'Tip',
+  important: 'Important',
+  warning: 'Warning',
+  caution: 'Caution',
 };
 
-const toKey = (type: string | undefined): CalloutKey => {
+const toKey = (type: string | undefined): CalloutType => {
   const key = type?.toLowerCase();
-  return key && key in CALLOUTS ? (key as CalloutKey) : 'note';
+  return key && Object.hasOwn(LABEL_DEFAULTS, key) ? (key as CalloutType) : 'note';
 };
 
 type CalloutProps = {
   children?: React.ReactNode;
   'data-callout-type'?: string;
-};
-
-/** The title of a callout of `type`: from `labels`, else English. */
-const calloutTitle = (type: string | undefined, labels: CalloutLabels): string => {
-  const key = toKey(type);
-  return labels[key] ?? CALLOUTS[key].label;
-};
-
-const CalloutPanel = ({
-  type,
-  title,
-  children,
-}: {
-  type: string | undefined;
-  title: string;
-  children?: React.ReactNode;
-}) => {
-  const { status, Icon, className } = CALLOUTS[toKey(type)];
-  return (
-    // Static content, not a live update: no status/alert role.
-    <Panel
-      status={status}
-      accent="flush"
-      surface="transparent"
-      role={null}
-      marginBottom="md"
-      className={className}
-    >
-      <Panel.Header icon={<Icon />} className="pb-1.5">
-        <Panel.Title className="text-(--panel-text)">{title}</Panel.Title>
-      </Panel.Header>
-      <Panel.Body className="[&>:first-child]:mt-0 [&>:last-child]:mb-0 [&>:last-child]:pb-0">
-        {children}
-      </Panel.Body>
-    </Panel>
-  );
 };
 
 type CalloutComponent = (props: CalloutProps) => React.JSX.Element;
@@ -103,19 +37,19 @@ const MAX_LABEL_SETS = 50;
 
 const calloutFor = (labels: CalloutLabels): CalloutComponent => {
   const titles: Required<CalloutLabels> = {
-    note: calloutTitle('note', labels),
-    tip: calloutTitle('tip', labels),
-    important: calloutTitle('important', labels),
-    warning: calloutTitle('warning', labels),
-    caution: calloutTitle('caution', labels),
+    note: labels.note ?? LABEL_DEFAULTS.note,
+    tip: labels.tip ?? LABEL_DEFAULTS.tip,
+    important: labels.important ?? LABEL_DEFAULTS.important,
+    warning: labels.warning ?? LABEL_DEFAULTS.warning,
+    caution: labels.caution ?? LABEL_DEFAULTS.caution,
   };
   const key = JSON.stringify(Object.values(titles));
   let callout = calloutsByLabels.get(key);
   if (!callout) {
     callout = ({ children, 'data-callout-type': type }: CalloutProps) => (
-      <CalloutPanel type={type} title={titles[toKey(type)]}>
+      <Callout type={toKey(type)} labels={titles} marginBottom="md">
         {children}
-      </CalloutPanel>
+      </Callout>
     );
     if (calloutsByLabels.size >= MAX_LABEL_SETS) {
       const oldest = calloutsByLabels.keys().next().value;
@@ -129,7 +63,7 @@ const calloutFor = (labels: CalloutLabels): CalloutComponent => {
 /**
  * Component overrides for the `callout` elements `remarkCallout` produces
  * from GitHub alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`,
- * `> [!WARNING]`, `> [!CAUTION]`), rendered as a ratio-ui `Panel` with the
+ * `> [!WARNING]`, `> [!CAUTION]`), rendered as a ratio-ui `Callout` with the
  * type's icon and title. `MarkdownContent` renders callouts by default; call
  * this to render them with another markdown setup.
  *
