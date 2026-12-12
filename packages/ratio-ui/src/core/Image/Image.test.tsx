@@ -29,6 +29,27 @@ describe('Image without expandable', () => {
   });
 });
 
+describe('Image surface', () => {
+  it('adds the light surface behind the picture', () => {
+    expect(renderToStaticMarkup(<Image src="/a.jpg" alt="ECG" surface="light" />)).toContain(
+      'class="bg-(--image-stage-bg) h-auto max-w-full rounded"',
+    );
+  });
+
+  it('leaves the markup as it was when transparent', () => {
+    expect(renderToStaticMarkup(<Image src="/a.jpg" alt="ECG" surface="transparent" />)).toBe(
+      renderToStaticMarkup(<Image src="/a.jpg" alt="ECG" />),
+    );
+  });
+
+  it("lets the caller's own background win", () => {
+    const html = renderToStaticMarkup(
+      <Image src="/a.jpg" alt="ECG" surface="light" imgClassName="bg-white" />,
+    );
+    expect(html).toContain('class="bg-white"');
+  });
+});
+
 describe('Image with expandable', () => {
   afterEach(cleanup);
 

@@ -8,6 +8,7 @@
 // already rendered, to `ImageExpander` in `Image.client.tsx`, with plain data.
 
 import type { ComponentType } from 'react';
+import { cn } from '../../utils/cn';
 import { ImageExpander } from './Image.client';
 
 /** Minimal contract for any renderer (e.g. next/image) */
@@ -19,6 +20,15 @@ export interface ImageRendererProps {
   className?: string;
   [key: string]: unknown;
 }
+
+/**
+ * What shows through a picture's transparent parts.
+ * - `transparent`: the page, as for any picture (default).
+ * - `light`: a light neutral in every theme (`--image-stage-bg`), for a
+ *   picture with dark lines on no background, such as an ECG strip, which
+ *   would vanish on a dark page.
+ */
+export type ImageSurface = 'transparent' | 'light';
 
 /** Options for an expandable image. */
 export interface ImageExpandOptions {
@@ -68,6 +78,12 @@ export interface ImageProps {
   as?: 'img' | 'figure';
   /** Loading strategy (lazy or eager) */
   loading?: 'lazy' | 'eager';
+  /**
+   * What shows through the picture's transparent parts. `light` keeps a
+   * transparent picture with dark lines readable in a dark theme.
+   * @default 'transparent'
+   */
+  surface?: ImageSurface;
   /** Optional custom renderer (e.g. NextImage) */
   renderer?: ComponentType<ImageRendererProps>;
   /** Extra props passed to the renderer (e.g. sizes, priority) */
@@ -84,6 +100,10 @@ export interface ImageProps {
   labels?: ImageLabels;
 }
 
+/** Adds the surface's background; the caller's own classes win. */
+const surfaced = (className: string, surface: ImageSurface | undefined) =>
+  surface === 'light' ? cn('bg-(--image-stage-bg)', className) : className;
+
 /** Native `<img>` fallback, lazy-loaded unless told otherwise. */
 const NativeImg = ({ loading, ...rest }: ImageRendererProps) => (
   // biome-ignore lint/a11y/useAltText: `alt` is a required prop of ImageRendererProps and arrives through `rest`
@@ -95,6 +115,7 @@ const NativeImg = ({ loading, ...rest }: ImageRendererProps) => (
  * - Default: renders <img|renderer>.
  * - as="figure": wraps in <figure>.
  * - caption: always wraps in <figure> with <figcaption>.
+ * - surface="light": a light neutral behind a transparent picture.
  * - expandable: the picture (not the caption) becomes a button that opens it
  *   full size. Without it the output is plain markup and ships no JavaScript.
  * @see ImageProps
@@ -110,7 +131,7 @@ export function Image(props: Readonly<ImageProps>) {
     alt: props.alt ?? '',
     width: props.width,
     height: props.height,
-    className: props.imgClassName ?? 'h-auto max-w-full rounded',
+    className: surfaced(props.imgClassName ?? 'h-auto max-w-full rounded', props.surface),
     loading: props.loading,
     ...props.rendererProps,
   };
