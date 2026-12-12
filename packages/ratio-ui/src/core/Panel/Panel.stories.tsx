@@ -5,7 +5,7 @@ import { Panel } from './Panel';
 import { Button } from '../Button';
 import { DescriptionList } from '../DescriptionList';
 import { Stack } from '../../layout/Stack/Stack';
-import { AlertTriangle, Info, MapPin } from '../../icons';
+import { AlertTriangle, Info, Lightbulb, MapPin, OctagonAlert } from '../../icons';
 
 /**
  * Panel is a bordered block that carries a status. Three axes decide how it
@@ -56,6 +56,56 @@ export const Status: Story = {
       ))}
     </Stack>
   ),
+};
+
+/**
+ * The header icon in each status, on a filled and on a transparent panel.
+ * A status icon takes the colour of the title, not of the stripe: a yellow
+ * or a light green solid is too faint for an icon on some grounds. `neutral`
+ * keeps a muted grey icon.
+ */
+export const StatusIcons: Story = {
+  name: 'Status icons',
+  render: () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {(['filled', 'transparent'] as const).map((surface) => (
+        <Stack key={surface} gap="sm">
+          {(
+            [
+              ['neutral', <Info key="i" />],
+              ['info', <Info key="i" />],
+              ['success', <Lightbulb key="i" />],
+              ['warning', <AlertTriangle key="i" />],
+              ['error', <OctagonAlert key="i" />],
+            ] as const
+          ).map(([status, icon]) => (
+            <Panel key={status} status={status} accent="flush" surface={surface}>
+              <Panel.Header icon={icon}>
+                <Panel.Title>{status}</Panel.Title>
+              </Panel.Header>
+              <Panel.Body>On a {surface} panel.</Panel.Body>
+            </Panel>
+          ))}
+        </Stack>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    // A status icon follows the status text colour, not the stripe. A filled
+    // panel sets that colour on its text, so the title shows it.
+    for (const status of ['info', 'success', 'warning', 'error']) {
+      for (const panel of canvasElement.querySelectorAll<HTMLElement>(
+        `[data-status="${status}"][data-surface="filled"]`,
+      )) {
+        const icon = panel.querySelector<HTMLElement>('[aria-hidden] > svg')?.parentElement;
+        const title = panel.querySelector<HTMLElement>('span:not([aria-hidden])');
+        await expect(icon).toBeTruthy();
+        await expect(getComputedStyle(icon as HTMLElement).color).toBe(
+          getComputedStyle(title as HTMLElement).color,
+        );
+      }
+    }
+  },
 };
 
 /**
