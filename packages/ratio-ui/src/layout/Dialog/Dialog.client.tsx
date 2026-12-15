@@ -44,8 +44,10 @@ const sizeClasses: Record<DialogSize, string> = {
 type DialogHTMLAttributes = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role'>;
 
 /**
- * Other HTML attributes (`id`, `data-*`, `aria-*`) reach the root, the
- * overlay that holds the panel.
+ * Other HTML attributes (`id`, `data-*`, event handlers) reach the root, the
+ * overlay that holds the panel. `aria-label`, `aria-labelledby` and
+ * `aria-describedby` name and describe the dialog itself, so they go on the
+ * element with the dialog role.
  */
 export interface DialogProps extends DialogHTMLAttributes {
   isOpen: boolean;
@@ -93,6 +95,9 @@ export const DialogRoot = ({
   isDismissable = true,
   isKeyboardDismissDisabled = false,
   labels,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
   ...rest
 }: Readonly<DialogProps>) => {
   const panelSize = sizeClasses[size ?? 'md'];
@@ -131,7 +136,13 @@ export const DialogRoot = ({
           'data-[exiting]:opacity-0 data-[exiting]:scale-[0.98]',
         )}
       >
-        <AriaDialog role={role} className="relative flex min-h-0 flex-1 flex-col outline-hidden">
+        <AriaDialog
+          role={role}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          className="relative flex min-h-0 flex-1 flex-col outline-hidden"
+        >
           <DialogContext.Provider value={context}>{children}</DialogContext.Provider>
         </AriaDialog>
       </Modal>

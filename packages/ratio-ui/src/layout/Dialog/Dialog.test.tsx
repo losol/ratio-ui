@@ -20,6 +20,17 @@ describe('Dialog HTML attributes', () => {
     expect(find('t')?.id).toBe('i');
   });
 
+  it('names and describes the dialog element, not the overlay', () => {
+    render(
+      <Dialog isOpen onClose={() => {}} aria-label="Settings" aria-describedby="d">
+        <p id="d">Change how the app looks.</p>
+      </Dialog>,
+    );
+    const dialog = document.body.querySelector('[role="dialog"]');
+    expect(dialog?.getAttribute('aria-label')).toBe('Settings');
+    expect(dialog?.getAttribute('aria-describedby')).toBe('d');
+  });
+
   it('still honours the deprecated testId', () => {
     render(
       <Dialog isOpen onClose={() => {}} testId="t">
