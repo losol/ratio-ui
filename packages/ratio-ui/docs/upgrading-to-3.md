@@ -142,7 +142,6 @@ where `data-testid` lands now.
 | Component | `testId` went on | `data-testid` lands on |
 | --- | --- | --- |
 | `DescriptionList.Description` | the inner `<dd>` | the wrapping `<div>` |
-| `Tabs.Item` | the tab button | the same tab button: `Tabs.Item` renders no element of its own, and `data-testid` on `Tabs` lands on the tabs root |
 
 ## 5. Components renamed
 
