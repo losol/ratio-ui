@@ -6,7 +6,11 @@
 
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { SearchField as AriaSearchField, Input } from 'react-aria-components';
+import {
+  SearchField as AriaSearchField,
+  type SearchFieldProps as AriaSearchFieldProps,
+  Input,
+} from 'react-aria-components';
 import { ActionButton } from '../../core/ActionButton';
 import { Kbd } from '../../core/Kbd';
 import { useKeyboardShortcut, shortcutLabel } from '../../hooks';
@@ -59,11 +63,14 @@ type SearchFieldOwnProps = {
 };
 
 /**
- * The root is a `div`. React Aria's field forwards only `data-*` attributes to
- * it, so `data-*` (such as `data-testid`) lands on the root. It takes `id` for
- * the `<input>`, and does not forward other attributes.
+ * Other React Aria `SearchField` props reach the field, less the ones
+ * `SearchField` defines itself. `data-*` attributes (such as `data-testid`)
+ * land on the root `div`; `id` lands on the `<input>`, where React Aria puts it.
  */
-export type SearchFieldProps = Omit<React.ComponentProps<'div'>, keyof SearchFieldOwnProps> &
+export type SearchFieldProps = Omit<
+  AriaSearchFieldProps,
+  keyof SearchFieldOwnProps | 'children' | 'className' | 'style'
+> &
   SearchFieldOwnProps;
 
 /** Per-size input metrics + icon/clear placement. */
@@ -171,7 +178,7 @@ export function SearchField({
 
   return (
     <AriaSearchField
-      {...(rest as Record<string, unknown>)}
+      {...rest}
       value={internalValue}
       onChange={setInternalValue}
       onSubmit={onSubmit}
