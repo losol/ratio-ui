@@ -23,6 +23,7 @@ export interface SectionProps
    * dark page, apply `className="surface-light"`.
    */
   dark?: boolean;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -73,8 +74,9 @@ const SectionRoot: React.FC<SectionProps> = (props) => {
         dark && 'surface-dark',
         className,
       )}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </section>

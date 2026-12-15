@@ -30,6 +30,11 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' 
   size?: NumberFieldSize;
 
   className?: string;
+  /**
+   * Also derives `<testId>-decrement`, `-input` and `-increment` for the
+   * parts. `data-testid` lands on the root only.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
 }
 
@@ -127,7 +132,12 @@ export function NumberField({
   const inputClassName = variant === 'segmented' ? styles.segmentedInput : styles.separatedInput;
 
   return (
-    <AriaNumberField data-testid={testId} {...props} className={cn(styles.wrapper, className)}>
+    <AriaNumberField
+      {...props}
+      // `testId` only when given, so a `data-testid` in `props` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+      className={cn(styles.wrapper, className)}
+    >
       {label && <Label>{label}</Label>}
 
       <Group className={groupClassName}>

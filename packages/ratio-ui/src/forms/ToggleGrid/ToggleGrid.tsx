@@ -69,7 +69,18 @@ export interface ToggleGridLabels {
   putDown?: string;
 }
 
-export interface ToggleGridProps<T extends ToggleGridCellData = ToggleGridCellData> {
+/** HTML attributes `ToggleGrid` passes to its root, less the ones it defines itself. */
+type ToggleGridHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'children' | 'className' | 'role'
+>;
+
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the
+ * root `<div role="group">`.
+ */
+export interface ToggleGridProps<T extends ToggleGridCellData = ToggleGridCellData>
+  extends ToggleGridHTMLAttributes {
   rows: ToggleGridRow[];
   columns: ToggleGridColumn[];
   /** Controlled selection: the keys (see `toggleGridKey`) of the cells that are on. */
@@ -140,6 +151,7 @@ export interface ToggleGridProps<T extends ToggleGridCellData = ToggleGridCellDa
   /** Accessible name of the grid. */
   'aria-label'?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -215,6 +227,7 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
   'aria-label': ariaLabel,
   className,
   testId,
+  ...rest
 }: Readonly<ToggleGridProps<T>>) {
   const text = { ...DEFAULT_LABELS, ...labels };
   const [inner, setInner] = useState(() => new Set(defaultSelectedKeys ?? []));
@@ -406,10 +419,12 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
 
   return (
     <div
+      {...rest}
       ref={scroller}
       role="group"
       aria-label={ariaLabel}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn('overflow-x-auto', isDisabled && 'opacity-60', className)}
     >
       <div

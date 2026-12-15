@@ -22,7 +22,14 @@ const SIZE_CLASSES: Record<ContainerSize, string> = {
   full: 'max-w-none',
 };
 
-export interface ContainerProps extends SpacingProps, BorderProps {
+/** HTML attributes `Container` passes to its root, less the ones it defines itself. */
+type ContainerHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  keyof SpacingProps | keyof BorderProps | 'children' | 'className' | 'style' | 'color'
+>;
+
+/** Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the root element. */
+export interface ContainerProps extends SpacingProps, BorderProps, ContainerHTMLAttributes {
   children?: ReactNode;
   as?: React.ElementType;
   className?: string;
@@ -47,6 +54,7 @@ export interface ContainerProps extends SpacingProps, BorderProps {
    * Useful when the Container sits on a colored or photographic background.
    */
   dark?: boolean;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -120,8 +128,9 @@ export const Container: React.FC<ContainerProps> = ({
         className,
       )}
       style={style}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </Component>

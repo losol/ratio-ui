@@ -63,7 +63,8 @@ export interface ChatPromptLabels {
 }
 
 /** @beta Prop shape may change before release. */
-export interface ChatPromptProps {
+export interface ChatPromptProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role'> {
   prompt: ChatPromptData;
   /**
    * Called with the answer. The caller then updates `prompt`: `status:
@@ -74,6 +75,7 @@ export interface ChatPromptProps {
   /** Built-in text. Each entry falls back to English. */
   labels?: ChatPromptLabels;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -270,6 +272,7 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
   labels,
   className,
   testId,
+  ...rest
 }) => {
   const titleId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -347,6 +350,7 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
 
   return (
     <div
+      {...rest}
       ref={rootRef}
       role="group"
       aria-labelledby={title ? titleId : undefined}
@@ -355,7 +359,8 @@ export const ChatPrompt: React.FC<ChatPromptProps> = ({
       // Reachable by `respond` alone, never by Tab.
       tabIndex={-1}
       data-status={status}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         // The link preview's frame, so what hangs under a message looks alike.
         'flex max-w-[30rem] flex-col gap-2 rounded-md border border-border-1 bg-(--chat-bubble-bg) p-2.5 text-(--text)',

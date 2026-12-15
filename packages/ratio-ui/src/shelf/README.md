@@ -58,7 +58,7 @@ the other way drags.
 - `onAdd(item, via)` — `item` is `{ id, name }`, plus `size` when the tile gives one
 - `labels` — `added(item, via)`, `cancelled(item)`, `locked(item, reason)`,
   `count(n)`; each falls back to English
-- `aria-label` / `aria-labelledby`, `className`, `testId`
+- `aria-label` / `aria-labelledby`, `className`, and any other HTML attribute (`id`, `data-*`), which lands on the root. `testId` is deprecated: pass `data-testid`.
 
 ### `Shelf.Group`
 
@@ -222,7 +222,7 @@ Shared by the three layouts:
   `instructions`, `undo`, `redo`; each falls back to English
 - `history` — `{ canUndo, canRedo, onUndo, onRedo }`
 - `selectedId` / `onSelect(id)` — a controlled selection
-- `aria-label` / `aria-labelledby`, `className`, `testId`
+- `aria-label` / `aria-labelledby`, `className`, and any other HTML attribute (`id`, `data-*`), which lands on the root. `testId` is deprecated: pass `data-testid`.
 
 `Surface.Grid` adds `columns`, `rows`, `cell`, `itemSize` and `showCells`.
 

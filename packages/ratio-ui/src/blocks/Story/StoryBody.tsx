@@ -10,6 +10,7 @@ import { cn } from '../../utils/cn';
 export interface StoryBodyProps
   extends SpacingProps,
     Omit<React.ComponentPropsWithoutRef<'section'>, keyof SpacingProps> {
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -20,8 +21,9 @@ export function StoryBody(props: Readonly<StoryBodyProps>) {
   return (
     <section
       className={cn('story-body', buildSpacingClasses({ ...otherSpacing, gap }), className)}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </section>

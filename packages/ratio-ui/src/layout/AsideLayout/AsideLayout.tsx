@@ -14,9 +14,12 @@ const asideWidthClasses: Record<AsideLayoutWidth, string> = {
   lg: 'lg:w-96',
 };
 
-export interface AsideLayoutProps {
+/** Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the root `<div>`. */
+export interface AsideLayoutProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'> {
   children: ReactNode;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -56,8 +59,13 @@ export interface AsideLayoutAsideProps {
  *   </AsideLayout.Aside>
  * </AsideLayout>
  */
-const AsideLayoutRoot: React.FC<AsideLayoutProps> = ({ children, className, testId }) => (
-  <div className={cn('lg:flex lg:items-start lg:gap-8', className)} data-testid={testId}>
+const AsideLayoutRoot: React.FC<AsideLayoutProps> = ({ children, className, testId, ...rest }) => (
+  <div
+    {...rest}
+    className={cn('lg:flex lg:items-start lg:gap-8', className)}
+    // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
+  >
     {children}
   </div>
 );
