@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useCallback, useEffect, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { NavTreeProps } from '../core/NavTree';
 import { cn } from '../utils/cn';
 import {
@@ -67,6 +68,8 @@ const MORE_REACTIONS = ['👍', '❤️', '😄', '🎉', '🙏', '👀', '✅',
 /** @beta Prop shape may change before release. */
 export interface ChatLogProps {
   messages: ChatLogMessage[];
+  /** Ref to the log's root `<div>`. */
+  ref?: React.Ref<HTMLDivElement>;
   /**
    * `log` puts time, nick and text on one line. `cards` sets an avatar
    * beside the nick and time, with the text below, and one nick's
@@ -170,30 +173,28 @@ const TAP_SLOP = 10;
  *
  * @beta This component is experimental — prop shape may change before release.
  */
-export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function ChatLog(
-  {
-    messages,
-    layout = 'log',
-    avatar,
-    me,
-    onToggleReaction,
-    onRespond,
-    quickReactions = QUICK_REACTIONS,
-    moreReactions = MORE_REACTIONS,
-    highlightedId,
-    activeId,
-    onActivate,
-    LinkComponent,
-    linkAs,
-    onCopyLink,
-    reactionsLabel,
-    labels,
-    'aria-label': ariaLabel,
-    className,
-    testId,
-  },
+export function ChatLog({
+  messages,
+  layout = 'log',
+  avatar,
+  me,
+  onToggleReaction,
+  onRespond,
+  quickReactions = QUICK_REACTIONS,
+  moreReactions = MORE_REACTIONS,
+  highlightedId,
+  activeId,
+  onActivate,
+  LinkComponent,
+  linkAs,
+  onCopyLink,
+  reactionsLabel,
+  labels,
+  'aria-label': ariaLabel,
+  className,
+  testId,
   ref,
-) {
+}: ChatLogProps) {
   const logRef = useRef<HTMLDivElement | null>(null);
   const setRefs = useCallback(
     (node: HTMLDivElement | null) => {
@@ -314,7 +315,7 @@ export const ChatLog = React.forwardRef<HTMLDivElement, ChatLogProps>(function C
       })}
     </div>
   );
-});
+}
 ChatLog.displayName = 'Chat.Log';
 
 type ChatLogRowProps = {

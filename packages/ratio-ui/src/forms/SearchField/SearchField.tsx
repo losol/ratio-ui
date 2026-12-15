@@ -4,7 +4,8 @@
 
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SearchField as AriaSearchField, Input } from 'react-aria-components';
 import { ActionButton } from '../../core/ActionButton';
 import { Kbd } from '../../core/Kbd';
@@ -21,6 +22,8 @@ export interface SearchFieldLabels {
 }
 
 export interface SearchFieldProps {
+  /** Ref to the field's root `<div>`. */
+  ref?: React.Ref<HTMLDivElement>;
   value?: string;
   onChange?: (value: string) => void;
   /** Fires on Enter. Mirrors React Aria. */
@@ -107,126 +110,122 @@ const SIZES: Record<
  *   aria-label="Filter resource types"
  * />
  */
-export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
-  (
-    {
-      value: externalValue = '',
-      onChange,
-      onSubmit,
-      onClear,
-      placeholder = 'Search...',
-      size = 'md',
-      shortcut,
-      name,
-      autoFocus,
-      'aria-label': ariaLabel,
-      className,
-      isDisabled,
-      debounce = 300,
-      testId,
-      labels,
-    },
-    ref,
-  ) => {
-    const [internalValue, setInternalValue] = useState(externalValue);
-    const s = SIZES[size];
+export function SearchField({
+  value: externalValue = '',
+  onChange,
+  onSubmit,
+  onClear,
+  placeholder = 'Search...',
+  size = 'md',
+  shortcut,
+  name,
+  autoFocus,
+  'aria-label': ariaLabel,
+  className,
+  isDisabled,
+  debounce = 300,
+  testId,
+  labels,
+  ref,
+}: SearchFieldProps) {
+  const [internalValue, setInternalValue] = useState(externalValue);
+  const s = SIZES[size];
 
-    // Local ref (merged with the forwarded one) so the shortcut can focus
-    // the inner input.
-    const rootRef = useRef<HTMLDivElement | null>(null);
-    const setRootRef = (node: HTMLDivElement | null) => {
-      rootRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    };
-    useKeyboardShortcut(shortcut ?? '', () => rootRef.current?.querySelector('input')?.focus(), {
-      enabled: !!shortcut && !isDisabled,
-    });
+  // Local ref (merged with the forwarded one) so the shortcut can focus
+  // the inner input.
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const setRootRef = (node: HTMLDivElement | null) => {
+    rootRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  };
+  useKeyboardShortcut(shortcut ?? '', () => rootRef.current?.querySelector('input')?.focus(), {
+    enabled: !!shortcut && !isDisabled,
+  });
 
-    // Sync external value to internal
-    useEffect(() => {
-      setInternalValue(externalValue);
-    }, [externalValue]);
+  // Sync external value to internal
+  useEffect(() => {
+    setInternalValue(externalValue);
+  }, [externalValue]);
 
-    // Debounced onChange
-    useEffect(() => {
-      const timeout = setTimeout(() => {
-        if (onChange && internalValue !== externalValue) {
-          onChange(internalValue);
-        }
-      }, debounce);
+  // Debounced onChange
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (onChange && internalValue !== externalValue) {
+        onChange(internalValue);
+      }
+    }, debounce);
 
-      return () => clearTimeout(timeout);
-    }, [internalValue, externalValue, onChange, debounce]);
+    return () => clearTimeout(timeout);
+  }, [internalValue, externalValue, onChange, debounce]);
 
-    return (
-      <AriaSearchField
-        value={internalValue}
-        onChange={setInternalValue}
-        onSubmit={onSubmit}
-        onClear={onClear}
-        isDisabled={isDisabled}
-        name={name}
-        autoFocus={autoFocus}
-        aria-label={ariaLabel}
-        // `group` exposes React Aria's data-empty to the clear button below.
-        className={cn('group', className)}
-        data-testid={testId}
-        ref={setRootRef}
-      >
-        <div className="relative">
-          <div
-            className={cn(
-              'pointer-events-none absolute top-1/2 -translate-y-1/2 text-(--text-subtle)',
-              s.iconWrap,
-            )}
-          >
-            <Search className={s.icon} />
-          </div>
-          <Input
-            placeholder={placeholder}
-            // Hide WebKit's native search-cancel button — we render our own
-            // ActionButton clear, and Safari/Chrome would otherwise show both.
-            className={cn(
-              s.input,
-              '[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none',
-            )}
-          />
-          {shortcut && !isDisabled && (
-            // Hint lives where the clear button appears: shown only while the
-            // field is empty and unfocused. The trailing `!` is Tailwind v4's
-            // important modifier — it lets focus-within's `hidden` win over
-            // `group-data-empty:inline-flex` at equal specificity.
-            <span
-              aria-hidden
-              className={cn(
-                'pointer-events-none absolute top-1/2 hidden -translate-y-1/2',
-                'group-data-empty:inline-flex group-focus-within:hidden!',
-                s.clearWrap,
-              )}
-            >
-              <Kbd>{shortcutLabel(shortcut)}</Kbd>
-            </span>
+  return (
+    <AriaSearchField
+      value={internalValue}
+      onChange={setInternalValue}
+      onSubmit={onSubmit}
+      onClear={onClear}
+      isDisabled={isDisabled}
+      name={name}
+      autoFocus={autoFocus}
+      aria-label={ariaLabel}
+      // `group` exposes React Aria's data-empty to the clear button below.
+      className={cn('group', className)}
+      data-testid={testId}
+      ref={setRootRef}
+    >
+      <div className="relative">
+        <div
+          className={cn(
+            'pointer-events-none absolute top-1/2 -translate-y-1/2 text-(--text-subtle)',
+            s.iconWrap,
           )}
-          {/* React Aria wires this button to clear the field (ButtonContext).
-              Hidden while the field is empty. */}
-          <div
-            className={cn('absolute top-1/2 -translate-y-1/2 group-data-empty:hidden', s.clearWrap)}
-          >
-            <ActionButton
-              round
-              size="sm"
-              variant="ghost"
-              aria-label={labels?.clear ?? 'Clear search'}
-              className="border-0 text-(--text-muted)"
-            >
-              <X className="h-3.5 w-3.5" />
-            </ActionButton>
-          </div>
+        >
+          <Search className={s.icon} />
         </div>
-      </AriaSearchField>
-    );
-  },
-);
+        <Input
+          placeholder={placeholder}
+          // Hide WebKit's native search-cancel button — we render our own
+          // ActionButton clear, and Safari/Chrome would otherwise show both.
+          className={cn(
+            s.input,
+            '[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none',
+          )}
+        />
+        {shortcut && !isDisabled && (
+          // Hint lives where the clear button appears: shown only while the
+          // field is empty and unfocused. The trailing `!` is Tailwind v4's
+          // important modifier — it lets focus-within's `hidden` win over
+          // `group-data-empty:inline-flex` at equal specificity.
+          <span
+            aria-hidden
+            className={cn(
+              'pointer-events-none absolute top-1/2 hidden -translate-y-1/2',
+              'group-data-empty:inline-flex group-focus-within:hidden!',
+              s.clearWrap,
+            )}
+          >
+            <Kbd>{shortcutLabel(shortcut)}</Kbd>
+          </span>
+        )}
+        {/* React Aria wires this button to clear the field (ButtonContext).
+              Hidden while the field is empty. */}
+        <div
+          className={cn('absolute top-1/2 -translate-y-1/2 group-data-empty:hidden', s.clearWrap)}
+        >
+          <ActionButton
+            round
+            size="sm"
+            variant="ghost"
+            aria-label={labels?.clear ?? 'Clear search'}
+            className="border-0 text-(--text-muted)"
+          >
+            <X className="h-3.5 w-3.5" />
+          </ActionButton>
+        </div>
+      </div>
+    </AriaSearchField>
+  );
+}
 
 SearchField.displayName = 'SearchField';
