@@ -30,7 +30,11 @@ export interface RowTableColumn<T> {
   align?: 'start' | 'end';
 }
 
-export interface RowTableProps<T> {
+export interface RowTableProps<T>
+  extends Omit<
+    React.ComponentProps<'div'>,
+    'children' | 'className' | 'aria-label' | 'aria-labelledby'
+  > {
   columns: RowTableColumn<T>[];
   rows: T[];
   /** A stable id per row: the key of its element. */
@@ -56,6 +60,7 @@ export interface RowTableProps<T> {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -122,6 +127,8 @@ export function RowTable<T>({
   'aria-labelledby': ariaLabelledBy,
   className,
   testId,
+  style: styleProp,
+  ...rest
 }: Readonly<RowTableProps<T>>) {
   const withChevron = rowHref != null;
   const style = {
@@ -132,10 +139,11 @@ export function RowTable<T>({
 
   return (
     <div
+      {...rest}
       className={cn('ratio-row-table', className)}
       data-stack-below={stackBelow}
-      data-testid={testId}
-      style={style}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+      style={{ ...styleProp, ...style }}
     >
       <div
         role="table"

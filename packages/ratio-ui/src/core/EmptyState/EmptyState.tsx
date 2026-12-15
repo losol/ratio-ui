@@ -32,6 +32,7 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
    */
   size?: EmptyStateSize;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -81,7 +82,7 @@ export function EmptyState({
 
   return (
     <div
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...rest}
       className={cn('flex flex-col items-center text-center', styles.root, className)}
     >

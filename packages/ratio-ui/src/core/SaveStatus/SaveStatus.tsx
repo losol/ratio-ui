@@ -29,6 +29,7 @@ export interface SaveStatusProps extends Omit<React.HTMLAttributes<HTMLSpanEleme
   /** @default 'md' */
   size?: SaveStatusSize;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -98,7 +99,7 @@ export function SaveStatus({
   return (
     <Chip
       role="status"
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...rest}
       data-state={status}
       className={cn('font-mono transition-colors', SIZE[size], STATE_STYLE[status], className)}

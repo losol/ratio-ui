@@ -37,7 +37,8 @@ const definitionClasses = cn(
   'group-data-[variant=meta]/dl:text-sm group-data-[variant=meta]/dl:text-right group-data-[variant=meta]/dl:text-(--text)',
 );
 
-export interface DescriptionListProps {
+export interface DescriptionListProps
+  extends Omit<React.ComponentProps<'dl'>, 'children' | 'className'> {
   children: React.ReactNode;
   /**
    * `default` renders divided term/definition rows. `facts` is the editorial
@@ -46,25 +47,40 @@ export interface DescriptionListProps {
    */
   variant?: DescriptionListVariant;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
-export interface DescriptionListItemProps {
+export interface DescriptionListItemProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'className'> {
   children: React.ReactNode;
+  className?: string;
 }
 
-export interface DescriptionListTermProps {
+export interface DescriptionListTermProps
+  extends Omit<React.ComponentProps<'dt'>, 'children' | 'className'> {
   children: React.ReactNode;
+  className?: string;
 }
 
-export interface DescriptionListDefinitionProps {
+export interface DescriptionListDefinitionProps
+  extends Omit<React.ComponentProps<'dd'>, 'children' | 'className'> {
   children: React.ReactNode;
+  className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
-export interface DescriptionProps {
+/**
+ * `data-testid` and the other attributes land on the wrapping `div`. The
+ * deprecated `testId` stays on the inner `dd`, where it always went.
+ */
+export interface DescriptionProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'className'> {
   term: React.ReactNode;
   children: React.ReactNode;
+  className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -73,26 +89,41 @@ const Root: React.FC<DescriptionListProps> = ({
   variant = 'default',
   className,
   testId,
+  ...rest
 }) => (
   <dl
+    {...rest}
     className={cn('group/dl', rootClasses[variant], className)}
     data-variant={variant}
-    data-testid={testId}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
   >
     {children}
   </dl>
 );
 
-const Item: React.FC<DescriptionListItemProps> = ({ children }) => (
-  <div className={itemClasses}>{children}</div>
+const Item: React.FC<DescriptionListItemProps> = ({ children, className, ...rest }) => (
+  <div {...rest} className={cn(itemClasses, className)}>
+    {children}
+  </div>
 );
 
-const Term: React.FC<DescriptionListTermProps> = ({ children }) => (
-  <dt className={termClasses}>{children}</dt>
+const Term: React.FC<DescriptionListTermProps> = ({ children, className, ...rest }) => (
+  <dt {...rest} className={cn(termClasses, className)}>
+    {children}
+  </dt>
 );
 
-const Definition: React.FC<DescriptionListDefinitionProps> = ({ children, testId }) => (
-  <dd className={definitionClasses} data-testid={testId}>
+const Definition: React.FC<DescriptionListDefinitionProps> = ({
+  children,
+  className,
+  testId,
+  ...rest
+}) => (
+  <dd
+    {...rest}
+    className={cn(definitionClasses, className)}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
+  >
     {children}
   </dd>
 );
@@ -108,8 +139,14 @@ const Definition: React.FC<DescriptionListDefinitionProps> = ({ children, testId
  *   <DescriptionList.Description term="Email">ada@example.com</DescriptionList.Description>
  * </DescriptionList>
  */
-const Description: React.FC<DescriptionProps> = ({ term, children, testId }) => (
-  <div className={itemClasses}>
+const Description: React.FC<DescriptionProps> = ({
+  term,
+  children,
+  className,
+  testId,
+  ...rest
+}) => (
+  <div {...rest} className={cn(itemClasses, className)}>
     <dt className={termClasses}>{term}</dt>
     <dd className={definitionClasses} data-testid={testId}>
       {children}

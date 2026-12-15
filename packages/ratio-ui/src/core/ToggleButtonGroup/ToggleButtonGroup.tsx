@@ -30,7 +30,9 @@ export interface ToggleButtonOption {
   isDisabled?: boolean;
 }
 
-export interface ToggleButtonGroupProps {
+type ToggleButtonGroupOwnProps = {
+  /** Reaches the root; React Aria passes it on without typing it. */
+  id?: string;
   /** The segments, in display order. */
   options: ToggleButtonOption[];
   /**
@@ -92,8 +94,16 @@ export interface ToggleButtonGroupProps {
   /** The element that describes the group: a `Setting`'s description. */
   'aria-describedby'?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/** The root is React Aria's `ToggleButtonGroup`: `id`, `data-*` and the rest of its props land on it. */
+export type ToggleButtonGroupProps = Omit<
+  React.ComponentProps<typeof AriaToggleButtonGroup>,
+  keyof ToggleButtonGroupOwnProps | 'children'
+> &
+  ToggleButtonGroupOwnProps;
 
 /**
  * ToggleButtonGroup — a pill-shaped row of options with a filled active segment
@@ -152,6 +162,7 @@ export function ToggleButtonGroup({
   'aria-describedby': ariaDescribedBy,
   className,
   testId,
+  ...rest
 }: Readonly<ToggleButtonGroupProps>) {
   // Selection precedence: the new controlled `selectedKeys` wins, then the
   // deprecated scalar `value`, then the uncontrolled `defaultSelectedKeys`
@@ -180,6 +191,7 @@ export function ToggleButtonGroup({
 
   return (
     <AriaToggleButtonGroup
+      {...rest}
       selectionMode={selectionMode}
       {...selectionProps}
       onSelectionChange={handleSelectionChange}
@@ -188,7 +200,7 @@ export function ToggleButtonGroup({
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       aria-describedby={ariaDescribedBy}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         variant === 'segmented'
           ? // Recessed pill track: a low-opacity tint of the text color reads on

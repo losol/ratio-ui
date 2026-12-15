@@ -21,7 +21,8 @@ export type StripShadow = 'none' | 'xs' | 'sm' | 'md';
 
 export interface StripProps
   extends BorderProps,
-    Pick<SpacingProps, 'margin' | 'marginX' | 'marginY' | 'marginTop' | 'marginBottom'> {
+    Pick<SpacingProps, 'margin' | 'marginX' | 'marginY' | 'marginTop' | 'marginBottom'>,
+    Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className' | 'color'> {
   children?: ReactNode;
   as?: React.ElementType;
   href?: string;
@@ -43,6 +44,7 @@ export interface StripProps
    * only when the strip is itself a link / clickable surface.
    */
   hoverEffect?: boolean;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -161,11 +163,14 @@ const StripRoot: React.FC<StripProps> = ({
   marginY,
   marginTop,
   marginBottom,
-  ...border
+  border: borderOption,
+  borderColor,
+  radius: radiusOption,
+  ...rest
 }) => {
   const Component: React.ElementType = as ?? (href ? 'a' : 'div');
-  const radius = border.radius ?? 'xl';
-  const borderProp = border.border ?? true;
+  const radius = radiusOption ?? 'xl';
+  const borderProp = borderOption ?? true;
 
   const bgClasses = color ? surfaceBgClasses[color] : 'bg-card';
 
@@ -180,7 +185,7 @@ const StripRoot: React.FC<StripProps> = ({
 
   const borderClasses = buildBorderClasses({
     border: borderProp,
-    borderColor: border.borderColor,
+    borderColor,
     radius,
   });
 
@@ -200,6 +205,7 @@ const StripRoot: React.FC<StripProps> = ({
 
   return (
     <Component
+      {...rest}
       href={href}
       data-borderless={isBorderless || undefined}
       className={cn(
@@ -213,7 +219,7 @@ const StripRoot: React.FC<StripProps> = ({
         spacingClasses,
         className,
       )}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </Component>

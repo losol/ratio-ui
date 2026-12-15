@@ -25,12 +25,15 @@ export type TabItemProps = {
   isDisabled?: boolean;
   /** Accessible name, for a `title` that carries no text of its own. */
   'aria-label'?: string;
+  /** Lands on the tab button: `Tabs.Item` renders no element of its own. */
+  'data-testid'?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 };
 
 export type TabsSize = 'sm' | 'md';
 
-export type TabsProps = {
+type TabsOwnProps = {
   children: React.ReactNode;
   defaultSelectedKey?: string;
   selectedKey?: string;
@@ -44,6 +47,13 @@ export type TabsProps = {
   size?: TabsSize;
   className?: string;
 };
+
+/** The root is React Aria's `Tabs`: `id`, `data-*` and `aria-*` land on it. */
+export type TabsProps = Omit<
+  React.ComponentProps<typeof AriaTabs>,
+  keyof TabsOwnProps | 'children' | 'className'
+> &
+  TabsOwnProps;
 
 export interface TabsComponent extends React.FC<TabsProps> {
   Item: React.FC<TabItemProps>;
@@ -112,12 +122,14 @@ export const TabsRoot: React.FC<TabsProps> = ({
   onSelectionChange,
   size = 'md',
   className,
+  ...rest
 }) => {
   const validChildren = collectItems(children);
   const sized = sizeStyles[size];
 
   return (
     <AriaTabs
+      {...rest}
       className={className}
       defaultSelectedKey={defaultSelectedKey}
       selectedKey={selectedKey}
@@ -132,7 +144,7 @@ export const TabsRoot: React.FC<TabsProps> = ({
               id={id}
               isDisabled={child.props.isDisabled}
               aria-label={child.props['aria-label']}
-              data-testid={child.props.testId}
+              data-testid={child.props['data-testid'] ?? child.props.testId}
               className={({ isSelected, isDisabled }) =>
                 cn(
                   styles.tab.base,

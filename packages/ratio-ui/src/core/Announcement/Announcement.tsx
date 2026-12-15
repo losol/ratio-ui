@@ -64,6 +64,7 @@ export interface AnnouncementProps extends React.HTMLAttributes<HTMLDivElement> 
    */
   'aria-label'?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -175,7 +176,7 @@ const AnnouncementRoot: React.FC<AnnouncementProps> = ({
   <div
     role="region"
     aria-label={ariaLabel}
-    data-testid={testId}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
     data-variant={variant}
     {...rest}
     className={cn(

@@ -8,7 +8,8 @@ import { cn } from '../../utils/cn';
 
 export type ValueTileOrientation = 'vertical' | 'horizontal';
 
-export interface ValueTileProps {
+export interface ValueTileProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'className' | 'data-orientation'> {
   /**
    * Display value for the convenience API. When using the compound API,
    * leave this undefined and pass `ValueTile.Value` as a child instead.
@@ -29,6 +30,7 @@ export interface ValueTileProps {
   orientation?: ValueTileOrientation;
   children?: ReactNode;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -80,6 +82,7 @@ const ValueTileRoot: React.FC<ValueTileProps> = ({
   children,
   className,
   testId,
+  ...rest
 }) => {
   const layoutClass = orientation === 'horizontal' ? 'flex items-baseline gap-3' : 'flex flex-col';
 
@@ -95,9 +98,10 @@ const ValueTileRoot: React.FC<ValueTileProps> = ({
 
   return (
     <div
+      {...rest}
       className={cn('group/value-tile', layoutClass, className)}
       data-orientation={orientation}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {inner}
     </div>

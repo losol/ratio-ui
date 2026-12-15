@@ -27,7 +27,7 @@ export type TimelineMarker = 'dot' | 'ring';
 
 export type TimelineItemLayout = 'stacked' | 'inline' | 'activity';
 
-export interface TimelineProps {
+export interface TimelineProps extends Omit<React.ComponentProps<'ol'>, 'children' | 'className'> {
   children: React.ReactNode;
   /**
    * Put every item's timestamp in a column to the left of the rail, aligned
@@ -39,18 +39,22 @@ export interface TimelineProps {
    */
   gutter?: boolean;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
-export interface TimelineGroupProps {
+export interface TimelineGroupProps
+  extends Omit<React.ComponentProps<'li'>, 'children' | 'className'> {
   children: React.ReactNode;
   /** The group's header: a day ("Today", "Yesterday", "12 Nov"), a phase, a version. */
   label: React.ReactNode;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
-export interface TimelineItemProps {
+export interface TimelineItemProps
+  extends Omit<React.ComponentProps<'li'>, 'children' | 'className' | 'title'> {
   children?: React.ReactNode;
   className?: string;
   /** Timestamp — callers format it. Optional: group headers often need none. */
@@ -82,11 +86,19 @@ export interface TimelineItemProps {
    * small icons (e.g. Lucide) sized at h-3 w-3.
    */
   icon?: React.ReactNode;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
-const Root: React.FC<TimelineProps> = ({ children, gutter = false, className, testId }) => (
+const Root: React.FC<TimelineProps> = ({
+  children,
+  gutter = false,
+  className,
+  testId,
+  ...rest
+}) => (
   <ol
+    {...rest}
     className={cn(
       'relative m-0 list-none p-0',
       // The gutter column: a utility, so it overrides `p-0` above (a rule in
@@ -95,7 +107,7 @@ const Root: React.FC<TimelineProps> = ({ children, gutter = false, className, te
       className,
     )}
     data-gutter={gutter || undefined}
-    data-testid={testId}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
   >
     {children}
   </ol>
@@ -106,8 +118,12 @@ const Root: React.FC<TimelineProps> = ({ children, gutter = false, className, te
  * "Yesterday"), a phase, a release. Each group draws its own rail; the gap
  * between groups is the header's.
  */
-const Group: React.FC<TimelineGroupProps> = ({ children, label, className, testId }) => (
-  <li className={cn('mt-6 list-none first:mt-0', className)} data-testid={testId}>
+const Group: React.FC<TimelineGroupProps> = ({ children, label, className, testId, ...rest }) => (
+  <li
+    {...rest}
+    className={cn('mt-6 list-none first:mt-0', className)}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
+  >
     <div className="mb-3 ml-0.5 pl-6 text-xs font-medium uppercase tracking-wider text-(--text-muted)">
       {label}
     </div>
@@ -126,6 +142,7 @@ const Item: React.FC<TimelineItemProps> = ({
   marker = 'dot',
   icon,
   testId,
+  ...rest
 }) => {
   const isInline = layout === 'inline' || layout === 'activity';
   const hasMeta = timestamp != null || actor != null;
@@ -134,11 +151,12 @@ const Item: React.FC<TimelineItemProps> = ({
 
   return (
     <li
+      {...rest}
       className={cn(
         'relative border-l-2 border-border-1 pb-6 pl-6 last:border-transparent last:pb-0',
         className,
       )}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       <span
         className={cn(

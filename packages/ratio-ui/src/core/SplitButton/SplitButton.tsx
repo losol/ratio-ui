@@ -4,6 +4,7 @@
 
 'use client';
 
+import type React from 'react';
 import type { ReactNode } from 'react';
 import {
   Button as AriaButton,
@@ -13,6 +14,7 @@ import {
   Popover,
 } from 'react-aria-components';
 import { ChevronDown, LoaderCircle } from '../../icons';
+import { cn } from '../../utils/cn';
 import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 
 export interface SplitButtonAction {
@@ -28,7 +30,7 @@ export interface SplitButtonLabels {
   more?: string;
 }
 
-export interface SplitButtonProps {
+type SplitButtonOwnProps = {
   /** Primary action label */
   children: ReactNode;
   /** Primary action click handler */
@@ -45,11 +47,15 @@ export interface SplitButtonProps {
   disabled?: boolean;
   /** Icon to show before primary label */
   icon?: ReactNode;
-  /** Test ID for testing */
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   /** Built-in text. Each entry falls back to English. */
   labels?: SplitButtonLabels;
-}
+};
+
+/** The root is a `div`: `id`, `className`, `data-*` and `aria-*` land on it. */
+export type SplitButtonProps = Omit<React.ComponentProps<'div'>, keyof SplitButtonOwnProps> &
+  SplitButtonOwnProps;
 
 const menuItemStyles =
   'cursor-pointer flex w-full items-center gap-2 px-3 py-2 hover:bg-card-hover text-(--text) outline-none focus-visible:outline-hidden';
@@ -68,6 +74,8 @@ export function SplitButton({
   icon,
   testId,
   labels,
+  className,
+  ...rest
 }: Readonly<SplitButtonProps>) {
   const isDisabled = disabled || loading;
   const sizeClasses = buttonSizes[size];
@@ -87,8 +95,9 @@ export function SplitButton({
 
   return (
     <div
-      className="inline-flex rounded-[var(--button-radius,9999px)] overflow-hidden"
-      data-testid={testId}
+      {...rest}
+      className={cn('inline-flex rounded-[var(--button-radius,9999px)] overflow-hidden', className)}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {/* Primary action button */}
       <button

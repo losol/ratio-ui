@@ -126,11 +126,23 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 | `Panel` | `variant="alert"` | `accent="flush"` (`surface` defaults to `filled`) |
 | `Panel` | `variant="callout"` | `surface="outline"` |
 | `Panel` | `variant="notice"` | nothing — it is the default |
-| `Panel` | `testId` | `data-testid` |
 | `ProgressRing` | `label` (the accessible name) | `aria-label` |
 | `Unauthorized` | `homeUrl` | nothing — it was never rendered; delete it |
 
 The `PanelVariant` type goes with `variant`.
+
+### `testId` becomes `data-testid`
+
+`testId` is deprecated on every component that has it. Pass `data-testid`
+instead: components pass HTML attributes (`id`, `data-*`, `aria-*`, event
+handlers) through to their root element, so it lands there. Where `testId`
+went on another element than the root, the table says where it went and
+where `data-testid` lands now.
+
+| Component | `testId` went on | `data-testid` lands on |
+| --- | --- | --- |
+| `DescriptionList.Description` | the inner `<dd>` | the wrapping `<div>` |
+| `Tabs.Item` | the tab button | the same tab button: `Tabs.Item` renders no element of its own, and `data-testid` on `Tabs` lands on the tabs root |
 
 ## 5. Components renamed
 

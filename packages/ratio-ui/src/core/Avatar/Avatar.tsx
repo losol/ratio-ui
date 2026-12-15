@@ -4,12 +4,13 @@
 
 'use client';
 
-import { useState, type FC } from 'react';
+import { useState, type ComponentProps, type FC } from 'react';
 import { cn } from '../../utils/cn';
 
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
-export interface AvatarProps {
+export interface AvatarProps
+  extends Omit<ComponentProps<'span'>, 'children' | 'className' | 'aria-label'> {
   /**
    * User image URL. Rendered as an `<img>` over the initials. If the
    * image fails to load, the component hides the `<img>` and falls
@@ -53,6 +54,7 @@ export interface AvatarProps {
    */
   decorative?: boolean;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -100,6 +102,7 @@ export const Avatar: FC<AvatarProps> = ({
   decorative = false,
   className,
   testId,
+  ...rest
 }) => {
   const initialsText = initials ?? deriveInitials(name);
   const wrapperLabel = ariaLabelAttr ?? ariaLabel ?? name;
@@ -121,6 +124,7 @@ export const Avatar: FC<AvatarProps> = ({
 
   return (
     <span
+      {...rest}
       className={cn(
         'relative inline-flex items-center justify-center rounded-pill overflow-hidden shrink-0',
         'text-(--text) font-serif italic font-medium tracking-tight',
@@ -130,7 +134,7 @@ export const Avatar: FC<AvatarProps> = ({
         className,
       )}
       {...a11yProps}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {initialsText && <span aria-hidden={showImage}>{initialsText}</span>}
       {showImage && (
