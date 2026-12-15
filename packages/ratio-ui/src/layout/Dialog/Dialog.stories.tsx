@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 import { useState } from 'react';
 import { Dialog, type DialogProps, type DialogSize } from './Dialog';
 import { Button } from '../../core/Button';
@@ -207,7 +207,9 @@ export const Full: Story = {
     // Wide content scrolls inside the panel, not the page.
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
     await userEvent.keyboard('{Escape}');
-    await expect(screen.queryByRole('dialog')).toBeNull();
+    // Closing re-renders after the key event, and the modal may stay mounted
+    // until its exit animation ends, so wait for it to leave.
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   },
 };
 
