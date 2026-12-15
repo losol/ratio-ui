@@ -11,16 +11,25 @@ import { Heading } from '../../core/Heading';
 import { ArrowUpRight } from '../../icons';
 import { cn } from '../../utils/cn';
 
+/** The fill of a `Section`; see `SectionProps.surface`. */
+export type SectionSurface = 'dark';
+
 export interface SectionProps
   extends SpacingProps,
     Omit<React.ComponentPropsWithoutRef<'section'>, keyof SpacingProps | 'color'> {
   color?: Color;
   /**
-   * Marks the section as a dark surface — a local dark token context, so
-   * descendants (Heading, Button, Link, muted text, borders) take the dark
-   * theme's values. Use for hero sections with dark or strongly colored
-   * backgrounds. For the rare case of forcing a light surface inside a
-   * dark page, apply `className="surface-light"`.
+   * The section's fill. `dark`: a deep `--color-primary-950` block in a
+   * `surface-dark` scope, so descendants (Heading, Button, Link, muted text,
+   * borders) take the dark theme's values. A background of your own
+   * (`color`, or a `bg-*` class in `className`) replaces the fill and keeps the dark scope.
+   */
+  surface?: SectionSurface;
+  /**
+   * Marks the section as a dark scope, with no fill of its own.
+   * @deprecated Use `surface="dark"`, which adds a dark fill that your own
+   * background replaces; for the scope alone, `className="surface-dark"`.
+   * Still honoured until the next major.
    */
   dark?: boolean;
   testId?: string;
@@ -62,15 +71,17 @@ export interface SectionLinkProps extends React.ComponentPropsWithoutRef<'a'> {
 }
 
 const SectionRoot: React.FC<SectionProps> = (props) => {
-  const [spacing, { color, dark, className, children, testId, ...rest }] =
+  const [spacing, { color, surface, dark, className, children, testId, ...rest }] =
     extractSpacingProps(props);
 
   return (
     <section
       className={cn(
         buildSpacingClasses(spacing),
+        // The fill first, so `color` and the caller's background replace it.
+        surface === 'dark' && 'bg-primary-950',
         color && surfaceBgClasses[color],
-        dark && 'surface-dark',
+        (surface === 'dark' || dark) && 'surface-dark',
         className,
       )}
       data-testid={testId}

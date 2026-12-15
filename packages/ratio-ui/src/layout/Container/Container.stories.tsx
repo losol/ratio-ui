@@ -64,7 +64,7 @@ const meta: Meta<typeof Container> = {
           'info',
         ],
       },
-      dark: { control: 'boolean' },
+      surface: { control: 'inline-radio', options: [undefined, 'dark'] },
     };
   })(),
 };
@@ -196,7 +196,7 @@ export const WithBorder: ContainerStory = () => (
 
 export const Dark: ContainerStory = () => (
   <PageBg>
-    <Container dark color="neutral" paddingY="md" radius="lg">
+    <Container surface="dark" color="neutral" paddingY="md" radius="lg">
       <Content>dark surface</Content>
     </Container>
   </PageBg>
