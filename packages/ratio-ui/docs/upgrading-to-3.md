@@ -132,6 +132,17 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 
 The `PanelVariant` type goes with `variant`.
 
+### `testId` becomes `data-testid`
+
+`testId` is deprecated on every component that has it. Pass `data-testid`
+instead: components pass HTML attributes (`id`, `data-*`, `aria-*`, event
+handlers) through to their root element, so it lands there. Where `testId`
+went on another element than the root, the table says where it went and
+where `data-testid` lands now.
+
+| Component | `testId` went on | `data-testid` lands on |
+| --- | --- | --- |
+
 ## 5. Components renamed
 
 | 2.x | Use instead |

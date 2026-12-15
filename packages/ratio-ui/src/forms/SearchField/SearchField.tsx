@@ -21,7 +21,7 @@ export interface SearchFieldLabels {
   clear?: string;
 }
 
-export interface SearchFieldProps {
+type SearchFieldOwnProps = {
   /** Ref to the field's root `<div>`. */
   ref?: React.Ref<HTMLDivElement>;
   value?: string;
@@ -54,8 +54,17 @@ export interface SearchFieldProps {
   labels?: SearchFieldLabels;
   /** Debounce delay in milliseconds for `onChange`. Default: 300ms */
   debounce?: number;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/**
+ * The root is a `div`. React Aria's field forwards only `data-*` attributes to
+ * it, so `data-*` (such as `data-testid`) lands on the root. It takes `id` for
+ * the `<input>`, and does not forward other attributes.
+ */
+export type SearchFieldProps = Omit<React.ComponentProps<'div'>, keyof SearchFieldOwnProps> &
+  SearchFieldOwnProps;
 
 /** Per-size input metrics + icon/clear placement. */
 const SIZES: Record<
@@ -127,6 +136,7 @@ export function SearchField({
   testId,
   labels,
   ref,
+  ...rest
 }: SearchFieldProps) {
   const [internalValue, setInternalValue] = useState(externalValue);
   const s = SIZES[size];
@@ -161,6 +171,7 @@ export function SearchField({
 
   return (
     <AriaSearchField
+      {...(rest as Record<string, unknown>)}
       value={internalValue}
       onChange={setInternalValue}
       onSubmit={onSubmit}
@@ -171,8 +182,8 @@ export function SearchField({
       aria-label={ariaLabel}
       // `group` exposes React Aria's data-empty to the clear button below.
       className={cn('group', className)}
-      data-testid={testId}
       ref={setRootRef}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       <div className="relative">
         <div

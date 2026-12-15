@@ -84,8 +84,8 @@ export const Multiline: Story = {
 export const ClassNameAndUnstyled: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <TextField name="merged" label="Merged" className="font-mono" testId="merged" />
-      <TextField name="bare" label="Unstyled" unstyled className="font-mono" testId="bare" />
+      <TextField name="merged" label="Merged" className="font-mono" data-testid="merged" />
+      <TextField name="bare" label="Unstyled" unstyled className="font-mono" data-testid="bare" />
       <Label className="uppercase">Merged label</Label>
       <Label unstyled className="uppercase">
         Unstyled label

@@ -65,8 +65,7 @@ export type ChatLogLayout = 'log' | 'cards';
 const QUICK_REACTIONS = ['👍', '❤️', '😄'];
 const MORE_REACTIONS = ['👍', '❤️', '😄', '🎉', '🙏', '👀', '✅', '☕', '🔥', '😮', '😢', '🤔'];
 
-/** @beta Prop shape may change before release. */
-export interface ChatLogProps {
+type ChatLogOwnProps = {
   messages: ChatLogMessage[];
   /** Ref to the log's root `<div>`. */
   ref?: React.Ref<HTMLDivElement>;
@@ -143,8 +142,13 @@ export interface ChatLogProps {
   /** Accessible name, e.g. the channel. */
   'aria-label'?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/** @beta Prop shape may change before release. The root is a `div`: `id`, `data-*` and `aria-*` land on it. */
+export type ChatLogProps = Omit<React.ComponentProps<'div'>, keyof ChatLogOwnProps> &
+  ChatLogOwnProps;
 
 const ROLE_GLYPH: Record<ChatRole, string> = { op: '@', voice: '+' };
 
@@ -194,6 +198,7 @@ export function ChatLog({
   className,
   testId,
   ref,
+  ...rest
 }: ChatLogProps) {
   const logRef = useRef<HTMLDivElement | null>(null);
   const setRefs = useCallback(
@@ -269,6 +274,7 @@ export function ChatLog({
   };
   return (
     <div
+      {...rest}
       ref={setRefs}
       role="log"
       aria-label={ariaLabel}
@@ -276,7 +282,7 @@ export function ChatLog({
       onPointerUp={onActivate ? onPointerUp : undefined}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable, so it has to be reachable by keyboard
       tabIndex={0}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         // A container, so rows can stack when the log itself is narrow (a
         // phone, or a side panel), whatever the viewport.

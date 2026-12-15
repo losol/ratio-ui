@@ -44,6 +44,7 @@ export interface ButtonProps
   size?: ButtonSize;
   block?: boolean;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -216,11 +217,11 @@ export function ButtonRoot({
       // so bridging the two at this boundary is sound.
       onClick={onClick as AriaButtonProps['onClick']}
       className={classes}
-      data-testid={testId}
       // Remaining native button attributes, forwarded to the underlying
       // <button>. React types a few (e.g. `value`, some DOM handlers) more
       // broadly than RAC; the element is a real button, so forward as-is.
       {...(domProps as AriaButtonProps)}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       <ButtonSizeContext.Provider value={size}>
         <span className="flex items-center justify-center gap-2">
