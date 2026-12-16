@@ -4,7 +4,7 @@
 
 // Directive-free on purpose — see the note in `core/Navbar/index.tsx`.
 
-import { Children, forwardRef, isValidElement } from 'react';
+import { Children, isValidElement } from 'react';
 
 import {
   ButtonAvatar,
@@ -15,13 +15,12 @@ import {
 } from './Button';
 
 /**
- * Server-safe carrier for the compound statics. `forwardRef` rather than a
- * plain function because `Button` forwards a ref to its `<button>`, and under
- * React 18 a plain function component would drop it. The result is a local
- * object this module owns, so assigning statics to it never touches a client
- * reference.
+ * Server-safe carrier for the compound statics. A plain function component:
+ * `ref` arrives as an ordinary prop and travels on to the `<button>` with the
+ * rest. It is a local object this module owns, so assigning statics to it
+ * never touches a client reference.
  */
-const ButtonShell = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
+function ButtonShell(props: ButtonProps) {
   // Find the parts here, not in the root: children a server component passes
   // to a client component arrive there as lazy elements, whose `type` is not
   // `ButtonAvatar`. Here both sides hold the same reference.
@@ -32,8 +31,8 @@ const ButtonShell = forwardRef<HTMLButtonElement, ButtonProps>(function Button(p
     ),
     hasAvatar: childArray.some((c) => isValidElement(c) && c.type === ButtonAvatar),
   };
-  return <ButtonRoot {...props} parts={parts} ref={ref} />;
-});
+  return <ButtonRoot {...props} parts={parts} />;
+}
 ButtonShell.displayName = 'Button';
 
 /**

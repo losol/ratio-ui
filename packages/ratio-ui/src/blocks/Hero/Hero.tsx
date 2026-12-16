@@ -15,17 +15,18 @@ export interface HeroProps {
   className?: string;
   style?: CSSProperties;
   /**
-   * Marks the hero as a dark surface (applies `surface-dark`): a local dark
-   * token context, so text, muted tones, borders and buttons all take the
-   * dark theme's values. Useful for heroes with photo backgrounds or
-   * strongly colored fills.
+   * Marks the hero as a dark scope, with no fill of its own.
+   * @deprecated Use `surface="dark"`, which adds a dark fill that a
+   * background image or a `bg-*` class in `className` replaces; for the
+   * scope alone, `className="surface-dark"`. Still honoured until the next
+   * major.
    */
   dark?: boolean;
   /**
    * Background image URL — sets the hero's `background-image` to a
    * full-cover image with a soft dark overlay so foreground text stays
-   * readable. Pair with `dark` if you want the typography tuned for
-   * a dark surface.
+   * readable. Pair with `surface="dark"` if you want the typography tuned
+   * for a dark surface.
    */
   backgroundImageUrl?: string;
   /**
@@ -50,8 +51,9 @@ export interface HeroProps {
    *   `--hero-primary-fg`), the same depth in light and dark.
    * - `accent`: a bright accent field with dark ink (`--hero-accent-bg` /
    *   `--hero-accent-fg`).
-   * - `dark`: a `--color-primary-950` block in a `surface-dark` scope; the
-   *   same as `dark` with the fill included.
+   * - `dark`: a `--color-primary-950` block in a `surface-dark` scope. A
+   *   background image or a `bg-*` class in `className` replaces the fill
+   *   and keeps the dark scope.
    *
    * On `primary` and `accent` the text tones, borders, `--primary` and
    * `--accent` are re-derived from the field's ink, so titles, leads and

@@ -4,7 +4,7 @@
 
 'use client';
 
-import React from 'react';
+import type React from 'react';
 import { cn } from '../../utils/cn';
 import './SkipLink.css';
 
@@ -14,6 +14,8 @@ export interface SkipLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAncho
   /** Link text. Defaults to "Skip to main content". */
   children?: React.ReactNode;
   testId?: string;
+  /** Ref to the `<a>` element. */
+  ref?: React.Ref<HTMLAnchorElement>;
 }
 
 /**
@@ -47,49 +49,52 @@ export interface SkipLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAncho
  * <SkipLink href="#innhold">Hopp til hovedinnhold</SkipLink>
  * ```
  */
-export const SkipLink = React.forwardRef<HTMLAnchorElement, SkipLinkProps>(
-  (
-    { href = '#main', children = 'Skip to main content', className, onClick, testId, ...props },
-    ref,
-  ) => {
-    const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-      onClick?.(event);
-      if (event.defaultPrevented) return;
+export function SkipLink({
+  href = '#main',
+  children = 'Skip to main content',
+  className,
+  onClick,
+  testId,
+  ref,
+  ...props
+}: SkipLinkProps) {
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
 
-      let id = href.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // Malformed escape sequence: look the id up as written.
-      }
-      const target = document.getElementById(id);
-      if (!target) return;
+    let id = href.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Malformed escape sequence: look the id up as written.
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
 
-      // Only make non-focusable targets (e.g. `<main>`) focusable. A native
-      // control keeps its place in the tab order and its focus ring.
-      if (!target.hasAttribute('tabindex') && target.tabIndex < 0) {
-        target.setAttribute('tabindex', '-1');
-        target.setAttribute('data-skip-link-target', '');
-      }
-      // Handle the jump ourselves rather than via fragment navigation: no
-      // `#main` in the URL or history, and no clash with hash-based routers.
-      event.preventDefault();
-      target.focus();
-    };
+    // Only make non-focusable targets (e.g. `<main>`) focusable. A native
+    // control keeps its place in the tab order and its focus ring.
+    if (!target.hasAttribute('tabindex') && target.tabIndex < 0) {
+      target.setAttribute('tabindex', '-1');
+      target.setAttribute('data-skip-link-target', '');
+    }
+    // Handle the jump ourselves rather than via fragment navigation: no
+    // `#main` in the URL or history, and no clash with hash-based routers.
+    event.preventDefault();
+    target.focus();
+  };
 
-    return (
-      <a
-        ref={ref}
-        href={href}
-        className={cn('ratio-skip-link', className)}
-        onClick={handleClick}
-        data-testid={testId}
-        {...props}
-      >
-        {children}
-      </a>
-    );
-  },
-);
+  return (
+    <a
+      ref={ref}
+      href={href}
+      className={cn('ratio-skip-link', className)}
+      onClick={handleClick}
+      data-testid={testId}
+      {...props}
+    >
+      {children}
+    </a>
+  );
+}
 
 SkipLink.displayName = 'SkipLink';

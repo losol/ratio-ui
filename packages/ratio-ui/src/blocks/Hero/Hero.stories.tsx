@@ -105,7 +105,7 @@ export const SingleColumn: Story = {
  */
 export const DarkSurface: Story = {
   render: () => (
-    <Hero dark className="bg-(--color-primary-900)">
+    <Hero surface="dark" className="bg-(--color-primary-900)">
       <Hero.Main>
         <Hero.Eyebrow>The winter issue</Hero.Eyebrow>
         <Hero.Title>
@@ -223,7 +223,7 @@ export const Arcs: Story = {
  */
 export const Motif: Story = {
   render: () => (
-    <Hero dark className="bg-[#1B3A32] border-[#173029]">
+    <Hero surface="dark" className="bg-[#1B3A32] border-[#173029]">
       <Hero.Main>
         <Hero.Eyebrow className="text-accent-300">Winter lectures · December</Hero.Eyebrow>
         <Hero.Title className="text-(--text)">

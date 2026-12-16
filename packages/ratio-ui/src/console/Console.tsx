@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React from 'react';
+import type React from 'react';
 import { cn } from '../utils/cn';
 import { Chip } from '../core/Chip';
 import { LiveIndicator, type LiveIndicatorProps } from '../core/LiveIndicator';
@@ -131,17 +131,21 @@ export type ConsoleActionButtonProps = ActionButtonProps;
 export interface ConsoleBodyProps {
   children?: React.ReactNode;
   className?: string;
+  /** Ref to the scrollable `<div>`. */
+  ref?: React.Ref<HTMLDivElement>;
 }
 
 /**
- * Scrollable container holding the rows. Forwarded ref lets consumers
+ * Scrollable container holding the rows. The `ref` prop lets consumers
  * implement their own auto-scroll-to-bottom behavior.
  */
-const Body = React.forwardRef<HTMLDivElement, ConsoleBodyProps>(({ children, className }, ref) => (
-  <div ref={ref} className={cn('console-body', className)} role="log">
-    {children}
-  </div>
-));
+function Body({ children, className, ref }: ConsoleBodyProps) {
+  return (
+    <div ref={ref} className={cn('console-body', className)} role="log">
+      {children}
+    </div>
+  );
+}
 Body.displayName = 'Console.Body';
 
 export interface ConsoleGroupProps {
