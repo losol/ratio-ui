@@ -130,8 +130,10 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 | `Panel` | `variant="alert"` | `accent="flush"` (`surface` defaults to `filled`) |
 | `Panel` | `variant="callout"` | `surface="outline"` |
 | `Panel` | `variant="notice"` | nothing — it is the default |
+| `PhoneInput` | `errors` (a map keyed by `name`) | `errorMessage` and `isInvalid` |
 | `ProgressRing` | `label` (the accessible name) | `aria-label` |
 | `Section` | `dark` | `surface="dark"` |
+| `TextField` | `errors` (a map keyed by `name`) | `errorMessage` and `isInvalid` |
 | `Unauthorized` | `homeUrl` | nothing — it was never rendered; delete it |
 
 The `PanelVariant` type goes with `variant`.

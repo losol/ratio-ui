@@ -71,7 +71,7 @@ type CommonProps = InputHTMLAttributes<HTMLInputElement> &
  *   label="Email Address"
  *   placeholder="Enter your email"
  *   description="We'll never share your email"
- *   errors={formErrors}
+ *   errorMessage={state.errors?.email}
  * />
  * ```
  */
@@ -87,6 +87,8 @@ export function TextField({
   unstyled = false,
   labels,
   errors,
+  errorMessage,
+  isInvalid,
   disabled,
   multiline = false,
   rows,
@@ -98,7 +100,9 @@ export function TextField({
   ref: forwardedRef,
   ...rest
 }: ExtendedInputProps) {
-  const hasError = errors?.[name];
+  // `errorMessage` wins over the deprecated `errors` map. A message implies invalid.
+  const message = errorMessage || errors?.[name]?.message;
+  const hasError = Boolean(isInvalid || message || errors?.[name]);
 
   // `className` merges on top of the defaults (a later class wins a
   // conflict); `unstyled` drops the default input style.
@@ -116,7 +120,7 @@ export function TextField({
 
   const id = providedId ?? name;
   const descriptionId = description ? `${id}-description` : undefined;
-  const errorId = errors?.[name]?.message ? `${id}-error` : undefined;
+  const errorId = message ? `${id}-error` : undefined;
 
   const commonProps: CommonProps = {
     id,
@@ -164,7 +168,7 @@ export function TextField({
       {label && <Label htmlFor={id}>{label}</Label>}
       {description && <InputDescription id={descriptionId}>{description}</InputDescription>}
       {fieldControl}
-      {hasError && <InputError id={errorId} errors={errors} name={name} />}
+      {message && <InputError id={errorId} message={message} />}
     </>
   );
 
