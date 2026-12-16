@@ -75,7 +75,8 @@ const ErrorSummaryRoot: React.FC<ErrorSummaryProps> = ({
   const header: ReactNode[] = [];
   const items: ReactNode[] = [];
   const other: ReactNode[] = [];
-  React.Children.forEach(children, (child) => {
+  // `toArray` keys each child, so the slots below can hold them in arrays.
+  for (const child of React.Children.toArray(children)) {
     if (isSlot(child, 'ErrorSummary.Title')) {
       header.push(
         React.cloneElement(child as React.ReactElement<ErrorSummaryTitleProps>, { id: titleId }),
@@ -84,10 +85,10 @@ const ErrorSummaryRoot: React.FC<ErrorSummaryProps> = ({
       header.push(child);
     } else if (isSlot(child, 'ErrorSummary.Item')) {
       items.push(child);
-    } else if (child !== null && child !== undefined && child !== false) {
+    } else {
       other.push(child);
     }
-  });
+  }
 
   if (items.length === 0) return null;
 
