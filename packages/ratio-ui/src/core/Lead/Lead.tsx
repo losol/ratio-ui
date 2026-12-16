@@ -5,10 +5,14 @@
 import type React from 'react';
 import type { SpacingProps } from '../../tokens/spacing';
 import { buildSpacingClasses } from '../../tokens/spacing';
+import { cn } from '../../utils/cn';
 
-interface LeadBaseProps extends SpacingProps {
+interface LeadBaseProps
+  extends SpacingProps,
+    Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className'> {
   as?: 'p' | 'div';
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -43,6 +47,7 @@ export const Lead: React.FC<LeadProps> = ({
   marginBottom,
   gap,
   testId,
+  ...rest
 }: LeadProps) => {
   const renderable = text ?? children;
   if (renderable == null) return null;
@@ -61,12 +66,14 @@ export const Lead: React.FC<LeadProps> = ({
     gap,
   });
 
-  const leadClasses = ['text-lg font-medium leading-relaxed', spacingCls, className]
-    .filter(Boolean)
-    .join(' ');
+  const leadClasses = cn('text-lg font-medium leading-relaxed', spacingCls, className);
 
   return (
-    <Component className={leadClasses} data-testid={testId}>
+    <Component
+      {...rest}
+      className={leadClasses}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+    >
       {renderable}
     </Component>
   );

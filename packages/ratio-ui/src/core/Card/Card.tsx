@@ -83,6 +83,7 @@ export interface CardProps
   open?: boolean;
   /** Called with the new open state when a `collapsible` card opens or closes. */
   onToggle?: (open: boolean) => void;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -264,7 +265,7 @@ const CardRoot: React.FC<CardProps> = ({
       )}
       style={combinedStyle}
       data-accent={accent}
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...detailsProps}
       {...rest}
     >

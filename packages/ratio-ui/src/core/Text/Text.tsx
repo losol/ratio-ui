@@ -15,7 +15,9 @@ export type TextColor = Exclude<Color, 'neutral'>;
 export type TextFamily = 'sans' | 'serif' | 'mono';
 export type TextTransform = 'none' | 'uppercase';
 
-interface TextBaseProps extends SpacingProps {
+interface TextBaseProps
+  extends SpacingProps,
+    Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className' | 'color'> {
   as?: 'p' | 'span';
   size?: TextSize;
   weight?: TextWeight;
@@ -36,6 +38,7 @@ interface TextBaseProps extends SpacingProps {
   transform?: TextTransform;
   className?: string;
   icon?: React.ReactNode;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -146,7 +149,11 @@ export const Text: React.FC<TextProps> = ({
   );
 
   return (
-    <Component className={classes || undefined} data-testid={testId} {...restHtmlProps}>
+    <Component
+      className={classes || undefined}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+      {...restHtmlProps}
+    >
       {icon && <span className="mr-2 inline-flex items-center">{icon}</span>}
       {renderable}
     </Component>

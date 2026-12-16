@@ -21,6 +21,7 @@ import {
 } from 'react';
 import {
   Button as AriaButton,
+  type ButtonProps as AriaButtonProps,
   Header as AriaHeader,
   Menu as AriaMenu,
   MenuItem,
@@ -106,7 +107,7 @@ const MenuActionsContext = createContext<MenuActionsApi>({
   unregister: () => {},
 });
 
-export type MenuTriggerProps = {
+export type MenuTriggerProps = Omit<AriaButtonProps, 'children' | 'className' | 'testId'> & {
   children: ReactNode;
   /**
    * Extra classes, merged on top of the default pill-shaped primary button
@@ -118,12 +119,23 @@ export type MenuTriggerProps = {
    * `className`, e.g. an avatar pill or an icon-only button.
    */
   unstyled?: boolean;
+  /**
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   * Without either, the trigger carries `data-testid="logged-in-menu-button"`.
+   */
   testId?: string;
 };
 
-const MenuTrigger = ({ children, className, unstyled = false, testId }: MenuTriggerProps) => (
+const MenuTrigger = ({
+  children,
+  className,
+  unstyled = false,
+  testId,
+  ...rest
+}: MenuTriggerProps) => (
   <AriaButton
     data-testid={testId ?? 'logged-in-menu-button'}
+    {...rest}
     className={cn(!unstyled && styles.triggerDefault, className)}
   >
     {children}
@@ -140,6 +152,7 @@ export type MenuLinkProps = {
   isCurrent?: boolean;
   /** `danger` renders the row in the error color (e.g. "Log out"). */
   variant?: 'default' | 'danger';
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 };
 
@@ -152,7 +165,7 @@ const MenuLink = ({
   ...rest
 }: MenuLinkProps & MenuItemProps) => (
   <MenuItem
-    data-testid={testId}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
     {...rest}
     aria-current={isCurrent ? 'page' : undefined}
     data-current={isCurrent || undefined}
@@ -199,6 +212,7 @@ export type MenuButtonProps = {
   icon?: ReactNode;
   /** `danger` renders the row in the error color (e.g. "Log out"). */
   variant?: 'default' | 'danger';
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 };
 
@@ -346,7 +360,7 @@ const MenuButton = (props: MenuButtonProps & MenuItemProps) => {
   void onClick;
   return (
     <MenuItem
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...rest}
       className={cn(styles.menuItem, variant === 'danger' && styles.menuItemDanger)}
     >
@@ -439,7 +453,10 @@ const MenuSection = ({ label, children, className, ...selection }: MenuSectionPr
 );
 MenuSection.displayName = 'Menu.Section';
 
-export type MenuOptionProps = {
+export type MenuOptionProps = Omit<
+  MenuItemProps,
+  'id' | 'children' | 'isDisabled' | 'textValue' | 'className' | 'testId'
+> & {
   /** Identity within the selectable section — reported in `selectedKeys`. */
   id: string;
   children: ReactNode;
@@ -447,6 +464,7 @@ export type MenuOptionProps = {
   isDisabled?: boolean;
   /** Plain-text value for typeahead when `children` isn't plain text. */
   textValue?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 };
 
@@ -456,13 +474,14 @@ export type MenuOptionProps = {
  *
  * @beta API may evolve before release.
  */
-const MenuOption = ({ id, children, isDisabled, textValue, testId }: MenuOptionProps) => (
+const MenuOption = ({ id, children, isDisabled, textValue, testId, ...rest }: MenuOptionProps) => (
   <MenuItem
+    {...rest}
     id={id}
     isDisabled={isDisabled}
     textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
     className={styles.menuItem}
-    data-testid={testId}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
   >
     {({ isSelected }) => (
       <>

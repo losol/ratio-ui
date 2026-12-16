@@ -15,6 +15,7 @@ export interface ButtonGroupProps
    * @default false
    */
   wrap?: boolean;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -31,7 +32,7 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = (props) => {
         className,
       )}
       role="group"
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...rest}
     >
       {children}

@@ -130,7 +130,6 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 | `Panel` | `variant="alert"` | `accent="flush"` (`surface` defaults to `filled`) |
 | `Panel` | `variant="callout"` | `surface="outline"` |
 | `Panel` | `variant="notice"` | nothing — it is the default |
-| `Panel` | `testId` | `data-testid` |
 | `ProgressRing` | `label` (the accessible name) | `aria-label` |
 | `Section` | `dark` | `surface="dark"` |
 | `Unauthorized` | `homeUrl` | nothing — it was never rendered; delete it |
@@ -156,6 +155,7 @@ where `data-testid` lands now.
 
 | Component | `testId` went on | `data-testid` lands on |
 | --- | --- | --- |
+| `DescriptionList.Description` | the inner `<dd>` | the wrapping `<div>` |
 | `Select` | the trigger button | the wrapper `<div>` around the label and the trigger |
 | `NumberField` | the root, and `<testId>-decrement`, `<testId>-input` and `<testId>-increment` on its parts | the root only: the parts get no id |
 | `Counter` | the root, and `<testId>-decrement` and `<testId>-increment` on its buttons | the root only: the buttons get no id |

@@ -28,6 +28,7 @@ export interface HeadingProps extends SpacingProps, React.HTMLAttributes<HTMLHea
   size?: HeadingSize;
   children: React.ReactNode;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -54,7 +55,7 @@ const HeadingRoot = ({
   const [spacing, domProps] = extractSpacingProps(rest);
   return (
     <HeadingComponent
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       {...domProps}
       className={cn(
         'text-(--text)',

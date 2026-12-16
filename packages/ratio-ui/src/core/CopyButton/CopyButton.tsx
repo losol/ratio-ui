@@ -5,7 +5,7 @@
 'use client';
 
 import type React from 'react';
-import { ActionButton, type ActionButtonSize } from '../ActionButton';
+import { ActionButton, type ActionButtonProps, type ActionButtonSize } from '../ActionButton';
 import { cn } from '../../utils/cn';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { CopyStateIcon } from '../CopyStateIcon';
@@ -18,7 +18,7 @@ export interface CopyButtonLabels {
   copied?: string;
 }
 
-export interface CopyButtonProps {
+type CopyButtonOwnProps = {
   /** Text copied to the clipboard when pressed. */
   value: string;
   /** Show the "Copy"/"Copied" text beside the icon. Default false (icon-only). */
@@ -38,8 +38,16 @@ export interface CopyButtonProps {
   /** Fired with the value after a successful copy. */
   onCopy?: (value: string) => void;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/** The root is an `ActionButton`: `id`, `data-*` and `aria-*` land on its `<button>`. */
+export type CopyButtonProps = Omit<
+  ActionButtonProps,
+  keyof CopyButtonOwnProps | 'children' | 'onClick' | 'onPress' | 'title'
+> &
+  CopyButtonOwnProps;
 
 /**
  * Standalone copy-to-clipboard affordance: swaps its icon to a check (with a
@@ -78,6 +86,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
   className,
   testId,
   labels,
+  ...rest
 }) => {
   const { copied, copy } = useCopyToClipboard({ onCopy });
   const name = ariaLabelAttr ?? ariaLabel ?? 'Copy to clipboard';
@@ -85,6 +94,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
 
   return (
     <ActionButton
+      {...rest}
       aria-label={name}
       title={name}
       size={size}

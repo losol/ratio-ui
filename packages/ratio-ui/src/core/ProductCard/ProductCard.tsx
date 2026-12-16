@@ -6,6 +6,7 @@ import type React from 'react';
 import { Card, type CardProps } from '../Card/Card';
 import { Button } from '../Button';
 import { Link } from '../Link/Link';
+import { cn } from '../../utils/cn';
 
 export interface ProductCardLabels {
   /**
@@ -38,7 +39,7 @@ export interface ProductCardProps extends Omit<CardProps, 'children'> {
   linkComponent?: React.ElementType;
   /** Optional product image */
   image?: React.ReactNode;
-  /** Test ID for the card */
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -53,6 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   linkComponent,
   image,
   testId,
+  className,
   ...cardProps
 }) => {
   const finalButtonText = labels?.addToCart ?? buttonText ?? 'Add to Cart';
@@ -61,9 +63,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     <Card
       {...cardProps}
       hoverEffect
-      className="flex flex-col overflow-hidden"
+      className={cn('flex flex-col overflow-hidden', className)}
       padding="none"
-      data-testid={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {/* Product Image (if provided) */}
       {image && <div className="w-full">{image}</div>}

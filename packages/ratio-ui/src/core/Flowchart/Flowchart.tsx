@@ -15,7 +15,8 @@ import './Flowchart.css';
 /** How the lines turn: at right angles (default), or straight from box to box. */
 export type FlowchartConnector = Exclude<PatchbayConnector, 'cable'>;
 
-export interface FlowchartProps {
+export interface FlowchartProps
+  extends Omit<React.ComponentProps<'div'>, 'children' | 'className' | 'aria-label'> {
   /**
    * The whole chart in words, for a screen reader: the boxes read in order,
    * the lines do not. "Is the form signed? If yes, filed; if no, returned."
@@ -27,6 +28,7 @@ export interface FlowchartProps {
   connector?: FlowchartConnector;
   className?: string;
   children?: ReactNode;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -78,6 +80,8 @@ function FlowchartRoot({
   className,
   children,
   testId,
+  style,
+  ...rest
 }: Readonly<FlowchartProps>) {
   const kids = React.Children.toArray(children);
   const edges: PatchbayConnection[] = kids.flatMap((child) =>
@@ -97,9 +101,10 @@ function FlowchartRoot({
 
   return (
     <div
+      {...rest}
       className={cn('flowchart', className)}
-      style={{ '--flowchart-columns': columns } as React.CSSProperties}
-      data-testid={testId}
+      style={{ ...style, '--flowchart-columns': columns } as React.CSSProperties}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       <Patchbay
         readOnly
