@@ -87,7 +87,14 @@ export interface PhoneInputProps extends PhoneInputHTMLAttributes {
   countries?: CountryCode[];
   /** Full international phone number (controlled) */
   value?: string;
-  /** Field errors map */
+  /** The error text. Wins over `errors`; a message implies `isInvalid`. */
+  errorMessage?: string;
+  /** Mark the field invalid without a message. */
+  isInvalid?: boolean;
+  /**
+   * Field errors map.
+   * @deprecated Use `errorMessage` (and `isInvalid`). Still honoured until the next major.
+   */
   errors?: FieldErrorMap;
   /** Disable inputs */
   disabled?: boolean;
@@ -199,6 +206,8 @@ export function PhoneInput({
   countries = COUNTRY_CODES,
   value,
   errors,
+  errorMessage: errorMessageProp,
+  isInvalid,
   disabled,
   onChange,
   testId,
@@ -377,7 +386,7 @@ export function PhoneInput({
     });
   }, [filteredCountries]);
 
-  const errorMessage = localError || errors?.[name]?.message;
+  const errorMessage = localError || errorMessageProp || errors?.[name]?.message;
   const descriptionId = description ? `${id}-description` : undefined;
   const errorId = errorMessage ? `${id}-error` : undefined;
 
@@ -440,7 +449,7 @@ export function PhoneInput({
           id={id}
           name={name}
           aria-describedby={mergeDescribedBy(ariaDescribedBy, descriptionId, errorId)}
-          aria-invalid={errorMessage ? true : undefined}
+          aria-invalid={errorMessage || isInvalid ? true : undefined}
           type="tel"
           inputMode="numeric"
           pattern="[0-9]*"
@@ -460,9 +469,7 @@ export function PhoneInput({
       </div>
 
       {/* Error Display */}
-      {errorMessage && (
-        <InputError id={errorId} errors={{ [name]: { message: errorMessage } }} name={name} />
-      )}
+      {errorMessage && <InputError id={errorId} message={errorMessage} />}
     </div>
   );
 }
