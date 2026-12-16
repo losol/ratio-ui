@@ -40,6 +40,13 @@ export const WithCustomStyles: React.FC<CheckboxProps> = () => (
   </Checkbox>
 );
 
+/** `errorMessage` marks the checkbox invalid and shows the text below it. */
+export const Invalid: React.FC<CheckboxProps> = () => (
+  <Checkbox id="terms" errorMessage="You must accept the terms to continue">
+    <Checkbox.Label>I accept the terms</Checkbox.Label>
+  </Checkbox>
+);
+
 /**
  * `Checkbox.Description` describes the input: it is read after the label,
  * and joins any `aria-describedby` the caller passes.

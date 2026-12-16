@@ -38,9 +38,17 @@ Each control folder with an `index.ts` is also its own entry,
 `common/` (`Form`, `Fieldset`, `Label`) and `styles/` (`formStyles`) have no
 entry of their own; use `forms`.
 
-The controls do not depend on a form library. `TextField` takes an `errors`
-map keyed by input name, typed so that `formState.errors` from
-`react-hook-form` fits as-is (`FieldErrorMap` in `Input/InputProps.ts`).
+The controls do not depend on a form library. Every field takes `errorMessage`
+(the text) and `isInvalid` (the state); a message implies invalid. Pass either
+form library's output the same way:
+
+```tsx
+<TextField name="email" errorMessage={state.errors?.email} />                // React 19 useActionState
+<TextField name="email" errorMessage={formState.errors.email?.message} />    // react-hook-form
+```
+
+`TextField` and `PhoneInput` still take the old `errors` map until 3.0
+(`FieldErrorMap` in `Input/InputProps.ts`); `errorMessage` wins when both are given.
 
 ## Error summary
 

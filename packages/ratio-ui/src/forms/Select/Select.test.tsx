@@ -37,3 +37,24 @@ describe('Select HTML attributes', () => {
     expect((trigger.parentElement as HTMLElement).hasAttribute('data-testid')).toBe(false);
   });
 });
+
+describe('Select errors', () => {
+  afterEach(cleanup);
+  const options = [{ value: 'a', label: 'A' }];
+
+  it('shows errorMessage without isInvalid and describes the trigger with it', () => {
+    const { container, getByText } = render(
+      <Select aria-label="Branch" options={options} errorMessage="Pick one" />,
+    );
+    const trigger = container.querySelector('button') as HTMLElement;
+    const message = getByText('Pick one');
+    expect(trigger.getAttribute('aria-describedby')?.split(' ')).toContain(message.id);
+    expect(container.querySelector('[data-invalid]')).not.toBeNull();
+  });
+
+  it('isInvalid alone marks the field invalid and shows no message', () => {
+    const { container } = render(<Select aria-label="Branch" options={options} isInvalid />);
+    expect(container.querySelector('[data-invalid]')).not.toBeNull();
+    expect(container.querySelector('[slot="errorMessage"]')).toBeNull();
+  });
+});

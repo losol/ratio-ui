@@ -164,6 +164,16 @@ export const Invalid: Story = {
   },
 };
 
+/** `errorMessage` shows the text below the trigger and implies the invalid state. */
+export const WithErrorMessage: Story = {
+  args: {
+    label: 'Branch of philosophy',
+    placeholder: 'Selection required…',
+    options: disciplines,
+    errorMessage: 'Choose a branch to continue',
+  },
+};
+
 /** A longer list scrolls within the popover. */
 export const LongList: Story = {
   args: {
