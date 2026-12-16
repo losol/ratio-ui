@@ -146,6 +146,17 @@ a background of your own, as most do, switch to `surface="dark"` and nothing
 changes. If you passed it with no background, over a dark parent, use
 `className="surface-dark"` for the scope alone.
 
+### `testId` becomes `data-testid`
+
+`testId` is deprecated on every component that has it. Pass `data-testid`
+instead: components pass HTML attributes (`id`, `data-*`, `aria-*`, event
+handlers) through to their root element, so it lands there. Where `testId`
+went on another element than the root, the table says where it went and
+where `data-testid` lands now.
+
+| Component | `testId` went on | `data-testid` lands on |
+| --- | --- | --- |
+
 ## 5. Components renamed
 
 | 2.x | Use instead |

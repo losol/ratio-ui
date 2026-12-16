@@ -555,7 +555,7 @@ export const Highlighted: Story = {
           me="tor"
           aria-label="#volunteers"
           highlightedId="old20"
-          testId="log"
+          data-testid="log"
         />
         <div className="flex gap-2 border-t border-border-1 p-3">
           <Button size="sm" variant="outline" onPress={loadOlder}>

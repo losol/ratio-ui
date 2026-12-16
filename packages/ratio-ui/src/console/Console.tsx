@@ -34,6 +34,7 @@ export interface ConsoleProps extends React.HTMLAttributes<HTMLElement> {
    * - `'retro'` — CRT phosphor, scanlines, monospace everywhere
    */
   theme?: ConsoleTheme;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -53,9 +54,9 @@ const ConsoleRoot: React.FC<ConsoleProps> = ({
   ...rest
 }) => (
   <section
-    data-testid={testId}
     {...rest}
     className={cn('console', `--theme-${theme}`, SURFACE[theme], className)}
+    {...(testId === undefined ? {} : { 'data-testid': testId })}
   >
     {children}
   </section>
@@ -185,7 +186,7 @@ Group.displayName = 'Console.Group';
 
 /* ── Entry rows ──────────────────────────────────────────── */
 
-export interface ConsoleEntryProps {
+type ConsoleEntryOwnProps = {
   /** Render as time string (e.g. "18:42:11.234"). Use a small subcomponent so
    *  the milliseconds can be visually muted; see {@link Time}. */
   timestamp: React.ReactNode;
@@ -209,8 +210,16 @@ export interface ConsoleEntryProps {
   /** Called when the row is clicked. Receives the new expanded state. */
   onToggle?: (next: boolean) => void;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/** The row is a `button` when it expands, else a `div`: `id`, `data-*` and `aria-*` land on it. */
+export type ConsoleEntryProps = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  keyof ConsoleEntryOwnProps
+> &
+  ConsoleEntryOwnProps;
 
 const LEVEL_LABELS: Record<ConsoleLevel, string> = {
   debug: 'debug',
@@ -233,6 +242,7 @@ const Entry: React.FC<ConsoleEntryProps> = ({
   onToggle,
   className,
   testId,
+  ...rest
 }) => {
   const interactive = children != null;
   const handleClick = () => {
@@ -273,15 +283,21 @@ const Entry: React.FC<ConsoleEntryProps> = ({
       {interactive ? (
         <button
           type="button"
+          {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}
           className={rowClassName}
           onClick={handleClick}
           aria-expanded={!!expanded}
-          data-testid={testId}
+          {...(testId === undefined ? {} : { 'data-testid': testId })}
         >
           {inner}
         </button>
       ) : (
-        <div className={rowClassName} data-static="true" data-testid={testId}>
+        <div
+          {...rest}
+          className={rowClassName}
+          data-static="true"
+          {...(testId === undefined ? {} : { 'data-testid': testId })}
+        >
           {inner}
         </div>
       )}
