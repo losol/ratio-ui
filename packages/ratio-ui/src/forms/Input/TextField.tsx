@@ -125,9 +125,9 @@ export function TextField({
     disabled,
     'aria-describedby': mergeDescribedBy(ariaDescribedBy, descriptionId, errorId),
     'aria-invalid': hasError ? true : undefined,
-    'data-testid': testId,
     name,
     ...rest,
+    ...(testId === undefined ? {} : { 'data-testid': testId }),
   };
 
   const inputElement = multiline ? (
