@@ -64,7 +64,17 @@ export interface PatchbayLabels {
   remove?: string;
 }
 
-export interface PatchbayProps {
+/**
+ * HTML attributes `Patchbay` passes to its root, less the ones it defines
+ * itself: the board handles `onKeyDown`.
+ */
+type PatchbayHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'children' | 'className' | 'role' | 'onKeyDown'
+>;
+
+/** Other HTML attributes (`id`, `data-*`, `aria-*`) reach the root `<div role="group">`. */
+export interface PatchbayProps extends PatchbayHTMLAttributes {
   /** Controlled cables. */
   connections?: PatchbayConnection[];
   /** Uncontrolled start cables. */
@@ -100,6 +110,7 @@ export interface PatchbayProps {
   'aria-label'?: string;
   className?: string;
   children?: ReactNode;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -221,6 +232,7 @@ export function PatchbayRoot({
   className,
   children,
   testId,
+  ...rest
 }: Readonly<PatchbayProps>) {
   const boardId = useId();
   const text = { ...DEFAULT_LABELS, ...labels };
@@ -462,10 +474,12 @@ export function PatchbayRoot({
   return (
     <PatchbayContext.Provider value={ctx}>
       <div
+        {...rest}
         ref={rootRef}
         role="group"
         aria-label={ariaLabel}
-        data-testid={testId}
+        // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+        {...(testId === undefined ? {} : { 'data-testid': testId })}
         data-patchbay-board={boardId}
         onKeyDown={onKeyDown}
         data-connector={connector}

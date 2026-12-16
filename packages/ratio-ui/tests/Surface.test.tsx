@@ -117,7 +117,7 @@ function ColumnDemo({
           setItems(next);
         }}
         empty="Drag a field here"
-        testId="form"
+        data-testid="form"
       />
     </>
   );

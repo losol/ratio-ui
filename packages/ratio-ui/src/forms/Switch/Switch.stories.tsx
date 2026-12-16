@@ -164,7 +164,7 @@ export const DisabledAndReadOnly: Story = {
 
 /**
  * Guards the split between `SwitchField` (state, hidden input) and
- * `SwitchButton` (the `<label>` that renders): `className` and `testId` land
+ * `SwitchButton` (the `<label>` that renders): `className` and `data-testid` land
  * on the label, `id` and `name` on the input, a click toggles the state and
  * still calls `onClick`, and `isDisabled` blocks it.
  */
@@ -181,14 +181,14 @@ export const PropRouting: Story = {
           onClick={routedClick}
           id="routed-switch"
           name="routed"
-          testId="routed"
+          data-testid="routed"
           className="routed-class"
           isSelected={on}
           onChange={setOn}
         >
           Routed
         </Switch>
-        <Switch testId="locked" isDisabled>
+        <Switch data-testid="locked" isDisabled>
           Locked
         </Switch>
       </div>

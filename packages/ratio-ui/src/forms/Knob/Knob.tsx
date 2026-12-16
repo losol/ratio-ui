@@ -12,7 +12,31 @@ import { cn } from '../../utils/cn';
 export type KnobSize = 'sm' | 'md' | 'lg';
 export type KnobScale = 'linear' | 'log';
 
-export interface KnobProps {
+/**
+ * HTML attributes `Knob` passes to its root, less the ones it defines itself:
+ * `onChange` and `defaultValue` mean something else here, and the pointer and
+ * key handlers drive the knob.
+ */
+type KnobHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  | 'children'
+  | 'className'
+  | 'role'
+  | 'defaultValue'
+  | 'onChange'
+  | 'onPointerDown'
+  | 'onPointerMove'
+  | 'onPointerUp'
+  | 'onPointerCancel'
+  | 'onKeyDown'
+  | 'onDoubleClick'
+>;
+
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the
+ * root `<div role="slider">`.
+ */
+export interface KnobProps extends KnobHTMLAttributes {
   /** Visible name under the knob; also its accessible name. */
   label: string;
   /** Controlled value. */
@@ -50,6 +74,7 @@ export interface KnobProps {
   size?: KnobSize;
   isDisabled?: boolean;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -135,6 +160,7 @@ export function Knob({
   isDisabled = false,
   className,
   testId,
+  ...rest
 }: Readonly<KnobProps>) {
   const [inner, setInner] = useState(defaultValue ?? minValue);
   const value = valueProp ?? inner;
@@ -202,6 +228,7 @@ export function Knob({
 
   return (
     <div
+      {...rest}
       role="slider"
       tabIndex={isDisabled ? -1 : 0}
       aria-label={label}
@@ -211,7 +238,8 @@ export function Knob({
       aria-valuetext={readout}
       aria-orientation="vertical"
       aria-disabled={isDisabled || undefined}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}

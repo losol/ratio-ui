@@ -15,7 +15,9 @@ export interface MeterThreshold {
   tone: MeterTone;
 }
 
-export interface MeterProps {
+/** Other HTML attributes (`id`, `data-*`, event handlers) reach the root `<div role="meter">`. */
+export interface MeterProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role'> {
   value: number;
   max: number;
   /**
@@ -37,6 +39,7 @@ export interface MeterProps {
   /** What the reader hears instead of the bare number: "48 of 60 seats". */
   valueText?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -95,6 +98,8 @@ export const Meter: React.FC<MeterProps> = ({
   valueText,
   className,
   testId,
+  style,
+  ...rest
 }) => {
   const pct = progressFraction(value, max);
   const fraction = max > 0 ? value / max : 0;
@@ -102,6 +107,7 @@ export const Meter: React.FC<MeterProps> = ({
 
   return (
     <div
+      {...rest}
       role="meter"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
@@ -110,9 +116,10 @@ export const Meter: React.FC<MeterProps> = ({
       aria-valuemax={max}
       aria-valuetext={valueText}
       data-tone={current}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn('w-full overflow-hidden rounded-pill bg-border-1', className)}
-      style={{ height }}
+      style={{ ...style, height }}
     >
       <div
         className={cn(

@@ -21,7 +21,17 @@ export interface CounterLabels {
   increment?: string;
 }
 
-export interface CounterProps {
+/**
+ * HTML attributes `Counter` passes to its root, less the ones it defines
+ * itself: `onChange` and `defaultValue` mean something else here.
+ */
+type CounterHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'children' | 'className' | 'role' | 'defaultValue' | 'onChange'
+>;
+
+/** Other HTML attributes (`id`, `data-*`, event handlers) reach the root `<div role="group">`. */
+export interface CounterProps extends CounterHTMLAttributes {
   /** Controlled value. */
   value?: number;
   /** Uncontrolled start value. @default minValue, or 0 */
@@ -51,6 +61,11 @@ export interface CounterProps {
   size?: CounterSize;
   isDisabled?: boolean;
   className?: string;
+  /**
+   * Also derives `<testId>-decrement` and `-increment` for the buttons.
+   * `data-testid` lands on the root only.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
 }
 
@@ -116,6 +131,7 @@ export function Counter({
   isDisabled = false,
   className,
   testId,
+  ...rest
 }: Readonly<CounterProps>) {
   const [inner, setInner] = useState(defaultValue ?? (Number.isFinite(minValue) ? minValue : 0));
   const value = valueProp ?? inner;
@@ -136,11 +152,13 @@ export function Counter({
 
   return (
     <div
+      {...rest}
       role="group"
       aria-label={label ? undefined : ariaLabel}
       aria-labelledby={label ? labelId : ariaLabelledBy}
       aria-describedby={ariaDescribedBy}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn('inline-flex items-center gap-2.5', className)}
     >
       {label && (

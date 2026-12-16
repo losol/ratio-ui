@@ -281,7 +281,7 @@ export const Answered: Story = {
     <div className="flex flex-col gap-3">
       <ChatPrompt
         {...args}
-        testId="yes"
+        data-testid="yes"
         prompt={{
           kind: 'confirm',
           title: 'Are you coming to the dinner?',
@@ -292,7 +292,7 @@ export const Answered: Story = {
       />
       <ChatPrompt
         {...args}
-        testId="declined"
+        data-testid="declined"
         prompt={{
           kind: 'confirm',
           title: 'Book room B for 14:00?',
@@ -301,20 +301,20 @@ export const Answered: Story = {
       />
       <ChatPrompt
         {...args}
-        testId="shifts"
+        data-testid="shifts"
         prompt={{ ...shifts, response: { kind: 'choice', values: ['doors', 'teardown'] } }}
       />
       <ChatPrompt
         {...args}
-        testId="gone"
+        data-testid="gone"
         prompt={{ ...rooms, response: { kind: 'choice', values: ['d'] } }}
       />
       <ChatPrompt
         {...args}
-        testId="skipped"
+        data-testid="skipped"
         prompt={{ ...rooms, response: { kind: 'dismissed' } }}
       />
-      <ChatPrompt {...args} testId="bare" prompt={{ ...rooms, status: 'answered' }} />
+      <ChatPrompt {...args} data-testid="bare" prompt={{ ...rooms, status: 'answered' }} />
     </div>
   ),
   args: { onRespond: fn() },
@@ -339,12 +339,12 @@ export const Closed: Story = {
     <div className="flex flex-col gap-3">
       <ChatPrompt
         {...args}
-        testId="note"
+        data-testid="note"
         prompt={{ ...rooms, status: 'closed', closedNote: 'Expired at 12:00' }}
       />
       <ChatPrompt
         {...args}
-        testId="plain"
+        data-testid="plain"
         prompt={{ kind: 'confirm', title: 'Book room B for 14:00?', status: 'closed' }}
       />
     </div>
@@ -420,12 +420,12 @@ export const Labels: Story = {
       />
       <ChatPrompt
         {...args}
-        testId="receipt"
+        data-testid="receipt"
         prompt={{ ...rooms, title: 'Hvilket rom?', response: { kind: 'dismissed' } }}
       />
       <ChatPrompt
         {...args}
-        testId="closed"
+        data-testid="closed"
         prompt={{ ...rooms, title: 'Hvilket rom?', status: 'closed' }}
       />
     </div>

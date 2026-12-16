@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Select } from './Select';
 
-const meta = {
+const meta: Meta<typeof Select> = {
   title: 'Forms/Select',
   component: Select,
   parameters: {
@@ -35,7 +35,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Select>;
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -70,11 +70,11 @@ export const Basic: Story = {
     label: 'Branch of philosophy',
     placeholder: 'Choose a branch…',
     options: disciplines,
-    testId: 'discipline-select',
   },
+  render: (args) => <Select {...args} data-testid="discipline-select" />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByTestId('discipline-select');
+    const trigger = within(canvas.getByTestId('discipline-select')).getByRole('button');
     await expect(trigger).toHaveTextContent('Choose a branch…');
 
     await userEvent.click(trigger);
@@ -117,10 +117,10 @@ export const DefaultSelected: Story = {
     label: 'Branch of philosophy',
     options: disciplines,
     defaultValue: 'metaphysics',
-    testId: 'default-select',
   },
+  render: (args) => <Select {...args} data-testid="default-select" />,
   play: async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByTestId('default-select');
+    const trigger = within(within(canvasElement).getByTestId('default-select')).getByRole('button');
     await expect(trigger).toHaveTextContent('Metaphysics');
 
     await userEvent.click(trigger);
@@ -188,7 +188,7 @@ const ControlledExample = () => {
         options={disciplines}
         value={field}
         onChange={setField}
-        testId="controlled-select"
+        data-testid="controlled-select"
       />
       <p data-testid="selected-field" style={{ fontSize: 13, color: 'var(--text-muted)' }}>
         Selected: {field ?? 'none'}
@@ -205,7 +205,7 @@ export const Controlled: Story = {
   render: () => <ControlledExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByTestId('controlled-select');
+    const trigger = within(canvas.getByTestId('controlled-select')).getByRole('button');
     await expect(canvas.getByTestId('selected-field')).toHaveTextContent('Selected: none');
 
     await userEvent.click(trigger);
@@ -233,7 +233,7 @@ const DeprecatedSelectedKeyExample = () => {
         options={disciplines}
         selectedKey={field}
         onSelectionChange={setField}
-        testId="deprecated-select"
+        data-testid="deprecated-select"
       />
       <p data-testid="deprecated-field">Selected: {field ?? 'none'}</p>
     </div>
@@ -245,7 +245,7 @@ export const DeprecatedSelectedKey: Story = {
   render: () => <DeprecatedSelectedKeyExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByTestId('deprecated-select');
+    const trigger = within(canvas.getByTestId('deprecated-select')).getByRole('button');
     await expect(trigger).toHaveTextContent('Logic');
 
     await userEvent.click(trigger);
@@ -276,14 +276,14 @@ const BothFormsExample = () => {
           setViaSelectedKey(v);
           setChanges((c) => [...c, `onSelectionChange:${v}`]);
         }}
-        testId="both-controlled"
+        data-testid="both-controlled"
       />
       <Select
         label="Uncontrolled, both forms"
         options={disciplines}
         defaultValue="logic"
         defaultSelectedKey="aesthetics"
-        testId="both-uncontrolled"
+        data-testid="both-uncontrolled"
       />
       <p data-testid="both-changes">{changes.join(' ')}</p>
     </div>
@@ -295,7 +295,7 @@ export const BothForms: Story = {
   render: () => <BothFormsExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const controlled = canvas.getByTestId('both-controlled');
+    const controlled = within(canvas.getByTestId('both-controlled')).getByRole('button');
     await expect(controlled).toHaveTextContent('Ethics');
     await expect(canvas.getByTestId('both-uncontrolled')).toHaveTextContent('Aesthetics');
 
@@ -318,10 +318,10 @@ export const CustomClassName: Story = {
     label: 'Philosopher',
     options: philosophers,
     className: 'w-48',
-    testId: 'philosopher-select',
   },
+  render: (args) => <Select {...args} data-testid="philosopher-select" />,
   play: async ({ canvasElement }) => {
-    const wrapper = within(canvasElement).getByTestId('philosopher-select').parentElement!;
+    const wrapper = within(canvasElement).getByTestId('philosopher-select');
     await expect(wrapper).toHaveClass('flex', 'flex-col', 'w-48');
     await expect(wrapper).not.toHaveClass('w-full');
   },
@@ -337,13 +337,13 @@ export const AccessibleDescription: Story = {
         {...args}
         label="Discipline"
         aria-describedby="discipline-help"
-        testId="described-select"
+        data-testid="described-select"
       />
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByTestId('described-select')).toHaveAccessibleDescription(
-      'Choose your area of study.',
-    );
+    await expect(
+      within(within(canvasElement).getByTestId('described-select')).getByRole('button'),
+    ).toHaveAccessibleDescription('Choose your area of study.');
   },
 };

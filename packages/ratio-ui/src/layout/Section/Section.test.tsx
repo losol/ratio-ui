@@ -48,3 +48,30 @@ describe('Section surface', () => {
     expect(cls).not.toContain('bg-primary-950');
   });
 });
+
+const rootTag = (html: string) => html.slice(0, html.indexOf('>'));
+
+describe('Section HTML attributes', () => {
+  it('passes data-testid and id to the root', () => {
+    const root = rootTag(
+      renderToStaticMarkup(
+        <Section data-testid="t" id="i">
+          Content
+        </Section>,
+      ),
+    );
+    expect(root).toContain('data-testid="t"');
+    expect(root).toContain('id="i"');
+  });
+
+  it('still honours the deprecated testId', () => {
+    expect(rootTag(renderToStaticMarkup(<Section testId="t">Content</Section>))).toContain(
+      'data-testid="t"',
+    );
+  });
+
+  it('does not overwrite a data-testid when testId is not given', () => {
+    const root = rootTag(renderToStaticMarkup(<Section data-testid="t">Content</Section>));
+    expect(root).toContain('data-testid="t"');
+  });
+});

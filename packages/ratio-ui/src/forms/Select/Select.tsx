@@ -11,6 +11,7 @@ import {
   ListBoxItem,
   Popover,
   Select as AriaSelect,
+  type SelectProps as AriaSelectProps,
   SelectValue,
 } from 'react-aria-components';
 import { Check, ChevronDown } from '../../icons';
@@ -26,7 +27,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps {
+export interface SelectOwnProps {
   /** The options, in display order. */
   options: SelectOption[];
   /** Visible label above the trigger. */
@@ -88,8 +89,24 @@ export interface SelectProps {
   'aria-labelledby'?: string;
   /** The element that describes the select: a `Setting`'s description. */
   'aria-describedby'?: string;
+  /**
+   * Goes on the trigger button, not the wrapper `data-testid` lands on.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
 }
+
+/**
+ * Other React Aria `Select` props and HTML attributes (`data-*`, `autoFocus`,
+ * `isOpen`, `onOpenChange`, …) reach the wrapper that `Select` renders, less
+ * the ones it defines itself. Its `id` lands on the trigger button, where React
+ * Aria puts it.
+ */
+export type SelectProps = Omit<
+  AriaSelectProps<object>,
+  keyof SelectOwnProps | 'children' | 'className' | 'style'
+> &
+  SelectOwnProps;
 
 /** Per-size trigger / icon / option metrics. */
 const SIZE: Record<SelectSize, { trigger: string; icon: string; item: string }> = {
@@ -170,6 +187,7 @@ export const Select: React.FC<SelectProps> = ({
   'aria-labelledby': ariaLabelledBy,
   'aria-describedby': ariaDescribedBy,
   testId,
+  ...rest
 }) => {
   // Selection precedence, unchanged from 2.x: the deprecated `selectedKey`
   // wins over `value` when both are passed (it did when `value` was the
@@ -185,6 +203,7 @@ export const Select: React.FC<SelectProps> = ({
 
   return (
     <AriaSelect
+      {...rest}
       className={cn(styles.wrapper, className)}
       {...selectionProps}
       // Forward a cleared selection as `null`, never the literal string
@@ -207,7 +226,8 @@ export const Select: React.FC<SelectProps> = ({
     >
       {label && <Label>{label}</Label>}
       <Button
-        data-testid={testId}
+        // `testId` stays on the trigger, where it always was. Only when given.
+        {...(testId === undefined ? {} : { 'data-testid': testId })}
         className={cn(
           styles.trigger,
           SIZE[size].trigger,

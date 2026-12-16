@@ -8,7 +8,7 @@
 // its context. `Dialog.tsx` assembles the compound without the directive, so
 // `<Dialog.Heading>` and friends stay valid element types in server components.
 
-import { type ReactNode, createContext, useContext, useMemo } from 'react';
+import { type HTMLAttributes, type ReactNode, createContext, useContext, useMemo } from 'react';
 import {
   Dialog as AriaDialog,
   Heading as AriaHeading,
@@ -40,7 +40,16 @@ const sizeClasses: Record<DialogSize, string> = {
   full: 'max-w-none h-full',
 };
 
-export interface DialogProps {
+/** HTML attributes `Dialog` passes to its root, less the ones it defines itself. */
+type DialogHTMLAttributes = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role'>;
+
+/**
+ * Other HTML attributes (`id`, `data-*`, event handlers) reach the root, the
+ * overlay that holds the panel. `aria-label`, `aria-labelledby` and
+ * `aria-describedby` name and describe the dialog itself, so they go on the
+ * element with the dialog role.
+ */
+export interface DialogProps extends DialogHTMLAttributes {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
@@ -49,6 +58,7 @@ export interface DialogProps {
    * the whole screen less a gutter, in width and height.
    */
   size?: DialogSize;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   /** Sets `role="alertdialog"` for prompts that interrupt the user. */
   role?: 'dialog' | 'alertdialog';
@@ -85,6 +95,10 @@ export const DialogRoot = ({
   isDismissable = true,
   isKeyboardDismissDisabled = false,
   labels,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  ...rest
 }: Readonly<DialogProps>) => {
   const panelSize = sizeClasses[size ?? 'md'];
   const closeLabel = labels?.close;
@@ -92,13 +106,15 @@ export const DialogRoot = ({
 
   return (
     <ModalOverlay
+      {...rest}
       isOpen={isOpen}
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
       isDismissable={isDismissable}
       isKeyboardDismissDisabled={isKeyboardDismissDisabled}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         'fixed inset-0 z-100 flex h-full min-h-full min-w-full items-center justify-center overflow-auto p-4 text-center',
         'bg-scrim transition-opacity duration-[320ms] ease-overlay motion-reduce:transition-none',
@@ -120,7 +136,13 @@ export const DialogRoot = ({
           'data-[exiting]:opacity-0 data-[exiting]:scale-[0.98]',
         )}
       >
-        <AriaDialog role={role} className="relative flex min-h-0 flex-1 flex-col outline-hidden">
+        <AriaDialog
+          role={role}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          className="relative flex min-h-0 flex-1 flex-col outline-hidden"
+        >
           <DialogContext.Provider value={context}>{children}</DialogContext.Provider>
         </AriaDialog>
       </Modal>
