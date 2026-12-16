@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import React, { useCallback, useMemo } from 'react';
+import type React from 'react';
+import { useCallback, useMemo } from 'react';
 import { FlatList, Linking, View, type FlatListProps } from 'react-native';
 import {
   hasPreviewContent,
@@ -35,6 +36,8 @@ export interface ChatLogProps
   extends Omit<FlatListProps<ChatLogMessage>, 'data' | 'renderItem' | 'keyExtractor'> {
   /** Oldest first, as the web's `Chat.Log` takes them. */
   messages: ChatLogMessage[];
+  /** Ref to the underlying `FlatList`. */
+  ref?: React.Ref<FlatList<ChatLogMessage>>;
   /** Your own nick: tinted in the log, and messages that mention it get the band. */
   me?: string;
   /** Called with the message and the emoji when you tap a reaction. Without it reactions are read-only. */
@@ -64,18 +67,16 @@ const openUrl = (url: string) => {
  *
  * @beta This component is experimental — prop shape may change before release.
  */
-export const ChatLog = React.forwardRef<FlatList<ChatLogMessage>, ChatLogProps>(function ChatLog(
-  {
-    messages,
-    me,
-    onToggleReaction,
-    onOpenLink = openUrl,
-    labels,
-    contentContainerStyle,
-    ...listProps
-  },
+export function ChatLog({
+  messages,
+  me,
+  onToggleReaction,
+  onOpenLink = openUrl,
+  labels,
+  contentContainerStyle,
   ref,
-) {
+  ...listProps
+}: ChatLogProps) {
   const theme = useTheme();
   const { reactions, mentionsYou, op, voice } = labels ?? {};
   const rowLabels = useMemo<Required<ChatLogLabels>>(
@@ -112,7 +113,7 @@ export const ChatLog = React.forwardRef<FlatList<ChatLogMessage>, ChatLogProps>(
       {...listProps}
     />
   );
-});
+}
 ChatLog.displayName = 'ChatLog';
 
 interface ChatLogRowProps {

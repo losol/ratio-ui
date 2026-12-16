@@ -2,4 +2,4 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-export { Section, type SectionProps } from './Section';
+export { Section, type SectionProps, type SectionSurface } from './Section';

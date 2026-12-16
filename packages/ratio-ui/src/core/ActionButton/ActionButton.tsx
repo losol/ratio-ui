@@ -4,7 +4,7 @@
 
 'use client';
 
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { cn } from '../../utils/cn';
 
@@ -49,6 +49,8 @@ export type ActionButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ActionButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> {
+  /** Ref to the `<button>` element. */
+  ref?: React.Ref<HTMLButtonElement>;
   /**
    * Press handler — unifies pointer, keyboard, and touch (React Aria).
    * Prefer this over `onClick`.
@@ -103,25 +105,23 @@ const SOLID_VARIANT = [
   '[--action-button-fg-hover:var(--text-on-primary)]',
 ].join(' ');
 
-export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(function ActionButton(
-  {
-    onPress,
-    onClick,
-    isDisabled,
-    disabled,
-    ariaLabel,
-    variant,
-    size = 'md',
-    round = false,
-    children,
-    className,
-    style,
-    type = 'button',
-    testId,
-    ...rest
-  },
+export function ActionButton({
+  onPress,
+  onClick,
+  isDisabled,
+  disabled,
+  ariaLabel,
+  variant,
+  size = 'md',
+  round = false,
+  children,
+  className,
+  style,
+  type = 'button',
+  testId,
   ref,
-) {
+  ...rest
+}: ActionButtonProps) {
   // Native `aria-label` (preferred form) wins over the `ariaLabel` prop.
   const { 'aria-label': ariaLabelAttr, ...domProps } = rest;
 
@@ -176,5 +176,5 @@ export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(fun
       {children}
     </AriaButton>
   );
-});
+}
 ActionButton.displayName = 'ActionButton';

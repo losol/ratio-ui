@@ -22,6 +22,9 @@ const SIZE_CLASSES: Record<ContainerSize, string> = {
   full: 'max-w-none',
 };
 
+/** The fill of a `Container`; see `ContainerProps.surface`. */
+export type ContainerSurface = 'dark';
+
 /** HTML attributes `Container` passes to its root, less the ones it defines itself. */
 type ContainerHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLElement>,
@@ -49,9 +52,17 @@ export interface ContainerProps extends SpacingProps, BorderProps, ContainerHTML
    */
   color?: Color;
   /**
-   * Marks the container as a dark surface — a local dark token context,
-   * so descendants take the dark theme's text, border and card values.
-   * Useful when the Container sits on a colored or photographic background.
+   * The container's fill. `dark`: a deep `--color-primary-950` block in a
+   * `surface-dark` scope, so descendants (Heading, Button, Link, muted text,
+   * borders) take the dark theme's values. A background of your own
+   * (`color`, or a `bg-*` class in `className`) replaces the fill and keeps the dark scope.
+   */
+  surface?: ContainerSurface;
+  /**
+   * Marks the container as a dark scope, with no fill of its own.
+   * @deprecated Use `surface="dark"`, which adds a dark fill that your own
+   * background replaces; for the scope alone, `className="surface-dark"`.
+   * Still honoured until the next major.
    */
   dark?: boolean;
   /** @deprecated Use `data-testid`. Still honoured until the next major. */
@@ -61,6 +72,7 @@ export interface ContainerProps extends SpacingProps, BorderProps, ContainerHTML
 export const Container: React.FC<ContainerProps> = ({
   size = 'lg',
   color,
+  surface,
   dark = false,
   children,
   as: Component = 'div',
@@ -121,10 +133,12 @@ export const Container: React.FC<ContainerProps> = ({
         'w-full',
         SIZE_CLASSES[size],
         defaultPx,
+        // The fill first, so `color` and the caller's background replace it.
+        surface === 'dark' && 'bg-primary-950',
         bgClasses,
         borderClasses,
         spacingClasses,
-        dark && 'surface-dark',
+        (surface === 'dark' || dark) && 'surface-dark',
         className,
       )}
       style={style}

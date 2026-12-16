@@ -370,7 +370,7 @@ export const StickyGlass: Story = {
 export const OverlayGlass: Story = {
   render: () => (
     <div className="relative">
-      <Navbar overlay glass dark>
+      <Navbar overlay glass surface="dark">
         <Navbar.Brand>
           <span className="font-serif text-lg font-bold tracking-tight">Observatory</span>
         </Navbar.Brand>
@@ -442,7 +442,7 @@ const winterSky = (
 export const OccasionMotif: Story = {
   render: () => (
     <div className="space-y-6">
-      <Navbar bgColor="bg-[#18342C]" dark aria-label="Site — still motif">
+      <Navbar bgColor="bg-[#18342C]" surface="dark" aria-label="Site — still motif">
         {athenaeum}
         <Navbar.Motif className="text-accent-300">{winterSky}</Navbar.Motif>
         <Navbar.Actions>
@@ -451,7 +451,7 @@ export const OccasionMotif: Story = {
           </Button>
         </Navbar.Actions>
       </Navbar>
-      <Navbar bgColor="bg-[#18342C]" dark aria-label="Site — motif with entry">
+      <Navbar bgColor="bg-[#18342C]" surface="dark" aria-label="Site — motif with entry">
         {athenaeum}
         <Navbar.Motif entry className="text-accent-300">
           {winterSky}
@@ -525,7 +525,7 @@ export const OccasionWash: Story = {
 export const OccasionMourning: Story = {
   render: () => (
     <div data-motion="none">
-      <Navbar sticky bgColor="bg-primary-950" dark aria-label="Site">
+      <Navbar sticky bgColor="bg-primary-950" surface="dark" aria-label="Site">
         {athenaeum}
         <Navbar.Actions>
           <Button variant="outline" size="sm">

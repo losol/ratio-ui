@@ -43,14 +43,9 @@ export interface CheckboxProps
     Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'children' | 'className'> {
   testId?: string;
   children?: ReactNode;
+  /** Ref to the `<input>` element. */
+  ref?: React.Ref<HTMLInputElement>;
 }
-
-type CheckboxWithSubComponents = React.ForwardRefExoticComponent<
-  React.PropsWithoutRef<CheckboxProps> & React.RefAttributes<HTMLInputElement>
-> & {
-  Label: FC<SubComponentProps>;
-  Description: FC<SubComponentProps>;
-};
 
 export const CheckBoxLabel: FC<SubComponentProps> = ({
   children,
@@ -80,8 +75,9 @@ export const CheckBoxDescription: FC<SubComponentProps> = ({
   );
 };
 
-const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
+function Checkbox(props: CheckboxProps) {
   const {
+    ref,
     className,
     containerClassName,
     unstyled = false,
@@ -131,7 +127,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref) 
       {enhancedChildren}
     </div>
   );
-}) as CheckboxWithSubComponents;
+}
 
 Checkbox.displayName = 'Checkbox';
 Checkbox.Label = CheckBoxLabel;
