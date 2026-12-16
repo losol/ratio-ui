@@ -24,7 +24,19 @@ type AlertDialogHTMLAttributes = Omit<
   'children' | 'className' | 'role' | 'title'
 >;
 
-/** Other HTML attributes (`id`, `data-*`, `aria-*`) reach the root `Dialog` overlay. */
+export interface AlertDialogLabels {
+  /**
+   * Accessible name of the type-to-confirm input when no `confirmLabel` is
+   * shown; gets the phrase.
+   * @default (phrase) => `Type "${phrase}" to confirm`
+   */
+  confirm?: (phrase: string) => string;
+}
+
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`) go to the underlying
+ * `Dialog`, which puts them where its own go.
+ */
 export interface AlertDialogProps extends AlertDialogHTMLAttributes {
   isOpen: boolean;
   onClose: () => void;
@@ -61,6 +73,8 @@ export interface AlertDialogProps extends AlertDialogHTMLAttributes {
    * is used — pass this prop to localise the instruction.
    */
   confirmLabel?: ReactNode;
+  /** Text the component renders itself. Each entry falls back to English. */
+  labels?: AlertDialogLabels;
 
   onPrimaryAction: () => void;
   onSecondaryAction?: () => void;
@@ -91,6 +105,7 @@ export const AlertDialog = ({
   autoFocusButton,
   confirmText,
   confirmLabel,
+  labels,
   onPrimaryAction,
   onSecondaryAction,
   onCancel,
@@ -174,7 +189,9 @@ export const AlertDialog = ({
     role: 'alertdialog',
   };
 
-  const fallbackConfirmLabel = gateActive ? `Type "${trimmedConfirmText}" to confirm` : undefined;
+  const fallbackConfirmLabel = gateActive
+    ? (labels?.confirm ?? ((phrase: string) => `Type "${phrase}" to confirm`))(trimmedConfirmText)
+    : undefined;
 
   return (
     <Dialog {...rest} {...dialogProps}>

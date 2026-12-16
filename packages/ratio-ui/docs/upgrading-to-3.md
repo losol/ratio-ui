@@ -91,6 +91,7 @@ back to English, so pass only what you translate.
 | `Menu.ThemeToggle` | `lightLabel`, `darkLabel` | `labels.light`, `labels.dark` |
 | `Panel` | `dismissLabel` | `labels.dismiss` |
 | `Pagination` | `labels.navigation` | `aria-label` on `Pagination` |
+| `ProductCard` | `buttonText` | `labels.addToCart` |
 
 ### `ariaLabel` becomes `aria-label`
 
