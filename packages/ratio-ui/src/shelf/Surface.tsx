@@ -12,6 +12,7 @@ import React, {
   useRef,
   useState,
   type CSSProperties,
+  type HTMLAttributes,
   type ReactElement,
   type ReactNode,
 } from 'react';
@@ -100,7 +101,11 @@ export interface SurfaceLabels<T, P> {
 }
 
 /** What the three layouts share. `P` is where a thing is; `B` is what `createItem` is handed. */
-export interface SurfaceBaseProps<T extends SurfaceItem, P, B> {
+export interface SurfaceBaseProps<T extends SurfaceItem, P, B>
+  extends Omit<
+    HTMLAttributes<HTMLDivElement>,
+    'children' | 'className' | 'onChange' | 'onDrop' | 'onSelect' | 'role'
+  > {
   /** The things on the surface. The surface never changes them itself: it hands a new list to `onChange`. */
   items: readonly T[];
   /** Draws one thing. The surface wraps it in a focusable, selectable box. */
@@ -132,6 +137,11 @@ export interface SurfaceBaseProps<T extends SurfaceItem, P, B> {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   className?: string;
+  /**
+   * Also derives `<testId>-zone` for the drop zone. `data-testid` lands on
+   * the root only.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
 }
 
@@ -257,6 +267,7 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
   'aria-labelledby': ariaLabelledBy,
   className,
   testId,
+  ...rest
 }: Readonly<FrameProps<T, P, B, G>>) {
   const uid = useId();
   const text = { ...defaultLabels<T, P>(engine.describe), ...labels };
@@ -714,10 +725,12 @@ function SurfaceFrame<T extends SurfaceItem, P, B, G>({
 
   return (
     <div
+      {...rest}
       ref={rootRef}
       className={cn('surface', className)}
       data-layout={layout}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {history && (
         <div

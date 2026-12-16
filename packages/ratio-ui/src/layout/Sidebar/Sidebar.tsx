@@ -6,7 +6,9 @@ import type React from 'react';
 import type { ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 
-export interface SidebarProps {
+/** Other HTML attributes (`id`, `data-*`, event handlers) reach the root `<aside>`. */
+export interface SidebarProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className' | 'style'> {
   children: ReactNode;
   /** Fixed width in px. @default 236 */
   width?: number;
@@ -36,6 +38,7 @@ export interface SidebarProps {
    * `style={{ height: '100%' }}` inside a fixed-height container.
    */
   style?: React.CSSProperties;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -77,13 +80,16 @@ const SidebarRoot: React.FC<SidebarProps> = ({
   className,
   style,
   testId,
+  ...rest
 }) => {
   const topLength = typeof top === 'number' ? `${top}px` : top;
   return (
     <aside
+      {...rest}
       aria-label={ariaLabel}
       data-collapsed={collapsed || undefined}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         'sticky flex shrink-0 flex-col overflow-x-hidden border-r border-border-1',
         'transition-[width] duration-200 ease-out',

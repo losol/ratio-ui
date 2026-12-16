@@ -10,6 +10,7 @@ import { cn } from '../../utils/cn';
 export interface StoryFooterProps
   extends SpacingProps,
     Omit<React.ComponentPropsWithoutRef<'footer'>, keyof SpacingProps> {
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -20,8 +21,9 @@ export function StoryFooter(props: Readonly<StoryFooterProps>) {
   return (
     <footer
       className={cn('story-footer', buildSpacingClasses({ ...otherSpacing, gap }), className)}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </footer>

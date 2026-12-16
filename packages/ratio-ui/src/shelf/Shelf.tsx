@@ -55,7 +55,9 @@ const DEFAULT_LABELS: Required<ShelfLabels> = {
   count: (count) => `${count} left`,
 };
 
-export interface ShelfProps {
+/** Other HTML attributes (`id`, `data-*`, event handlers) reach the root `<div role="group">`. */
+export interface ShelfProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className' | 'role'> {
   /** `auto` (default) is a rail from the `lg` breakpoint and a tray below it. */
   shape?: ShelfShape;
   /**
@@ -75,6 +77,11 @@ export interface ShelfProps {
   'aria-labelledby'?: string;
   className?: string;
   children?: ReactNode;
+  /**
+   * Also derives `<testId>-ghost` for the drag ghost. `data-testid` lands on
+   * the root only.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
 }
 
@@ -137,6 +144,7 @@ export function ShelfRoot({
   className,
   children,
   testId,
+  ...rest
 }: Readonly<ShelfProps>) {
   const text = { ...DEFAULT_LABELS, ...labels };
   const [said, setSaid] = useState('');
@@ -294,10 +302,12 @@ export function ShelfRoot({
   return (
     <ShelfContext.Provider value={ctx}>
       <div
+        {...rest}
         role="group"
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        data-testid={testId}
+        // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+        {...(testId === undefined ? {} : { 'data-testid': testId })}
         data-shape={shape}
         data-tile={tile}
         className={cn('shelf', className)}

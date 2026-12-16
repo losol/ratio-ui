@@ -48,3 +48,30 @@ describe('Container surface', () => {
     expect(cls).not.toContain('bg-primary-950');
   });
 });
+
+const rootTag = (html: string) => html.slice(0, html.indexOf('>'));
+
+describe('Container HTML attributes', () => {
+  it('passes data-testid and id to the root', () => {
+    const root = rootTag(
+      renderToStaticMarkup(
+        <Container data-testid="t" id="i">
+          Content
+        </Container>,
+      ),
+    );
+    expect(root).toContain('data-testid="t"');
+    expect(root).toContain('id="i"');
+  });
+
+  it('still honours the deprecated testId', () => {
+    expect(rootTag(renderToStaticMarkup(<Container testId="t">Content</Container>))).toContain(
+      'data-testid="t"',
+    );
+  });
+
+  it('does not overwrite a data-testid when testId is not given', () => {
+    const root = rootTag(renderToStaticMarkup(<Container data-testid="t">Content</Container>));
+    expect(root).toContain('data-testid="t"');
+  });
+});

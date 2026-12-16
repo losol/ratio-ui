@@ -40,7 +40,17 @@ export interface FileUploadLabels {
   browse?: string;
 }
 
-export interface FileUploadProps {
+/**
+ * HTML attributes `FileUpload` passes to its root, less the ones it defines
+ * itself: `onSelect` and `onError` mean something else here.
+ */
+type FileUploadHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'children' | 'className' | 'onSelect' | 'onError'
+>;
+
+/** Other HTML attributes (`id`, `data-*`, `aria-*`) reach the root `<div>`. */
+export interface FileUploadProps extends FileUploadHTMLAttributes {
   /**
    * Tracked files (controlled). The app owns this list along with the actual
    * upload + progress; the component only renders and emits selection events.
@@ -74,6 +84,7 @@ export interface FileUploadProps {
   /** Text of the browse button. @deprecated Use `labels.browse`. Still honoured until the next major. */
   buttonLabel?: string;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -249,6 +260,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   className,
   testId,
   labels,
+  ...rest
 }) => {
   const acceptHint = useMemo(() => accept?.join(', '), [accept]);
 
@@ -280,7 +292,12 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   };
 
   return (
-    <div className={cn(styles.wrapper, className)} data-testid={testId}>
+    <div
+      {...rest}
+      className={cn(styles.wrapper, className)}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+    >
       {label && <span className={labelClassName}>{label}</span>}
 
       <DropZone

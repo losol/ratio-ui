@@ -128,7 +128,7 @@ export const WithPrompt: Story = {
     <div className="flex flex-col gap-3">
       <ChatMessageCard
         {...args}
-        testId="answered"
+        data-testid="answered"
         message={{
           id: 'p1',
           nick: 'concierge',
@@ -146,7 +146,7 @@ export const WithPrompt: Story = {
       />
       <ChatMessageCard
         {...args}
-        testId="open"
+        data-testid="open"
         message={{
           id: 'p2',
           nick: 'concierge',

@@ -27,7 +27,8 @@ export interface ChatMessageCardLabels {
 }
 
 /** @beta Prop shape may change before release. */
-export interface ChatMessageCardProps {
+export interface ChatMessageCardProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className'> {
   /** The message: nick, text, preview and reactions as in the log. */
   message: ChatLogMessage;
   /** The full date and time, formatted by the caller. */
@@ -45,6 +46,7 @@ export interface ChatMessageCardProps {
   /** The message was deleted: show `labels.removed` instead of the text. */
   removed?: boolean;
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -69,6 +71,7 @@ export const ChatMessageCard: React.FC<ChatMessageCardProps> = ({
   removed = false,
   className,
   testId,
+  ...rest
 }) => {
   const { id, nick, text, preview, prompt, reactions } = message;
   const LinkTag = (LinkComponent ?? linkAs ?? 'a') as React.ElementType;
@@ -83,9 +86,11 @@ export const ChatMessageCard: React.FC<ChatMessageCardProps> = ({
 
   return (
     <article
+      {...rest}
       aria-label={name || undefined}
       data-message-id={id}
-      data-testid={testId}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       className={cn(
         // Same container name as the log, so the preview card spans a narrow card too.
         '@container/chat flex flex-col gap-3 rounded-lg border border-border-1 bg-card p-4 text-(--text)',

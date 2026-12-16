@@ -32,6 +32,7 @@ export interface SwitchProps extends Omit<AriaSwitchProps, 'children' | 'classNa
    */
   labelPosition?: 'start' | 'end';
   className?: string;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -187,8 +188,9 @@ export function Switch({
   return (
     <SwitchField {...field} className="contents">
       <SwitchButton
-        data-testid={testId}
         {...button}
+        // `testId` only when given, so a `data-testid` in `props` is not overwritten.
+        {...(testId === undefined ? {} : { 'data-testid': testId })}
         className={cn(
           'group flex cursor-pointer items-center gap-3 outline-none focus-visible:outline-hidden',
           'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',

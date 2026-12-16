@@ -13,6 +13,7 @@ import {
   Button as ComboBoxButton,
   Popover,
 } from 'react-aria-components';
+import { cn } from '../../utils/cn';
 import { Input } from './Input';
 import { formStyles, textStyles, componentStyles } from '../styles/formStyles';
 import { Label } from '../common/Label';
@@ -42,8 +43,34 @@ export interface PhoneInputChange {
   country: CountryCode | null;
 }
 
-/** Phone input with RAC ComboBox country selector */
-export interface PhoneInputProps {
+/**
+ * HTML attributes `PhoneInput` passes to the phone number `<input>`, less the
+ * ones it defines itself.
+ */
+type PhoneInputHTMLAttributes = Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  | 'children'
+  | 'name'
+  | 'id'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'onBlur'
+  | 'disabled'
+  | 'type'
+  | 'inputMode'
+  | 'pattern'
+  | 'placeholder'
+>;
+
+/**
+ * Phone input with RAC ComboBox country selector.
+ *
+ * Other HTML attributes (`data-*`, `aria-*`, `className`, event handlers) reach
+ * the phone number `<input>`, where `id` and `name` already land. The field's
+ * wrapper `<div>` takes none.
+ */
+export interface PhoneInputProps extends PhoneInputHTMLAttributes {
   /** Form field name */
   name?: string;
   /** ID of the phone number input. Defaults to `name`. */
@@ -66,7 +93,10 @@ export interface PhoneInputProps {
   disabled?: boolean;
   /** Change callback with parsed parts */
   onChange?: (value: PhoneInputChange) => void;
-  /** Test ID for the phone number input */
+  /**
+   * Test ID for the phone number input.
+   * @deprecated Use `data-testid`. Still honoured until the next major.
+   */
   testId?: string;
   /** Built-in text. Each entry falls back to English. */
   labels?: PhoneInputLabels;
@@ -173,6 +203,8 @@ export function PhoneInput({
   onChange,
   testId,
   labels,
+  className,
+  ...rest
 }: PhoneInputProps) {
   // Memoize default country calculation
   const defaultCountry = useMemo(
@@ -404,6 +436,7 @@ export function PhoneInput({
 
         {/* Phone Number Input */}
         <Input
+          {...rest}
           id={id}
           name={name}
           aria-describedby={mergeDescribedBy(ariaDescribedBy, descriptionId, errorId)}
@@ -417,8 +450,12 @@ export function PhoneInput({
           disabled={disabled}
           placeholder={labels?.numberPlaceholder ?? 'Enter phone number'}
           unstyled
-          className="p-2 bg-card text-(--text) border-0 rounded-none focus:ring-0 flex-1 w-full"
-          data-testid={testId}
+          className={cn(
+            'p-2 bg-card text-(--text) border-0 rounded-none focus:ring-0 flex-1 w-full',
+            className,
+          )}
+          // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+          {...(testId === undefined ? {} : { 'data-testid': testId })}
         />
       </div>
 

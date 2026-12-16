@@ -11,6 +11,7 @@ export interface StoryProps
   extends SpacingProps,
     Omit<React.ComponentPropsWithoutRef<'div'>, keyof SpacingProps> {
   as?: 'div' | 'article' | 'section';
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -21,8 +22,9 @@ export function Story(props: Readonly<StoryProps>) {
   return (
     <Component
       className={cn('story', buildSpacingClasses(spacingProps), className)}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </Component>

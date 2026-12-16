@@ -25,7 +25,14 @@ const SIZE_CLASSES: Record<ContainerSize, string> = {
 /** The fill of a `Container`; see `ContainerProps.surface`. */
 export type ContainerSurface = 'dark';
 
-export interface ContainerProps extends SpacingProps, BorderProps {
+/** HTML attributes `Container` passes to its root, less the ones it defines itself. */
+type ContainerHTMLAttributes = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  keyof SpacingProps | keyof BorderProps | 'children' | 'className' | 'style' | 'color'
+>;
+
+/** Other HTML attributes (`id`, `data-*`, `aria-*`, event handlers) reach the root element. */
+export interface ContainerProps extends SpacingProps, BorderProps, ContainerHTMLAttributes {
   children?: ReactNode;
   as?: React.ElementType;
   className?: string;
@@ -58,6 +65,7 @@ export interface ContainerProps extends SpacingProps, BorderProps {
    * Still honoured until the next major.
    */
   dark?: boolean;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -134,8 +142,9 @@ export const Container: React.FC<ContainerProps> = ({
         className,
       )}
       style={style}
-      data-testid={testId}
       {...rest}
+      // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </Component>

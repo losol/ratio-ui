@@ -4,7 +4,7 @@
 
 'use client';
 
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '../../core/Button';
 import { Input } from '../../forms/Input/Input';
 import { Dialog, type DialogProps, type DialogSize } from './Dialog';
@@ -18,6 +18,12 @@ export type AlertDialogVariant =
 
 export type AlertDialogAutoFocus = 'primary' | 'secondary' | 'cancel';
 
+/** HTML attributes `AlertDialog` passes to its root, less the ones it defines itself. */
+type AlertDialogHTMLAttributes = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'children' | 'className' | 'role' | 'title'
+>;
+
 export interface AlertDialogLabels {
   /**
    * Accessible name of the type-to-confirm input when no `confirmLabel` is
@@ -27,7 +33,11 @@ export interface AlertDialogLabels {
   confirm?: (phrase: string) => string;
 }
 
-export interface AlertDialogProps {
+/**
+ * Other HTML attributes (`id`, `data-*`, `aria-*`) go to the underlying
+ * `Dialog`, which puts them where its own go.
+ */
+export interface AlertDialogProps extends AlertDialogHTMLAttributes {
   isOpen: boolean;
   onClose: () => void;
   title: string;
@@ -35,6 +45,7 @@ export interface AlertDialogProps {
   variant?: AlertDialogVariant;
   /** Width of the panel. An alert is short, so `full` is not offered. */
   size?: Exclude<DialogSize, 'full'>;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 
   primaryActionLabel: string;
@@ -98,6 +109,7 @@ export const AlertDialog = ({
   onPrimaryAction,
   onSecondaryAction,
   onCancel,
+  ...rest
 }: Readonly<AlertDialogProps>) => {
   const primaryRef = useRef<HTMLButtonElement>(null);
   const secondaryRef = useRef<HTMLButtonElement>(null);
@@ -182,7 +194,7 @@ export const AlertDialog = ({
     : undefined;
 
   return (
-    <Dialog {...dialogProps}>
+    <Dialog {...rest} {...dialogProps}>
       <Dialog.Heading>{title}</Dialog.Heading>
       <Dialog.Content>
         {children}
