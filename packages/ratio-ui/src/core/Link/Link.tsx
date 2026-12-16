@@ -10,7 +10,9 @@ import { cn } from '../../utils/cn';
 import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 import './Link.css';
 
-export interface LinkProps extends SpacingProps {
+export interface LinkProps
+  extends SpacingProps,
+    Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'> {
   href: string;
   children?: React.ReactNode;
   className?: string;
@@ -26,6 +28,7 @@ export interface LinkProps extends SpacingProps {
   linkOverlay?: boolean;
   component?: React.ElementType; // e.g. next/link
   componentProps?: Record<string, unknown>;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   /** Ref to the rendered link element. */
   ref?: React.Ref<HTMLElement>;
@@ -110,13 +113,15 @@ export function Link({
     className,
   );
 
-  // For Next.js Link, we need to pass data-testid via componentProps
-  const finalComponentProps = testId
-    ? { ...componentProps, 'data-testid': testId }
-    : componentProps;
-
   return (
-    <Component href={href} className={classes} ref={ref} {...finalComponentProps} {...rest}>
+    <Component
+      href={href}
+      className={classes}
+      ref={ref}
+      {...componentProps}
+      {...rest}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
+    >
       {children}
     </Component>
   );

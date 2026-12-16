@@ -13,6 +13,7 @@ export interface SkipLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAncho
   href?: `#${string}`;
   /** Link text. Defaults to "Skip to main content". */
   children?: React.ReactNode;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   /** Ref to the `<a>` element. */
   ref?: React.Ref<HTMLAnchorElement>;
@@ -89,8 +90,8 @@ export function SkipLink({
       href={href}
       className={cn('ratio-skip-link', className)}
       onClick={handleClick}
-      data-testid={testId}
       {...props}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </a>

@@ -41,6 +41,7 @@ interface SubComponentProps {
 export interface CheckboxProps
   extends CheckboxComponentProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'children' | 'className'> {
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   children?: ReactNode;
   /** Ref to the `<input>` element. */
@@ -120,9 +121,9 @@ function Checkbox(props: CheckboxProps) {
         id={id}
         disabled={disabled}
         defaultChecked={defaultChecked}
-        data-testid={testId}
         aria-describedby={describedBy}
         {...rest}
+        {...(testId === undefined ? {} : { 'data-testid': testId })}
       />
       {enhancedChildren}
     </div>

@@ -90,7 +90,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
       size={size}
       onClick={() => copy(value)}
       data-copied={copied || undefined}
-      testId={testId}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
       // Ghost: drop ActionButton's default border so it reads as a quiet
       // affordance (in inputs, toolbars, beside values). Chrome stays.
       className={cn('[--action-button-border:transparent]', className)}

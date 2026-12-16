@@ -58,7 +58,7 @@ export interface InputProps extends InputHTMLAttributes<InputLikeElement> {
   /** Used for form submission and `errors` lookup. */
   name: string;
   type?: ValidInputTypes;
-  /** Rendered as `data-testid`. */
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
   /** @deprecated Will be removed in the next major — declare real props instead. */
   // biome-ignore lint/suspicious/noExplicitAny: intentional until v3, which removes this deprecated catch-all

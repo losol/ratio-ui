@@ -84,6 +84,7 @@ export interface ActionButtonProps
   round?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
 }
 
@@ -167,11 +168,11 @@ export function ActionButton({
         variant === 'solid' && SOLID_VARIANT,
         className,
       )}
-      data-testid={testId}
       // Remaining native button attributes (aria-*, data-*, …), forwarded to
       // the underlying <button>. The element is a real button, so the
       // boundary cast is sound (same pattern as core/Button).
       {...(domProps as AriaButtonProps)}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {children}
     </AriaButton>

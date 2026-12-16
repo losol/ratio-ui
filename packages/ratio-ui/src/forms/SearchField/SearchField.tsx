@@ -6,7 +6,11 @@
 
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { SearchField as AriaSearchField, Input } from 'react-aria-components';
+import {
+  SearchField as AriaSearchField,
+  type SearchFieldProps as AriaSearchFieldProps,
+  Input,
+} from 'react-aria-components';
 import { ActionButton } from '../../core/ActionButton';
 import { Kbd } from '../../core/Kbd';
 import { useKeyboardShortcut, shortcutLabel } from '../../hooks';
@@ -21,7 +25,7 @@ export interface SearchFieldLabels {
   clear?: string;
 }
 
-export interface SearchFieldProps {
+type SearchFieldOwnProps = {
   /** Ref to the field's root `<div>`. */
   ref?: React.Ref<HTMLDivElement>;
   value?: string;
@@ -54,8 +58,20 @@ export interface SearchFieldProps {
   labels?: SearchFieldLabels;
   /** Debounce delay in milliseconds for `onChange`. Default: 300ms */
   debounce?: number;
+  /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
-}
+};
+
+/**
+ * Other React Aria `SearchField` props reach the field, less the ones
+ * `SearchField` defines itself. `data-*` attributes (such as `data-testid`)
+ * land on the root `div`; `id` lands on the `<input>`, where React Aria puts it.
+ */
+export type SearchFieldProps = Omit<
+  AriaSearchFieldProps,
+  keyof SearchFieldOwnProps | 'children' | 'className' | 'style'
+> &
+  SearchFieldOwnProps;
 
 /** Per-size input metrics + icon/clear placement. */
 const SIZES: Record<
@@ -127,6 +143,7 @@ export function SearchField({
   testId,
   labels,
   ref,
+  ...rest
 }: SearchFieldProps) {
   const [internalValue, setInternalValue] = useState(externalValue);
   const s = SIZES[size];
@@ -161,6 +178,7 @@ export function SearchField({
 
   return (
     <AriaSearchField
+      {...rest}
       value={internalValue}
       onChange={setInternalValue}
       onSubmit={onSubmit}
@@ -171,8 +189,8 @@ export function SearchField({
       aria-label={ariaLabel}
       // `group` exposes React Aria's data-empty to the clear button below.
       className={cn('group', className)}
-      data-testid={testId}
       ref={setRootRef}
+      {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       <div className="relative">
         <div
