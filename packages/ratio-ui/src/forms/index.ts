@@ -15,6 +15,12 @@ export type {
   ChoiceGroupSingleProps,
   ChoiceGroupTextProps,
 } from './ChoiceGroup';
+export { ErrorSummary } from './ErrorSummary';
+export type {
+  ErrorSummaryItemProps,
+  ErrorSummaryProps,
+  ErrorSummaryTitleProps,
+} from './ErrorSummary';
 export { Fieldset } from './common/Fieldset';
 export { Form } from './common/Form';
 export { formStyles } from './styles/formStyles';
