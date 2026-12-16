@@ -27,3 +27,39 @@ describe('Counter HTML attributes', () => {
     expect(container.querySelector('[data-testid="t-increment"]')).not.toBeNull();
   });
 });
+
+describe('Counter form submission', () => {
+  afterEach(cleanup);
+
+  it('submits its value under name', () => {
+    const { container } = render(
+      <form>
+        <Counter name="guests" aria-label="Guests" defaultValue={2} />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('guests')).toEqual(['2']);
+  });
+
+  it('follows a controlled value, and submits nothing without name or when disabled', () => {
+    const { container, rerender } = render(
+      <form>
+        <Counter name="guests" aria-label="Guests" value={4} />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).get('guests')).toBe('4');
+    rerender(
+      <form>
+        <Counter name="guests" aria-label="Guests" value={4} isDisabled />
+      </form>,
+    );
+    expect(new FormData(form).has('guests')).toBe(false);
+    rerender(
+      <form>
+        <Counter aria-label="Guests" value={4} />
+      </form>,
+    );
+    expect([...new FormData(form).keys()]).toEqual([]);
+  });
+});

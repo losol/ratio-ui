@@ -36,6 +36,8 @@ export interface CounterProps extends CounterHTMLAttributes {
   value?: number;
   /** Uncontrolled start value. @default minValue, or 0 */
   defaultValue?: number;
+  /** Name for native form submission: the number is submitted under it. */
+  name?: string;
   /** Called with the new value on each press. */
   onChange?: (value: number) => void;
   minValue?: number;
@@ -117,6 +119,7 @@ const BUTTON = [
 export function Counter({
   value: valueProp,
   defaultValue,
+  name,
   onChange,
   minValue = Number.NEGATIVE_INFINITY,
   maxValue = Number.POSITIVE_INFINITY,
@@ -199,6 +202,7 @@ export function Counter({
           <Plus className={s.icon} aria-hidden="true" />
         </AriaButton>
       </div>
+      {name && <input type="hidden" name={name} value={value} disabled={isDisabled} />}
     </div>
   );
 }

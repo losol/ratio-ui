@@ -67,11 +67,16 @@ type PhoneInputHTMLAttributes = Omit<
  * Phone input with RAC ComboBox country selector.
  *
  * Other HTML attributes (`data-*`, `aria-*`, `className`, event handlers) reach
- * the phone number `<input>`, where `id` and `name` already land. The field's
- * wrapper `<div>` takes none.
+ * the phone number `<input>`, where `id` already lands. The field's wrapper
+ * `<div>` takes none. A hidden `<input>` submits the full international number
+ * under `name`; the visible input has no name.
  */
 export interface PhoneInputProps extends PhoneInputHTMLAttributes {
-  /** Form field name */
+  /**
+   * Form field name. The form submits the full international number under it
+   * (`+4712345678`), not the national part.
+   * @default 'phone'
+   */
   name?: string;
   /** ID of the phone number input. Defaults to `name`. */
   id?: string;
@@ -87,6 +92,8 @@ export interface PhoneInputProps extends PhoneInputHTMLAttributes {
   countries?: CountryCode[];
   /** Full international phone number (controlled) */
   value?: string;
+  /** Full international phone number to start with (uncontrolled), e.g. `+4712345678`. */
+  defaultValue?: string;
   /** Field errors map */
   errors?: FieldErrorMap;
   /** Disable inputs */
@@ -198,6 +205,7 @@ export function PhoneInput({
   defaultCode = '+47',
   countries = COUNTRY_CODES,
   value,
+  defaultValue,
   errors,
   disabled,
   onChange,
@@ -215,10 +223,11 @@ export function PhoneInput({
   );
 
   const [country, setCountry] = useState<CountryCode>(
-    () => parsePhoneValue(value, countries, defaultCountry).country ?? defaultCountry,
+    () =>
+      parsePhoneValue(value ?? defaultValue, countries, defaultCountry).country ?? defaultCountry,
   );
   const [localNumber, setLocalNumber] = useState(
-    () => parsePhoneValue(value, countries, defaultCountry).localNumber,
+    () => parsePhoneValue(value ?? defaultValue, countries, defaultCountry).localNumber,
   );
   const [comboInputValue, setComboInputValue] = useState(country.code);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -438,7 +447,6 @@ export function PhoneInput({
         <Input
           {...rest}
           id={id}
-          name={name}
           aria-describedby={mergeDescribedBy(ariaDescribedBy, descriptionId, errorId)}
           aria-invalid={errorMessage ? true : undefined}
           type="tel"
@@ -456,6 +464,13 @@ export function PhoneInput({
           )}
           // `testId` only when given, so a `data-testid` in `rest` is not overwritten.
           {...(testId === undefined ? {} : { 'data-testid': testId })}
+        />
+        {/* The visible input holds the national part only; the form gets the full number. */}
+        <input
+          type="hidden"
+          name={name}
+          value={localNumber ? `${country.code}${localNumber}` : ''}
+          disabled={disabled}
         />
       </div>
 

@@ -127,7 +127,8 @@ const SIZES: Record<
  * />
  */
 export function SearchField({
-  value: externalValue = '',
+  value,
+  defaultValue,
   onChange,
   onSubmit,
   onClear,
@@ -145,6 +146,9 @@ export function SearchField({
   ref,
   ...rest
 }: SearchFieldProps) {
+  // `defaultValue` is the start value of an uncontrolled field; without it
+  // React Aria's own `defaultValue` would lose to the `value` passed below.
+  const externalValue = value ?? defaultValue ?? '';
   const [internalValue, setInternalValue] = useState(externalValue);
   const s = SIZES[size];
 

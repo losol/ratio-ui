@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PhoneInput } from './PhoneInput';
 
@@ -23,5 +23,50 @@ describe('PhoneInput HTML attributes', () => {
         'data-testid',
       ),
     ).toBe('t');
+  });
+});
+
+describe('PhoneInput form submission', () => {
+  afterEach(cleanup);
+
+  const submitted = (form: HTMLFormElement, name: string) =>
+    new FormData(form).getAll(name).map(String);
+
+  it('submits the full international number from defaultValue, not the national part', () => {
+    const { container } = render(
+      <form>
+        <PhoneInput name="phone" defaultValue="+4712345678" />
+      </form>,
+    );
+    const visible = container.querySelector('input[type="tel"]') as HTMLInputElement;
+    expect(visible.value).toBe('12345678');
+    expect(visible.hasAttribute('name')).toBe(false);
+    expect(visible.id).toBe('phone');
+    expect(submitted(container.querySelector('form') as HTMLFormElement, 'phone')).toEqual([
+      '+4712345678',
+    ]);
+  });
+
+  it('follows the typed number and the chosen country code', () => {
+    const { container } = render(
+      <form>
+        <PhoneInput name="phone" defaultCode="+46" />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(submitted(form, 'phone')).toEqual(['']);
+    fireEvent.change(container.querySelector('input[type="tel"]') as HTMLInputElement, {
+      target: { value: '70123456' },
+    });
+    expect(submitted(form, 'phone')).toEqual(['+4670123456']);
+  });
+
+  it('submits nothing when disabled', () => {
+    const { container } = render(
+      <form>
+        <PhoneInput name="phone" defaultValue="+4712345678" disabled />
+      </form>,
+    );
+    expect(submitted(container.querySelector('form') as HTMLFormElement, 'phone')).toEqual([]);
   });
 });
