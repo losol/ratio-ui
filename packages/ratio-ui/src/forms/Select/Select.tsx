@@ -11,6 +11,7 @@ import {
   ListBoxItem,
   Popover,
   Select as AriaSelect,
+  FieldError,
   type SelectProps as AriaSelectProps,
   SelectValue,
 } from 'react-aria-components';
@@ -50,6 +51,8 @@ export interface SelectOwnProps {
   isRequired?: boolean;
   /** Mark the field invalid (red border + `aria-invalid`). */
   isInvalid?: boolean;
+  /** The error text, shown below the trigger. A message implies `isInvalid`. */
+  errorMessage?: string;
   /** Name for native form submission (renders a hidden `<select>`). */
   name?: string;
 
@@ -134,6 +137,7 @@ const styles = {
     'hover:border-(--primary) ' +
     'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-ring) ' +
     'disabled:opacity-70 disabled:cursor-not-allowed',
+  error: 'mt-1 text-sm text-error-text',
   value: 'flex-1 truncate text-left text-(--text)',
   // Muted (not subtle): a subtle placeholder dimmed further by the disabled
   // opacity was nearly invisible on dark surfaces. Still reads as a hint —
@@ -172,7 +176,8 @@ export const Select: React.FC<SelectProps> = ({
   onChange,
   isDisabled,
   isRequired,
-  isInvalid,
+  isInvalid: isInvalidProp,
+  errorMessage,
   name,
   onBlur,
   onFocus,
@@ -200,6 +205,8 @@ export const Select: React.FC<SelectProps> = ({
     controlledValue !== undefined
       ? { value: controlledValue }
       : { defaultValue: defaultSelectedKey ?? defaultValue };
+
+  const isInvalid = isInvalidProp || Boolean(errorMessage) || undefined;
 
   return (
     <AriaSelect
@@ -283,6 +290,7 @@ export const Select: React.FC<SelectProps> = ({
           ))}
         </ListBox>
       </Popover>
+      {errorMessage && <FieldError className={styles.error}>{errorMessage}</FieldError>}
     </AriaSelect>
   );
 };

@@ -69,7 +69,18 @@ export interface InputProps extends InputHTMLAttributes<InputLikeElement> {
 export interface InputFieldProps extends InputProps {
   label?: string;
   description?: string;
-  /** Keyed by input name. Takes `formState.errors` from react-hook-form as-is. */
+  /**
+   * The error text, shown below the field. A message implies `isInvalid`.
+   * Pass `state.errors?.email` (`useActionState`) or
+   * `formState.errors.email?.message` (react-hook-form).
+   */
+  errorMessage?: string;
+  /** Mark the field invalid without a message (`aria-invalid` and error styling). */
+  isInvalid?: boolean;
+  /**
+   * Keyed by input name. Takes `formState.errors` from react-hook-form as-is.
+   * @deprecated Use `errorMessage` (and `isInvalid`). Still honoured until the next major.
+   */
   errors?: FieldErrorMap;
   /** Drop the bottom margin the wrapper puts between stacked fields. */
   noMargin?: boolean;

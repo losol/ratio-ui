@@ -70,3 +70,37 @@ describe('PhoneInput form submission', () => {
     expect(submitted(container.querySelector('form') as HTMLFormElement, 'phone')).toEqual([]);
   });
 });
+
+describe('PhoneInput errors', () => {
+  afterEach(cleanup);
+  const tel = (c: HTMLElement) => c.querySelector('input[type="tel"]') as HTMLInputElement;
+
+  it('shows errorMessage and wires aria-invalid and aria-describedby', () => {
+    const { container, getByText } = render(<PhoneInput name="phone" errorMessage="Bad number" />);
+    const message = getByText('Bad number');
+    expect(tel(container).getAttribute('aria-invalid')).toBe('true');
+    expect(tel(container).getAttribute('aria-describedby')).toBe(message.id);
+  });
+
+  it('isInvalid alone sets the invalid state', () => {
+    const { container, queryByRole } = render(<PhoneInput name="phone" isInvalid />);
+    expect(tel(container).getAttribute('aria-invalid')).toBe('true');
+    expect(queryByRole('alert')).toBeNull();
+  });
+
+  it('still honours the deprecated errors map', () => {
+    const { container, getByText } = render(
+      <PhoneInput name="phone" errors={{ phone: { message: 'Old way' } }} />,
+    );
+    expect(getByText('Old way')).toBeTruthy();
+    expect(tel(container).getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('prefers errorMessage over the errors map', () => {
+    const { getByText, queryByText } = render(
+      <PhoneInput name="phone" errorMessage="New" errors={{ phone: { message: 'Old' } }} />,
+    );
+    expect(getByText('New')).toBeTruthy();
+    expect(queryByText('Old')).toBeNull();
+  });
+});

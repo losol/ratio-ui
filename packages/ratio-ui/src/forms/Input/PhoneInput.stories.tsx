@@ -96,6 +96,15 @@ export const FailingValidation: Story = {
   },
 };
 
+/** `errorMessage` marks the field invalid and shows the text below it. */
+export const Invalid: Story = {
+  args: {
+    name: 'phone',
+    label: 'Phone Number',
+    errorMessage: 'Enter a phone number we can call',
+  },
+};
+
 /** Picking a country from the list updates the code and the full number. */
 export const PickCountry: Story = {
   render: (args) => {
