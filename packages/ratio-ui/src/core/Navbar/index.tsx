@@ -106,6 +106,7 @@ export const Navbar = Object.assign(NavbarShell, {
 
 export type {
   NavbarProps,
+  NavbarSurface,
   NavbarBrandProps,
   NavbarContentProps,
   NavbarRowProps,

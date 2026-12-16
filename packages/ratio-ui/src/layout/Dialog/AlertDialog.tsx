@@ -18,6 +18,15 @@ export type AlertDialogVariant =
 
 export type AlertDialogAutoFocus = 'primary' | 'secondary' | 'cancel';
 
+export interface AlertDialogLabels {
+  /**
+   * Accessible name of the type-to-confirm input when no `confirmLabel` is
+   * shown; gets the phrase.
+   * @default (phrase) => `Type "${phrase}" to confirm`
+   */
+  confirm?: (phrase: string) => string;
+}
+
 export interface AlertDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -53,6 +62,8 @@ export interface AlertDialogProps {
    * is used — pass this prop to localise the instruction.
    */
   confirmLabel?: ReactNode;
+  /** Text the component renders itself. Each entry falls back to English. */
+  labels?: AlertDialogLabels;
 
   onPrimaryAction: () => void;
   onSecondaryAction?: () => void;
@@ -83,6 +94,7 @@ export const AlertDialog = ({
   autoFocusButton,
   confirmText,
   confirmLabel,
+  labels,
   onPrimaryAction,
   onSecondaryAction,
   onCancel,
@@ -165,7 +177,9 @@ export const AlertDialog = ({
     role: 'alertdialog',
   };
 
-  const fallbackConfirmLabel = gateActive ? `Type "${trimmedConfirmText}" to confirm` : undefined;
+  const fallbackConfirmLabel = gateActive
+    ? (labels?.confirm ?? ((phrase: string) => `Type "${phrase}" to confirm`))(trimmedConfirmText)
+    : undefined;
 
   return (
     <Dialog {...dialogProps}>

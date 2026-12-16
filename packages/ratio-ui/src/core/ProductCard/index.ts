@@ -2,4 +2,4 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-export { ProductCard, type ProductCardProps } from './ProductCard';
+export { ProductCard, type ProductCardLabels, type ProductCardProps } from './ProductCard';

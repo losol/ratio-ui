@@ -26,6 +26,9 @@ type NavbarDisclosureApi = {
 };
 const NavbarDisclosureContext = createContext<NavbarDisclosureApi | null>(null);
 
+/** The fill of a `Navbar`; see `NavbarProps.surface`. */
+export type NavbarSurface = 'dark';
+
 export interface NavbarProps extends React.ComponentPropsWithoutRef<'nav'> {
   children?: ReactNode;
   /** Tailwind background class (default `bg-transparent`). */
@@ -42,14 +45,23 @@ export interface NavbarProps extends React.ComponentPropsWithoutRef<'nav'> {
   /**
    * Frosted glass: the page surface at 88% (`--surface-glass`) with a
    * backdrop blur, so content shows through as the bar pins or floats.
-   * Follows the token context — light on a light page, dark inside `dark`
-   * (the hero-overlay look, with `overlay`).
+   * Follows the token context — light on a light page, dark with
+   * `surface="dark"` (the hero-overlay look, with `overlay`).
    */
   glass?: boolean;
   /**
-   * Marks the navbar as a dark surface — a local dark token context, so
-   * brand, content text, muted tones and borders take the dark theme's
-   * values. Use for primary-toned navbars or glass overlays on dark heroes.
+   * The bar's fill. `dark`: a deep `--color-primary-950` bar in a
+   * `surface-dark` scope, so brand, content text, muted tones and borders
+   * take the dark theme's values. `bgColor`, `glass`, `elevated` or a `bg-*`
+   * class in `className` replace the fill and keep the dark scope: a glass
+   * bar over a dark hero is `overlay glass surface="dark"`.
+   */
+  surface?: NavbarSurface;
+  /**
+   * Marks the navbar as a dark scope, with no fill of its own.
+   * @deprecated Use `surface="dark"`, which adds a dark fill that your own
+   * background replaces; for the scope alone, `className="surface-dark"`.
+   * Still honoured until the next major.
    */
   dark?: boolean;
   /**
@@ -386,6 +398,7 @@ export const NavbarRoot = ({
   sticky = false,
   overlay = false,
   glass = false,
+  surface,
   dark = false,
   elevated = false,
   fluid = false,
@@ -438,6 +451,8 @@ export const NavbarRoot = ({
       {...rest}
       className={cn(
         'ratio-navbar',
+        // The fill first, so `bgColor`, glass and elevation replace it.
+        surface === 'dark' && 'bg-primary-950',
         bgColor,
         positionClass,
         glassClass,
@@ -445,7 +460,7 @@ export const NavbarRoot = ({
         // text loses its margin over the coloured zones, so it takes the full
         // text colour while a wash is on.
         zones > 0 && 'isolate [--text-muted:var(--text)]',
-        dark && 'surface-dark',
+        (surface === 'dark' || dark) && 'surface-dark',
         // Before the width classes: cn lets a later m-0 drop mx-auto.
         'text-(--text) m-0 p-0',
         // Elevation, never lines. Fluid bars stay flat (app header); centered

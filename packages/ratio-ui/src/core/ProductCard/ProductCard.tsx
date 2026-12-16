@@ -7,6 +7,14 @@ import { Card, type CardProps } from '../Card/Card';
 import { Button } from '../Button';
 import { Link } from '../Link/Link';
 
+export interface ProductCardLabels {
+  /**
+   * Text of the add-to-cart button.
+   * @default 'Add to Cart'
+   */
+  addToCart?: string;
+}
+
 export interface ProductCardProps extends Omit<CardProps, 'children'> {
   /** Product title/name */
   title: string;
@@ -18,8 +26,14 @@ export interface ProductCardProps extends Omit<CardProps, 'children'> {
   href: string;
   /** Button click handler for add to cart */
   onAddToCart?: () => void;
-  /** Button text, defaults to "Add to Cart" */
+  /**
+   * Button text, defaults to "Add to Cart".
+   * @deprecated Use `labels.addToCart`. Still honoured until the next major.
+   * When both are passed, `labels.addToCart` wins.
+   */
   buttonText?: string;
+  /** Text the component renders itself. Each entry falls back to English. */
+  labels?: ProductCardLabels;
   /** Link component to use (e.g. Next.js Link) */
   linkComponent?: React.ElementType;
   /** Optional product image */
@@ -35,12 +49,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   href,
   onAddToCart,
   buttonText,
+  labels,
   linkComponent,
   image,
   testId,
   ...cardProps
 }) => {
-  const finalButtonText = buttonText ?? 'Add to Cart';
+  const finalButtonText = labels?.addToCart ?? buttonText ?? 'Add to Cart';
 
   return (
     <Card
