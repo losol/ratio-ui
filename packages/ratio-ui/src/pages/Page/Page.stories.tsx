@@ -129,7 +129,7 @@ const PageDemo: React.FC<{ title: string }> = ({ title }) => (
       </Section>
 
       {/* Dark surface CTA — shows the surface-token system in action */}
-      <Section dark paddingY="xl" className="bg-(--color-primary-900)">
+      <Section surface="dark" paddingY="xl" className="bg-(--color-primary-900)">
         <Container className="text-center">
           <Heading as="h2" className="!mb-3">
             Built for content that <em className="font-serif text-(--accent-text)">lasts</em>

@@ -122,16 +122,29 @@ current names: keep them, and use `onChange` for the handler. If you pass both, 
 | --- | --- | --- |
 | `ChatLog`, `ChatMessageCard` | `linkAs` | `LinkComponent` |
 | `CommandPalette` item | `descriptionHtml` | `description` + `highlights` (character ranges, rendered as `<mark>`; no HTML is injected) |
+| `Container` | `dark` | `surface="dark"` |
 | `CopyButton` | `withLabel` | `showLabel` |
 | `Footer` | `dark` | `surface="dark"` |
+| `Hero` | `dark` | `surface="dark"` |
+| `Navbar` | `dark` | `surface="dark"` |
 | `Panel` | `variant="alert"` | `accent="flush"` (`surface` defaults to `filled`) |
 | `Panel` | `variant="callout"` | `surface="outline"` |
 | `Panel` | `variant="notice"` | nothing — it is the default |
 | `Panel` | `testId` | `data-testid` |
 | `ProgressRing` | `label` (the accessible name) | `aria-label` |
+| `Section` | `dark` | `surface="dark"` |
 | `Unauthorized` | `homeUrl` | nothing — it was never rendered; delete it |
 
 The `PanelVariant` type goes with `variant`.
+
+`dark` on `Container`, `Hero`, `Navbar` and `Section` set a dark scope with
+no fill: the background had to come from you. `surface="dark"` sets the same
+scope and a `--color-primary-950` fill, which a background of your own
+replaces (a `bg-*` class in `className`, `color`, Navbar's `bgColor`,
+`glass` or `elevated`, Hero's background image). If you passed `dark` with
+a background of your own, as most do, switch to `surface="dark"` and nothing
+changes. If you passed it with no background, over a dark parent, use
+`className="surface-dark"` for the scope alone.
 
 ## 5. Components renamed
 
