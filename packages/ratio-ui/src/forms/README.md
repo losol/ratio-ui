@@ -21,6 +21,7 @@ Each control folder with an `index.ts` is also its own entry,
 | `forms/Autocomplete` | `AutoComplete`, plus the parts to compose one: `Input`, `Label`, `ListBox`, `ListBoxItem`, `SearchField`, `TextField` (the last two straight from React Aria) |
 | `forms/ChoiceGroup` | `ChoiceGroup` (beta), with its parts as statics: `ChoiceGroup.Item`, `ChoiceGroup.ItemLabel` and so on |
 | `forms/Counter` | `Counter` |
+| `forms/ErrorSummary` | `ErrorSummary`, with `ErrorSummary.Title`, `ErrorSummary.Description` and `ErrorSummary.Item` |
 | `forms/FileUpload` | `FileUpload` |
 | `forms/Input` | `PhoneInput` only. `Input`, `TextField` and `Checkbox` come from `forms` |
 | `forms/Knob` | `Knob`, `knobToNormal`, `knobFromNormal` |
@@ -103,3 +104,24 @@ The action reads `formData.get('email')` and friends, and returns the values it
 got together with any errors. Because React resets the form after the action,
 the `defaultValue`s are what keep the user's input on screen after a failed
 submit, and each field shows its own error from `errorMessage`.
+
+## Error summary
+
+After a failed submit, show the errors twice: on each field, and in an
+`ErrorSummary` above the form. The summary takes focus when it appears, so a
+screen reader announces it, and each item links to its field
+([WCAG 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification)).
+
+```tsx
+<ErrorSummary>
+  <ErrorSummary.Title>There are 2 problems</ErrorSummary.Title>
+  <ErrorSummary.Item href="#email">Enter a valid email address</ErrorSummary.Item>
+  <ErrorSummary.Item href="#name">Enter your name</ErrorSummary.Item>
+</ErrorSummary>
+```
+
+It renders nothing without items, so it can stay in the form. It focuses
+itself once, when it mounts; give it a new `key` per submit to focus it again
+while it stays up. A link focuses its field and scrolls the field's label into
+view. A link to a group's container, such as a `fieldset`, focuses the group's
+first control.

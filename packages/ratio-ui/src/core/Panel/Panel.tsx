@@ -487,6 +487,8 @@ export interface PanelTitleProps {
    * @default 'body'
    */
   font?: 'body' | 'display';
+  /** Lets a parent point `aria-labelledby` at the title. */
+  id?: string;
   className?: string;
 }
 
@@ -495,9 +497,11 @@ const PanelTitle: React.FC<PanelTitleProps> = ({
   children,
   as: Tag = 'span',
   font = 'body',
+  id,
   className,
 }) => (
   <Tag
+    id={id}
     className={cn(
       'm-0 block text-(length:--panel-title) leading-tight font-semibold tracking-[-0.005em]',
       font === 'display' && 'font-serif',
