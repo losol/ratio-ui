@@ -46,6 +46,8 @@ export interface KnobProps extends KnobHTMLAttributes {
    * controlled or not.
    */
   defaultValue?: number;
+  /** Name for native form submission: the number is submitted under it. */
+  name?: string;
   /** Called with the new value as the knob turns. */
   onChange?: (value: number) => void;
   /** Lowest value. @default 0 */
@@ -150,6 +152,7 @@ export function Knob({
   label,
   value: valueProp,
   defaultValue,
+  name,
   onChange,
   minValue = 0,
   maxValue = 100,
@@ -278,6 +281,7 @@ export function Knob({
       </div>
       <span className="text-sm font-semibold text-(--text)">{label}</span>
       <span className="text-xs tabular-nums text-(--text-muted)">{readout}</span>
+      {name && <input type="hidden" name={name} value={value} disabled={isDisabled} />}
     </div>
   );
 }

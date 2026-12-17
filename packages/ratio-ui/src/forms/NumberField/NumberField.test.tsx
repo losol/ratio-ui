@@ -29,3 +29,32 @@ describe('NumberField HTML attributes', () => {
     expect(container.querySelector('[data-testid="t-increment"]')).not.toBeNull();
   });
 });
+
+describe('NumberField form submission', () => {
+  afterEach(cleanup);
+
+  it('submits the number as a string under name', () => {
+    const { container } = render(
+      <form>
+        <NumberField name="seats" aria-label="Seats" defaultValue={3} />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('seats')).toEqual(['3']);
+  });
+
+  it('submits a formatted value as the plain number', () => {
+    const { container } = render(
+      <form>
+        <NumberField
+          name="price"
+          aria-label="Price"
+          defaultValue={1234.5}
+          formatOptions={{ style: 'currency', currency: 'NOK' }}
+        />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).get('price')).toBe('1234.5');
+  });
+});

@@ -50,6 +50,61 @@ form library's output the same way:
 `TextField` and `PhoneInput` still take the old `errors` map until 3.0
 (`FieldErrorMap` in `Input/InputProps.ts`); `errorMessage` wins when both are given.
 
+## Native form submission
+
+The fields work in a plain `<form>`: give a field a `name` and its value is in
+the `FormData` when the form submits. That is all React 19 needs for
+`<form action={fn}>`, `useActionState` and server actions, with no form
+library. Start a field from `defaultValue` (`defaultSelected`, `defaultChecked`
+or `defaultSelectedKeys` where the name says so): React 19 resets an
+uncontrolled form after its action runs, so pass the submitted values back as
+the defaults.
+
+| Field | Submits under `name` | Start value |
+| --- | --- | --- |
+| `TextField` (also `multiline`) | the text | `defaultValue` |
+| `Checkbox` | `value` (default `on`) when checked, nothing when not | `defaultChecked` |
+| `Switch` | `value` (default `on`) when on, nothing when off | `defaultSelected` |
+| `RadioGroup` | the chosen option's `value` | none: controlled with `value` |
+| `ChoiceGroup` | the chosen item's `value`; with `selectionMode="multiple"` one entry per item (`getAll`) | `defaultValue` |
+| `Select` | the chosen option's `value` (its key, not its label) | `defaultValue` |
+| `NumberField` | the plain number as a string (`1234.5`, not `kr 1 234,50`) | `defaultValue` |
+| `PhoneInput` | the full international number, `+4712345678` (not the national part) | `defaultValue` (full number) |
+| `SearchField` | the text | `defaultValue` |
+| `Counter` | the number | `defaultValue` |
+| `Knob` | the number | `defaultValue` |
+| `ToggleGrid` | one entry per cell that is on, each `row:column` key (`getAll`) | `defaultSelectedKeys` |
+
+A disabled field submits nothing, as in HTML. `FileUpload` is not in the table:
+it hands validated `File` objects to `onSelect` for the app to upload, and keeps
+no native file input of its own. `AutoComplete` is a wrapper: put `name` on the
+`SearchField` or `TextField` inside it. `Patchbay`, `Setting` and `ListBox`
+are not value fields.
+
+```tsx
+'use client';
+import { useActionState } from 'react';
+import { TextField, Select, Checkbox } from '@eventuras/ratio-ui/forms';
+import { saveProfile } from './actions'; // 'use server'; returns { values, errors }
+
+export function ProfileForm() {
+  const [state, action, pending] = useActionState(saveProfile, { values: {}, errors: {} });
+  return (
+    <form action={action}>
+      <TextField name="email" label="Email" defaultValue={state.values.email} errorMessage={state.errors.email} />
+      <Select name="role" aria-label="Role" defaultValue={state.values.role} options={roles} />
+      <Checkbox id="news" name="news" defaultChecked={state.values.news === 'on'} />
+      <button type="submit" disabled={pending}>Save</button>
+    </form>
+  );
+}
+```
+
+The action reads `formData.get('email')` and friends, and returns the values it
+got together with any errors. Because React resets the form after the action,
+the `defaultValue`s are what keep the user's input on screen after a failed
+submit, and each field shows its own error from `errorMessage`.
+
 ## Error summary
 
 After a failed submit, show the errors twice: on each field, and in an

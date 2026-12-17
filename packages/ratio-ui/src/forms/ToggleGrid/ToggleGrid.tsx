@@ -87,6 +87,11 @@ export interface ToggleGridProps<T extends ToggleGridCellData = ToggleGridCellDa
   selectedKeys?: Iterable<string>;
   /** Uncontrolled start selection. */
   defaultSelectedKeys?: Iterable<string>;
+  /**
+   * Name for native form submission: one entry per cell that is on, each the
+   * cell's key (see `toggleGridKey`), so `formData.getAll(name)` lists them.
+   */
+  name?: string;
   /** Fires with the whole new selection and the one cell that changed. */
   onSelectionChange?: (keys: Set<string>, change: ToggleGridChange) => void;
   /**
@@ -211,6 +216,7 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
   columns,
   selectedKeys,
   defaultSelectedKeys,
+  name,
   onSelectionChange,
   cellData: cellDataProp,
   defaultCellData,
@@ -550,6 +556,10 @@ export function ToggleGrid<T extends ToggleGridCellData = ToggleGridCellData>({
           </>
         )}
       </div>
+      {name &&
+        [...selected].map((key) => (
+          <input key={key} type="hidden" name={name} value={key} disabled={isDisabled} />
+        ))}
       {spansEnabled && !readOnly && (
         <span className="sr-only" aria-live="polite">
           {status}

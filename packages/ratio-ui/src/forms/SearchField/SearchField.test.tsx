@@ -20,3 +20,17 @@ describe('SearchField HTML attributes', () => {
     expect(view.getByTestId('old').querySelector('input')).not.toBeNull();
   });
 });
+
+describe('SearchField form submission', () => {
+  it('shows defaultValue and submits it under name', () => {
+    const view = render(
+      <form>
+        <SearchField name="q" aria-label="Search" defaultValue="callis" />
+      </form>,
+    );
+    const input = view.container.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('callis');
+    const form = view.container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).get('q')).toBe('callis');
+  });
+});

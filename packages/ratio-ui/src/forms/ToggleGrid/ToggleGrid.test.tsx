@@ -36,3 +36,34 @@ describe('ToggleGrid HTML attributes', () => {
     expect((container.firstElementChild as HTMLElement).getAttribute('data-testid')).toBe('t');
   });
 });
+
+describe('ToggleGrid form submission', () => {
+  afterEach(cleanup);
+
+  const grid = (props: Partial<React.ComponentProps<typeof ToggleGrid>>) => (
+    <form>
+      <ToggleGrid
+        aria-label="Slots"
+        rows={[{ id: 'mon', label: 'Mon' }]}
+        columns={[{ id: '9' }, { id: '10' }, { id: '11' }]}
+        {...props}
+      />
+    </form>
+  );
+
+  it('submits one entry per cell that is on, under name', () => {
+    const { container } = render(grid({ name: 'slots', defaultSelectedKeys: ['mon:9', 'mon:11'] }));
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('slots')).toEqual(['mon:9', 'mon:11']);
+  });
+
+  it('follows controlled selection, and submits nothing when none is on or it is disabled', () => {
+    const { container, rerender } = render(grid({ name: 'slots', selectedKeys: ['mon:10'] }));
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('slots')).toEqual(['mon:10']);
+    rerender(grid({ name: 'slots', selectedKeys: [] }));
+    expect(new FormData(form).has('slots')).toBe(false);
+    rerender(grid({ name: 'slots', selectedKeys: ['mon:10'], isDisabled: true }));
+    expect(new FormData(form).has('slots')).toBe(false);
+  });
+});

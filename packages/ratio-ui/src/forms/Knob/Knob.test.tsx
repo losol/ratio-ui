@@ -21,3 +21,33 @@ describe('Knob HTML attributes', () => {
     expect((container.firstElementChild as HTMLElement).getAttribute('data-testid')).toBe('t');
   });
 });
+
+describe('Knob form submission', () => {
+  afterEach(cleanup);
+
+  it('submits its value under name', () => {
+    const { container } = render(
+      <form>
+        <Knob name="cutoff" label="Cutoff" defaultValue={42} />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('cutoff')).toEqual(['42']);
+  });
+
+  it('submits nothing without name or when disabled', () => {
+    const { container, rerender } = render(
+      <form>
+        <Knob label="Cutoff" defaultValue={42} />
+      </form>,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect([...new FormData(form).keys()]).toEqual([]);
+    rerender(
+      <form>
+        <Knob name="cutoff" label="Cutoff" defaultValue={42} isDisabled />
+      </form>,
+    );
+    expect(new FormData(form).has('cutoff')).toBe(false);
+  });
+});

@@ -188,7 +188,11 @@ export const AccessibleDescriptions: Story = {
     const canvas = within(canvasElement);
     const number = canvas.getByRole('textbox', { name: 'Contact phone' });
     await expect(number).toHaveAttribute('id', 'custom-phone');
-    await expect(number).toHaveAttribute('name', 'contactPhone');
+    // The visible input holds the national part; a hidden one submits the full number.
+    await expect(number).not.toHaveAttribute('name');
+    await expect(
+      canvasElement.querySelector('input[type="hidden"][name="contactPhone"]'),
+    ).not.toBeNull();
     await expect(number).toHaveAttribute(
       'aria-describedby',
       'phone-caller-help custom-phone-description custom-phone-error',
