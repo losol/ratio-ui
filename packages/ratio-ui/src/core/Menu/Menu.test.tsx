@@ -2,8 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Losol AS
 // SPDX-License-Identifier: MPL-2.0
 
-import { cleanup, render } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactNode } from 'react';
 import { Menu } from './index';
 
 afterEach(cleanup);
@@ -65,6 +66,68 @@ describe('Menu HTML attributes', () => {
       el.getAttribute('data-testid'),
     );
     expect(ids).toEqual(expect.arrayContaining(['profile', 'old', 'option-a', 'option-b']));
+    view.unmount();
+  });
+});
+
+describe('Menu.Button', () => {
+  const renderMenu = (button: ReactNode) =>
+    render(
+      <Menu defaultOpen>
+        <Menu.Trigger>Account</Menu.Trigger>
+        {button}
+      </Menu>,
+    );
+
+  it('runs onAction when chosen', () => {
+    const onAction = vi.fn();
+    const view = renderMenu(
+      <Menu.Button id="logout" onAction={onAction}>
+        Log out
+      </Menu.Button>,
+    );
+    fireEvent.click(view.getByRole('menuitem', { name: 'Log out' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    view.unmount();
+  });
+
+  it('still runs the deprecated onClick', () => {
+    const onClick = vi.fn();
+    const view = renderMenu(
+      <Menu.Button id="logout" onClick={onClick}>
+        Log out
+      </Menu.Button>,
+    );
+    fireEvent.click(view.getByRole('menuitem', { name: 'Log out' }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    view.unmount();
+  });
+
+  it('runs only onAction when both are given', () => {
+    const onAction = vi.fn();
+    const onClick = vi.fn();
+    const view = renderMenu(
+      <Menu.Button id="logout" onAction={onAction} onClick={onClick}>
+        Log out
+      </Menu.Button>,
+    );
+    fireEvent.click(view.getByRole('menuitem', { name: 'Log out' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onClick).not.toHaveBeenCalled();
+    view.unmount();
+  });
+
+  it('takes isDisabled', () => {
+    const onAction = vi.fn();
+    const view = renderMenu(
+      <Menu.Button id="logout" onAction={onAction} isDisabled>
+        Log out
+      </Menu.Button>,
+    );
+    const item = view.getByRole('menuitem', { name: 'Log out' });
+    expect(item.getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(item);
+    expect(onAction).not.toHaveBeenCalled();
     view.unmount();
   });
 });

@@ -102,9 +102,13 @@ back to English, so pass only what you translate.
 
 | Component | 2.x prop | Use instead |
 | --- | --- | --- |
+| `Menu.Button` | `onClick` | `onAction` |
 | `Select` | `selectedKey`, `defaultSelectedKey` | `value`, `defaultValue` |
 | `Select` | `onSelectionChange(value)` | `onChange(value)` (same argument: the value, or `null` when cleared) |
 | `Select` | `disabled`, `required` | `isDisabled`, `isRequired` |
+| `SplitButton` | `onClick` | `onPress` (a `PressEvent`, as on `Button`) |
+| `SplitButton` | `disabled` | `isDisabled` |
+| `SplitButton` actions | `onClick` | `onAction` |
 | `ToggleButtonGroup` | `value` | `selectedKeys` (an iterable of keys) |
 | `ToggleButtonGroup` | `onChange(value)` | `onSelectionChange(keys: Set<Key>)` |
 

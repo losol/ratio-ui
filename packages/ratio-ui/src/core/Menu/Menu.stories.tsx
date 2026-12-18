@@ -128,7 +128,7 @@ export const UserMenu: MenuStory = () => {
 
         <Menu.Separator />
 
-        <Menu.Button id="logout" onClick={fn()} icon={<LogOut />} variant="danger">
+        <Menu.Button id="logout" onAction={fn()} icon={<LogOut />} variant="danger">
           Log out
         </Menu.Button>
       </Menu>
@@ -151,14 +151,14 @@ export const ManuscriptActions: MenuStory = () => (
     <Menu.Link href="#read" icon={<Eye />}>
       Read in the great hall
     </Menu.Link>
-    <Menu.Button id="request-copy" onClick={fn()} icon={<Copy />}>
+    <Menu.Button id="request-copy" onAction={fn()} icon={<Copy />}>
       Request a scribal copy
     </Menu.Button>
     <Menu.Link href="#borrow" icon={<BookOpen />} isDisabled>
       Borrow the original (originals never leave)
     </Menu.Link>
     <Menu.Separator />
-    <Menu.Button id="report" onClick={fn()} icon={<AlertTriangle />} variant="danger">
+    <Menu.Button id="report" onAction={fn()} icon={<AlertTriangle />} variant="danger">
       Report damaged scroll
     </Menu.Button>
   </Menu>

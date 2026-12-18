@@ -147,7 +147,7 @@ export const ConsoleHeader: Story = {
             <Menu.Header.Name>Hypatia of Alexandria</Menu.Header.Name>
             <Menu.Header.Email>hypatia@museion.alexandria</Menu.Header.Email>
           </Menu.Header>
-          <Menu.Button id="logout" onClick={() => console.log('logout')}>
+          <Menu.Button id="logout" onAction={() => console.log('logout')}>
             Log out
           </Menu.Button>
         </Menu>
@@ -305,7 +305,7 @@ export const StickyGlass: Story = {
               <Menu.Header.Email>netz@palimpsest.org</Menu.Header.Email>
             </Menu.Header>
             <Menu.Link href="#folios">Your folios</Menu.Link>
-            <Menu.Button id="logout" onClick={() => {}}>
+            <Menu.Button id="logout" onAction={() => {}}>
               Log out
             </Menu.Button>
           </Menu>
