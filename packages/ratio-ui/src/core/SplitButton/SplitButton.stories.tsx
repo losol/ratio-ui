@@ -11,10 +11,10 @@ const meta: Meta<typeof SplitButton> = {
   args: {
     variant: 'outline',
     size: 'md',
-    disabled: false,
+    isDisabled: false,
     loading: false,
     children: 'Primary Action',
-    onClick: fn(),
+    onPress: fn(),
   },
   argTypes: {
     variant: {
@@ -25,7 +25,7 @@ const meta: Meta<typeof SplitButton> = {
       control: { type: 'select' },
       options: ['sm', 'md', 'lg'],
     },
-    disabled: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
     loading: { control: 'boolean' },
     children: { control: 'text' },
   },
@@ -42,8 +42,8 @@ Playground.args = {
   children: 'Download',
   icon: <Download className="w-4 h-4" />,
   actions: [
-    { id: 'send', label: 'Send to email', onClick: fn(), icon: <Send className="w-4 h-4" /> },
-    { id: 'delete', label: 'Delete', onClick: fn(), icon: <Trash2 className="w-4 h-4" /> },
+    { id: 'send', label: 'Send to email', onAction: fn(), icon: <Send className="w-4 h-4" /> },
+    { id: 'delete', label: 'Delete', onAction: fn(), icon: <Trash2 className="w-4 h-4" /> },
   ],
 };
 // The chevron half holds only an icon, so it takes its name from `labels.more`.
@@ -57,8 +57,8 @@ Primary.args = {
   variant: 'primary',
   children: 'Save',
   actions: [
-    { id: 'save-draft', label: 'Save as draft', onClick: fn() },
-    { id: 'save-publish', label: 'Save and publish', onClick: fn() },
+    { id: 'save-draft', label: 'Save as draft', onAction: fn() },
+    { id: 'save-publish', label: 'Save and publish', onAction: fn() },
   ],
   labels: { more: 'More save options' },
 };
@@ -74,7 +74,12 @@ WithIcons.args = {
   children: 'Download certificate',
   icon: <Download className="w-4 h-4" />,
   actions: [
-    { id: 'send', label: 'Send to participant', onClick: fn(), icon: <Send className="w-4 h-4" /> },
+    {
+      id: 'send',
+      label: 'Send to participant',
+      onAction: fn(),
+      icon: <Send className="w-4 h-4" />,
+    },
   ],
 };
 
@@ -83,8 +88,8 @@ SmallSize.args = {
   size: 'sm',
   children: 'Actions',
   actions: [
-    { id: 'edit', label: 'Edit', onClick: fn(), icon: <Pencil className="w-4 h-4" /> },
-    { id: 'delete', label: 'Delete', onClick: fn(), icon: <Trash2 className="w-4 h-4" /> },
+    { id: 'edit', label: 'Edit', onAction: fn(), icon: <Pencil className="w-4 h-4" /> },
+    { id: 'delete', label: 'Delete', onAction: fn(), icon: <Trash2 className="w-4 h-4" /> },
   ],
 };
 
@@ -94,9 +99,9 @@ LargeSize.args = {
   children: 'Export',
   icon: <Download className="w-5 h-5" />,
   actions: [
-    { id: 'excel', label: 'Export as Excel', onClick: fn() },
-    { id: 'pdf', label: 'Export as PDF', onClick: fn() },
-    { id: 'csv', label: 'Export as CSV', onClick: fn() },
+    { id: 'excel', label: 'Export as Excel', onAction: fn() },
+    { id: 'pdf', label: 'Export as PDF', onAction: fn() },
+    { id: 'csv', label: 'Export as CSV', onAction: fn() },
   ],
 };
 
@@ -104,14 +109,14 @@ export const Loading = Template.bind({});
 Loading.args = {
   loading: true,
   children: 'Processing...',
-  actions: [{ id: 'action', label: 'Other action', onClick: fn() }],
+  actions: [{ id: 'action', label: 'Other action', onAction: fn() }],
 };
 
 export const Disabled = Template.bind({});
 Disabled.args = {
-  disabled: true,
+  isDisabled: true,
   children: 'Disabled',
-  actions: [{ id: 'action', label: 'Other action', onClick: fn() }],
+  actions: [{ id: 'action', label: 'Other action', onAction: fn() }],
 };
 
 export const AllVariants = () => {
@@ -124,8 +129,8 @@ export const AllVariants = () => {
   ];
 
   const actions = [
-    { id: 'action1', label: 'Action 1', onClick: fn() },
-    { id: 'action2', label: 'Action 2', onClick: fn() },
+    { id: 'action1', label: 'Action 1', onAction: fn() },
+    { id: 'action2', label: 'Action 2', onAction: fn() },
   ];
 
   return (
@@ -133,7 +138,7 @@ export const AllVariants = () => {
       {variants.map((variant) => (
         <div key={variant} className="flex items-center gap-4">
           <span className="w-24 text-sm font-medium">{variant}</span>
-          <SplitButton variant={variant} onClick={fn()} actions={actions}>
+          <SplitButton variant={variant} onPress={fn()} actions={actions}>
             {variant}
           </SplitButton>
         </div>
@@ -145,7 +150,7 @@ export const AllVariants = () => {
 export const AllSizes = () => {
   const sizes: SplitButtonProps['size'][] = ['sm', 'md', 'lg'];
 
-  const actions = [{ id: 'action1', label: 'Action 1', onClick: fn() }];
+  const actions = [{ id: 'action1', label: 'Action 1', onAction: fn() }];
 
   return (
     <div className="space-y-4">
@@ -154,7 +159,7 @@ export const AllSizes = () => {
           <span className="w-16 text-sm font-medium">{size}</span>
           <SplitButton
             size={size}
-            onClick={fn()}
+            onPress={fn()}
             actions={actions}
             icon={<Download className="w-4 h-4" />}
           >

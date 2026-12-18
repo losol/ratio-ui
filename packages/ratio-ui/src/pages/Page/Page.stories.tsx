@@ -245,7 +245,7 @@ const SignedInPageDemo: React.FC<{ title: string }> = ({ title }) => (
           <Menu.Link href="#profile">Your profile</Menu.Link>
           <Menu.Link href="#bookings">Your seats</Menu.Link>
           <Menu.Separator />
-          <Menu.Button id="logout" onClick={() => {}}>
+          <Menu.Button id="logout" onAction={() => {}}>
             Log out
           </Menu.Button>
         </Menu>

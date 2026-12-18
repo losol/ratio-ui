@@ -8,6 +8,7 @@ import type React from 'react';
 import type { ReactNode } from 'react';
 import {
   Button as AriaButton,
+  type ButtonProps as AriaButtonProps,
   Menu as AriaMenu,
   MenuItem,
   MenuTrigger,
@@ -20,7 +21,10 @@ import { buttonSizes, buttonStyles } from '../Button/buttonStyles';
 export interface SplitButtonAction {
   id: string;
   label: string;
-  onClick: () => void;
+  /** Runs when the action is chosen from the menu. */
+  onAction?: () => void;
+  /** @deprecated Use `onAction`. Still honoured until the next major; `onAction` wins. */
+  onClick?: () => void;
   icon?: ReactNode;
 }
 
@@ -33,8 +37,10 @@ export interface SplitButtonLabels {
 type SplitButtonOwnProps = {
   /** Primary action label */
   children: ReactNode;
-  /** Primary action click handler */
-  onClick: () => void;
+  /** Runs when the primary half is pressed, by pointer, keyboard or touch (React Aria). */
+  onPress?: AriaButtonProps['onPress'];
+  /** @deprecated Use `onPress`. Still honoured until the next major; both run when both are given. */
+  onClick?: () => void;
   /** Secondary actions shown in dropdown */
   actions: SplitButtonAction[];
   /** Button variant */
@@ -43,7 +49,9 @@ type SplitButtonOwnProps = {
   size?: keyof typeof buttonSizes;
   /** Show loading spinner on primary button */
   loading?: boolean;
-  /** Disable the button */
+  /** Disable both halves. */
+  isDisabled?: boolean;
+  /** @deprecated Use `isDisabled`. Still honoured until the next major; `isDisabled` wins. */
   disabled?: boolean;
   /** Icon to show before primary label */
   icon?: ReactNode;
@@ -65,19 +73,22 @@ const menuStyles =
 
 export function SplitButton({
   children,
+  onPress,
   onClick,
   actions,
   variant = 'outline',
   size = 'md',
   loading = false,
-  disabled = false,
+  isDisabled: isDisabledProp,
+  disabled,
   icon,
   testId,
   labels,
   className,
   ...rest
 }: Readonly<SplitButtonProps>) {
-  const isDisabled = disabled || loading;
+  // `loading` always disables, as on `Button`.
+  const isDisabled = (isDisabledProp ?? disabled ?? false) || loading;
   const sizeClasses = buttonSizes[size];
   const variantClasses = buttonStyles[variant];
 
@@ -100,10 +111,12 @@ export function SplitButton({
       {...(testId === undefined ? {} : { 'data-testid': testId })}
     >
       {/* Primary action button */}
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={isDisabled}
+      <AriaButton
+        onPress={(event) => {
+          onPress?.(event);
+          onClick?.();
+        }}
+        isDisabled={isDisabled}
         className={`${baseClasses} ${paddingClasses} ${disabledClasses} rounded-r-none border-r-0 flex items-center gap-2`}
       >
         {loading ? (
@@ -112,7 +125,7 @@ export function SplitButton({
           icon && <span className="shrink-0">{icon}</span>
         )}
         <span>{children}</span>
-      </button>
+      </AriaButton>
 
       {/* Dropdown trigger */}
       <MenuTrigger>
@@ -128,7 +141,8 @@ export function SplitButton({
             className={menuStyles}
             onAction={(key) => {
               const action = actions.find((a) => a.id === key);
-              if (action) action.onClick();
+              const handler = action?.onAction ?? action?.onClick;
+              handler?.();
             }}
           >
             {actions.map((action) => (

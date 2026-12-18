@@ -207,7 +207,10 @@ export type MenuProps = {
 export type MenuButtonProps = {
   id: string;
   children: ReactNode;
-  onClick: () => void;
+  /** Runs when the item is chosen, by pointer, keyboard or touch. */
+  onAction?: () => void;
+  /** @deprecated Use `onAction`. Still honoured until the next major; `onAction` wins. */
+  onClick?: () => void;
   /** Leading icon — pass any element; sized to 17px (e.g. `<LogOut />`). */
   icon?: ReactNode;
   /** `danger` renders the row in the error color (e.g. "Log out"). */
@@ -348,16 +351,20 @@ const Menu = ({
 
 const MenuButton = (props: MenuButtonProps & MenuItemProps) => {
   const { register, unregister } = useContext(MenuActionsContext);
+  const action = props.onAction ?? props.onClick;
 
   useEffect(() => {
-    register(props.id, props.onClick);
+    if (!action) return;
+    register(props.id, action);
     return () => unregister(props.id);
-  }, [props.id, props.onClick, register, unregister]);
+  }, [props.id, action, register, unregister]);
 
-  // `onClick` fires via the actions registry (registered in the effect
-  // above), so it must not reach the DOM spread.
-  const { icon, variant, children, testId, onClick, ...rest } = props;
+  // The handler fires via the actions registry (registered in the effect
+  // above), so neither name reaches the `MenuItem` spread, where React Aria
+  // would run `onAction` a second time.
+  const { icon, variant, children, testId, onClick, onAction, ...rest } = props;
   void onClick;
+  void onAction;
   return (
     <MenuItem
       {...(testId === undefined ? {} : { 'data-testid': testId })}
