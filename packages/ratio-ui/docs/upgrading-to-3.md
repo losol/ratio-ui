@@ -120,6 +120,23 @@ Both forms work in 2.x. If you never moved, `value` and `defaultValue` are the
 current names: keep them, and use `onChange` for the handler. If you pass both, `selectedKey` wins over `value`,
 `defaultSelectedKey` over `defaultValue`, and both handlers fire.
 
+### React Aria props `Select` and `SearchField` stop passing on
+
+`Select` and `SearchField` took every prop of the React Aria component they are
+built on, so React Aria's internals were part of their API. In 3.0 they take
+only the props ratio-ui declares, plus DOM events, `data-*` and `aria-*`. The
+props below go. Each still works in 2.x and is marked deprecated.
+
+| Component | 2.x prop | Use instead |
+| --- | --- | --- |
+| `Select` | `selectionMode`, `shouldCloseOnSelect` | nothing — `Select` picks one value |
+| `Select` | `disabledKeys` | `disabled: true` on the option |
+| `Select`, `SearchField` | `validate`, `validationBehavior` | your own validation, passed to `Select` with `errorMessage` |
+| `Select`, `SearchField` | `excludeFromTabOrder` | nothing — a field stays in the tab order |
+| `Select` | `allowsEmptyCollection` | nothing |
+| `Select`, `SearchField` | `slot`, `render` | nothing — they are internal to the component |
+| `SearchField` | `type` | nothing — it is `type="search"`; use `TextField` for other inputs |
+
 ### Other props
 
 | Component | 2.x prop | Use instead |

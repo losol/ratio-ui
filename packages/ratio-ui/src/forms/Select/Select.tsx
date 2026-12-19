@@ -60,6 +60,21 @@ export interface SelectOwnProps {
   onFocus?: (e: React.FocusEvent) => void;
   onFocusChange?: (isFocused: boolean) => void;
 
+  /** Goes on the trigger button, where React Aria puts it. */
+  id?: string;
+  autoFocus?: boolean;
+  /** Autofill hint for the hidden `<select>`, e.g. `'country'`. */
+  autoComplete?: string;
+  /** The `<form>` the hidden `<select>` belongs to, by id. */
+  form?: string;
+  /** Controlled open state of the list. */
+  isOpen?: boolean;
+  /** Uncontrolled initial open state of the list. */
+  defaultOpen?: boolean;
+  /** Fires when the list opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void;
+  'aria-details'?: string;
+
   // — Deprecated props, kept working for a smooth migration —
   /**
    * @deprecated Use `value`. React Aria deprecated `selectedKey` on `Select`
@@ -83,6 +98,27 @@ export interface SelectOwnProps {
   /** @deprecated Use `isRequired`. */
   required?: boolean;
 
+  // — React Aria props that came through by inheritance. `Select` does not
+  // support them; they still reach React Aria until the next major. —
+  /** @deprecated `Select` picks one value; multiple selection is not supported. */
+  selectionMode?: AriaSelectProps<object>['selectionMode'];
+  /** @deprecated Only matters with `selectionMode="multiple"`. */
+  shouldCloseOnSelect?: AriaSelectProps<object>['shouldCloseOnSelect'];
+  /** @deprecated Set `disabled` on the option instead. */
+  disabledKeys?: AriaSelectProps<object>['disabledKeys'];
+  /** @deprecated Pass the error with `errorMessage`, from your own validation. */
+  validate?: AriaSelectProps<object>['validate'];
+  /** @deprecated Pass the error with `errorMessage`, from your own validation. */
+  validationBehavior?: AriaSelectProps<object>['validationBehavior'];
+  /** @deprecated A field must stay in the tab order. */
+  excludeFromTabOrder?: AriaSelectProps<object>['excludeFromTabOrder'];
+  /** @deprecated `options` is never empty in practice; React Aria's empty state is not styled. */
+  allowsEmptyCollection?: AriaSelectProps<object>['allowsEmptyCollection'];
+  /** @deprecated React Aria's slot and render props are internal to `Select`. */
+  slot?: AriaSelectProps<object>['slot'];
+  /** @deprecated React Aria's slot and render props are internal to `Select`. */
+  render?: AriaSelectProps<object>['render'];
+
   /**
    * Extra classes for the wrapper, merged on top of the default layout (a
    * later class wins a conflict, e.g. `w-48` over the default `w-full`).
@@ -99,17 +135,30 @@ export interface SelectOwnProps {
   testId?: string;
 }
 
+type AriaSelectKey = keyof AriaSelectProps<object>;
+
 /**
- * Other React Aria `Select` props and HTML attributes (`data-*`, `autoFocus`,
- * `isOpen`, `onOpenChange`, …) reach the wrapper that `Select` renders, less
- * the ones it defines itself. Its `id` lands on the trigger button, where React
- * Aria puts it.
+ * The DOM events and global attributes (`dir`, `lang`, `hidden`, `inert`,
+ * `translate`) that React Aria passes to the wrapper. `data-*` attributes
+ * land there too.
  */
-export type SelectProps = Omit<
+type SelectDOMProps = Pick<
   AriaSelectProps<object>,
-  keyof SelectOwnProps | 'children' | 'className' | 'style'
-> &
-  SelectOwnProps;
+  Exclude<
+    Extract<
+      AriaSelectKey,
+      `on${string}` | 'dir' | 'lang' | 'hidden' | 'inert' | 'translate' | 'suppressHydrationWarning'
+    >,
+    keyof SelectOwnProps
+  >
+>;
+
+/**
+ * `Select`'s own props, plus the DOM events and global attributes that reach
+ * the wrapper. ratio-ui declares every prop itself rather than inheriting
+ * React Aria's, so a React Aria release cannot change this API.
+ */
+export type SelectProps = SelectDOMProps & SelectOwnProps;
 
 /** Per-size trigger / icon / option metrics. */
 const SIZE: Record<SelectSize, { trigger: string; icon: string; item: string }> = {

@@ -29,6 +29,8 @@ type SearchFieldOwnProps = {
   /** Ref to the field's root `<div>`. */
   ref?: React.Ref<HTMLDivElement>;
   value?: string;
+  /** Uncontrolled initial value. */
+  defaultValue?: string;
   onChange?: (value: string) => void;
   /** Fires on Enter. Mirrors React Aria. */
   onSubmit?: (value: string) => void;
@@ -60,18 +62,77 @@ type SearchFieldOwnProps = {
   debounce?: number;
   /** @deprecated Use `data-testid`. Still honoured until the next major. */
   testId?: string;
+
+  // — Passed through to React Aria and the `<input>` —
+  /** Goes on the `<input>`, where React Aria puts it. */
+  id?: string;
+  isReadOnly?: boolean;
+  isRequired?: boolean;
+  /** Sets `aria-invalid` on the input. */
+  isInvalid?: boolean;
+  onBlur?: AriaSearchFieldProps['onBlur'];
+  onFocus?: AriaSearchFieldProps['onFocus'];
+  onFocusChange?: AriaSearchFieldProps['onFocusChange'];
+  autoComplete?: AriaSearchFieldProps['autoComplete'];
+  autoCorrect?: AriaSearchFieldProps['autoCorrect'];
+  spellCheck?: AriaSearchFieldProps['spellCheck'];
+  enterKeyHint?: AriaSearchFieldProps['enterKeyHint'];
+  inputMode?: AriaSearchFieldProps['inputMode'];
+  maxLength?: number;
+  minLength?: number;
+  pattern?: string;
+  /** The `<form>` the input belongs to, by id. */
+  form?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  'aria-details'?: string;
+  'aria-errormessage'?: string;
+  'aria-controls'?: string;
+  'aria-activedescendant'?: string;
+  'aria-autocomplete'?: AriaSearchFieldProps['aria-autocomplete'];
+  'aria-haspopup'?: AriaSearchFieldProps['aria-haspopup'];
+
+  // — React Aria props that came through by inheritance. `SearchField` does
+  // not support them; they still reach React Aria until the next major. —
+  /** @deprecated A search field is `type="search"`; use `TextField` for other inputs. */
+  type?: AriaSearchFieldProps['type'];
+  /** @deprecated Validate in your own code; `SearchField` shows no error text. */
+  validate?: AriaSearchFieldProps['validate'];
+  /** @deprecated Validate in your own code; `SearchField` shows no error text. */
+  validationBehavior?: AriaSearchFieldProps['validationBehavior'];
+  /** @deprecated A field must stay in the tab order. */
+  excludeFromTabOrder?: AriaSearchFieldProps['excludeFromTabOrder'];
+  /** @deprecated React Aria's slot and render props are internal to `SearchField`. */
+  slot?: AriaSearchFieldProps['slot'];
+  /** @deprecated React Aria's slot and render props are internal to `SearchField`. */
+  render?: AriaSearchFieldProps['render'];
 };
 
+type AriaSearchFieldKey = keyof AriaSearchFieldProps;
+
 /**
- * Other React Aria `SearchField` props reach the field, less the ones
- * `SearchField` defines itself. `data-*` attributes (such as `data-testid`)
- * land on the root `div`; `id` lands on the `<input>`, where React Aria puts it.
+ * The DOM events and global attributes (`dir`, `lang`, `hidden`, `inert`,
+ * `translate`) that React Aria passes on. `data-*` attributes (such as
+ * `data-testid`) land on the root `div`.
  */
-export type SearchFieldProps = Omit<
+type SearchFieldDOMProps = Pick<
   AriaSearchFieldProps,
-  keyof SearchFieldOwnProps | 'children' | 'className' | 'style'
-> &
-  SearchFieldOwnProps;
+  Exclude<
+    Extract<
+      AriaSearchFieldKey,
+      `on${string}` | 'dir' | 'lang' | 'hidden' | 'inert' | 'translate' | 'suppressHydrationWarning'
+    >,
+    keyof SearchFieldOwnProps
+  >
+>;
+
+/**
+ * `SearchField`'s own props, plus the DOM events and global attributes React
+ * Aria passes on. ratio-ui declares every prop itself rather than inheriting
+ * React Aria's, so a React Aria release cannot change this API. `id` lands on
+ * the `<input>`, where React Aria puts it.
+ */
+export type SearchFieldProps = SearchFieldDOMProps & SearchFieldOwnProps;
 
 /** Per-size input metrics + icon/clear placement. */
 const SIZES: Record<
