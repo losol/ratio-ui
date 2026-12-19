@@ -168,6 +168,12 @@ where `data-testid` lands now.
 | `Shelf` | the root, and `<testId>-ghost` on the drag ghost | the root only: the ghost gets no id |
 | `Surface.Column`, `Surface.Rows`, `Surface.Grid` | the root, and `<testId>-zone` on the drop zone | the root only: the zone gets no id |
 
+`CartLineItem` has `testIdPrefix` instead of `testId`. It gave the quantity
+field `<testIdPrefix>-quantity-<productId>` (by default `cart-item-quantity-<productId>`)
+and is deprecated too. Pass `data-testid` to the line item, and find the
+quantity field inside it by role. In 3.0 the quantity field gets no id, and a
+custom `QuantityField` receives `data-testid` instead of `testId`.
+
 ## 5. Components renamed
 
 | 2.x | Use instead |
