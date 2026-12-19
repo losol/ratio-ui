@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import type React from 'react';
+import { cn } from '../../utils/cn';
 import { CartLineItemQuantity, CartLineItemRemove } from './CartLineItem.client';
 
 export interface CartLineItemData {
@@ -31,7 +32,12 @@ export interface CartLineItemLabels {
   remove?: string;
 }
 
-export interface CartLineItemProps {
+/** The root is a `div`: `id`, `className`, `data-*` and `aria-*` land on it. */
+type CartLineItemHTMLAttributes = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>;
+
+export interface CartLineItemProps extends CartLineItemHTMLAttributes {
+  /** Ref to the root `<div>`. */
+  ref?: React.Ref<HTMLDivElement>;
   /** Line item data */
   item: CartLineItemData;
   /** Locale for price formatting */
@@ -44,7 +50,12 @@ export interface CartLineItemProps {
   onQuantityChange?: (productId: string, quantity: number) => void;
   /** Remove handler */
   onRemove?: (productId: string) => void;
-  /** Test ID prefix */
+  /**
+   * Gives the quantity field `<testIdPrefix>-quantity-<productId>`.
+   * @deprecated Pass `data-testid` to the line item, and find the quantity
+   * field inside it by role. Still honoured until the next major.
+   * @default 'cart-item'
+   */
   testIdPrefix?: string;
   /** Built-in text. Each entry falls back to English. */
   labels?: CartLineItemLabels;
@@ -56,6 +67,8 @@ export interface CartLineItemProps {
     decrementAriaLabel: string;
     incrementAriaLabel: string;
     'aria-label': string;
+    'data-testid'?: string;
+    /** @deprecated Read `data-testid`. Still passed until the next major. */
     testId?: string;
   }>;
 }
@@ -90,6 +103,8 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
   testIdPrefix = 'cart-item',
   QuantityField,
   labels,
+  className,
+  ...rest
 }) => {
   const {
     vatAmount = (vat: string) => `incl. VAT ${vat}`,
@@ -101,7 +116,7 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
   } = labels ?? {};
 
   return (
-    <div className="flex items-start gap-4">
+    <div {...rest} className={cn('flex items-start gap-4', className)}>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-(--text) truncate">{item.title}</p>
         <p className="mt-1 text-xs text-(--text-subtle)">
@@ -121,6 +136,7 @@ export const CartLineItem: React.FC<CartLineItemProps> = ({
               decrementAriaLabel={decreaseQuantity}
               incrementAriaLabel={increaseQuantity}
               aria-label={quantity}
+              data-testid={`${testIdPrefix}-quantity-${item.productId}`}
               testId={`${testIdPrefix}-quantity-${item.productId}`}
             />
           </div>
