@@ -44,6 +44,29 @@ import { MarkdownContent } from '@eventuras/markdown';
 `MarkdownContent` renders from a React Server Component as well as from a
 client component; it needs no `'use client'` boundary of its own.
 
+## Writing markdown
+
+`MarkdownField` is the input side: a labelled textarea and a preview of the
+text rendered by `MarkdownContent`, in two tabs. It is a client component.
+
+```tsx
+import { MarkdownField } from '@eventuras/markdown';
+
+<MarkdownField
+  name="body"
+  label="Melding"
+  required
+  minLength={10}
+  labels={{ write: 'Skriv', preview: 'Forhåndsvis', emptyPreview: 'Ingenting å forhåndsvise.' }}
+  previewProps={{ allowExternalLinks: true }}
+/>
+```
+
+The text submits under `name` from either tab. `required` and `minLength`
+are native validation on the textarea, so they apply while the write tab is
+open; validate on the server too and pass the result as `errorMessage`.
+Controlled use takes `value` and `onChange`, as a textarea does.
+
 ## Alerts
 
 GitHub alerts render as a Ratio UI `Callout` with the type's icon and title — no
