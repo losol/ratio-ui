@@ -112,6 +112,13 @@ theme generator.
   your own `typefaces` for another face. `POSTER_SIZES` holds the common
   social formats. The web's `Poster` (`@eventuras/ratio-ui/posters`) draws
   the layers as SVG.
+- **SMS** in `@eventuras/ratio-ui-core/sms`: `smsSegments(text)` tells
+  how a text goes out as an SMS — its encoding (`GSM-7`, or `UCS-2` once a
+  character such as an emoji is outside the GSM set), the units counted
+  against the limit (an extension character like `€` or `{` takes two),
+  how many messages it needs (160/70 for one, 153/67 each when
+  concatenated) and the room left in the last one. The web's `SmsField`
+  (`@eventuras/ratio-ui/forms/SmsField`) counts with it.
 - **The schema**: `defineTheme`, `mix`, `Theme` and friends.
 - **Colour maths**: `parseColor`, `oklchToRgba`, `formatColor`. Out-of-gamut
   OKLCH is clipped, not gamut-mapped as CSS does — a step at the edge of
