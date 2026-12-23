@@ -1,5 +1,7 @@
 export { MarkdownContent } from './ratio/MarkdownContent';
 export { extractHeadings } from './ratio/extractHeadings';
+export { MarkdownField } from './ratio/MarkdownField';
+export type { MarkdownFieldProps, MarkdownFieldLabels } from './ratio/MarkdownField';
 export type {
   MarkdownContentProps,
   MarkdownContentLabels,

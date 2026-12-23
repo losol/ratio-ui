@@ -46,6 +46,10 @@
       "types": "./dist/posters/index.d.ts",
       "import": "./dist/posters/index.js"
     },
+    "./sms": {
+      "types": "./dist/sms/index.d.ts",
+      "import": "./dist/sms/index.js"
+    },
     "./themes/*": {
       "types": "./dist/themes/*.d.ts",
       "import": "./dist/themes/*.js"
