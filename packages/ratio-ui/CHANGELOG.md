@@ -1,5 +1,38 @@
 # @eventuras/ratio-ui
 
+## 2.46.0
+
+### Minor Changes
+
+- f823ec5: `CartLineItem` passes HTML attributes (`id`, `className`, `data-testid`, `aria-*`) and `ref` to its root `<div>`. `testIdPrefix` is deprecated: pass `data-testid` to the line item instead. A custom `QuantityField` now also receives `data-testid`; its `testId` is deprecated and still passed until 3.0.
+- aea35c5: New `ErrorSummary` in `@eventuras/ratio-ui/forms`: the list of a form's errors, shown above the form after a failed submit. Compose it from `ErrorSummary.Title`, an optional `ErrorSummary.Description` and one `ErrorSummary.Item` per error, with `href` pointing at the field. It takes focus when it appears, each link focuses its field, and it renders nothing without items. It is a server component; only the focus behaviour ships JavaScript. `Panel.Title` takes an `id`.
+- 4a61658: `TextField`, `PhoneInput`, `Select` and `Checkbox` take `errorMessage` and `isInvalid`, as `NumberField` already does, so you report errors the same way on every field: `errorMessage={state.errors?.email}` with React 19's `useActionState`, or `errorMessage={formState.errors.email?.message}` with react-hook-form. A message implies `isInvalid`; `isInvalid` alone marks the field invalid without text. `Checkbox` and `TextField` still render on the server.
+  
+  The `errors` map on `TextField` and `PhoneInput` is deprecated and still works until 3.0; `errorMessage` wins when both are passed.
+- fc754f6: Every form field now submits its value with a plain `<form>`, so `<form action={fn}>`, `useActionState` and server actions work without a form library. Give a field a `name` and start it from `defaultValue`; the new "Native form submission" section of the forms README lists what each field submits.
+  
+  - `Counter`, `Knob` and `ToggleGrid` take `name`. `Counter` and `Knob` submit their number; `ToggleGrid` submits one entry per cell that is on, each the `row:column` key (`formData.getAll(name)`).
+  - `PhoneInput` takes `defaultValue`, the full international number to start from. **`PhoneInput` now submits a different value than before:** under `name` the form gets the full international number (`+4712345678`), where it used to get only the national digits (`12345678`) from the visible input. The visible input no longer has a `name` (its `id` and label are unchanged), so if your server action pasted the country code on itself, read `name` as the whole number instead.
+  - `SearchField`'s `defaultValue` was ignored, so an uncontrolled field started empty. It now starts from it.
+- 7c95a61: `ProductCard` takes its button text from `labels.addToCart`; `buttonText` still works but is deprecated and goes in 3.0. When both are passed, `labels.addToCart` wins. `AlertDialog` takes `labels.confirm`, a function of the phrase, to translate the accessible name of the type-to-confirm input. Both fall back to English.
+- 4ea3c3e: `Select` and `SearchField` now declare every prop themselves instead of inheriting React Aria's, so a React Aria release can no longer change their API. Nothing is removed: the props they accept are the same. The React Aria props they do not support are deprecated and go in 3.0: `selectionMode`, `shouldCloseOnSelect`, `disabledKeys` (use `disabled` on the option), `allowsEmptyCollection`, `validate`, `validationBehavior`, `excludeFromTabOrder`, `slot` and `render`, and `type` on `SearchField`.
+- a51ac2e: New `SmsField` (beta) in `@eventuras/ratio-ui/forms` and `@eventuras/ratio-ui/forms/SmsField`: a labelled textarea with a live count of characters and SMS messages, and a warning once the text needs more than `maxSegments`. The counter text comes from `labels` (`count`, `segments`, `overLimit`), so it translates. The counter describes the field, and a polite live region announces the number of messages when it changes. Takes `errorMessage` and `isInvalid` like the other fields, and submits its text under `name`.
+- 2c25fd8: `SplitButton` takes `onPress` and `isDisabled`, as `Button` does, and its actions take `onAction`. `Menu.Button` takes `onAction`, the name React Aria gives a menu item's handler. The old `onClick` and `disabled` still work and are deprecated until 3.0; when both are given, the new name wins (on `SplitButton`'s primary half both handlers run). `SplitButton`'s primary half is now a React Aria button, so `onPress` fires once for mouse, touch, keyboard and screen readers.
+- 0913ea4: `Section`, `Container` and `Navbar` take `surface="dark"`, as `Hero` and `Footer` already do: a dark token scope with a deep `--color-primary-950` fill. A background of your own replaces the fill and keeps the scope: a `bg-*` class in `className`, `color`, or on `Navbar` `bgColor`, `glass` or `elevated`.
+  
+  `dark` on `Section`, `Container`, `Navbar` and `Hero` is deprecated and still works as before, as a dark scope with no fill. If you pass `dark` together with a background of your own, switch to `surface="dark"` and nothing changes. With no background of your own, use `className="surface-dark"` for the scope alone. The types `SectionSurface`, `ContainerSurface` and `NavbarSurface` are exported, and `Container` now exports `ContainerProps`.
+- 813ea74: `Announcement`, `Avatar`, `ButtonGroup`, `Card`, `CopyButton`, `DescriptionList` (and its `Item`, `Term`, `Definition` and `Description`), `EmptyState`, `Flowchart`, `Heading`, `Lead`, `Menu` (`Menu.Trigger`, `Menu.Link`, `Menu.Button`, `Menu.Option`), `ProductCard`, `RowTable`, `SaveStatus`, `SplitButton`, `Strip`, `Tabs`, `Text`, `Timeline` (and its `Group` and `Item`), `ToggleButtonGroup` and `ValueTile` pass HTML attributes (`id`, `data-*`, `aria-*`, event handlers) through to their root element. `testId` is deprecated on all of them in favour of `data-testid`, still works, and goes in 3.0. `ProductCard` now merges a `className` you pass with its own classes instead of ignoring it.
+- c160355: `ToggleGrid`, `Switch`, `Knob`, `Form`, `FileUpload`, `Select`, `NumberField`, `Counter`, `PhoneInput`, `Patchbay`, `AsideLayout`, `Sidebar`, `Dialog`, `AlertDialog`, `Section`, `Container`, `Story`, `StoryHeader`, `StoryBody`, `StoryFooter`, `ChatPrompt`, `ChatMessageCard`, `Shelf`, `Surface` and `Meter` pass HTML attributes (`id`, `data-*`, `aria-*`, event handlers) through to their root element, and their props types now say so. `PhoneInput` passes them to the phone number input, where its `id` already goes; `Select` takes React Aria's `Select` props, and its `id` lands on the trigger button.
+  
+  `testId` is deprecated on these components in favour of `data-testid`. It still works, on the element it always did, and goes in 3.0. The upgrade guide lists the components where `data-testid` lands on another element than `testId` did.
+- e139e3b: `Link`, `ChatLog` and `Console.Entry` now pass HTML attributes (`id`, `data-*`, `aria-*`, event handlers) through to their root element. `Button`, `ActionButton`, `SkipLink`, `Console`, `Checkbox` and `TextField` already did, and `SearchField` passes `data-*` on to its root. Pass `data-testid` instead of `testId`: `testId` is deprecated on all of them, still works, and goes in 3.0. It lands on the same element as before.
+
+### Patch Changes
+
+- 84bb7f4: `Button`, `ActionButton`, `Link`, `SkipLink`, `SearchField`, `Checkbox`, `Chat.Log` and `Console.Body` take `ref` as a regular prop instead of through `forwardRef`, as React 19 allows; so do `Link` in `ratio-ui-next` and `ChatLog` in `ratio-ui-native`. Nothing changes for callers: the ref still reaches the same element, and `ComponentRef` and `ComponentProps<…>['ref']` give the same types.
+- Updated dependencies [a51ac2e]
+  - @eventuras/ratio-ui-core@0.12.0
+
 ## 2.45.0
 
 ### Minor Changes
