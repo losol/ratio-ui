@@ -53,6 +53,8 @@ export type {
 export { Knob, knobToNormal, knobFromNormal } from './Knob';
 export type { KnobProps, KnobSize, KnobScale } from './Knob';
 export { Setting } from './Setting';
+export { SmsField } from './SmsField';
+export type { SmsFieldProps, SmsFieldLabels } from './SmsField';
 export type { SettingProps } from './Setting';
 export { Counter } from './Counter';
 export type { CounterProps, CounterSize, CounterLabels } from './Counter';

@@ -32,6 +32,7 @@ Each control folder with an `index.ts` is also its own entry,
 | `forms/SearchField` | `SearchField` |
 | `forms/Select` | `Select` |
 | `forms/Setting` | `Setting` |
+| `forms/SmsField` | `SmsField` (beta) |
 | `forms/Switch` | `Switch` |
 | `forms/ToggleGrid` | `ToggleGrid`, `toggleGridKey` |
 
@@ -71,6 +72,7 @@ the defaults.
 | `NumberField` | the plain number as a string (`1234.5`, not `kr 1 234,50`) | `defaultValue` |
 | `PhoneInput` | the full international number, `+4712345678` (not the national part) | `defaultValue` (full number) |
 | `SearchField` | the text | `defaultValue` |
+| `SmsField` | the text | `defaultValue` |
 | `Counter` | the number | `defaultValue` |
 | `Knob` | the number | `defaultValue` |
 | `ToggleGrid` | one entry per cell that is on, each `row:column` key (`getAll`) | `defaultSelectedKeys` |
@@ -125,3 +127,26 @@ itself once, when it mounts; give it a new `key` per submit to focus it again
 while it stays up. A link focuses its field and scrolls the field's label into
 view. A link to a group's container, such as a `fieldset`, focuses the group's
 first control.
+
+## SMS
+
+`SmsField` is a textarea that counts as an SMS: characters, the number of
+messages, and a warning past `maxSegments`. The counting is
+`smsSegments` from `@eventuras/ratio-ui-core/sms`, so a server can check
+the same text the same way. Translate the counter with `labels`:
+
+```tsx
+<SmsField
+  name="message"
+  label="Melding"
+  maxSegments={3}
+  labels={{
+    count: ({ characters, segments }) => `${characters} tegn · ${segments} SMS`,
+    segments: ({ segments }) => `${segments} SMS`,
+    overLimit: (_info, max) => `Lengre enn ${max} SMS`,
+  }}
+/>
+```
+
+The counter describes the field, and a polite live region announces the
+number of messages when it changes, not on every keystroke.
